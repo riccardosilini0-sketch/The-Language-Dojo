@@ -12,11 +12,11 @@ To open a new language: copy english/index.html into a new
   document.getElementById("langName").textContent = lang.name;
   document.getElementById("crumbName").textContent = lang.name;
 
-  // resources grouped by area (catalog order); inside an area each resource is a numbered step of the suggested path
+  // resources grouped by area (catalog order); each resource can be opened on its own, in any order
   const card = (r, n, steps) => `
     <a class="card card-link res-card" href="${url(r.url)}">
       <div class="art" style="background:${r.accent || "var(--ai)"}" aria-hidden="true">${mark("")}<div class="lines" ${r.artJa ? 'lang="ja"' : ""}>${(r.art || []).map(x => `<span>${esc(x)}</span>`).join("")}</div></div>
-      <div class="body"><div class="res-meta">${steps > 1 ? `<span class="res-step">Step ${n}</span>` : ""}${r.level ? `<span class="res-level">${esc(r.level)}</span>` : ""}</div><h3>${esc(r.title)}</h3>
+      <div class="body"><div class="res-meta">${r.level ? `<span class="res-level">${esc(r.level)}</span>` : ""}</div><h3>${esc(r.title)}</h3>
         <ul>${(r.items || []).map(x => `<li>${esc(x)}</li>`).join("")}</ul>
         <span class="link-arrow">Open ${icon("arrow")}</span></div>
     </a>`;

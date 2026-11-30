@@ -14,7 +14,8 @@
   $("#heroCtas").innerHTML = `<a class="btn primary lg" href="${url(lang.url)}">Start training ${icon("arrow")}</a>
     <a class="btn soft lg" href="${url("worksheet/index.html")}">${icon("file")} Create a PDF worksheet</a>`;
   $("#demoCheck").innerHTML = icon("check");
-  $("#demoBelt").innerHTML = B.svg(2);
+  $("#demoSpk").innerHTML = icon("sound");
+  $("#demoMic").innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>';
 
   // what you can train: one tile per area of the language page
   const areas = (C.areas || []).filter(a => res.some(r => r.area === a.id));

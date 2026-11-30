@@ -621,7 +621,7 @@ window.DOJO_I18N = {
       "Writing system": "Sistema di scrittura",
       "Skills": "Abilità",
       "Step {0}": "Tappa {0}",
-      "From the foundations to complex sentences. Start from step 1 and move on when the earlier steps feel easy.": "Dalle basi alle frasi complesse. Comincia dalla tappa 1 e vai avanti quando le tappe precedenti ti sembrano facili.",
+      "From the foundations to complex sentences: start with the topic you need to practise.": "Dalle basi alle frasi complesse: comincia dall'argomento su cui ti serve esercitarti.",
       "The words and combinations that grammar alone doesn't give you.": "Le parole e le combinazioni che la grammatica da sola non ti dà.",
       "The sounds, stress and rhythm of English.": "I suoni, l'accento e il ritmo dell'inglese.",
       "Reading, use of English, writing and listening tasks on real topics.": "Attività di lettura, use of English, scrittura e ascolto su temi reali.",
@@ -1080,6 +1080,8 @@ window.DOJO_I18N = {
       "Write the new sentence": "Scrivi la nuova frase",
       "N (final)": "N (finale)", "{0} questions": "{0} domande", "Word stress": "Accento di parola", "After": "Dopo", "Ending": "Desinenza", "P (handakuten)": "P (handakuten)", "self-checked": "autocorretto", "not yet": "non ancora",
       // Pronunciation Lab
+      "Correct: short /ɪ/.": "Corretto: /ɪ/ breve.",
+      "Model, then you": "Prima il modello, poi tu",
       "Find the silent letter": "Trova la lettera muta",
       "How many syllables?": "Quante sillabe?",
       "Same sound, different spelling": "Stesso suono, grafia diversa",
