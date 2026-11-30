@@ -1,4 +1,4 @@
-/* Quantifiers — practice batteries.
+/* Articles and Quantifiers — practice batteries.
    Formats (see english/basics/data/practice-1.js): mc, gap, correct, rewrite, order, translate, halves, text, sort.
    Contractions and full forms are accepted automatically. */
 const P = x => GL.batteries.push(x);
@@ -186,6 +186,88 @@ P({ id: "cp-translate", lesson: "compounds", type: "translate", belt: 3, items: 
   T("Andiamo da qualche parte stasera?", "", ["Shall we go somewhere tonight?", "Are we going somewhere tonight?", "Shall we go somewhere this evening?"], "Suggestion: [somewhere]."),
   T("Nessuno mi ha chiamato.", "", ["Nobody called me.", "No one called me.", "Nobody has called me.", "No one has called me."], "[Nobody] + positive verb.")
 ] });
+
+/* ---------- articles: a / an or the ---------- */
+P({ id: "at-gap", lesson: "a-the", type: "gap", belt: 2, instr: "Complete the sentences with a, an or the.", items: [
+  ["I bought ___ new jacket yesterday. ___ jacket is blue.", [["a"], ["The"]], "First mention [a]; second mention [the]."],
+  ["My aunt is ___ engineer.", [["an"]], "Job: [an] (vowel sound)."],
+  ["Can you open ___ window, please? It's hot.", [["the"]], "A specific window: [the]."],
+  ["She's ___ best player in the team.", [["the"]], "Superlative: [the]."],
+  ["I go to the gym three times ___ week.", [["a"]], "Per: [a]."],
+  ["What ___ amazing view!", [["an"]], "Exclamation, singular: [What an]."],
+  ["___ sun rises in the east.", [["The"]], "Only one: [The] sun."],
+  ["He was ___ first person to arrive.", [["the"]], "Ordinal: [the] first."],
+  ["It's ___ honest answer.", [["an"]], "Silent h: [an] honest."],
+  ["There's ___ university in my town. ___ university is very old.", [["a"], ["The"]], "[a] university (/juː/); then [The]."]
+] });
+P({ id: "at-mc", lesson: "a-the", type: "mc", belt: 2, items: [
+  ["What ___ weather! It's raining again.", ["awful", "an awful", "a awful"], 0, "Uncountable: [What] + adjective + noun."],
+  ["My dad is ___ police officer.", ["a", "the", "—"], 0, "Job: [a]."],
+  ["Petrol costs €1.90 ___ litre.", ["a", "the", "for"], 0, "Per: [a]."],
+  ["We should help ___ poor.", ["the", "a", "—"], 0, "Group of people: [the] poor."],
+  ["Who invented ___ internet?", ["the", "an", "—"], 0, "Only one: [the] internet."],
+  ["What ___ nice people!", ["—", "a", "the"], 0, "Plural: [What] nice people."],
+  ["That's ___ only problem.", ["the", "an", "a"], 0, "[the only]."],
+  ["I saw ___ accident on my way to school.", ["an", "the", "a"], 0, "First mention, vowel: [an]."]
+] });
+P({ id: "at-errors", lesson: "a-the", type: "correct", belt: 3, items: [
+  ["My mother is nurse.", ["My mother is a nurse.", "My mum is a nurse."], "Job: [a]."],
+  ["What beautiful house!", ["What a beautiful house!"], "[What a]."],
+  ["What a terrible news!", ["What terrible news!"], "Uncountable: no a."],
+  ["I go swimming twice in the week.", ["I go swimming twice a week."], "[a] week."],
+  ["He's tallest boy in the school.", ["He's the tallest boy in the school.", "He is the tallest boy in the school."], "[the] tallest."],
+  ["Look at a moon! It's full tonight.", ["Look at the moon! It's full tonight."], "Only one: [the] moon."]
+] });
+
+/* ---------- articles: the or no article ---------- */
+P({ id: "zr-gap", lesson: "zero", type: "gap", belt: 3, instr: "Complete with the or – (no article). Write a dash (-) where no article is needed.", items: [
+  ["___ life is too short to be sad.", [["-", "–", "—"]], "In general: no article."],
+  ["___ life of Mozart was short.", [["The"]], "Specific: [The] life of…"],
+  ["I love ___ chocolate.", [["-", "–", "—"]], "In general: no article."],
+  ["___ chocolate you bought was delicious.", [["The"]], "Specific: [The]."],
+  ["She plays ___ violin in an orchestra.", [["the"]], "Instrument: [the]."],
+  ["We play ___ basketball on Thursdays.", [["-", "–", "—"]], "Sport: no article."],
+  ["My grandma is in ___ hospital with a broken leg.", [["-", "–", "—"]], "As a patient: no article."],
+  ["Have you ever been to ___ United Kingdom?", [["the"]], "[the] United Kingdom."],
+  ["We went skiing in ___ Alps.", [["the"]], "Mountain range: [the]."],
+  ["Rome is the capital of ___ Italy.", [["-", "–", "—"]], "Country: no article."],
+  ["I usually go to ___ bed at eleven.", [["-", "–", "—"]], "Fixed expression: go to bed."],
+  ["What time do you have ___ dinner?", [["-", "–", "—"]], "Meal: no article."]
+] });
+P({ id: "zr-mc", lesson: "zero", type: "mc", belt: 3, items: [
+  ["___ are loyal animals.", ["Dogs", "The dogs", "A dogs"], 0, "In general: [Dogs]."],
+  ["She speaks ___ very well.", ["Japanese", "the Japanese", "a Japanese"], 0, "Language: no article."],
+  ["I go to school ___.", ["by bus", "by the bus", "with the bus"], 0, "[by bus]."],
+  ["___ Thames flows through Oxford and London.", ["The", "—", "A"], 0, "River: [The]."],
+  ["We spent a week at ___ Lake Garda.", ["—", "the", "a"], 0, "Lake + name: no article."],
+  ["___ people in this town are very friendly.", ["The", "—", "A"], 0, "Specific: [The] people in this town."],
+  ["My favourite subject is ___ history.", ["—", "the", "a"], 0, "School subject: no article."],
+  ["They live in ___ Netherlands.", ["the", "—", "a"], 0, "[the] Netherlands."],
+  ["He's in ___ prison for robbery.", ["—", "the", "a"], 0, "As a prisoner: no article."],
+  ["See you ___ next week!", ["—", "the", "on the"], 0, "next week: no article."]
+] });
+P({ id: "zr-errors", lesson: "zero", type: "correct", belt: 3, items: [
+  ["The life is beautiful.", ["Life is beautiful."], "No article."],
+  ["I don't like the football.", ["I don't like football."], "Sport: no article."],
+  ["We had the breakfast at eight.", ["We had breakfast at eight."], "Meal: no article."],
+  ["My brother goes to the university in Milan.", ["My brother goes to university in Milan.", "My brother is at university in Milan."], "Institution: no article."],
+  ["I'd like to visit United States.", ["I'd like to visit the United States.", "I would like to visit the United States."], "[the] United States."],
+  ["She plays guitar and the volleyball.", ["She plays the guitar and volleyball."], "Instrument [the]; sport no article."],
+  ["The children need love.", ["Children need love."], "In general: no article."],
+  ["I'll see you the next Monday.", ["I'll see you next Monday."], "No article with next + day."]
+] });
+P({ id: "zr-text", lesson: "zero", type: "text", belt: 3, title: "A year in Edinburgh", instr: "Read the whole text first. Write the, a or an in each gap, or a dash (-) if no article is needed.",
+  parts: [
+    ["#", "A year in Edinburgh"],
+    ["", "Last year my sister spent {1} year in Edinburgh, the capital of {2} Scotland. She went to {3} university there and studied {4} English literature. She lived in {5} small flat near {6} castle."],
+    ["", "She says {7} people in Edinburgh are very friendly, but {8} weather is terrible: it rains almost every day! She went to {9} work by {10} bike, so she was always wet."],
+    ["", "At weekends she travelled around {11} Highlands and even swam in {12} North Sea. What {13} experience!"]
+  ],
+  gaps: [
+    [["a"], "[a] year."], [["-", "–", "—"], "Country: no article."], [["-", "–", "—"], "Institution: go to university."], [["-", "–", "—"], "Subject: no article."],
+    [["a"], "First mention: [a]."], [["the"], "Only one: [the] castle."], [["the"], "Specific: [the] people in Edinburgh."], [["the"], "Specific: [the] weather there."],
+    [["-", "–", "—"], "go to work."], [["-", "–", "—"], "by bike."], [["the"], "Mountain region: [the] Highlands."], [["the"], "Sea: [the] North Sea."], [["an"], "[What an] experience!"]
+  ] });
 
 /* ---------- review ---------- */
 P({ id: "review-text", lesson: "review", type: "text", belt: 2, title: "Getting ready for the class party", instr: "Read the whole text first, then complete the gaps with one word in each gap.",

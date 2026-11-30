@@ -18,7 +18,9 @@ english/index.html              English language page
 english/verb-tenses/            Verb Tenses Dojo
 english/phonetics/              Sounds of English — phonetics & phonology (data/, img/, audio/)
 english/comparison/             Comparatives and Superlatives (A1–B1)  ┐
-english/quantifiers/            Quantifiers (A1–B1)                     │
+english/quantifiers/            Articles and Quantifiers (A1–B1)        │
+english/questions/              Questions and Question Tags (A1–B2)     │
+english/linking-words/          Linking Words (A2–B2)                   │
 english/vocabulary/             Topic Vocabulary (A1–B2)                │
 english/collocations/           Collocations and Idioms (B1–C1)         │
 english/conditionals/           Conditionals (A2–B2)                    │ grammar engine sections:

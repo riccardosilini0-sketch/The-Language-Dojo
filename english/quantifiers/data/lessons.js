@@ -1,14 +1,14 @@
-/* Quantifiers — configuration and lessons (A1–B1).
+/* Articles and Quantifiers — configuration and lessons (A1–B1).
    Lesson format: see english/basics/data/lessons.js (form, table, uses, mistakes, contrasts, task).
    [words] in square brackets are highlighted; ~~text~~ marks a wrong form. Reference variety: British English.
    These lessons were part of "Comparatives and Quantifiers" until November 2026; comparison now has its own section (english/comparison). */
 window.GL = { lessons: [], batteries: [] };
 GL.config = {
-  intro: "How to talk about quantity in English: countable and uncountable nouns, some and any, much, many, a lot of, a few, a little, too and enough, all, both, either, neither, none and every, and the compounds somebody, anything, nowhere. Each lesson shows the forms, the uses with examples and Italian translations, the typical mistakes of Italian speakers, and practice of increasing difficulty.",
+  intro: "How to choose between a / an, the and no article, and how to talk about quantity in English: countable and uncountable nouns, some and any, much, many, a lot of, a few, a little, too and enough, all, both, either, neither, none and every, and the compounds somebody, anything, nowhere. Each lesson shows the forms, the uses with examples and Italian translations, the typical mistakes of Italian speakers, and practice of increasing difficulty.",
   lessonsLead: "Each lesson covers one topic: form and structure, main uses with examples, common mistakes, comparisons and a short writing task.",
-  groups: [["nouns", "Countable and uncountable"], ["quantity", "How much, how many"], ["groups", "All, both, none, every"]],
-  levels: { 1: "Countable and uncountable nouns, some and any", 2: "Much, many, a few, a little, too, enough; somebody, anything, nowhere", 3: "All, both, either, neither, none, every" },
-  reviewTitle: "Mixed quantifiers",
+  groups: [["articles", "Articles"], ["nouns", "Countable and uncountable"], ["quantity", "How much, how many"], ["groups", "All, both, none, every"]],
+  levels: { 1: "Countable and uncountable nouns, some and any", 2: "A / an or the; much, many, a few, a little, too, enough; somebody, anything, nowhere", 3: "The or no article; all, both, either, neither, none, every" },
+  reviewTitle: "Mixed articles and quantifiers",
   instr: {
     gap: "Complete the sentences with the correct form.",
     mc: "Choose the correct option to complete each sentence.",
@@ -18,6 +18,87 @@ GL.config = {
   }
 };
 const L = x => GL.lessons.push(x);
+
+/* ============================== ARTICLES ============================== */
+L({ id: "a-the", group: "articles", belt: 2, title: "A / an or the?", short: "First and second mention, unique things, jobs, what a…!",
+  intro: "English Basics introduces a, an and the. This lesson shows how to choose between them: [a / an] introduces something new or one of many; [the] refers to something specific that the listener can identify.",
+  form: [
+    "First mention: [a / an]; second mention: [the]: I saw [a] film last night. [The] film was about a dog.",
+    "Only one in the context: [the]: Can you close [the] door? · [The] sun, [the] moon, [the] internet, [the] government.",
+    "Superlatives and ordinals: [the] best, [the] first, [the] last, [the] only.",
+    "Jobs and descriptions: [a / an]: She's [a] doctor. He's [an] honest man. Never ~~She's doctor~~.",
+    "Frequency and prices: [a / an] = per: twice [a] week, 50 km [an] hour, €3 [a] kilo.",
+    "Exclamations: [What a / an] + singular noun: [What a] beautiful day! · [What] + plural or uncountable: [What] lovely flowers! [What] awful weather!",
+    "[the] + adjective for groups of people: [the] rich, [the] poor, [the] young, [the] elderly."
+  ],
+  table: [["Use", "Article", "Example"],
+    ["first mention", "a / an", "I've got a new bike."],
+    ["second mention", "the", "The bike is red."],
+    ["only one", "the", "the sun, the capital, the internet"],
+    ["superlative / ordinal", "the", "the best, the first, the only"],
+    ["job", "a / an", "My mum is an engineer."],
+    ["per", "a / an", "three times a day"],
+    ["exclamation", "what a / what", "What a mess! What nice people!"]],
+  uses: [
+    ["First and second mention", "", [["There's [a] cat in the garden. [The] cat is eating a bird!", "C'è un gatto in giardino. Il gatto sta mangiando un uccello!"]]],
+    ["Jobs", "", [["My sister is [an] architect.", "Mia sorella è architetto."]]],
+    ["Per", "", [["I go swimming twice [a] week.", "Vado a nuotare due volte alla settimana."], ["Tomatoes are €2 [a] kilo.", "I pomodori costano 2 € al chilo."]]],
+    ["Exclamations", "", [["[What a] great idea!", "Che bella idea!"], ["[What] terrible weather!", "Che tempo orribile!"]]]
+  ],
+  mistakes: [
+    ["My father is engineer.", "My father is an engineer.", "Jobs: [a / an]."],
+    ["I go to the gym three times at week.", "I go to the gym three times a week.", "Per = [a]."],
+    ["What beautiful day!", "What a beautiful day!", "Singular countable: [What a]."],
+    ["What a lovely weather!", "What lovely weather!", "Uncountable: [What] without a."],
+    ["Close a door, please.", "Close the door, please.", "Only one in the room: [the]."],
+    ["She's best student in the class.", "She's the best student in the class.", "Superlative: [the]."]
+  ],
+  contrasts: [
+    ["A or the?", "", [["a", "I need [a] pen.", "Mi serve una penna.", "any pen"], ["the", "Where's [the] pen I lent you?", "Dov'è la penna che ti ho prestato?", "a specific pen"]]]
+  ],
+  task: ["Describe something that happened to you yesterday in five sentences. Use a / an for new things and the when you mention them again.",
+    ["Yesterday I found a wallet in the park.", "The wallet had a photo and an ID card inside.", "The man in the photo looked familiar: he was a teacher at my old school!", "I took the wallet to the police station near my house.", "What a surprise when he called me in the evening to say thank you!"]] });
+
+L({ id: "zero", group: "articles", belt: 3, title: "The or no article?", short: "Dogs are loyal / the dogs next door; go to school; the UK",
+  intro: "Italian uses the article much more than English. In English we use [no article] for things in general, and with many places and fixed expressions. We use [the] only when we mean something specific.",
+  form: [
+    "In general: [no article] + plural or uncountable noun: [Dogs] are loyal. · I love [music]. · [Life] is short.",
+    "Specific: [the]: [The dogs] next door bark all night. · [The music] at the party was terrible.",
+    "Meals, sports, languages, subjects: no article: have [lunch], play [football], speak [English], study [history].",
+    "Institutions for their main purpose: no article: go to [school], be in [hospital], go to [church], be in [prison], go to [bed], go to [work], be at [home]. But: I went to [the school] to talk to the teacher.",
+    "Transport: by [bus], by [car], on [foot]. Time: [next] week, [last] year, at [night], on [Monday].",
+    "Places: no article with most countries, cities, lakes, single mountains, streets: Italy, Lake Garda, Mount Etna, Oxford Street. [the] with plural or ‘union’ names, rivers, seas, oceans, mountain ranges: [the] UK, [the] USA, [the] Netherlands, [the] Thames, [the] Alps, [the] Atlantic.",
+    "Musical instruments: [the]: play [the] piano, [the] guitar."
+  ],
+  table: [["No article", "The"],
+    ["Cats are independent. (in general)", "The cats in my street are friendly. (specific)"],
+    ["I go to school by bus.", "I went to the school for a meeting."],
+    ["She's in hospital. (a patient)", "I'm going to the hospital to visit her."],
+    ["Italy, France, London, Lake Como", "the UK, the USA, the Netherlands"],
+    ["Mount Everest, Mont Blanc", "the Alps, the Himalayas"],
+    ["play tennis, speak French", "play the piano, the French (people)"],
+    ["next week, at night, on Monday", "the next day, in the night (specific), the Monday after"]],
+  uses: [
+    ["General or specific", "", [["[Children] need a lot of sleep.", "I bambini hanno bisogno di dormire molto."], ["[The children] in my class are noisy.", "I bambini della mia classe sono rumorosi."]]],
+    ["Institutions", "", [["My grandad is [in hospital].", "Mio nonno è in ospedale."], ["It's late: go to [bed]!", "È tardi: vai a letto!"]]],
+    ["Places", "", [["We crossed [the] Alps and arrived in Switzerland.", "Abbiamo attraversato le Alpi e siamo arrivati in Svizzera."], ["[The] Thames flows through London.", "Il Tamigi attraversa Londra."]]],
+    ["Fixed expressions", "", [["I play [the] guitar and [tennis].", "Suono la chitarra e gioco a tennis."]]]
+  ],
+  mistakes: [
+    ["The life is beautiful.", "Life is beautiful.", "In general: no article."],
+    ["I like the football.", "I like football.", "Sports in general: no article."],
+    ["She speaks the English very well.", "She speaks English very well.", "Languages: no article."],
+    ["We had the lunch at one.", "We had lunch at one.", "Meals: no article."],
+    ["I go to the school by the bus.", "I go to school by bus.", "Institution + transport: no article."],
+    ["I've been to United States.", "I've been to the United States.", "Union names: [the] United States."],
+    ["She plays piano and the tennis.", "She plays the piano and tennis.", "Instruments [the]; sports no article."]
+  ],
+  contrasts: [
+    ["In general or specific?", "", [["general", "[People] are friendly here.", "La gente qui è cordiale.", "no article"], ["specific", "[The people] at the party were friendly.", "Le persone alla festa erano cordiali.", "the"]]],
+    ["School or the school?", "", [["purpose", "Marco is at [school].", "Marco è a scuola (studente).", "for its main purpose"], ["building", "His mum went to [the school] to see the head.", "Sua mamma è andata a scuola (edificio).", "for another reason"]]]
+  ],
+  task: ["Write five sentences about your country and your habits. Use the article only where it's necessary.",
+    ["Italy is famous for food, art and fashion.", "The Alps are in the north, and the Mediterranean is all around the coast.", "I go to school by bus, and I have lunch at home.", "In the afternoon I play the guitar or basketball.", "In general, Italians love football, but I prefer volleyball."]] });
 
 L({ id: "countable", group: "nouns", belt: 1, title: "Countable and uncountable nouns", short: "A / an, some, any, a piece of, how much / how many",
   intro: "Countable nouns can be counted (one apple, two apples). Uncountable nouns can't: they have no plural and no a / an (water, money, information). The difference decides which words of quantity we can use.",
