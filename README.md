@@ -27,7 +27,7 @@ english/conditionals/           Conditionals (A2–C1)                    │ gr
 english/verb-patterns/          Verb Patterns (A2–B2)                   │ data/lessons.js + data/practice-1.js
 english/relative-clauses/       Relative Clauses (A2–C1)                │
 english/reported-speech/        Reported Speech (B1–C1)                 ┘
-english/basics/                 English Basics — A1–A2 grammar foundations (grammar engine: data/lessons.js, data/practice-*.js)
+english/basics/                 English Basics — A1–A2 grammar foundations + a bridge to B1 (grammar engine: data/lessons.js, data/practice-*.js)
 english/dependent-prepositions/ Dependent Prepositions — reference and practice tests
   data/reference.js             Verbs, adjectives, nouns + prepositions (example + Italian translation, belt)
   data/practice-pack.js         Batteries from the teacher's exercise pack (formats explained at the top)

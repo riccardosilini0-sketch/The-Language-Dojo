@@ -42,10 +42,10 @@ window.DOJO_CATALOG = {
   // topic: the subject, shown under the title in the Languages menu and on the homepage
   // (the order here is the order on the site; inside each area it is the suggested path)
   resources: [
-    { id: "english-basics", lang: "english", area: "grammar", level: "A1–A2", skill: "grammar", status: "available",
+    { id: "english-basics", lang: "english", area: "grammar", level: "A1–B1", skill: "grammar", status: "available",
       title: "English Basics", topic: "Grammar", accent: "#8c4a2f", art: ["I am", "my / mine", "in · on · at"],
       url: "english/basics/index.html",
-      items: ["Pronouns and the verb be", "Articles, plurals, this and that", "Possessives and 's", "Have got, can, prepositions"] },
+      items: ["Pronouns and the verb be", "Articles, plurals, this and that", "Possessives and 's", "Have got, can, prepositions", "Towards B1"] },
     { id: "verb-tenses", lang: "english", area: "grammar", level: "A1–C2", skill: "grammar", status: "available",
       title: "Verb Tenses", topic: "Grammar", accent: "#2f5d50", art: ["was", "has been", "will"],
       url: "english/verb-tenses/index.html",
