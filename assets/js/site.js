@@ -107,6 +107,9 @@
     free: '<path d="M12 3v18M17 7H9.5a3 3 0 0 0 0 6h5a3 3 0 0 1 0 6H6"/>',
     save: '<path d="M5 3h11l3 3v15H5z"/><path d="M8 3v5h7V3M8 21v-7h8v7"/>',
     sound: '<path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/>',
+    file: '<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/>',
+    book: '<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19a2 2 0 0 1 2-2h13"/>',
+    target: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/>',
     shield: '<path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.3 7.5 9.5 4.3-1.2 7.5-4.9 7.5-9.5V6z"/><path d="m9 12 2 2 4-4"/>'
   };
   const icon = (n, cls = "") => `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[n] || ""}</svg>`;
@@ -124,9 +127,11 @@
   ];
   const navItems = [
     { k: "home", label: "Home", href: "index.html" },
-    { k: "about", label: "About", href: "index.html#about", menu: [["The concept", "Practice, form and improvement", "index.html#about"], ["For students and teachers", "How to use Language Dojo", "index.html#teachers"]] },
-    // each language, with its topics underneath: choose the language or go straight to a topic
-    { k: "languages", label: "Languages", href: "index.html#languages", groups: liveLangs.map(l => ({ l, items: C.resources.filter(r => r.lang === l.id && r.status === "available") })) }
+    { k: "about", label: "About", href: "index.html#about", menu: [["How it works", "Learn, practise, check", "index.html#about"], ["The belt system", "Levels from White to Black", "index.html#belts"], ["For teachers", "PDF worksheets and class use", "index.html#teachers"]] },
+    // with one language the menu is the language itself (English → its topics); with several, "Languages" lists them all
+    liveLangs.length === 1
+      ? { k: "languages", label: liveLangs[0].name, href: liveLangs[0].url, groups: [{ l: liveLangs[0], items: C.resources.filter(r => r.lang === liveLangs[0].id && r.status === "available") }] }
+      : { k: "languages", label: "Languages", href: "index.html#train", groups: liveLangs.map(l => ({ l, items: C.resources.filter(r => r.lang === l.id && r.status === "available") })) }
   ];
   // language pages and their resources highlight "Languages"
   const ACTIVE = ["home", "about"].includes(PAGE) ? PAGE : "languages";
@@ -172,12 +177,12 @@
     footer.innerHTML = `<div class="wrap">
       <div class="top">
         <div>${lockup(url("index.html"))}<p>A training space for language learners. Short, focused practice that builds real skills over time.</p></div>
-        <div><h4>Languages</h4><ul>${liveLangs.map(l => `<li><a href="${url(l.url)}">${esc(l.name)}</a></li>`).join("")}</ul></div>
-        <div><h4>Resources</h4><ul>${C.resources.filter(r => r.status === "available").map(r => `<li><a href="${url(r.url)}">${esc(r.title)}</a></li>`).join("")}</ul></div>
-        <div><h4>Language Dojo</h4><ul><li><a href="${url("index.html#about")}">The concept</a></li><li><a href="${url("index.html#teachers")}">For students and teachers</a></li></ul></div>
+        ${liveLangs.map(l => `<div><h4>${esc(l.name)}</h4><ul>${(C.areas || []).filter(a => C.resources.some(r => r.lang === l.id && r.area === a.id && r.status === "available")).map(a => `<li><a href="${url(l.url)}#area-${a.id}">${esc(a.name)}</a></li>`).join("")}</ul></div>`).join("")}
+        <div><h4>Tools</h4><ul><li><a href="${url("worksheet/index.html")}">PDF Worksheet Builder</a></li></ul></div>
+        <div><h4>Language Dojo</h4><ul><li><a href="${url("index.html#about")}">How it works</a></li><li><a href="${url("index.html#belts")}">The belt system</a></li><li><a href="${url("index.html#teachers")}">For teachers</a></li></ul></div>
       </div>
       <div class="bottom"><span>© ${year} Language Dojo · Created by Riccardo Silini Nedrotti. All rights reserved.</span><span>Learn. Train. Master.</span></div>
-      <div class="credits">Stroke-order data: <a href="https://kanjivg.tagaini.net" rel="noopener">KanjiVG</a> by Ulrich Apel, CC BY-SA 3.0.</div></div>`;
+      ${liveLangs.some(l => l.id === "japanese") ? `<div class="credits">Stroke-order data: <a href="https://kanjivg.tagaini.net" rel="noopener">KanjiVG</a> by Ulrich Apel, CC BY-SA 3.0.</div>` : ""}</div>`;
   }
 
   /* ---------- resource badge: the brush mark in white on the resource colour ---------- */

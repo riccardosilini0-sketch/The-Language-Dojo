@@ -24,7 +24,7 @@ To open a new language: copy english/index.html into a new
   const loose = res.filter(r => !areas.some(a => a.id === r.area));
   document.getElementById("areas").innerHTML = areas.map(a => {
     const list = res.filter(r => r.area === a.id);
-    return `<section class="area-block"><h2 class="area-title"><span class="si">${icon(a.icon)}</span>${esc(a.name)}</h2>${a.intro ? `<p class="area-intro">${esc(a.intro)}</p>` : ""}
+    return `<section class="area-block" id="area-${esc(a.id)}"><h2 class="area-title"><span class="si">${icon(a.icon)}</span>${esc(a.name)}</h2>${a.intro ? `<p class="area-intro">${esc(a.intro)}</p>` : ""}
       <div class="res-grid">${list.map((r, i) => card(r, i + 1, list.length)).join("")}</div></section>`;
   }).join("") + (loose.length ? `<div class="res-grid">${loose.map(r => card(r, 0, 0)).join("")}</div>` : "");
 })();
