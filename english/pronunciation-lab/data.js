@@ -122,7 +122,10 @@ window.PronLab = {
     { id: "v-b-w", title: "/v/, /b/ or /w/", hint: "vest – best – west", belt: 3, tip: "/v/: top teeth on the bottom lip. /b/: both lips together. /w/: rounded lips, no teeth.", pairs: [["very", "berry"], ["vote", "boat"], ["vest", "best"], ["van", "ban"], ["vest", "west"], ["vine", "wine"], ["verse", "worse"], ["curve", "curb"]] },
     { id: "sh-ch", title: "/ʃ/ or /tʃ/", hint: "ship – chip", belt: 3, tip: "/tʃ/ starts with a stop (t), /ʃ/ is a continuous hiss.", pairs: [["ship", "chip"], ["share", "chair"], ["shoes", "choose"], ["wash", "watch"], ["cash", "catch"], ["sheep", "cheap"], ["shop", "chop"], ["wish", "witch"]] },
     { id: "final", title: "Final consonants", hint: "rice – rise", belt: 4, tip: "Pronounce the last consonant clearly: it can change the word, and a voiced final consonant makes the vowel before it longer.", pairs: [["rice", "rise"], ["peace", "peas"], ["cap", "cab"], ["bet", "bed"], ["bag", "back"], ["price", "prize"], ["send", "sent"], ["hard", "heart"], ["half", "have"], ["leaf", "leave"]] },
-    { id: "n-ng", title: "/n/ or /ŋ/", hint: "thin – thing", belt: 4, tip: "/ŋ/ is made at the back of the mouth; there is no g sound after it at the end of a word.", pairs: [["thin", "thing"], ["ban", "bang"], ["sin", "sing"], ["ran", "rang"], ["win", "wing"], ["kin", "king"], ["ton", "tongue"], ["run", "rung"]] }
+    { id: "n-ng", title: "/n/ or /ŋ/", hint: "thin – thing", belt: 4, tip: "/ŋ/ is made at the back of the mouth; there is no g sound after it at the end of a word.", pairs: [["thin", "thing"], ["ban", "bang"], ["sin", "sing"], ["ran", "rang"], ["win", "wing"], ["kin", "king"], ["ton", "tongue"], ["run", "rung"]] },
+    { id: "ch-j", title: "/tʃ/ or /dʒ/", hint: "cheap – jeep", belt: 4, tip: "Same position of the tongue; /dʒ/ is voiced (your throat vibrates), /tʃ/ is a puff of air without voice.", pairs: [["cheap", "jeep"], ["chin", "gin"], ["choke", "joke"], ["rich", "ridge"], ["batch", "badge"], ["etch", "edge"], ["cheer", "jeer"], ["chain", "Jane"]] },
+    { id: "ng-nk", title: "/ŋ/ or /ŋk/", hint: "sing – sink", belt: 5, tip: "Both end with /ŋ/ at the back of the mouth; in /ŋk/ the tongue closes completely and releases a short /k/.", pairs: [["sing", "sink"], ["thing", "think"], ["wing", "wink"], ["rang", "rank"], ["bang", "bank"], ["sung", "sunk"], ["ping", "pink"], ["hung", "hunk"]] },
+    { id: "ia-ea", title: "/ɪə/ or /eə/", hint: "beer – bear", belt: 5, tip: "/ɪə/ starts from a short i and glides to a weak vowel; /eə/ starts lower, from e. In modern British English /eə/ is often a long /ɛː/.", pairs: [["beer", "bear"], ["here", "hair"], ["fear", "fair"], ["ear", "air"], ["cheer", "chair"], ["steer", "stair"], ["peer", "pair"], ["dear", "dare"]] }
   ],
 
   /* Dictation: [text, [other accepted spellings]] */
@@ -133,7 +136,9 @@ window.PronLab = {
     { id: "traps", title: "Spelling traps", belt: 3, kind: "words", items: [["necessary"], ["accommodation"], ["separate"], ["embarrassed"], ["definitely"], ["government"], ["environment"], ["receive"], ["believe"], ["occasionally"], ["rhythm"], ["address"], ["committee"], ["recommend"], ["foreign"]] },
     { id: "short", title: "Short sentences", belt: 2, kind: "sentences", items: [["Where do you live?"], ["I'm going to the cinema tonight."], ["Can I have a glass of water, please?"], ["She doesn't like coffee."], ["We were late for school."], ["What time does the train leave?"], ["My brother is taller than me."], ["They've just arrived at the airport."], ["How much are these shoes?"], ["I usually walk to work."]] },
     { id: "long", title: "Longer sentences", belt: 4, kind: "sentences", items: [["If I had more time, I would learn the piano."], ["The meeting has been postponed until next Thursday."], ["She asked me whether I had ever been to Scotland."], ["You should have told me you were coming."], ["Although it was raining, we decided to go for a walk."], ["The results will be published at the end of the month."], ["I'd rather stay at home than go out in this weather."], ["He's been working here since the company opened."], ["Could you tell me where the nearest chemist's is?"], ["By the time we arrived, the film had already started."]] },
+    { id: "traps-2", title: "Spelling traps (2)", belt: 4, kind: "words", items: [["neighbour", ["neighbor"]], ["guarantee"], ["tomorrow"], ["beginning"], ["disappear"], ["recommend"], ["address"], ["argument"], ["independent"], ["immediately"], ["successful"], ["committee"]] },
     { id: "advanced", title: "Natural speech", belt: 5, kind: "sentences", items: [["I wouldn't have known if you hadn't told me.", ["I would not have known if you had not told me."]], ["The results are likely to be published next month."], ["Hardly anyone noticed that the lights had gone out."], ["She's been working there for longer than I have.", ["She has been working there for longer than I have."]], ["You'd better leave now, or you'll miss the last train.", ["You had better leave now, or you will miss the last train."]], ["It's not worth worrying about something you can't change.", ["It is not worth worrying about something you cannot change."]], ["The government has announced a series of measures to reduce pollution."], ["Had we known about the delay, we would have taken another flight."], ["Whatever happens, I'll be there for you.", ["Whatever happens, I will be there for you."]], ["Most of the people I've met here are incredibly friendly.", ["Most of the people I have met here are incredibly friendly."]]] },
+    { id: "advanced-words", title: "Difficult spellings", belt: 5, kind: "words", items: [["conscientious"], ["acquaintance"], ["rhythm"], ["privilege"], ["questionnaire"], ["maintenance"], ["pronunciation"], ["occurrence"], ["bureaucracy"], ["entrepreneur"], ["miscellaneous"], ["exaggerate"]] },
   ],
 
   /* Sound-alikes.
@@ -202,7 +207,15 @@ window.PronLab = {
     ] },
     { id: "silent-game-2", title: "Find the silent letter (2)", belt: 3, items: [
       ["island", [1]], ["autumn", [5]], ["climb", [4]], ["debt", [2]], ["doubt", [3]], ["receipt", [5]], ["psychology", [0]], ["salmon", [2]],
-      ["sword", [1]], ["Wednesday", [2]], ["comb", [3]], ["thumb", [4]]
+      ["sword", [1]], ["Wednesday", [2]], ["comb", [3]], ["thumb", [4]],
+    ] },
+    { id: "silent-game-3", title: "Find the silent letter (3)", belt: 4, items: [
+      ["foreign", [5]], ["muscle", [3]], ["scissors", [1]], ["subtle", [2]], ["plumber", [4]], ["tomb", [3]], ["yacht", [2, 3]], ["calm", [2]],
+      ["column", [5]], ["ghost", [1]], ["rhythm", [1]], ["guitar", [1]]
+    ] },
+    { id: "silent-game-4", title: "Find the silent letter (4)", belt: 5, items: [
+      ["mortgage", [3]], ["pneumonia", [0]], ["heir", [0]], ["palm", [2]], ["condemn", [6]], ["indict", [4]], ["aisle", [2]], ["debris", [5]],
+      ["sovereign", [7]], ["campaign", [6]]
     ] }
   ],
   syllables: [
