@@ -10,13 +10,32 @@
 .hero-lead{max-width:540px;margin:0;font-size:clamp(17px,1.6vw,19px);line-height:1.6;color:var(--sumi-2)}
 .hero .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
 .hero .ctas .btn svg{width:18px;height:18px}
-.hero-facts{list-style:none;display:flex;flex-wrap:wrap;gap:12px 34px;margin:38px 0 0;padding:22px 0 0;border-top:1px solid var(--line);max-width:540px}
-.hero-facts li{display:flex;flex-direction:column;gap:2px}
-.hero-facts b{font:700 24px/1.1 var(--serif);color:var(--sumi)}
-.hero-facts span{font-size:13.5px;color:var(--stone)}
-.hero-art{position:relative;aspect-ratio:1/1;max-width:480px;width:100%;justify-self:end}
-.hero-art .big-mark{position:absolute;inset:4%;width:92%;height:92%;color:var(--shu);filter:drop-shadow(0 18px 30px rgba(200,55,45,.12))}
-.hero-art .paper{position:absolute;inset:14%;border-radius:50%;background:radial-gradient(circle at 40% 35%,#fffaf1,rgba(255,250,241,0) 70%)}
+
+.hero{padding:64px 0 70px}
+/* hero preview: three cards that show what the practice looks like */
+.hero-demo{position:relative;height:440px;width:100%;max-width:500px;justify-self:end}
+.demo-card{position:absolute;background:var(--paper);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow-lg);animation:bob 7s ease-in-out infinite}
+.demo-ex{left:0;top:30px;width:min(390px,88%);padding:24px 26px;z-index:2}
+.demo-type{display:block;font:600 11px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--shu)}
+.demo-title{display:block;font:700 22px/1.2 var(--serif);margin:8px 0 14px;color:var(--sumi)}
+.demo-q{margin:0;font:19px/1.6 var(--serif);color:var(--sumi)}
+.demo-q i{color:var(--stone);font-size:16px}
+.demo-gap{display:inline-block;min-width:84px;padding:0 10px;border-bottom:2px solid var(--ok);background:#eef6ef;border-radius:6px 6px 0 0;font-weight:600;color:#2f6a3c;text-align:center}
+.demo-ok{display:flex;align-items:center;gap:8px;margin:16px 0 0;padding:10px 12px;border-radius:10px;background:#eef6ef;color:#2f6a3c;font-size:14px}
+.demo-ok svg{width:17px;height:17px;flex:none}
+.demo-fc{right:0;top:272px;width:270px;padding:22px 24px;background:var(--ai);border-color:var(--ai);color:#fff;z-index:3;animation-delay:-2.5s}
+.demo-fc small{font:600 11px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:#c9d1e2}
+.demo-forms{font:700 21px/1.25 var(--serif);margin:12px 0 6px;white-space:nowrap}
+.demo-forms i{font-style:normal;color:#8c9bbb;font-weight:400}
+.demo-it{font-size:14px;color:#c9d1e2}
+.demo-belt{left:24px;bottom:0;display:flex;align-items:center;gap:14px;padding:14px 18px;width:250px;z-index:1;animation-delay:-5s}
+.demo-belt svg{width:46px;height:46px;flex:none}
+.demo-belt b{display:block;font:700 16px/1.2 var(--serif)}
+.demo-bar{display:block;height:6px;border-radius:3px;background:var(--line-2);margin:8px 0 6px;overflow:hidden}
+.demo-bar i{display:block;width:70%;height:100%;background:#e3b93c}
+.demo-belt small{font-size:12px;color:var(--stone)}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@media (prefers-reduced-motion:reduce){.demo-card{animation:none}}
 
 .section-lead{margin:14px 0 0;max-width:620px;color:var(--stone);font-size:17px;line-height:1.6}
 
@@ -82,8 +101,7 @@
 
 @media (max-width:1000px){
   .hero .wrap{grid-template-columns:1fr}
-  .hero-art{justify-self:center;max-width:360px;order:-1}
-  .areas-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .areas-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .perks{grid-template-columns:repeat(3,minmax(0,1fr))}
   .belt-path{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:28px}
   .belt-path::before{display:none}
@@ -93,11 +111,8 @@
 }
 @media (max-width:720px){
   .hero{padding:28px 0 10px}
-  .hero-art{max-width:170px}
-  .hero .ctas .btn{width:100%;justify-content:center}
-  .hero-facts{gap:12px 24px}
-  .hero-facts b{font-size:21px}
-  #train{padding-top:50px}
+    .hero .ctas .btn{width:100%;justify-content:center}
+      #train{padding-top:50px}
   .areas-grid{grid-template-columns:1fr}
   .areas-grid .area-tile:first-child{grid-column:auto}
   .areas-grid .area-tile:first-child ul{grid-template-columns:1fr}

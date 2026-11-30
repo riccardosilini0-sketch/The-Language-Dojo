@@ -5,7 +5,6 @@
   const $ = s => document.querySelector(s);
   const B = window.DojoBelts;
 
-  $("#heroMark").outerHTML = mark("big-mark");
 
   const langs = C.languages.filter(l => l.status === "available");
   const lang = langs[0] || { url: "english/index.html", id: "english", name: "English" };
@@ -14,8 +13,8 @@
   // hero: the two ways in, and a few facts
   $("#heroCtas").innerHTML = `<a class="btn primary lg" href="${url(lang.url)}">Start training ${icon("arrow")}</a>
     <a class="btn soft lg" href="${url("worksheet/index.html")}">${icon("file")} Create a PDF worksheet</a>`;
-  $("#heroFacts").innerHTML = [[res.length, "resources"], ["A1–C2", "six belts"], ["Free", "no ads, no account"]]
-    .map(([b, t]) => `<li><b>${esc(String(b))}</b><span>${t}</span></li>`).join("");
+  $("#demoCheck").innerHTML = icon("check");
+  $("#demoBelt").innerHTML = B.svg(2);
 
   // what you can train: one tile per area of the language page
   const areas = (C.areas || []).filter(a => res.some(r => r.area === a.id));

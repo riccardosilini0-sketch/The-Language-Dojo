@@ -1080,6 +1080,9 @@ window.DOJO_I18N = {
       "Write the new sentence": "Scrivi la nuova frase",
       "N (final)": "N (finale)", "{0} questions": "{0} domande", "Word stress": "Accento di parola", "After": "Dopo", "Ending": "Desinenza", "P (handakuten)": "P (handakuten)", "self-checked": "autocorretto", "not yet": "non ancora",
       // Homepage (2026-11)
+      "Correct. A finished action in the past.": "Corretto. Un'azione conclusa nel passato.",
+      "A2 · 7 of 10 exercises": "A2 · 7 esercizi su 10",
+      "Irregular verbs": "Verbi irregolari",
       "Preparation for class tests: training for every part of the test and a complete mock test with marks.": "Preparazione alle verifiche in classe: allenamento su ogni parte della verifica e una simulazione completa con punteggio.",
       "Free interactive English practice, from the first words to C2: short lessons, focused exercises and instant feedback, level by level.": "Pratica interattiva e gratuita di inglese, dalle prime parole al C2: lezioni brevi, esercizi mirati e correzione immediata, livello dopo livello.",
       "Start training": "Inizia ad allenarti",

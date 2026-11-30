@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Shippori+Mincho:wght@500;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/dojo.css">
-<link rel="stylesheet" href="assets/css/home.css?v=20261130">
+<link rel="stylesheet" href="assets/css/home.css?v=20261130b">
 </head>
 <body data-root="" data-page="home">
 <header id="site-header"></header>
@@ -24,11 +24,24 @@
         <p class="motto">Learn. Train. <em>Master.</em></p>
         <p class="hero-lead">Free interactive English practice, from the first words to C2: short lessons, focused exercises and instant feedback, level by level.</p>
         <div class="ctas" id="heroCtas"></div>
-        <ul class="hero-facts" id="heroFacts"></ul>
       </div>
-      <div class="hero-art" aria-hidden="true">
-        <div class="paper"></div>
-        <div id="heroMark"></div>
+      <!-- a preview of the practice: an exercise, a flashcard and a belt -->
+      <div class="hero-demo" aria-hidden="true">
+        <div class="demo-card demo-ex">
+          <span class="demo-type">Fill in the gaps</span>
+          <b class="demo-title">Past Simple</b>
+          <p class="demo-q">We <span class="demo-gap">went</span> to the beach last Sunday. <i>(go)</i></p>
+          <p class="demo-ok"><span id="demoCheck"></span> Correct. A finished action in the past.</p>
+        </div>
+        <div class="demo-card demo-fc">
+          <small>Irregular verbs</small>
+          <div class="demo-forms">break <i>·</i> broke <i>·</i> broken</div>
+          <span class="demo-it">rompere</span>
+        </div>
+        <div class="demo-card demo-belt">
+          <span id="demoBelt"></span>
+          <div><b>Yellow belt</b><span class="demo-bar"><i></i></span><small>A2 · 7 of 10 exercises</small></div>
+        </div>
       </div>
     </div>
   </section>
@@ -76,6 +89,6 @@
 <script src="assets/js/i18n.js"></script>
 <script src="assets/js/site.js"></script>
 <script src="assets/js/belts.js"></script>
-<script src="assets/js/home.js?v=20261130"></script>
+<script src="assets/js/home.js?v=20261130b"></script>
 </body>
 </html>
