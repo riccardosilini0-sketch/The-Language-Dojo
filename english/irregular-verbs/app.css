@@ -363,3 +363,7 @@ td.c-it{color:var(--stone);font-size:15px}
   .slot.inline input{width:150px;height:42px;font-size:18px}
   .bp-row{grid-template-columns:84px minmax(0,1fr) 58px}
 }
+/* practice settings: the rows wrap on small screens */
+.pset > div{flex-wrap:wrap;min-width:0;max-width:100%}
+.pset .seg{flex-wrap:wrap;max-width:100%;border-radius:18px}
+@media (max-width:560px){ .pset .seg button{padding-left:11px;padding-right:11px} }

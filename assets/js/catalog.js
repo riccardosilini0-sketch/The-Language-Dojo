@@ -29,12 +29,12 @@ window.DOJO_CATALOG = {
   // areas: how each language page groups its resources. Inside an area the resources are shown
   // in the order of this file and numbered as the steps of a suggested path; level is shown on the card.
   areas: [
-    { id: "exams", name: "Mock exams", icon: "check", intro: "Preparation for class tests: training for every part of the test and a complete mock test with marks." },
     { id: "grammar", name: "Grammar", icon: "grammar", intro: "From the foundations to complex sentences. Start from step 1 and move on when the earlier steps feel easy." },
     { id: "lexis", name: "Verbs and vocabulary", icon: "verbs", intro: "The words and combinations that grammar alone doesn't give you." },
     { id: "pronunciation", name: "Pronunciation", icon: "pronunciation", intro: "The sounds, stress and rhythm of English." },
     { id: "skills", name: "Skills", icon: "reading", intro: "Reading, use of English, writing and listening tasks on real topics." },
-    { id: "writing-system", name: "Writing system", icon: "writing", intro: "The scripts of the language, one character at a time." }
+    { id: "writing-system", name: "Writing system", icon: "writing", intro: "The scripts of the language, one character at a time." },
+    { id: "exams", name: "Mock exams", icon: "check", intro: "Preparation for class tests: training for every part of the test and a complete mock test with marks." }
   ],
 
   // art: short lines shown on resource cards · accent: card colour

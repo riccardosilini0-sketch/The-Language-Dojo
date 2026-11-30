@@ -494,7 +494,7 @@ MockExam.load({
           ["Shh! I ___ (listen) to the news.", [["am listening", "'m listening"]], "Happening now: present continuous."],
           ["While she ___ (sleep), somebody knocked at the door.", [["was sleeping"]], "[While] + past continuous."],
           ["We ___ (buy) this house in 2015.", [["bought"]], "A date in the past: past simple. buy – bought."],
-          ["How often ___ you ___ (play) tennis these days?", [["do"], ["play"]], "A present habit: present simple."],
+          ["How often ___ you usually ___ (play) tennis?", [["do"], ["play"]], "How often + usually: a present habit, present simple."],
           ["‘What ___ you ___ (do) when I called?’ ‘I was in the shower.’", [["were"], ["doing"]], "In progress when I called: past continuous."],
           ["When I was younger, I ___ (go) skating every winter, but I don't any more.", [["used to go", "went"]], "A past habit that has finished: [used to go]."]
         ] },

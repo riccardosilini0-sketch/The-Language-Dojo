@@ -55,7 +55,7 @@
     ["t", 4, "Rewrite to show it is a temporary situation.", "They live with their grandparents (until their new house is ready).", "They ___ with their grandparents until their new house is ready.", ["are living", "are staying"], "Temporary arrangement: present continuous."],
     ["e", 4, "[I] [am seeing] [your point], [but I don't agree].", 1, ["see"], "See = understand is a state verb."],
     ["j", 4, "The doctor is seeing a patient at the moment.", true, [], "See = meet (professionally) is an action: continuous is fine."],
-    ["x", 4, "You notice a friend has changed recently.", "You ___ (look) much more relaxed these days.", ["are looking", "look"], "Look (appearance) can be simple or continuous for a temporary state."],
+    ["x", 4, "Your sister's office is closed for repairs.", "My sister ___ (work) from home these days.", ["is working"], "These days + a temporary situation: present continuous."],
     ["q", 4, "Write a sentence with always to show annoyance.", "he / always / interrupt / me", ["He is always interrupting me."], "always + present continuous = irritating habit."]
   ]);
 

@@ -356,18 +356,36 @@
     const toks = s.split(/\s*\/\s*|\s*,\s*|\s+or\s+/).map(t => t.trim()).filter(Boolean);
     if (!toks.length) return false; const a = alts(formStr); return toks.every(t => a.includes(t));
   }
+  /* Which forms to practise: the full paradigm, or only the past simple / only the past participle.
+     With one form only, the base form is always given and the other form is not shown. */
+  const FORM_SETS = { all: "Full paradigm", past: "Past simple only", pp: "Past participle only" };
+  const FM = () => FORM_SETS[Store.data.forms] ? Store.data.forms : "all";
+  function modeInfo(k) {
+    const m = MODES[k], F = FM(); if (F === "all") return m;
+    const fl = LABEL[F].toLowerCase(), ex = { past: ["went", "goed", "gone", "goes"], pp: ["gone", "went", "goed", "going"] }[F];
+    const d = {
+      mix: [`Answer questions of every type on the ${fl}: choose, complete and translate.`, "All question types"],
+      mc: [`Choose the correct ${fl} of each verb.`, `go → ${ex.join(" · ")}`],
+      gap: [`Write the ${fl} of each verb.`, F === "past" ? "go – ______" : "go – ______ (past participle)"],
+      ita: [`Translate each Italian verb into English and write its base form and its ${fl}.`, `andare → go – ${F === "past" ? "went" : "gone"}`],
+      ctx: [`Complete each sentence with the ${fl} of the verb in brackets.`, F === "past" ? "We ______ (go) to the beach last Sunday." : "Tom has ______ (go) to the doctor's."]
+    }[k];
+    return d ? Object.assign({}, m, { desc: d[0], ex: d[1] }) : m;
+  }
   function makeQ(v, type) {
-    if (type === "mc") { const target = pick(["past", "pp"]); return { type, v, target, options: buildOptions(v, target) }; }
-    if (type === "gap") return { type, v, missing: pick(FORMS) };
-    if (type === "ctx") { const k = pick(v.ex.map((_, i) => i)); const [en, it] = v.ex[k]; return { type, v, form: k ? "pp" : "past", en, it }; }
+    const F = FM(), one = F !== "all";
+    if (type === "mc") { const target = one ? F : pick(["past", "pp"]); return { type, v, target, options: buildOptions(v, target) }; }
+    if (type === "gap" || (type === "three" && one)) return one ? { type: "gap", v, missing: F, only: ["base", F] } : { type, v, missing: pick(FORMS) };
+    if (type === "ctx") { const k = one ? (F === "pp" ? 1 : 0) : pick(v.ex.map((_, i) => i)); const [en, it] = v.ex[k] || v.ex[0]; return { type, v, form: k ? "pp" : "past", en, it }; }
     if (type === "three") return { type, v, given: pick(FORMS) };
-    return { type: "ita", v };
+    return one ? { type: "ita", v, only: ["base", F] } : { type: "ita", v };
   }
   function buildQs(mode, src, n) {
     if (!src.length) return [];
     const list = [];
     while (list.length < n) for (const v of shuffle(src)) { if (src.length > 1 && list.length && list[list.length - 1] === v) continue; list.push(v); if (list.length >= n) break; }
-    return list.map(v => makeQ(v, mode === "mix" ? pick(v.ex.length ? ["mc", "gap", "three", "ita", "ctx"] : ["mc", "gap", "three", "ita"]) : mode === "ctx" && !v.ex.length ? "gap" : mode));
+    const types = v => (FM() === "all" ? ["mc", "gap", "three", "ita"] : ["mc", "gap", "ita"]).concat(v.ex.length > (FM() === "pp" ? 1 : 0) ? ["ctx"] : []);
+    return list.map(v => makeQ(v, mode === "mix" ? pick(types(v)) : mode === "ctx" && !types(v).includes("ctx") ? "gap" : mode));
   }
   const qz = { phase: "menu", mode: "mix", src: "all", ids: null, qs: [], i: 0, score: 0, answered: false, results: [] };
   views.practice = {
@@ -379,6 +397,7 @@
         if (a === "start") this.start(b.dataset.mode, qz.src === "practise" && tricky().length ? "practise" : "all");
         else if (a === "len") { Store.data.len = +b.dataset.n; Store.save(); this.render(); }
         else if (a === "src") { qz.src = b.dataset.s; this.render(); }
+        else if (a === "forms") { Store.data.forms = b.dataset.f; Store.save(); this.render(); }
         else if (a === "opt") this.answerMC(+b.dataset.i);
         else if (a === "check") this.answerWritten(false);
         else if (a === "skip") this.answerWritten(true);
@@ -431,7 +450,7 @@
       $$(".slot input").forEach(el => ins[el.dataset.f] = skip ? "" : el.value);
       const fields = Object.keys(ins);
       // other verbs that fit the same clue are accepted too (e.g. "portare" → bring, take or wear)
-      const cands = q.type === "ctx" ? [v] : q.type === "gap" ? VERBS.filter(x => FORMS.filter(f => f !== q.missing).every(f => x[f] === v[f]))
+      const cands = q.type === "ctx" ? [v] : q.type === "gap" ? VERBS.filter(x => (q.only || FORMS).filter(f => f !== q.missing).every(f => x[f] === v[f]))
         : q.type === "three" ? VERBS.filter(x => x[q.given] === v[q.given])
         : [v, ...VERBS.filter(x => x !== v && v.meanings.every(m => x.meanings.includes(m)))];
       if (!cands.includes(v)) cands.unshift(v);
@@ -464,8 +483,9 @@
           <div class="pset">
             <div>Questions <span class="seg">${[10, 20].map(n => `<button type="button" data-q="len" data-n="${n}" class="${L === n ? "on" : ""}">${n}</button>`).join("")}</span></div>
             <div>Verbs <span class="seg"><button type="button" data-q="src" data-s="all" class="${qz.src !== "practise" ? "on" : ""}">${levelName()} (${POOL().length})</button><button type="button" data-q="src" data-s="practise" class="${qz.src === "practise" ? "on" : ""}" ${nt ? "" : "disabled"}>Tricky verbs (${nt})</button></span></div>
+            <div>Forms <span class="seg" role="group" aria-label="Forms to practise">${Object.entries(FORM_SETS).map(([k, l]) => `<button type="button" data-q="forms" data-f="${k}" class="${FM() === k ? "on" : ""}">${l}</button>`).join("")}</span></div>
           </div>
-          <div class="modes">${Object.entries(MODES).map(([k, m]) => `<button type="button" class="mode ${k === "mix" ? "feat" : ""}" data-q="start" data-mode="${k}"><span><span class="kind">${m.kind}</span><b>${m.name}</b><p>${m.desc}</p><span class="ex">${m.ex}</span></span></button>`).join("")}</div>
+          <div class="modes">${Object.keys(MODES).filter(k => FM() === "all" || k !== "three").map(k => [k, modeInfo(k)]).map(([k, m]) => `<button type="button" class="mode ${k === "mix" ? "feat" : ""}" data-q="start" data-mode="${k}"><span><span class="kind">${m.kind}</span><b>${m.name}</b><p>${m.desc}</p><span class="ex">${m.ex}</span></span></button>`).join("")}</div>
           <div id="progressBox"></div>`;
         if (!progress.ready) { progress.init(); progress.ready = true; }
         progress.show();
@@ -477,32 +497,32 @@
         const wrong = qz.results.filter(r => !r.ok);
         root.innerHTML = `<div class="q"><div class="card results">
           <div class="score">${qz.score}<span> / ${n}</span></div>
-          <h3>${msg}</h3><p>${pct}% correct · ${MODES[qz.mode].name}${qz.src === "all" && LV.b ? " · " + levelName() : ""}</p>
+          <h3>${msg}</h3><p>${pct}% correct · ${MODES[qz.mode].name}${FM() !== "all" ? " · " + FORM_SETS[FM()] : ""}${qz.src === "all" && LV.b ? " · " + levelName() : ""}</p>
           <div class="bar" style="max-width:340px;margin:20px auto 0"><span style="width:${pct}%;background:${pct >= 80 ? "var(--ok)" : pct >= 60 ? "var(--kincha)" : "var(--shu)"}"></span></div>
           <div class="actions"><button class="btn ink" type="button" data-q="again">${ICON.restart} Repeat</button>${wrong.length ? `<button class="btn primary" type="button" data-q="mistakes">Practise my mistakes</button>` : ""}<button class="btn soft" type="button" data-q="menu">Choose another exercise</button></div>
           ${wrong.length ? `<div class="review"><h4>Verbs to remember</h4>${wrong.map(r => `<div class="rv"><div><b>${esc(r.v.base)} – ${esc(r.v.past)} – ${esc(r.v.pp)}</b><br><span class="you">${esc(r.given || "—")}</span></div>${spkAll(r.v, "sm")}</div>`).join("")}</div>` : ""}
         </div></div>`;
         return;
       }
-      const q = qz.qs[qz.i], v = q.v, n = qz.qs.length, m = MODES[q.type];
+      const q = qz.qs[qz.i], v = q.v, n = qz.qs.length, m = modeInfo(q.type);
       const inp = `autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"`;
       const slot = (f, given) => `<div class="slot"><small>${LABEL[f]}</small>${given ? `<div class="given">${esc(v[f])} ${spkForm(v, f, "sm")}</div>` : `<input type="text" data-f="${f}" ${inp} aria-label="${LABEL[f]}" placeholder="Type here">`}</div>`;
       let body;
       if (q.type === "mc") body = `<p class="q-ask">What is the <b>${LABEL[q.target].toLowerCase()}</b> of this verb?</p><div class="q-big">${esc(v.base)} ${spkForm(v, "base", "lg")}</div>
         <div class="opts">${q.options.map((o, i) => `<button type="button" class="opt" data-q="opt" data-i="${i}">${esc(o)}</button>`).join("")}</div>`;
-      else if (q.type === "gap") body = `<p class="q-ask">Write the <b>missing form</b>.</p><div class="slots">${FORMS.map(f => slot(f, f !== q.missing)).join("")}</div>`;
+      else if (q.type === "gap") body = `<p class="q-ask">Write the <b>${q.only ? LABEL[q.missing].toLowerCase() : "missing form"}</b>.</p><div class="slots">${(q.only || FORMS).map(f => slot(f, f !== q.missing)).join("")}</div>`;
       else if (q.type === "three") body = `<p class="q-ask">Here is the <b>${LABEL[q.given].toLowerCase()}</b>. Write the other two forms.</p><div class="slots">${FORMS.map(f => slot(f, f === q.given)).join("")}</div>`;
       else if (q.type === "ctx") {
         const [pre, post] = q.en.split(/\[[^\]]+\]/);
-        body = `<p class="q-ask">Write the <b>past simple</b> or the <b>past participle</b> of the verb in brackets.</p>
+        body = `<p class="q-ask">${FM() === "all" ? "Write the <b>past simple</b> or the <b>past participle</b>" : `Write the <b>${LABEL[FM()].toLowerCase()}</b>`} of the verb in brackets.</p>
           <div class="ctx-s">${esc(pre)}<span class="slot inline"><input type="text" data-f="${q.form}" ${inp} aria-label="Missing verb form"></span><span class="ctx-b">(${esc(v.base)})</span>${esc(post)}</div>
           <p class="ctx-it">${esc(q.it)}</p>`;
       }
-      else body = `<p class="q-ask">Write the <b>three English forms</b> of this verb.</p><div class="q-big it">${esc(v.it)}</div><div class="slots" style="margin-top:0">${FORMS.map(f => slot(f, false)).join("")}</div>`;
+      else body = `<p class="q-ask">${q.only ? `Write the <b>base form</b> and the <b>${LABEL[q.only[1]].toLowerCase()}</b>` : "Write the <b>three English forms</b>"} of this verb.</p><div class="q-big it">${esc(v.it)}</div><div class="slots" style="margin-top:0">${(q.only || FORMS).map(f => slot(f, false)).join("")}</div>`;
       root.innerHTML = `<div class="q">
         <div class="q-top"><span class="sc">${qz.i + 1} / ${n}</span><div class="bar"><span style="width:${qz.i / n * 100}%;background:var(--shu)"></span></div><span class="sc">Score <b id="qscore">${qz.score}</b></span></div>
         <div class="card q-card">
-          <div class="ex-head"><span class="q-kind">${m.kind}</span><h3 class="ex-title">${MODES[qz.mode].name}</h3><p class="ex-instr">${m.desc}</p>${qz.src === "all" && LV.b ? `<span class="q-lv">${bdot(LV.b)}${levelName()}</span>` : ""}</div>
+          <div class="ex-head"><span class="q-kind">${m.kind}</span><h3 class="ex-title">${MODES[qz.mode].name}</h3><p class="ex-instr">${m.desc}</p>${FM() !== "all" ? `<span class="q-lv">${FORM_SETS[FM()]}</span>` : ""}${qz.src === "all" && LV.b ? `<span class="q-lv">${bdot(LV.b)}${levelName()}</span>` : ""}</div>
           ${body}
           <div id="qfb" aria-live="polite"></div>
           <div class="q-foot" id="qfoot"><button class="btn soft sm" type="button" data-q="menu">Quit</button>${q.type === "mc" ? "" : `<div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn soft" type="button" data-q="skip">I don't know</button><button class="btn ink lg" type="button" data-q="check">${ICON.check} Check</button></div>`}</div>
