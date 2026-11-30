@@ -40,5 +40,9 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
+      # GitHub sometimes needs a few seconds before the uploaded site can be found
+      # ("No artifacts named github-pages were found"): wait a little before deploying
+      - name: Wait for the artifact to be available
+        run: sleep 20
       - id: deployment
         uses: actions/deploy-pages@v4
