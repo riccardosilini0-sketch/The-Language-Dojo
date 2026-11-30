@@ -17,7 +17,8 @@ assets/img/                     Logo files: logo-horizontal.svg, logo-square.svg
 english/index.html              English language page
 english/verb-tenses/            Verb Tenses Dojo
 english/phonetics/              Sounds of English — phonetics & phonology (data/, img/, audio/)
-english/comparison/             Comparatives and Quantifiers (A1–B1)   ┐
+english/comparison/             Comparatives and Superlatives (A1–B1)  ┐
+english/quantifiers/            Quantifiers (A1–B1)                     │
 english/conditionals/           Conditionals (A2–B2)                    │ grammar engine sections:
 english/verb-patterns/          Verb Patterns (A2–B2)                   │ data/lessons.js + data/practice-1.js
 english/relative-clauses/       Relative Clauses (A2–B2)                │
