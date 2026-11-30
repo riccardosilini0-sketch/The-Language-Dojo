@@ -307,6 +307,8 @@
     { id: "reported-speech", title: "Reported Speech", area: "Grammar", url: "english/reported-speech/index.html", ready: w => w.__grammar, extract: grammar("reported-speech", "Reported Speech") },
     { id: "modal-verbs", title: "Modal Verbs", area: "Grammar", url: "english/modal-verbs/index.html", ready: w => w.__grammar, extract: grammar("modal-verbs", "Modal Verbs") },
     { id: "passive-voice", title: "The Passive Voice", area: "Grammar", url: "english/passive-voice/index.html", ready: w => w.__grammar, extract: grammar("passive-voice", "The Passive Voice") },
+    { id: "vocabulary", title: "Topic Vocabulary", area: "Vocabulary", url: "english/vocabulary/index.html", ready: w => w.__grammar, extract: grammar("vocabulary", "Topic Vocabulary") },
+    { id: "collocations", title: "Collocations and Idioms", area: "Vocabulary", url: "english/collocations/index.html", ready: w => w.__grammar, extract: grammar("collocations", "Collocations and Idioms") },
     { id: "word-formation", title: "Word Formation", area: "Vocabulary", url: "english/word-formation/index.html", ready: w => w.__grammar && w.DojoEx, extract: grammar("word-formation", "Word Formation") },
     { id: "phrasal-verbs", title: "Phrasal Verbs", area: "Verbs", url: "english/phrasal-verbs/index.html", ready: w => w.PHRASAL_DATA && w.DojoEx && w.DojoBelts, extract: phrasal },
     { id: "irregular-verbs", title: "Irregular Verbs", area: "Verbs", url: "english/irregular-verbs/index.html", ready: w => w.VERB_DATA && w.DojoEx && w.DojoBelts, extract: irregular },
