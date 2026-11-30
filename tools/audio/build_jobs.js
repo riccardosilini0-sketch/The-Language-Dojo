@@ -4,6 +4,7 @@
    set "phonetics" → english/phonetics/audio + data/audio.js
    set "verbs"     → english/irregular-verbs/audio + audio-data.js
    set "phrasal"   → english/phrasal-verbs/audio + audio-data.js (one recording per phrasal verb)
+   set "pronlab"   → english/pronunciation-lab/audio + audio-data.js (words and sentences of the Pronunciation Lab)
    set "skills"    → english/skills/audio + data/audio.js: {set, key, parts: [[voice, text]…], rate} = one track */
 const fs = require("fs"), path = require("path"), vm = require("vm");
 const ROOT = path.resolve(__dirname, "../..");
@@ -12,11 +13,11 @@ const read = f => fs.readFileSync(path.join(ROOT, f), "utf8");
 // homographs: force the intended pronunciation (SSBE IPA)
 const IPA = { read: "riːd", lead: "liːd", live: "lɪv", does: "dʌz", wound: "wuːnd", tear: "teə", bow: "baʊ" };
 const jobs = new Map();
-const add = (set, text, accent = "bre") => {
+const add = (set, text, accent = "bre", ipa) => {
   text = String(text || "").trim(); if (!text) return;
   const key = (accent === "ga" ? "ga:" : "") + text.toLowerCase();
   const id = set + "|" + key;
-  if (!jobs.has(id)) jobs.set(id, { set, key, text, accent, ipa: accent === "bre" ? IPA[text.toLowerCase()] : undefined });
+  if (!jobs.has(id)) jobs.set(id, { set, key, text, accent, ipa: ipa || (accent === "bre" ? IPA[text.toLowerCase()] : undefined) });
 };
 
 /* ---------- Sounds of English ---------- */
@@ -60,6 +61,22 @@ const pctx = { window: {} }; vm.createContext(pctx);
 vm.runInContext(read("english/phrasal-verbs/phrasal-data.js"), pctx);
 pctx.window.PHRASAL_DATA.forEach(r => add("phrasal", r[0]));
 
+/* ---------- Pronunciation Lab: every word and sentence (key: the text in lower case, as in english/pronunciation-lab/app.js) ---------- */
+const lctx = { window: {} }; vm.createContext(lctx);
+vm.runInContext(read("english/pronunciation-lab/data.js"), lctx);
+const PL = lctx.window.PronLab;
+// words whose spelling has two pronunciations: force the one the exercise needs
+const PL_IPA = { desert: "ˈdezət", live: "lɪv", close: "kləʊz" };
+const pl = t => add("pronlab", t, "bre", PL_IPA[String(t).toLowerCase()]);
+PL.tricky.forEach(g => g.words.forEach(([w]) => pl(w)));
+PL.pairs.forEach(s => s.pairs.forEach(([a, b]) => { pl(a); pl(b); }));
+PL.dictation.forEach(s => s.items.forEach(([t]) => pl(t)));
+PL.homophones.items.forEach(([s, a]) => pl(s.replace("___", a).replace(/^./, c => c.toUpperCase())));
+PL.confusables.items.forEach(([a, b]) => { pl(a); pl(b); });
+PL.silent.items.forEach(([w]) => pl(w));
+PL.syllables.items.forEach(([w]) => pl(w));
+PL.shadow.forEach(s => s.items.forEach(pl));
+
 /* ---------- Skill Development: one recording per task (several voices in one track) ---------- */
 const sctx = { window: {} }; vm.createContext(sctx);
 vm.runInContext("var window = this.window;", sctx);
@@ -80,4 +97,4 @@ sctx.window.Skills.tasks.forEach(t => {
 
 const list = [...jobs.values()];
 fs.writeFileSync(path.join(__dirname, "jobs.json"), JSON.stringify(list, null, 0));
-console.log(`jobs: ${list.length} (phonetics ${list.filter(j => j.set === "phonetics").length}, verbs ${list.filter(j => j.set === "verbs").length}, phrasal ${list.filter(j => j.set === "phrasal").length}, skills ${list.filter(j => j.set === "skills").length})`);
+console.log(`jobs: ${list.length} (phonetics ${list.filter(j => j.set === "phonetics").length}, verbs ${list.filter(j => j.set === "verbs").length}, phrasal ${list.filter(j => j.set === "phrasal").length}, pronlab ${list.filter(j => j.set === "pronlab").length}, skills ${list.filter(j => j.set === "skills").length})`);

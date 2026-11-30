@@ -67,6 +67,14 @@ Each row of `english/irregular-verbs/verbs-data.js` is `[base, past simple, past
 - The example sentences appear in the list, on the back of the flashcards, in the feedback and in the exercise *Irregular Verbs in context*; the PDF Worksheet Builder makes forms, translation and in-context worksheets per belt.
 - New verbs get their recordings from the Audio workflow when `verbs-data.js` changes.
 
+## Pronunciation Lab
+
+`english/pronunciation-lab/` is the practical side of pronunciation (the theory is in Sounds of English). Content is in `data.js`: tricky words (tap to hear, with IPA and a tip), minimal pairs, dictation (words and sentences), sound-alikes (homophones in context and easily confused words), word games (silent letters, syllables) and record-and-compare sets.
+
+- Every word and sentence is recorded by the Audio workflow (set `pronlab` in `tools/audio`), British English; until a recording exists the browser voice is used.
+- Dictation ignores capital letters and punctuation and accepts contractions in full (I'm / I am).
+- Record and compare uses the browser microphone (MediaRecorder); recordings stay on the device. "Does the computer understand you?" uses the browser's speech recognition where available (some browsers send the audio to an online service: the page says so).
+
 ## Grammar sections (Modal Verbs, The Passive Voice, Word Formation)
 
 These sections use the shared engine `assets/js/grammar-lab.js` and `assets/css/grammar-lab.css`; each section has only its colours (`app.css`) and its data:
