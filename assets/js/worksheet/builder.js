@@ -6,7 +6,9 @@
 (function () {
   "use strict";
   const { esc, toast } = window.Dojo;
-  const B = window.DojoBelts, A = window.DojoWorksheetAdapters;
+  const B = window.DojoBelts, A0 = window.DojoWorksheetAdapters;
+  // only the sections that are published on the site (catalog status "available")
+  const A = Object.assign({}, A0, { SECTIONS: A0.SECTIONS.filter(s => { const r = window.Dojo.catalog.resources.find(x => x.id === s.id); return !r || r.status === "available"; }) });
   const ROOT = window.Dojo.ROOT || "../";
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];

@@ -2,7 +2,7 @@
    Language Dojo — exercise headers (shared by every section)
    Every exercise is introduced by three levels:
      1. TYPE         what kind of activity it is (shown in capitals)
-     2. Title        the topic, numbered when there are several exercises on it
+     2. Title        the topic (no number: the order on the page changes with filters and levels)
                      (or the title of the text, when the exercise is built on a text)
      3. Instruction  what the student has to do, in one or two short sentences
    The same activity always has the same name, in every section of the site.
@@ -61,7 +61,10 @@ window.DojoEx = (function () {
     test: "Answer all the questions, then check your answers."
   };
   // "Present Simple – 2"; no number when there is only one exercise on the topic
-  const numbered = (topic, n, total) => total > 1 ? `${topic} – ${n}` : topic;
+  // Titles carry no number: the order in which exercises are shown changes with filters and levels,
+  // so a number would not match the position on the page. Exercises with the same topic are told apart
+  // by their type and their level.
+  const numbered = topic => topic;
   // numbers the exercises of each topic in the order in which they are shown
   function numberAll(list, topicOf, setTitle) {
     const tot = {}, seen = {};

@@ -383,7 +383,8 @@
     ctx: { kind: EX.TYPE.gaps, desc: "Complete each sentence with the correct form of the phrasal verb in brackets.", ex: "We ______ (set off) at six in the morning." },
     ita: { kind: EX.TYPE.translation, desc: "Write the English phrasal verb for each Italian meaning.", ex: "sbrigarsi → hurry up" }
   };
-  EX.numberAll(Object.values(MODES), () => "Phrasal Verbs", (m, t) => { m.name = t; });
+  // each exercise has its own name (no numbers: see assets/js/exercises.js)
+  Object.entries({ mix: "Phrasal Verbs: mixed practice", mean: "What does it mean?", pv: "Which phrasal verb?", part: "The missing particle", ctx: "Phrasal Verbs in context", ita: "From Italian to English" }).forEach(([k, t]) => { MODES[k].name = t; });
   // two meanings are "the same" when one starts with the other (tornare / tornare (indietro), scendere / scendere (da un mezzo pubblico)):
   // such phrasal verbs never appear together as options, and either is accepted in the translation exercise
   const closeTo = (m, n) => m === n || m.startsWith(n + " ") || n.startsWith(m + " ");

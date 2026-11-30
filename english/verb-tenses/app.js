@@ -188,7 +188,7 @@
       for (let c = 1; c <= n; c++) {
         const items = []; let w = 0;
         while (i < order.length && w < 15) { if (w + weight(order[i]) <= 15) { items.push(order[i]); w += weight(order[i]); } i++; }
-        TESTS.push(addBat({ id: `test-${L}-${c}`, fam: "test", belt: L, items: seeded(items, c * 7 + L), title: EX.numbered(`${B.get(L).name} (${CEFR[L]})`, c, n), back: "#exam", backLabel: "Tests", test: true }));
+        TESTS.push(addBat({ id: `test-${L}-${c}`, fam: "test", belt: L, items: seeded(items, c * 7 + L), title: n > 1 ? `${B.get(L).name} (${CEFR[L]}) – ${c}` : `${B.get(L).name} (${CEFR[L]})`, back: "#exam", backLabel: "Tests", test: true }));
       }
       // text tests: the passages written for the mixed area at this level
       QUESTIONS.filter(q => q.type === "passage" && q.belt === L && areaKey(byId[q.topic]) === "mixed").forEach((q, k) =>

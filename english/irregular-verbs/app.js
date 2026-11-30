@@ -337,7 +337,8 @@
     ctx: { letter: "F", kind: EX.TYPE.gaps, desc: "Complete each sentence with the past simple or the past participle of the verb in brackets.", ex: "We ______ (go) to the beach last Sunday." }
   };
   // "Irregular Verbs – 1" … in the order in which the exercises are listed
-  EX.numberAll(Object.values(MODES), () => "Irregular Verbs", (m, t) => { m.name = t; });
+  // each exercise has its own name (no numbers: see assets/js/exercises.js)
+  Object.entries({ mix: "Irregular Verbs: mixed practice", mc: "Choose the right form", gap: "The missing form", three: "The two missing forms", ita: "From Italian to English", ctx: "Irregular Verbs in context" }).forEach(([k, t]) => { MODES[k].name = t; });
   const NO_REGULAR = new Set(["be", "burn", "dream", "learn", "smell", "broadcast", "hang", "kneel", "light", "quit", "bet", "shine", "forecast", "show", "dig", "wind", "string", "wake", "speed", "cast"]);
   const regularize = b => /e$/.test(b) ? b + "d" : /[^aeiou]y$/.test(b) ? b.slice(0, -1) + "ied" : /^[^aeiou]*[aeiou][bdgklmnprt]$/.test(b) ? b + b.slice(-1) + "ed" : b + "ed";
   function buildOptions(v, target) {

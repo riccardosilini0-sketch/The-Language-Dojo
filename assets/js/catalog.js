@@ -9,9 +9,10 @@
    url:    path from the site root
    ===================================================================== */
 window.DOJO_CATALOG = {
+  // status "hidden": kept in the repository but not shown on the site and not published (see .github/workflows/pages.yml)
   languages: [
     { id: "english", name: "English", native: "English", code: "EN", status: "available", url: "english/index.html" },
-    { id: "japanese", name: "Japanese", native: "日本語", code: "日本", status: "available", url: "japanese/index.html" }
+    { id: "japanese", name: "Japanese", native: "日本語", code: "日本", status: "hidden", url: "japanese/index.html" }
   ],
 
   // training areas: shown inside each language space when that language has resources for them
@@ -105,7 +106,7 @@ window.DOJO_CATALOG = {
       title: "Mock Exams", topic: "Preparation for class tests", accent: "#a3482f", art: ["train", "test", "mark"],
       url: "english/mock-exams/index.html",
       items: ["Verifica 2N · Novembre 2026", "Training by part of the test", "Complete mock test with marks"] },
-    { id: "japanese-dojo", lang: "japanese", area: "writing-system", skill: "writing", status: "available",
+    { id: "japanese-dojo", lang: "japanese", area: "writing-system", skill: "writing", status: "hidden",
       title: "Writing System", topic: "Hiragana, katakana and kanji", accent: "#8c2f39", art: ["あ", "ア", "字"], artJa: true,
       url: "japanese/writing-system/index.html",
       items: ["Hiragana", "Katakana", "First 50 kanji"] }

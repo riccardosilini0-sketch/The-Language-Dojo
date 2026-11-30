@@ -22,7 +22,7 @@
   }).join("");
 
   // for students and teachers
-  const perks = [["free", "Free to use"], ["save", "No account needed"], ["device", "Phone, tablet and computer"], ["sound", "Audio for listening and pronunciation"]];
+  const perks = [["free", "Free to use"], ["save", "No account needed"], ["device", "Phone, tablet and computer"], ["sound", "Audio for listening and pronunciation"], ["shield", "Ad-free"]];
   $("#perks").innerHTML = perks.map(p => `<div class="perk reveal">${icon(p[0])}<h3>${p[1]}</h3></div>`).join("");
 
   window.Dojo.reveal();

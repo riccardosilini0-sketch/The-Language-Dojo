@@ -98,7 +98,7 @@ The sentence checker rejects `amn't` and a contraction at the end of a clause (`
 Every exercise in every section is introduced by the same three levels:
 
 1. **TYPE** (in capitals): the kind of activity, e.g. MULTIPLE CHOICE, FILL IN THE GAPS, GAP FILL – TEXT, ERROR CORRECTION.
-2. **Title** (bold): the topic, numbered when there are several exercises on it (*Present Simple – 2*, *Irregular Verbs – 3*).
+2. **Title** (bold): the topic, without numbers (*Present Simple*, *The missing form*): the order of the exercises on the page changes with filters and levels, so a number would not match their position. Exercises on the same topic are told apart by their type and their level. Only the Verb Tenses belt tests keep a number, because they are shown in sequence.
    Exercises built on a text use the title of the text instead (*A new life in Dublin*).
 3. **Instruction** (normal text): what the student has to do.
 
