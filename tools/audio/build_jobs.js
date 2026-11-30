@@ -71,10 +71,10 @@ const pl = t => add("pronlab", t, "bre", PL_IPA[String(t).toLowerCase()]);
 PL.tricky.forEach(g => g.words.forEach(([w]) => pl(w)));
 PL.pairs.forEach(s => s.pairs.forEach(([a, b]) => { pl(a); pl(b); }));
 PL.dictation.forEach(s => s.items.forEach(([t]) => pl(t)));
-PL.homophones.items.forEach(([s, a]) => pl(s.replace("___", a).replace(/^./, c => c.toUpperCase())));
-PL.confusables.items.forEach(([a, b]) => { pl(a); pl(b); });
-PL.silent.items.forEach(([w]) => pl(w));
-PL.syllables.items.forEach(([w]) => pl(w));
+PL.homophones.forEach(set => set.items.forEach(([s, a]) => pl(s.replace("___", a).replace(/^./, c => c.toUpperCase()))));
+PL.confusables.forEach(set => set.items.forEach(([a, b]) => { pl(a); pl(b); }));
+PL.silent.forEach(set => set.items.forEach(([w]) => pl(w)));
+PL.syllables.forEach(set => set.items.forEach(([w]) => pl(w)));
 PL.shadow.forEach(s => s.items.forEach(pl));
 
 /* ---------- Skill Development: one recording per task (several voices in one track) ---------- */

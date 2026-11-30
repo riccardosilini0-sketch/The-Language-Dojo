@@ -36,6 +36,23 @@
   const saveBest = (id, pct) => { if (!(store[id] >= pct)) { store[id] = pct; try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {} } };
   const best = id => store[id] != null ? `<span class="best">Best ${store[id]}%</span>` : "";
 
+  /* ---------- levels: every set has a belt; the learner can show one level only (remembered in this browser) ---------- */
+  const CEFR = { 1: "A1", 2: "A2", 3: "B1", 4: "B2", 5: "C1", 6: "C2" };
+  const LV_KEY = "language-dojo:pronunciation-lab:level";
+  let level = "all"; try { level = localStorage.getItem(LV_KEY) || "all"; } catch (e) {}
+  const allSets = () => [...D.tricky, ...D.pairs, ...D.dictation, ...D.homophones, ...D.confusables, ...D.silent, ...D.syllables, ...D.shadow];
+  const BELTS = () => [...new Set(allSets().map(x => x.belt))].sort((a, b) => a - b);
+  const beltName = b => B ? `${B.get(b).name} · ${CEFR[b]}` : CEFR[b];
+  const shown = sets => sets.filter(x => level === "all" || x.belt === +level).sort((a, b) => a.belt - b.belt);
+  const levelBar = () => `<div class="lv-bar" role="group" aria-label="Level"><span class="lv-l">Level</span>${[["all", "All levels"], ...BELTS().map(b => [String(b), `${B ? B.get(b).short : ""} · ${CEFR[b]}`])].map(([v, l]) =>
+      `<button type="button" class="lv${level === v ? " on" : ""}" data-level="${v}">${v !== "all" && B ? `<i style="background:${B.get(+v).color}"></i>` : ""}${l}</button>`).join("")}</div>`;
+  document.addEventListener("click", e => {
+    const b = e.target.closest("[data-level]"); if (!b) return;
+    level = b.dataset.level; try { localStorage.setItem(LV_KEY, level); } catch (e2) {}
+    const name = location.hash.replace(/^#\/?/, "").split(/[?&]/)[0]; stopAudio();
+    (views[name] || views.overview)(); // redraw the current list without scrolling
+  });
+
   /* ---------- audio: recordings first, browser voice as a fallback ---------- */
   const AUDIO = window.PRONLAB_AUDIO || {};
   const player = new Audio(); player.preload = "auto";
@@ -140,8 +157,15 @@
     draw(); toView();
   }
   const listenBox = text => `<div class="listen">${spk(text, "xl", "Listen")}<button type="button" class="btn soft sm slow" data-say="${esc(text)}" data-rate="0.75">${ICON.slow} Slower</button></div>`;
-  const setCards = (sets, extra = s => "") => `<div class="set-grid">${sets.map(s => `<button type="button" class="card set" data-set="${esc(s.id)}">
-      <span class="set-top">${beltChip(s.belt)}${best(s.id)}</span><b translate="no">${esc(s.title)}</b>${s.hint ? `<span class="hint" translate="no">${esc(s.hint)}</span>` : ""}<span class="n">${extra(s)}</span></button>`).join("")}</div>`;
+  const card = (s, extra) => `<button type="button" class="card set" data-set="${esc(s.id)}">
+      <span class="set-top">${beltChip(s.belt)}${best(s.id)}</span><b translate="no">${esc(s.title)}</b>${s.hint ? `<span class="hint" translate="no">${esc(s.hint)}</span>` : ""}<span class="n">${extra(s)}</span></button>`;
+  // the sets of one activity, in order of level, under a heading for each belt; only the chosen level when a filter is on
+  const setCards = (sets, extra = s => "") => {
+    const list = shown(sets);
+    if (!list.length) return `${levelBar()}<p class="note">There are no exercises of this type at this level yet. Choose another level.</p>`;
+    const belts = [...new Set(list.map(x => x.belt))];
+    return levelBar() + belts.map(b => `<section class="lv-group"><h3 class="lv-h">${beltName(b)}</h3><div class="set-grid">${list.filter(x => x.belt === b).map(x => card(x, extra)).join("")}</div></section>`).join("");
+  };
 
   /* ---------- Overview ---------- */
   views.overview = () => {
@@ -161,7 +185,7 @@
   views.words = () => {
     const box = $("#view-words");
     box.innerHTML = `<div class="vhead"><h2>Tricky words</h2><p>Tap a word to hear it. The phonetic transcription and a short tip show what makes it tricky.</p></div>
-      ${D.tricky.map(g => `<section class="tw-group"><div class="tw-head"><h3 translate="no">${esc(g.title)}</h3>${beltChip(g.belt)}</div><p class="tw-intro">${esc(g.intro)}</p>
+      ${levelBar()}${(shown(D.tricky).length ? "" : `<p class="note">There are no word lists at this level yet. Choose another level.</p>`)}${shown(D.tricky).map(g => `<section class="tw-group"><div class="tw-head"><h3 translate="no">${esc(g.title)}</h3>${beltChip(g.belt)}</div><p class="tw-intro">${esc(g.intro)}</p>
         <div class="tw-grid">${g.words.map(([w, ipa, tip]) => `<button type="button" class="tw" data-say="${esc(w)}" aria-label="Listen: ${esc(w)}"><span class="tw-w" translate="no">${esc(w)}</span><span class="tw-ipa">${esc(ipa)}</span><span class="tw-tip" translate="no">${esc(tip)}</span><span class="tw-spk">${ICON.sound}</span></button>`).join("")}</div></section>`).join("")}`;
   };
 
@@ -206,20 +230,21 @@
 
   /* ---------- Sound-alikes: homophones in context, easily confused words ---------- */
   views.alikes = () => {
-    const box = $("#view-alikes"), H = D.homophones, C = D.confusables;
+    const box = $("#view-alikes");
+    const isHomo = s => D.homophones.includes(s);
     const menu = () => {
       box.innerHTML = `<div class="vhead"><h2>Sound-alikes</h2><p>Some words sound the same and are written differently; others look similar but sound different.</p></div>
-        ${setCards([H, C], s => s === H ? `${s.items.length} sentences` : `${s.items.length} pairs`)}`;
-      box.onclick = e => { const c = e.target.closest("[data-set]"); if (!c) return; c.dataset.set === H.id ? homo() : conf(); };
+        ${setCards([...D.homophones, ...D.confusables], s => isHomo(s) ? `${s.items.length} sentences` : `${s.items.length} pairs`)}`;
+      box.onclick = e => { const c = e.target.closest("[data-set]"); if (!c) return; const s = [...D.homophones, ...D.confusables].find(x => x.id === c.dataset.set); isHomo(s) ? homo(s) : conf(s); };
     };
-    const homo = () => {
+    const homo = H => {
       const qs = shuffle(H.items).slice(0, 10).map(([s, a, other]) => { const full = s.replace("___", a).replace(/^./, c => c.toUpperCase());
         return { say: full, review: full, ask: `<p class="q-ask">Listen to the sentence and write the missing word.</p>${listenBox(full)}<p class="gapline" translate="no">${esc(s).replace("___", "<span class=\"gap\">______</span>")}</p>`,
           check: v => same(v, a),
           after: (v, good) => `<b translate="no">${esc(a)}</b> — not <span translate="no">${esc(other)}</span>: they sound the same. <span translate="no">${esc(full)}</span>` }; });
       round(box, { type: "Listening – sentence completion", title: H.title, instr: "Listen and write the missing word. Careful: it sounds like another word." }, qs, H.id, menu);
     };
-    const conf = () => {
+    const conf = C => {
       const qs = shuffle(C.items).slice(0, 12).map(p => { const k = Math.random() < .5 ? 0 : 1, w = p[k];
         return { say: w, review: `${p[0]} – ${p[1]}`, ask: `<p class="q-ask">Which word do you hear?</p>${listenBox(w)}`, opts: p, answer: k,
           after: () => `You heard <b translate="no">${esc(w)}</b>. Compare: ${spk(p[0], "sm")}<span translate="no">${esc(p[0])}</span> ${spk(p[1], "sm")}<span translate="no">${esc(p[1])}</span>` }; });
@@ -230,12 +255,12 @@
 
   /* ---------- Word games: silent letters, syllables ---------- */
   views.games = () => {
-    const box = $("#view-games"), S = D.silent, Y = D.syllables;
+    const box = $("#view-games");
     const menu = () => {
-      box.innerHTML = `<div class="vhead"><h2>Word games</h2><p>Quick games to notice how words really sound.</p></div>${setCards([S, Y], s => `${s.items.length} words`)}`;
-      box.onclick = e => { const c = e.target.closest("[data-set]"); if (!c) return; c.dataset.set === S.id ? silent() : syll(); };
+      box.innerHTML = `<div class="vhead"><h2>Word games</h2><p>Quick games to notice how words really sound.</p></div>${setCards([...D.silent, ...D.syllables], s => `${s.items.length} words`)}`;
+      box.onclick = e => { const c = e.target.closest("[data-set]"); if (!c) return; const s = [...D.silent, ...D.syllables].find(x => x.id === c.dataset.set); D.silent.includes(s) ? silent(s) : syll(s); };
     };
-    const silent = () => {
+    const silent = S => {
       const kind = { type: "Sound identification", title: S.title, instr: "Listen to the word and tap the letter that is not pronounced." };
       const qs = shuffle(S.items).slice(0, 10);
       let i = 0, ok = 0; const wrong = [];
@@ -262,11 +287,11 @@
           box.innerHTML = `<div class="card results"><div class="score">${ok}<small>/${qs.length}</small></div><h3>${pct >= 80 ? "Sharp eyes and ears!" : "Keep training."}</h3><p>${pct}% correct</p>
             ${wrong.length ? `<div class="review"><h4>Listen again</h4><ul>${wrong.map(w => `<li>${spk(w, "sm")}<span translate="no">${esc(w)}</span></li>`).join("")}</ul></div>` : ""}
             <div class="q-actions"><button type="button" class="btn soft" data-act="back">${ICON.back} Exercises</button><button type="button" class="btn primary" data-act="again">Try again ${ICON.arrow}</button></div></div>`; } }
-        if (a && a.dataset.act === "again") silent();
+        if (a && a.dataset.act === "again") silent(S);
       };
       draw(); toView();
     };
-    const syll = () => {
+    const syll = Y => {
       const qs = shuffle(Y.items).slice(0, 12).map(([w, n]) => ({ say: w, review: w, ask: `<p class="q-ask">How many syllables do you hear?</p>${listenBox(w)}<p class="word-big" translate="no">${esc(w)}</p>`,
         opts: ["1", "2", "3", "4"], answer: n - 1, after: () => `<b translate="no">${esc(w)}</b> has ${n} syllable${n > 1 ? "s" : ""} in normal speech.` }));
       round(box, { type: "Word stress", title: Y.title, instr: "Listen and count the syllables you hear, not the ones you see." }, qs, Y.id, menu);

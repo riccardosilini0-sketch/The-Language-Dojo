@@ -939,6 +939,8 @@ window.DOJO_I18N = {
       "Complete the sentences with a reflexive pronoun or each other.": "Completa le frasi con un pronome riflessivo o each other.",
       "Complete the sentences with into, out of, off, across, through, along, past, over or towards.": "Completa le frasi con into, out of, off, across, through, along, past, over o towards.",
       "Complete the sentences with one or ones.": "Completa le frasi con one o ones.",
+      "There are no exercises of this type at this level yet. Choose another level.": "Non ci sono ancora esercizi di questo tipo a questo livello. Scegli un altro livello.",
+      "There are no word lists at this level yet. Choose another level.": "Non ci sono ancora elenchi di parole a questo livello. Scegli un altro livello.",
       /* Conditionals */
       "Conditionals": "Il periodo ipotetico",
       "Conditionals sections": "Sezioni di Il periodo ipotetico",

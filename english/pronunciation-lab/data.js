@@ -5,7 +5,21 @@
 window.PronLab = {
   /* Tricky words: [word, IPA, tip] */
   tricky: [
-    { id: "silent", title: "Silent letters", belt: 2, intro: "Letters that are written but not pronounced.", words: [
+    { id: "first", title: "Everyday words", belt: 1, intro: "Very common words that are not pronounced the way they are written.", words: [
+      ["one", "/wʌn/", "WUN: it sounds like won."],
+      ["two", "/tuː/", "The w is silent: two, too and to sound the same."],
+      ["eight", "/eɪt/", "The gh is silent: it sounds like ate."],
+      ["said", "/sed/", "SED, not SAID."],
+      ["says", "/sez/", "SEZ, not SAYS."],
+      ["does", "/dʌz/", "DUZ."],
+      ["friend", "/frend/", "FREND: the i is silent."],
+      ["people", "/ˈpiːpl/", "PEE-pl: the o is silent."],
+      ["water", "/ˈwɔːtə/", "WAW-ta: no r sound in British English."],
+      ["juice", "/dʒuːs/", "JOOS: the i is silent."],
+      ["give", "/ɡɪv/", "Short i, as in live (the verb) and have."],
+      ["love", "/lʌv/", "The o sounds like the u in cup."]
+    ] },
+    { id: "silent", title: "Silent letters (1)", belt: 2, intro: "Letters that are written but not pronounced: the most common ones.", words: [
       ["knife", "/naɪf/", "The k is silent, as in know, knee and knock."],
       ["know", "/nəʊ/", "Silent k. Know and no sound the same."],
       ["write", "/raɪt/", "Silent w, as in wrong and wrist. Write and right sound the same."],
@@ -14,18 +28,20 @@ window.PronLab = {
       ["castle", "/ˈkɑːsl/", "Silent t: CAR-sl."],
       ["Christmas", "/ˈkrɪsməs/", "Silent t, and ch sounds like k."],
       ["island", "/ˈaɪlənd/", "Silent s: EYE-land."],
+      ["half", "/hɑːf/", "Silent l, as in calf and walk."],
+      ["honest", "/ˈɒnɪst/", "Silent h: we say an honest man."],
+      ["hour", "/ˈaʊə/", "Silent h: an hour. Hour and our sound the same."],
+      ["answer", "/ˈɑːnsə/", "Silent w: AHN-sa."]
+    ] },
+    { id: "silent-2", title: "Silent letters (2)", belt: 3, intro: "Less frequent words with a silent letter.", words: [
       ["autumn", "/ˈɔːtəm/", "Silent n at the end."],
       ["climb", "/klaɪm/", "Silent b after m, as in comb and thumb."],
       ["debt", "/det/", "Silent b, as in doubt."],
       ["doubt", "/daʊt/", "Silent b."],
       ["receipt", "/rɪˈsiːt/", "Silent p: ri-SEET."],
       ["psychology", "/saɪˈkɒlədʒi/", "Silent p at the start: sy-KOL-o-jee."],
-      ["half", "/hɑːf/", "Silent l, as in calf and walk."],
       ["salmon", "/ˈsæmən/", "Silent l: SAM-on."],
-      ["honest", "/ˈɒnɪst/", "Silent h: we say an honest man."],
-      ["hour", "/ˈaʊə/", "Silent h: an hour. Hour and our sound the same."],
-      ["sword", "/sɔːd/", "Silent w."],
-      ["answer", "/ˈɑːnsə/", "Silent w: AHN-sa."]
+      ["sword", "/sɔːd/", "Silent w."]
     ] },
     { id: "syllables", title: "Fewer syllables than you think", belt: 3, intro: "In these words a vowel disappears in normal speech.", words: [
       ["comfortable", "/ˈkʌmftəbl/", "Three syllables: KUMF-ta-bl, not com-for-TA-ble."],
@@ -111,59 +127,105 @@ window.PronLab = {
 
   /* Dictation: [text, [other accepted spellings]] */
   dictation: [
-    { id: "everyday", title: "Everyday words", belt: 1, kind: "words", items: [["Monday"], ["Wednesday"], ["February"], ["beautiful"], ["friend"], ["because"], ["people"], ["eight"], ["daughter"], ["colour", ["color"]], ["bought"], ["answer"], ["Tuesday"], ["thirteen"], ["kitchen"]] },
+    { id: "first-words", title: "First words", belt: 1, kind: "words", items: [["family"], ["brother"], ["sister"], ["school"], ["house"], ["green"], ["seven"], ["Friday"], ["teacher"], ["apple"], ["yellow"], ["twelve"]] },
+    { id: "first-sentences", title: "First sentences", belt: 1, kind: "sentences", items: [["My name is Anna."], ["I'm fifteen years old."], ["What's your name?", ["What is your name?"]], ["I live in Italy."], ["This is my brother."], ["It's very hot today.", ["It is very hot today."]], ["I like pizza."], ["Where are you from?"], ["See you tomorrow!"], ["How old are you?"]] },
+    { id: "everyday", title: "Everyday words", belt: 2, kind: "words", items: [["Monday"], ["Wednesday"], ["February"], ["beautiful"], ["friend"], ["because"], ["people"], ["eight"], ["daughter"], ["colour", ["color"]], ["bought"], ["answer"], ["Tuesday"], ["thirteen"], ["kitchen"]] },
     { id: "traps", title: "Spelling traps", belt: 3, kind: "words", items: [["necessary"], ["accommodation"], ["separate"], ["embarrassed"], ["definitely"], ["government"], ["environment"], ["receive"], ["believe"], ["occasionally"], ["rhythm"], ["address"], ["committee"], ["recommend"], ["foreign"]] },
     { id: "short", title: "Short sentences", belt: 2, kind: "sentences", items: [["Where do you live?"], ["I'm going to the cinema tonight."], ["Can I have a glass of water, please?"], ["She doesn't like coffee."], ["We were late for school."], ["What time does the train leave?"], ["My brother is taller than me."], ["They've just arrived at the airport."], ["How much are these shoes?"], ["I usually walk to work."]] },
-    { id: "long", title: "Longer sentences", belt: 4, kind: "sentences", items: [["If I had more time, I would learn the piano."], ["The meeting has been postponed until next Thursday."], ["She asked me whether I had ever been to Scotland."], ["You should have told me you were coming."], ["Although it was raining, we decided to go for a walk."], ["The results will be published at the end of the month."], ["I'd rather stay at home than go out in this weather."], ["He's been working here since the company opened."], ["Could you tell me where the nearest chemist's is?"], ["By the time we arrived, the film had already started."]] }
+    { id: "long", title: "Longer sentences", belt: 4, kind: "sentences", items: [["If I had more time, I would learn the piano."], ["The meeting has been postponed until next Thursday."], ["She asked me whether I had ever been to Scotland."], ["You should have told me you were coming."], ["Although it was raining, we decided to go for a walk."], ["The results will be published at the end of the month."], ["I'd rather stay at home than go out in this weather."], ["He's been working here since the company opened."], ["Could you tell me where the nearest chemist's is?"], ["By the time we arrived, the film had already started."]] },
+    { id: "advanced", title: "Natural speech", belt: 5, kind: "sentences", items: [["I wouldn't have known if you hadn't told me.", ["I would not have known if you had not told me."]], ["The results are likely to be published next month."], ["Hardly anyone noticed that the lights had gone out."], ["She's been working there for longer than I have.", ["She has been working there for longer than I have."]], ["You'd better leave now, or you'll miss the last train.", ["You had better leave now, or you will miss the last train."]], ["It's not worth worrying about something you can't change.", ["It is not worth worrying about something you cannot change."]], ["The government has announced a series of measures to reduce pollution."], ["Had we known about the delay, we would have taken another flight."], ["Whatever happens, I'll be there for you.", ["Whatever happens, I will be there for you."]], ["Most of the people I've met here are incredibly friendly.", ["Most of the people I have met here are incredibly friendly."]]] },
   ],
 
   /* Sound-alikes.
      homophones: [sentence with ___, answer, the other word with the same sound] — the recording reads the whole sentence.
      confusables: [word, word] — hear one, choose which. */
-  homophones: { id: "homophones", title: "Same sound, different spelling", belt: 2, items: [
-    ["I can't ___ you: please speak louder.", "hear", "here"],
-    ["Their house is over ___.", "there", "their"],
-    ["Would you like a ___ of cake?", "piece", "peace"],
-    ["We ___ the match three–one.", "won", "one"],
-    ["I ___ the answer, but I forgot it.", "knew", "new"],
-    ["Turn ___ at the traffic lights.", "right", "write"],
-    ["The ___ of the box is twenty kilos.", "weight", "wait"],
-    ["Can you ___ me at the station at six?", "meet", "meat"],
-    ["We swam in the ___ every morning.", "sea", "see"],
-    ["I've got ___ brothers and a sister.", "two", "too"],
-    ["What should I ___ to the party?", "wear", "where"],
-    ["The ___ is shining today.", "sun", "son"],
-    ["There's a ___ in my sock.", "hole", "whole"],
-    ["She ate the ___ pizza by herself.", "whole", "hole"],
-    ["I've ___ this film three times.", "seen", "scene"],
-    ["___ bag is this? Is it yours?", "whose", "who's"]
-  ] },
-  confusables: { id: "confusables", title: "Easy to confuse", belt: 3, items: [
-    ["quite", "quiet"], ["lose", "loose"], ["desert", "dessert"], ["were", "where"], ["though", "through"], ["accept", "except"],
-    ["advice", "advise"], ["cloth", "clothes"], ["angel", "angle"], ["county", "country"], ["later", "latter"], ["chicken", "kitchen"],
-    ["dairy", "diary"], ["receipt", "recipe"], ["breath", "breathe"], ["costume", "custom"]
-  ] },
+  homophones: [
+    { id: "homophones", title: "Same sound, different spelling (1)", belt: 1, items: [
+      ["I can't ___ you: please speak louder.", "hear", "here"],
+      ["Their house is over ___.", "there", "their"],
+      ["I've got ___ brothers and a sister.", "two", "too"],
+      ["We swam in the ___ every morning.", "sea", "see"],
+      ["The ___ is shining today.", "sun", "son"],
+      ["Turn ___ at the traffic lights.", "right", "write"],
+      ["Can you ___ me at the station at six?", "meet", "meat"],
+      ["I've got a ___ bike for my birthday.", "new", "knew"],
+      ["I'm going to ___ a letter to my grandma.", "write", "right"],
+      ["She has ___ cats and a dog.", "two", "too"]
+    ] },
+    { id: "homophones-2", title: "Same sound, different spelling (2)", belt: 2, items: [
+      ["Would you like a ___ of cake?", "piece", "peace"],
+      ["We ___ the match three–one.", "won", "one"],
+      ["I ___ the answer, but I forgot it.", "knew", "new"],
+      ["The ___ of the box is twenty kilos.", "weight", "wait"],
+      ["What should I ___ to the party?", "wear", "where"],
+      ["There's a ___ in my sock.", "hole", "whole"],
+      ["She ate the ___ pizza by herself.", "whole", "hole"],
+      ["I've ___ this film three times.", "seen", "scene"],
+      ["___ bag is this? Is it yours?", "whose", "who's"],
+      ["Please ___ here until I come back.", "wait", "weight"]
+    ] },
+    { id: "homophones-3", title: "Same sound, different spelling (3)", belt: 3, items: [
+      ["Read the poem ___, so that everyone can hear.", "aloud", "allowed"],
+      ["I don't know ___ to go or not.", "whether", "weather"],
+      ["Press the ___ to stop the car.", "brake", "break"],
+      ["Mix the eggs with the ___ and the sugar.", "flour", "flower"],
+      ["Someone tried to ___ my bike last night.", "steal", "steel"],
+      ["The teacher wrote the answer on the ___.", "board", "bored"],
+      ["She ___ the ball over the wall.", "threw", "through"],
+      ["The bus ___ is two euros.", "fare", "fair"],
+      ["The ___ landed half an hour late.", "plane", "plain"],
+      ["I have a bowl of ___ for breakfast.", "cereal", "serial"]
+    ] }
+  ],
+  confusables: [
+    { id: "confusables", title: "Easy to confuse (1)", belt: 2, items: [
+      ["quite", "quiet"], ["were", "where"], ["chicken", "kitchen"], ["thirteen", "thirty"], ["fourteen", "forty"], ["fifteen", "fifty"],
+      ["live", "leave"], ["full", "fool"], ["cloth", "clothes"], ["though", "through"]
+    ] },
+    { id: "confusables-2", title: "Easy to confuse (2)", belt: 3, items: [
+      ["lose", "loose"], ["desert", "dessert"], ["accept", "except"], ["advice", "advise"], ["receipt", "recipe"], ["breath", "breathe"],
+      ["dairy", "diary"], ["costume", "custom"], ["angel", "angle"]
+    ] },
+    { id: "confusables-3", title: "Easy to confuse (3)", belt: 4, items: [
+      ["later", "latter"], ["county", "country"], ["moral", "morale"], ["device", "devise"], ["conscious", "conscience"],
+      ["personal", "personnel"], ["access", "excess"], ["adapt", "adopt"]
+    ] }
+  ],
 
   /* Word games.
      silent: [word, [positions of the silent letters, from 0]]
      syllables: [word, number of syllables in normal British speech] */
-  silent: { id: "silent-game", title: "Find the silent letter", belt: 2, items: [
-    ["knife", [0]], ["know", [0]], ["write", [0]], ["wrong", [0]], ["listen", [3]], ["castle", [3]], ["Christmas", [5]], ["island", [1]],
-    ["autumn", [5]], ["climb", [4]], ["debt", [2]], ["doubt", [3]], ["receipt", [5]], ["psychology", [0]], ["half", [2]], ["salmon", [2]],
-    ["honest", [0]], ["hour", [0]], ["sword", [1]], ["answer", [3]], ["Wednesday", [2]], ["comb", [3]], ["thumb", [4]], ["knee", [0]]
-  ] },
-  syllables: { id: "syllables-game", title: "How many syllables?", belt: 3, items: [
-    ["comfortable", 3], ["vegetable", 3], ["chocolate", 2], ["Wednesday", 2], ["interesting", 3], ["different", 2], ["every", 2],
-    ["temperature", 3], ["restaurant", 2], ["business", 2], ["medicine", 2], ["clothes", 1], ["months", 1], ["sixth", 1],
-    ["recipe", 3], ["museum", 3], ["photographer", 4], ["advertisement", 4], ["economic", 4], ["Japanese", 3], ["area", 3], ["camera", 2],
-    ["walked", 1], ["wanted", 2], ["watched", 1], ["decided", 3]
-  ] },
+  silent: [
+    { id: "silent-game", title: "Find the silent letter (1)", belt: 2, items: [
+      ["knife", [0]], ["know", [0]], ["write", [0]], ["wrong", [0]], ["listen", [3]], ["castle", [3]], ["half", [2]], ["hour", [0]],
+      ["answer", [3]], ["knee", [0]], ["honest", [0]], ["Christmas", [5]]
+    ] },
+    { id: "silent-game-2", title: "Find the silent letter (2)", belt: 3, items: [
+      ["island", [1]], ["autumn", [5]], ["climb", [4]], ["debt", [2]], ["doubt", [3]], ["receipt", [5]], ["psychology", [0]], ["salmon", [2]],
+      ["sword", [1]], ["Wednesday", [2]], ["comb", [3]], ["thumb", [4]]
+    ] }
+  ],
+  syllables: [
+    { id: "syllables-game", title: "How many syllables? (1)", belt: 2, items: [
+      ["walked", 1], ["wanted", 2], ["watched", 1], ["decided", 3], ["played", 1], ["started", 2], ["liked", 1], ["needed", 2],
+      ["clothes", 1], ["museum", 3], ["area", 3], ["months", 1]
+    ] },
+    { id: "syllables-game-2", title: "How many syllables? (2)", belt: 3, items: [
+      ["comfortable", 3], ["vegetable", 3], ["chocolate", 2], ["Wednesday", 2], ["interesting", 3], ["different", 2], ["every", 2],
+      ["temperature", 3], ["restaurant", 2], ["business", 2], ["medicine", 2], ["camera", 2], ["recipe", 3], ["sixth", 1]
+    ] },
+    { id: "syllables-game-3", title: "How many syllables? (3)", belt: 4, items: [
+      ["photographer", 4], ["advertisement", 4], ["economic", 4], ["laboratory", 4], ["literature", 3], ["miserable", 3],
+      ["generally", 3], ["evening", 2], ["several", 2], ["favourite", 2], ["Japanese", 3]
+    ] }
+  ],
 
   /* Record and compare */
   shadow: [
     { id: "sh-words", title: "Tricky words", belt: 2, items: ["comfortable", "vegetable", "Wednesday", "island", "thirteen", "thirty", "three", "clothes", "world", "squirrel", "temperature", "rural", "sixth", "months", "specifically"] },
     { id: "sh-phrases", title: "Everyday phrases", belt: 1, items: ["Nice to meet you.", "How are you doing?", "Could you say that again, please?", "What do you think?", "I'm not sure.", "Thank you very much.", "See you later.", "Excuse me, where's the station?", "It doesn't matter.", "I've got no idea."] },
     { id: "sh-twisters", title: "Tongue twisters", belt: 3, items: ["She sells seashells by the seashore.", "Red lorry, yellow lorry.", "Three free throws.", "Which witch is which?", "Fresh fried fish.", "Truly rural.", "Six thick thistle sticks.", "A proper copper coffee pot.", "Thin sticks, thick bricks.", "I thought a thought."] },
-    { id: "sh-rhythm", title: "Stress and rhythm", belt: 4, items: ["I'd like to book a table for two.", "What are you going to do at the weekend?", "I haven't seen him for ages.", "Would you mind opening the window?", "It's the best film I've ever seen.", "I should have studied harder.", "Where did you go on holiday?", "There's a bus at ten past eight."] }
+    { id: "sh-rhythm", title: "Stress and rhythm", belt: 4, items: ["I'd like to book a table for two.", "What are you going to do at the weekend?", "I haven't seen him for ages.", "Would you mind opening the window?", "It's the best film I've ever seen.", "I should have studied harder.", "Where did you go on holiday?", "There's a bus at ten past eight."] },
+    { id: "sh-connected", title: "Connected speech", belt: 5, items: ["What are you up to this weekend?", "I'd have come if I'd known.", "You should've seen his face!", "Not at all, it's my pleasure.", "I'm afraid I can't make it tonight.", "Could you turn it down a bit?", "Let me know as soon as you hear anything.", "It's not as easy as it looks."] }
   ]
 };
