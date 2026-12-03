@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Shippori+Mincho:wght@500;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/dojo.css">
-<link rel="stylesheet" href="assets/css/home.css?v=20261130e">
+<link rel="stylesheet" href="assets/css/home.css?v=20261203">
 </head>
 <body data-root="" data-page="home">
 <header id="site-header"></header>
@@ -26,21 +26,24 @@
         <div class="ctas" id="heroCtas"></div>
       </div>
       <!-- a preview of the practice: an exercise, a flashcard and a belt -->
-      <div class="hero-demo" aria-hidden="true">
-        <div class="demo-card demo-ex">
+      <div class="hero-demo" aria-label="Try it now">
+        <div class="demo-card demo-ex" id="demoPairs">
           <span class="demo-type">Minimal pairs</span>
           <b class="demo-title">Which word do you hear?</b>
-          <div class="demo-listen"><span class="demo-spk" id="demoSpk"></span><span class="demo-wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
-          <div class="demo-opts"><span class="on" translate="no">ship</span><span translate="no">sheep</span></div>
-          <p class="demo-ok"><span id="demoCheck"></span> Correct: short /ɪ/.</p>
+          <div class="demo-listen"><button type="button" class="demo-spk" id="demoSpk" aria-label="Play the word"></button><span class="demo-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+          <div class="demo-opts" id="demoOpts"><button type="button" data-w="0" translate="no">ship</button><button type="button" data-w="1" translate="no">sheep</button></div>
+          <p class="demo-ok demo-hint" id="demoFb" aria-live="polite">Tap the speaker, then choose the word.</p>
         </div>
-        <div class="demo-card demo-fc">
+        <div class="demo-card demo-fc" id="demoRec">
           <small>Record and compare</small>
-          <div class="demo-rec"><span class="demo-mic" id="demoMic"></span><div><b translate="no">“Nice to meet you.”</b><span class="demo-it">Model, then you</span></div></div>
+          <div class="demo-rec"><button type="button" class="demo-mic" id="demoMic" aria-label="Record yourself"></button><div><b translate="no">“Nice to meet you.”</b><span class="demo-it" id="demoRecMsg" aria-live="polite">Listen to the model, then record yourself.</span></div></div>
+          <div class="demo-rbtns"><button type="button" id="demoModel">Model</button><button type="button" id="demoMine" disabled>Play mine</button></div>
         </div>
-        <div class="demo-card demo-belt">
+        <div class="demo-card demo-belt" id="demoWf">
           <span class="demo-type">Word formation</span>
-          <div class="demo-wf" translate="no"><b>FORTUNE</b><i>→</i><span>unfortunately</span></div>
+          <div class="demo-wf" translate="no"><b id="demoBase">FORTUNE</b><i>→</i><span id="demoWord">?</span></div>
+          <p class="demo-step" id="demoStep" aria-live="polite">Build the word one step at a time.</p>
+          <button type="button" class="demo-next" id="demoNext">Next step</button>
         </div>
       </div>
     </div>
@@ -89,6 +92,7 @@
 <script src="assets/js/i18n.js"></script>
 <script src="assets/js/site.js"></script>
 <script src="assets/js/belts.js"></script>
-<script src="assets/js/home.js?v=20261130c"></script>
+<script src="english/pronunciation-lab/audio-data.js"></script>
+<script src="assets/js/home.js?v=20261203"></script>
 </body>
 </html>

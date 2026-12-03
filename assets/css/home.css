@@ -154,3 +154,32 @@
 .demo-fc{width:78%;margin-top:-22px;padding-bottom:30px;z-index:2}
 .demo-belt{width:80%;margin-top:-22px;margin-left:6%;z-index:3}
 @media (max-width:720px){ .demo-ex{width:92%} .demo-fc{width:86%;margin-top:-18px} .demo-belt{width:88%;margin-top:-18px;margin-left:3%} }
+/* hero demos: interactive */
+.demo-card:hover,.demo-card:focus-within{animation-play-state:paused}
+.hero-demo button{font:inherit;cursor:pointer}
+.demo-spk{border:0;transition:transform .15s,box-shadow .15s}
+.demo-spk:hover{transform:scale(1.06);box-shadow:0 0 0 6px rgba(178,58,46,.15)}
+.demo-wave i{animation-play-state:paused}
+.demo-ex.playing .demo-wave i{animation-play-state:running}
+.demo-opts button{padding:11px;border:1.5px solid var(--line);border-radius:12px;background:var(--paper);text-align:center;font:600 19px/1 var(--serif);color:var(--sumi);transition:border-color .15s,background .15s}
+.demo-opts button:hover:not(:disabled){border-color:var(--sumi-2)}
+.demo-opts button:disabled{cursor:default}
+.demo-opts button.ok{border-color:var(--ok);background:#eef6ef;color:#2f6a3c}
+.demo-opts button.no{border-color:#c0473b;background:#fbeeec;color:#9b2f25}
+.demo-ok.demo-hint{background:var(--paper-2,#f4f1ea);color:var(--sumi-2)}
+.demo-ok.demo-no{background:#fbeeec;color:#9b2f25}
+.demo-ok b{font-weight:700}
+.demo-mic{border:0;animation:none;transition:transform .15s}
+.demo-mic:hover:not(:disabled){transform:scale(1.06)}
+.demo-mic:disabled{opacity:.5;cursor:default}
+.demo-rec.rec .demo-mic,.demo-fc.rec .demo-mic{background:#e05a4c;color:#fff;animation:micpulse 1.2s ease infinite}
+.demo-rbtns{display:flex;gap:8px;margin-top:14px}
+.demo-rbtns button{flex:1;padding:9px 10px;border-radius:10px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.08);color:#fff;font:600 14px/1 var(--sans)}
+.demo-rbtns button:hover:not(:disabled){background:rgba(255,255,255,.18)}
+.demo-rbtns button:disabled{opacity:.45;cursor:default}
+.demo-wf span{display:inline-block}
+.demo-wf span.pop{animation:pop .35s ease}
+@keyframes pop{0%{transform:scale(.85);opacity:.3}100%{transform:scale(1);opacity:1}}
+.demo-step{margin:8px 0 10px;font-size:13px;color:var(--stone)}
+.demo-next{padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--paper);font:600 13px/1 var(--sans);color:var(--sumi)}
+.demo-next:hover{border-color:var(--shu);color:var(--shu)}
