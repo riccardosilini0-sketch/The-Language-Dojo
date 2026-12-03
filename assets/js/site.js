@@ -238,13 +238,30 @@
     const a = e.target.closest("a[href^='#']"); if (!a || e.defaultPrevented || !document.querySelector(".app-hero")) return;
     if (a.getAttribute("href") === (location.hash || "#") ) { e.preventDefault(); window.dispatchEvent(new HashChangeEvent("hashchange")); }
   });
-  function toView(force) {
-    const view = document.getElementById("view") || [...document.querySelectorAll(".view")].find(v => !v.hidden); if (!view) return;
+  function viewTop() {
+    const view = document.getElementById("view") || [...document.querySelectorAll(".view")].find(v => !v.hidden); if (!view) return null;
     const header = document.getElementById("site-header"), tabs = document.querySelector(".tabs");
     const offset = (header ? header.getBoundingClientRect().height : 0) + (tabs ? tabs.getBoundingClientRect().height : 0);
-    const target = Math.max(0, view.getBoundingClientRect().top + window.scrollY - offset);
-    if (force || window.scrollY > target) window.scrollTo({ top: target, behavior: "instant" });
+    return Math.max(0, view.getBoundingClientRect().top + window.scrollY - offset);
   }
+  // Scroll back to the top of the view after a route change. Done twice: now, and again once the new
+  // content has been drawn (mobile browsers can move the page while the old view is replaced).
+  function toView(force) {
+    const target = viewTop(); if (target == null) return;
+    if (force || window.scrollY > target) window.scrollTo({ top: target, behavior: "instant" });
+    const y0 = window.scrollY;
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      const t = viewTop(); if (t == null) return;
+      if (window.scrollY > t + 2 && window.scrollY >= y0) window.scrollTo({ top: t, behavior: "instant" });
+    }));
+  }
+  // A learning app opened from a link starts at the top, even if the browser tried to keep a scroll position.
+  if (document.querySelector(".app-hero")) window.addEventListener("load", () => {
+    const nav = performance.getEntriesByType && performance.getEntriesByType("navigation")[0];
+    if (nav && nav.type !== "navigate") return;
+    const id = decodeURIComponent(location.hash.slice(1));
+    if (window.scrollY > 0 && !(id && document.getElementById(id))) { const t = viewTop(); window.scrollTo({ top: location.hash.length > 1 && t ? Math.min(window.scrollY, t) : 0, behavior: "instant" }); }
+  });
   window.Dojo = { ROOT, url, esc, mark, icon, status, STATUS, catalog: C, toast, dialog, reveal, toView, lang: LANG, t };
   // translate the page now, and everything the apps draw later
   if (DICT) {

@@ -152,12 +152,12 @@
     if (!views[name]) name = "overview";
     stopAudio();
     $$(".view").forEach(s => s.hidden = s.id !== "view-" + name);
-    $$(".tab").forEach(a => { const on = a.dataset.tab === name; a.classList.toggle("active", on); on ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"); if (on) a.scrollIntoView({ block: "nearest", inline: "nearest" }); });
+    $$(".tab").forEach(a => { const on = a.dataset.tab === name; a.classList.toggle("active", on); on ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"); if (on && a.parentElement) { const bar = a.parentElement, l = a.offsetLeft - bar.offsetLeft; if (l < bar.scrollLeft || l + a.offsetWidth > bar.scrollLeft + bar.clientWidth) bar.scrollLeft = l - 16; } }); // scroll the tab bar sideways only, never the page
     const prev = current; current = name;
     const v = views[name]; if (v.init && !v.ready) { v.init(); v.ready = true; }
     const p = pending; pending = null; v.show(p);
     if (toProgress) { const pb = $("#progressBox"); if (pb) setTimeout(() => pb.scrollIntoView({ block: "start" }), 50); }
-    if (prev && prev !== name) window.Dojo.toView();
+    if (prev && !toProgress) window.Dojo.toView();
   }
   window.addEventListener("hashchange", route);
   document.addEventListener("click", e => { const a = e.target.closest("[data-go]"); if (!a) return; e.preventDefault(); go(a.dataset.go, a.dataset.params ? JSON.parse(a.dataset.params) : null); });
