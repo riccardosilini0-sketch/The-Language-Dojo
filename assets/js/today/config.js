@@ -3,5 +3,5 @@
    created with tools/today-sheet/Code.gs (see the README, "Today's activities").
    Leave it empty and nothing is ever sent: the students' names are not asked. */
 window.DOJO_TODAY_CONFIG = {
-  endpoint: ""
+  endpoint: "https://script.google.com/macros/s/AKfycbyVaXDZIfjmR0dnkjOhezQZd72iAgqIlgJOoKoNcJzfUAA7uBywXiqqgaRBJPI3hv22/exec"
 };

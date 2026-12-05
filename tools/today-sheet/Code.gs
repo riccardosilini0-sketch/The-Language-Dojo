@@ -7,17 +7,27 @@
 
    Setup (once):
    1. Create a Google Sheet (school account), e.g. "Language Dojo – Risultati".
-   2. Extensions → Apps Script: replace everything with this file, save.
+   2. Extensions → Apps Script: replace everything with this file, save
+      (or a standalone project at script.google.com, with SHEET_ID set to the
+      sheet's id: the long code in its address between /d/ and /edit).
    3. Deploy → New deployment → type "Web app"; Execute as: Me;
       Who has access: Anyone. Deploy, authorise, copy the address ending in /exec.
    4. Put that address in assets/js/today/config.js (endpoint).
    Opening the /exec address in a browser shows "Language Dojo: ready".
    ===================================================================== */
 
+// the teacher's sheet; leave empty when this script is opened from the sheet (Extensions → Apps Script)
+const SHEET_ID = "";
 const LOG = "Risultati", SUMMARY = "Riepilogo";
 const HEAD = ["Data e ora", "Studente", "Classe", "Lezione", "Codice lezione", "N.", "Attività prevista", "Sezione", "Evento",
   "Esercizio svolto", "Tipo", "Punteggio", "Totale", "%", "Voto", "Pagina"];
 const EVENTS = { join: "Ha iniziato", open: "Ha aperto l'attività", result: "Risultato", done: "Segnata come fatta", undone: "Tolta la spunta" };
+
+// run once from the editor: creates the two sheets and asks for the authorisation
+function setup() {
+  sheet(LOG, HEAD);
+  summary();
+}
 
 function doGet() {
   return ContentService.createTextOutput("Language Dojo: ready");
@@ -63,7 +73,7 @@ function summary() {
 }
 
 function sheet(name, head) {
-  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const ss = SHEET_ID ? SpreadsheetApp.openById(SHEET_ID) : SpreadsheetApp.getActiveSpreadsheet();
   let sh = ss.getSheetByName(name);
   if (!sh) sh = ss.insertSheet(name, name === LOG ? 0 : 1);
   if (sh.getLastRow() === 0) {
