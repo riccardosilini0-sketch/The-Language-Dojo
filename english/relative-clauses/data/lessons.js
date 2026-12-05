@@ -3,7 +3,7 @@
 window.GL = { lessons: [], batteries: [] };
 GL.config = {
   intro: "Relative clauses give more information about a person, a thing, a place or a time, without starting a new sentence: the girl who lives next door · the book that I'm reading · the town where I was born. Each lesson shows the forms, the uses with examples and Italian translations, the typical mistakes of Italian speakers, and practice of increasing difficulty.",
-  lessonsLead: "Each lesson covers one group of relative words or one type of relative clause: form and structure, main uses, common mistakes, comparisons and a short writing task.",
+  lessonsLead: "Each lesson covers one group of relative words or one type of relative clause: form and structure, main uses, common mistakes and comparisons.",
   groups: [["defining", "Defining relative clauses"], ["more", "Non-defining clauses and more"]],
   levels: { 2: "Who, which and that", 3: "Leaving out the pronoun, whose, where, when", 4: "Non-defining clauses, prepositions, which for a whole sentence, what" },
   reviewTitle: "Mixed Relative Clauses",

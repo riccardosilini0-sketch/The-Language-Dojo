@@ -3,7 +3,7 @@
 window.GL = { lessons: [], batteries: [] };
 GL.config = {
   intro: "When one verb follows another, English needs the right form: the -ing form (I enjoy reading), the to-infinitive (I want to go) or the base form (Let me help). The choice depends on the first verb, and a few verbs change meaning with the form. Each lesson shows the patterns, the uses with examples and Italian translations, the typical mistakes of Italian speakers, and practice of increasing difficulty.",
-  lessonsLead: "Each lesson covers a group of verb patterns: form and structure, main uses, common mistakes, comparisons and a short writing task.",
+  lessonsLead: "Each lesson covers a group of verb patterns: form and structure, main uses, common mistakes and comparisons.",
   groups: [["basics", "Gerund or infinitive"], ["objects", "Objects and changes of meaning"], ["more", "Prepositions, adjectives and used to"]],
   levels: { 2: "Verbs followed by -ing or by to + infinitive", 3: "Verb + object + infinitive, make and let, prepositions and adjectives", 4: "Remember, forget, stop, try, regret, go on; used to and be used to" },
   reviewTitle: "Mixed Verb Patterns",

@@ -151,16 +151,21 @@
     if (t && t.length > 2 && t.length <= 7 && t[1][0]) return `<div class="lm-forms rows" translate="no">${t.slice(1).map(r => `<span class="lm-f"><i>${esc(r[0])}</i>${r.slice(1, 3).filter(Boolean).map(esc).join(", ")}</span>`).join("")}</div>`;
     return l.form && l.form.length ? `<p class="lm-rule">${hl(l.form[0].split(/[.:] /)[0])}</p>` : "";
   }
+  // a transformation shown as a map: what changes into what (reported speech: tenses, time and place words)
+  function shiftMap(t) {
+    return `<div class="shift-map" translate="no">${t.slice(1).map(r => `<div class="shift"><span class="sh-from">${esc(r[0])}</span><span class="sh-arrow" aria-hidden="true">→</span><span class="sh-to"><mark>${esc(r[1])}</mark></span>${r[2] ? `<span class="sh-ex">${esc(r[2])}</span>` : ""}</div>`).join("")}</div>`;
+  }
   function lessonMap(l) {
     const nodes = l.uses.map(([t, , exs, belt], i) => `<a href="#" class="lm-node" data-jump="use-${i}"><span class="lm-n">${i + 1}</span><span class="lm-b"><b>${hl(t)}${belt ? bdot(belt) : ""}</b>${exs && exs[0] ? `<span class="lm-ex" translate="no">${hl(exs[0][0])}</span>` : ""}</span></a>`);
     if (l.mistakes && l.mistakes.length) nodes.push(`<a href="#" class="lm-node lm-warn" data-jump="mistakes"><span class="lm-n">!</span><span class="lm-b"><b>Common mistakes</b><span class="lm-ex" translate="no"><s class="no">${esc(l.mistakes[0][0])}</s> → ${esc(l.mistakes[0][1])}</span></span></a>`);
     (l.contrasts || []).forEach(([t]) => nodes.push(`<a href="#" class="lm-node lm-cmp" data-jump="contrasts"><span class="lm-n">⇄</span><span class="lm-b"><b>${hl(t)}</b></span></a>`));
     return `<section class="lmap" aria-label="Lesson map">
-      <div class="lm-center"><span class="lm-k">Lesson map</span><b class="lm-title">${esc(l.title)}</b>${formula(l)}</div>
+      <div class="lm-center"><span class="lm-k">Lesson map</span><b class="lm-title">${esc(l.title)}</b>${l.shift ? "" : formula(l)}</div>
+      ${l.shift ? shiftMap(l.table) : ""}
       <div class="lm-nodes">${nodes.join("")}</div></section>`;
   }
   function renderLesson(l) {
-    const secs = [["form", "Form and structure"], ["uses", "Main uses"], l.mistakes && l.mistakes.length ? ["mistakes", "Common mistakes"] : null, l.contrasts && l.contrasts.length ? ["contrasts", "Comparisons"] : null, l.task ? ["task", "Your turn"] : null].filter(Boolean);
+    const secs = [["form", "Form and structure"], ["uses", "Main uses"], l.mistakes && l.mistakes.length ? ["mistakes", "Common mistakes"] : null, l.contrasts && l.contrasts.length ? ["contrasts", "Comparisons"] : null].filter(Boolean);
     const i = LESSONS.indexOf(l), prev = LESSONS[i - 1], next = LESSONS[i + 1];
     const bats = batsOf(l.id);
     view().innerHTML = `<a class="back" href="#lessons">${ICON.back} Lessons</a>
@@ -180,14 +185,12 @@
     return `<div class="gl-table-wrap"><table class="gl-table" translate="no"><thead><tr>${t[0].map(h => `<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>${t.slice(1).map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
   }
   function section(l, k) {
-    if (k === "form") return (l.table ? formCards(l.table) : "") +
+    if (k === "form") return (l.table && !l.shift ? formCards(l.table) : "") +
       `<ul class="form-list">${l.form.map(f => `<li class="${/~~/.test(f) ? "warn" : ""}">${hl(f)}</li>`).join("")}</ul>`;
     if (k === "uses") return l.uses.map(([t, expl, exs, belt], i) => `<div class="use" id="sec-use-${i}"><h4><span class="un">${i + 1}</span>${hl(t)}${belt ? bdot(belt) : ""}</h4>${exList(exs, true)}${why(expl)}</div>`).join("");
     if (k === "mistakes") return `<div class="mist">${l.mistakes.map(([w, r, y]) => `<div class="mi"><span class="w" translate="no">${esc(w)}</span><span class="r" translate="no">${esc(r)}</span><p>${hl(y)}</p></div>`).join("")}</div>`;
     if (k === "contrasts") return l.contrasts.map(([t, expl, sides]) => `<div class="cmp"><h4>${hl(t)}</h4>
       <div class="cmp-pair" translate="no">${sides.map(([lab, en, it, note]) => `<div><b class="lab">${esc(lab)}</b><span class="en">${hl(en)}</span>${it ? `<span class="it" lang="it">${esc(it)}</span>` : ""}${note ? `<span class="note">${hl(note)}</span>` : ""}</div>`).join("")}</div>${why(expl)}</div>`).join("");
-    // guided production: [instruction, [model sentences]]
-    if (k === "task") return `<div class="use task"><p>${hl(l.task[0])}</p><h4>Model answer</h4>${exList(l.task[1].map(x => [x]))}</div>`;
     return "";
   }
   view().addEventListener("click", e => { const j = e.target.closest("[data-jump]"); if (!j) return; e.preventDefault(); const t = $("#sec-" + j.dataset.jump); if (t) t.scrollIntoView({ behavior: "smooth", block: "start" }); });

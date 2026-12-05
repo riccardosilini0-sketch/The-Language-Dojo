@@ -4,7 +4,7 @@
 window.GL = { lessons: [], batteries: [] };
 GL.config = {
   intro: "Linking words join ideas: and, but, so, because at the beginning, then although, however, despite, so that, as soon as, therefore and the connectors for writing. For each group you'll see what follows the linker (a clause, a noun or an -ing form), where it goes in the sentence and how it is punctuated – the three things that cause most mistakes.",
-  lessonsLead: "Each lesson covers one group of linkers with the same meaning: what follows them and where they go (in a table), the main uses with examples, common mistakes, comparisons and a short writing task.",
+  lessonsLead: "Each lesson covers one group of linkers with the same meaning: what follows them and where they go (in a table), the main uses with examples, common mistakes and comparisons.",
   groups: [["basic", "The basics"], ["meaning", "Linkers by meaning"], ["writing", "Linkers for writing"]],
   levels: { 2: "And, but, or, so, because; first, then, after that; when, before, after", 3: "Although, however; because of, as, so … that; to, so that; as soon as, until, while", 4: "Despite, in spite of, whereas; therefore, as a result, due to; moreover, in addition; linkers for essays" },
   reviewTitle: "Mixed linking words",

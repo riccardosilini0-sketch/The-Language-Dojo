@@ -3,7 +3,7 @@
 window.GL = { lessons: [], batteries: [] };
 GL.config = {
   intro: "Reported (indirect) speech tells what someone said without quoting the exact words: ‘I'm tired’ → She said (that) she was tired. Tenses, pronouns and time words often change, and questions and orders have their own patterns. Each lesson shows the forms, the uses with examples and Italian translations, the typical mistakes of Italian speakers, and practice of increasing difficulty.",
-  lessonsLead: "Each lesson covers one part of reported speech: form and structure, main uses, common mistakes, comparisons and a short writing task.",
+  lessonsLead: "Each lesson covers one part of reported speech: form and structure, main uses, common mistakes and comparisons.",
   groups: [["statements", "Reporting statements"], ["questions", "Questions, orders and reporting verbs"]],
   levels: { 3: "Say and tell, tense changes, pronouns and time words", 4: "Reported questions, orders and requests, reporting verbs" },
   reviewTitle: "Mixed Reported Speech",
@@ -28,6 +28,7 @@ L({ id: "say-tell", group: "statements", belt: 3, title: "Say and tell; pronouns
     "Pronouns and possessives change: ‘[I] love [my] job,’ said Anna. → Anna said [she] loved [her] job.",
     "Time and place words change when the report is made later or somewhere else: now → [then], today → [that day], tomorrow → [the next day], yesterday → [the day before], next week → [the following week], ago → [before], here → [there], this → [that]."
   ],
+  shift: true,
   table: [["Direct speech", "Reported speech"],
     ["now", "then, at that time"], ["today", "that day"], ["tonight", "that night"], ["tomorrow", "the next day, the following day"],
     ["yesterday", "the day before, the previous day"], ["next week", "the following week"], ["last week", "the week before, the previous week"],
@@ -56,18 +57,29 @@ L({ id: "tenses", group: "statements", belt: 3, title: "Tense changes in reporte
     "present simple → [past simple]: ‘I [live] in Rome.’ → She said she [lived] in Rome.",
     "present continuous → [past continuous]: ‘I'm [working].’ → He said he [was working].",
     "past simple / present perfect → [past perfect]: ‘I [saw] it.’ / ‘I've [seen] it.’ → She said she [had seen] it.",
+    "present perfect continuous / past continuous → [past perfect continuous]: ‘I've been [waiting].’ → She said she [had been waiting].",
+    "am / is / are going to → [was / were going to]; have to → [had to]; shall → [should] (offers and suggestions).",
     "will → [would]; can → [could]; may → [might]; must → [had to] (or must).",
     "Past perfect, would, could, should, might don't change.",
     "No change is necessary when the reporting verb is in the present (She [says] she [is] tired), or when the situation is still true: He said he [lives / lived] in Milan (he still does)."
   ],
+  shift: true,
   table: [["Direct speech", "Reported speech", "Example"],
     ["present simple", "past simple", "‘I like it.’ → She said she liked it."],
     ["present continuous", "past continuous", "‘I'm leaving.’ → He said he was leaving."],
-    ["past simple", "past perfect", "‘I lost it.’ → She said she had lost it."],
     ["present perfect", "past perfect", "‘I've finished.’ → He said he had finished."],
+    ["present perfect continuous", "past perfect continuous", "‘I've been waiting for ages.’ → She said she had been waiting for ages."],
+    ["past simple", "past perfect", "‘I lost it.’ → She said she had lost it."],
+    ["past continuous", "past perfect continuous", "‘I was sleeping.’ → He said he had been sleeping."],
+    ["past perfect", "past perfect (no change)", "‘I had left.’ → She said she had left."],
+    ["am / is / are going to", "was / were going to", "‘I'm going to move.’ → He said he was going to move."],
     ["will", "would", "‘I'll help.’ → She said she would help."],
     ["can", "could", "‘I can swim.’ → He said he could swim."],
-    ["must", "had to (or must)", "‘I must go.’ → She said she had to go."]],
+    ["may", "might", "‘I may be late.’ → She said she might be late."],
+    ["must", "had to (or must)", "‘I must go.’ → She said she had to go."],
+    ["have to / has to", "had to", "‘I have to work.’ → He said he had to work."],
+    ["shall (offers, suggestions)", "should", "‘Shall I open the window?’ → He asked if he should open the window."],
+    ["would, could, should, might, ought to", "no change", "‘I could help.’ → She said she could help."]],
   uses: [
     ["Backshift", "", [["‘I don't like fish.’ → Tom said he [didn't like] fish.", "«Non mi piace il pesce.» → Tom ha detto che non gli piaceva il pesce."], ["‘We've finished.’ → They said they [had finished].", "«Abbiamo finito.» → Hanno detto che avevano finito."], ["‘I'll call you.’ → She said she [would call] me.", "«Ti chiamo io.» → Ha detto che mi avrebbe chiamato."]]],
     ["No change", "", [["Maria [says] she [is] coming. (present reporting verb)", "Maria dice che viene."], ["Our teacher said the Earth [goes] round the Sun. (always true)", "L'insegnante ha detto che la Terra gira intorno al Sole."]]]

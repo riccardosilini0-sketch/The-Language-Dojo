@@ -92,7 +92,7 @@ New grammar sections use the full section id in the Worksheet Builder ids (older
 
 ## Basics
 
-`english/basics/` covers the foundations of English grammar (A1–A2, White and Yellow belts) with the shared grammar engine. Lessons add an optional `task` ("Your turn": an instruction and model sentences). Two exercise types were added to the engine for this section and can be used by every grammar section:
+`english/basics/` covers the foundations of English grammar (A1–A2, White and Yellow belts) with the shared grammar engine. (Lessons may still contain a `task` field from earlier versions: it is no longer shown.) Two exercise types were added to the engine for this section and can be used by every grammar section:
 
 - `order` (Sentence building): `[words separated by " / ", [accepted sentences], explanation]`. The words are buttons that build the answer; the answer can also be typed.
 - `translate` (Translation): `[Italian sentence, hint or "", [accepted English sentences], model answer, explanation]`, the same shape as in Dependent Prepositions.

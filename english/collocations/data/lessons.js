@@ -8,7 +8,7 @@
 window.GL = { lessons: [], batteries: [] };
 GL.config = {
   intro: "Words that go together (make a mistake, heavy rain, pay attention), the false friends that trap Italian speakers, and the most useful idioms. These are the combinations that make English sound natural – and the ones you can't work out from grammar alone.",
-  lessonsLead: "Each lesson collects one group of combinations: a table with translations, the combinations in context, the typical mistakes of Italian speakers, confusing pairs and a short writing task.",
+  lessonsLead: "Each lesson collects one group of combinations: a table with translations, the combinations in context, the typical mistakes of Italian speakers and confusing pairs.",
   groups: [["collocations", "Collocations"], ["false-friends", "False friends"], ["idioms", "Idioms"]],
   levels: { 3: "Make and do; have, take, get, go; prepositional phrases; the most common false friends", 4: "Adjective + noun and verb + noun collocations; more false friends; everyday idioms", 5: "Idioms for work, study, feelings and opinions" },
   reviewTitle: "Mixed collocations and idioms",

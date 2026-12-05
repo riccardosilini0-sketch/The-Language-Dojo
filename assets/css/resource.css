@@ -149,7 +149,7 @@
 .lmap{position:relative;margin:24px 0 8px;padding:22px;border-radius:22px;background:var(--app-bg);border:1px solid color-mix(in srgb,var(--app) 18%,transparent)}
 .lm-center{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;max-width:560px;margin:0 auto;padding:18px 22px;background:var(--paper);border:2px solid var(--app);border-radius:18px;box-shadow:var(--shadow)}
 .lm-k{font:700 11px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--app)}
-.lm-title{font:800 clamp(24px,3vw,32px)/1.1 var(--serif);color:var(--sumi)}
+.lm-title{font:700 clamp(19px,2.2vw,23px)/1.2 var(--serif);color:var(--sumi)}
 .lm-forms{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
 .lm-f{display:inline-flex;align-items:center;gap:7px;background:var(--washi);border:1px solid var(--line);border-radius:999px;padding:5px 12px 5px 5px;font:500 15px/1.3 var(--serif);color:var(--sumi)}
 .lm-f i{font-style:normal;display:grid;place-items:center;min-width:24px;height:24px;padding:0 5px;border-radius:999px;background:var(--app);color:#fff;font:700 13px/1 var(--sans)}
@@ -170,7 +170,8 @@
 .lm-cmp .lm-n{background:var(--sumi-2)}
 
 /* keywords in the examples: a highlighter stroke */
-.exs .hl,.lm-ex .hl,.cmp-pair .en .hl,.task .exs .hl{color:var(--sumi);font-weight:700;background:linear-gradient(transparent 58%,color-mix(in srgb,var(--app) 26%,#ffe58a) 58%);padding:0 2px;border-radius:2px}
+:root{--hl:#ffe189}
+.exs .hl,.lm-ex .hl,.cmp-pair .en .hl{color:var(--sumi);font-weight:700;background:linear-gradient(transparent 56%,var(--hl) 56%);padding:0 2px;border-radius:2px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 
 /* form: one card per column of the table */
 .fcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:14px}
@@ -216,3 +217,14 @@
 .lm-forms.rows{flex-direction:column;align-items:center}
 .lm-ex.big{font-size:17px;color:var(--sumi);background:var(--washi);border-radius:10px;padding:8px 10px;margin-top:2px}
 div.lm-node:hover{transform:none;box-shadow:none}
+
+/* lesson map: a transformation (reported speech) as "from → to" tiles */
+.shift-map{position:relative;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;margin-top:26px}
+.shift-map::before{content:"";position:absolute;left:50%;top:-26px;height:26px;border-left:2px dashed color-mix(in srgb,var(--app) 45%,transparent)}
+.shift{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:6px 10px;padding:12px 14px;background:var(--paper);border:1px solid var(--line);border-radius:14px}
+.sh-from{font:500 15px/1.3 var(--serif);color:var(--stone)}
+.sh-arrow{font:700 18px/1 var(--sans);color:var(--app)}
+.sh-to{font:700 16px/1.3 var(--serif);color:var(--sumi)}
+.sh-to mark{color:inherit;background:linear-gradient(transparent 56%,var(--hl) 56%);padding:0 2px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.sh-ex{grid-column:1 / -1;font:400 13.5px/1.45 var(--serif);color:var(--sumi-2);border-top:1px dashed var(--line);padding-top:6px}
+@media (max-width:620px){ .shift-map{grid-template-columns:1fr} }
