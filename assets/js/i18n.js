@@ -1746,7 +1746,11 @@ window.DOJO_I18N = {
       "1 battery": "1 batteria",
       "Choose the exercises of a lesson, share them with a QR code and receive the scores.": "Scegli gli esercizi di una lezione, condividili con un codice QR e ricevi i punteggi.",
       "Printable worksheets with the exercises you choose, with or without the answer key.": "Schede stampabili con gli esercizi che scegli, con o senza soluzioni.",
-      "Your teacher will see your name and the score of each exercise you check.": "L'insegnante vedrà il tuo nome e il punteggio di ogni esercizio che correggi."
+      "Your teacher will see your name and the score of each exercise you check.": "L'insegnante vedrà il tuo nome e il punteggio di ogni esercizio che correggi.",
+      "Lessons and exercises": "Lezioni ed esercizi",
+      "Searching inside the sections…": "Ricerca nelle sezioni…",
+      "No lessons or exercises found.": "Nessuna lezione o esercizio trovato.",
+      "Show all {0} results": "Mostra tutti i {0} risultati"
     },
     // prefixes: the rest of the text is content and stays as it is
     prefixes: {
