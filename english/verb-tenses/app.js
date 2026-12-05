@@ -256,15 +256,21 @@
     return `<a class="bat-row" href="#b-${b.id}"><span class="br-t"><b>${inTopic === true ? bdot(b.belt) + " " : ""}${main}</b>${sub ? `<span${text ? ' translate="no"' : ""}>${esc(sub)}</span>` : ""}</span>
       ${inTopic === true ? "" : `<span class="br-m">${bdot(b.belt)} ${B.get(b.belt).short} · ${CEFR[b.belt]}</span>`}<span class="br-n">${b.points} ${text ? "gaps" : "questions"}</span><span class="br-go" aria-hidden="true">${ICON.arrow}</span></a>`;
   }
+  /* the theory as a map, as in the lessons of the other sections: the form in the centre, one branch per use with its example */
+  function topicMap(t) {
+    const forms = String(t.form || "").split(/\s+·\s+/).filter(Boolean).map(f => { const m = f.match(/^([^:]{2,30}):\s*(.+)$/); return m ? `<span class="lm-f"><i>${esc(m[1])}</i>${esc(m[2])}</span>` : `<span class="lm-f">${esc(f)}</span>`; });
+    return `<section class="lmap" aria-label="Lesson map">
+      <div class="lm-center"><span class="lm-k">Lesson map</span><b class="lm-title">${esc(t.title)}</b>${forms.length ? `<div class="lm-forms rows" translate="no">${forms.join("")}</div>` : ""}</div>
+      <div class="lm-nodes">${t.uses.map((u, i) => `<div class="lm-node"><span class="lm-n">${i + 1}</span><span class="lm-b"><b>${esc(u[0])}</b><span class="lm-ex big" translate="no">${esc(u[1])}</span></span></div>`).join("")}</div></section>`;
+  }
   function renderTopic(t) {
     const a = areaOf(t.area);
     view().innerHTML = `<a class="back" href="#${a.id}">${ICON.back} ${a.title}</a>
       <div class="topic-page">
         <div>
           <h2>${esc(t.title)}</h2>
-          <p class="intro">${esc(t.intro)}</p>
-          ${t.form ? `<div class="form"><b>Form</b>${esc(t.form)}</div>` : ""}
-          <div class="uses">${t.uses.map(u => `<div class="use"><b>${esc(u[0])}</b><span>${esc(u[1])}</span></div>`).join("")}</div>
+          <p class="les-intro">${esc(t.intro)}</p>
+          ${topicMap(t)}
         </div>
         <aside class="card train">
           <h3>Practice</h3>

@@ -1752,7 +1752,8 @@ window.DOJO_I18N = {
       "No lessons or exercises found.": "Nessuna lezione o esercizio trovato.",
       "Show all {0} results": "Mostra tutti i {0} risultati",
       "Lesson map": "Mappa della lezione",
-      "Explanation": "Spiegazione"
+      "Explanation": "Spiegazione",
+      "Tap a word to hear it (British English transcription).": "Tocca una parola per ascoltarla (trascrizione in inglese britannico)."
     },
     // prefixes: the rest of the text is content and stays as it is
     prefixes: {

@@ -350,6 +350,20 @@
   const practiceBox = (id, n) => `<section class="practice card" id="practice"><div><h3>Practice</h3><p>${n} exercise${n === 1 ? "" : "s"} · a different selection every time${Store.data.best[id] != null ? ` · best score ${Store.data.best[id]}%` : ""}</p></div>
     <div class="pr-actions"><button class="btn primary" type="button" data-act="practice" data-topic="${id}" data-n="10">Start ${ICON.arrow}</button>${n > 12 ? `<button class="btn soft" type="button" data-act="practice" data-topic="${id}" data-n="${Math.min(n, 25)}">Longer session</button>` : ""}</div></section>`;
 
+  /* the sound at a glance, as in the lessons of the other sections: the symbol in the centre, one branch per part of the page */
+  function soundMap(s, facts) {
+    const nodes = [
+      ["sc1", "1", "Description", facts.slice(0, 3).map(f => esc(f[1])).join(" · ")],
+      ["sc2", "2", "Examples", s.examples.slice(0, 4).map(e => `<b class="hl">${esc(e[0])}</b>`).join(" · ")],
+      (s.compare || []).length ? ["sc3", "⇄", "Comparison", (s.compare || []).map(c => byId[c.id] ? `${slash(s.ipa)} vs ${slash(byId[c.id].ipa)}` : "").filter(Boolean).join(" · ")] : null,
+      (s.mistakes || []).length ? ["sc4", "!", "Common mistakes", ipaText(String(s.mistakes[0]).split(/(?<=[.:])\s/)[0])] : null,
+      ["practice", "▶", "Practice", `${poolFor(s.id).length} exercises`]
+    ].filter(Boolean);
+    return `<section class="lmap" aria-label="Lesson map">
+      <div class="lm-center"><span class="lm-k">Lesson map</span><b class="lm-title">${slash(s.ipa)} <span class="lm-kw">as in ${esc(s.keyword)}</span></b>
+        <div class="lm-forms">${facts.map(([k, v]) => `<span class="lm-f"><i>${esc(k)}</i>${ipaText(String(v))}</span>`).join("")}</div></div>
+      <div class="lm-nodes">${nodes.map(([id, n, t, ex]) => `<a href="#${s.id}" class="lm-node${n === "!" ? " lm-warn" : n === "⇄" ? " lm-cmp" : ""}" data-jump="${id}"><span class="lm-n">${n}</span><span class="lm-b"><b>${t}</b><span class="lm-ex">${ex}</span></span></a>`).join("")}</div></section>`;
+  }
   /* ---------------- SOUND card ---------------- */
   function renderSound(s) {
     const u = unitById[s.unit], same = SOUNDS.filter(x => x.unit === s.unit), i = same.indexOf(s);
@@ -366,7 +380,7 @@
           <div class="sc-sym" data-say="${esc(s.keyword)}" role="button" tabindex="0" title="Listen: ${esc(s.keyword)}"><span class="ipa">${esc(s.ipa)}</span><button class="spk lg" type="button" data-say="${esc(s.keyword)}" aria-label="Listen: ${esc(s.keyword)}">${ICON.sound}</button></div>
           <div><span class="un">${K === "consonant" ? "Consonant" : K === "diphthong" ? "Diphthong" : (s.length === "short" ? "Short vowel" : "Long vowel")}</span><h2>${slash(s.ipa)} <span class="kw">as in ${esc(s.keyword)}</span></h2><p class="sc-intro">${ipaText(s.intro)}</p></div>
         </header>
-        <nav class="sc-nav" aria-label="Sections">${[["sc1", "Description"], ["sc2", "Examples"], ["sc3", "Comparison"], ["sc4", "Common mistakes"], ["practice", "Practice"]].map(([a, t]) => `<a href="#${s.id}" data-jump="${a}">${t}</a>`).join("")}</nav>
+        ${soundMap(s, facts)}
         <section class="sc-sec" id="sc1"><h3>Phonetic description</h3>
           <div class="sc-desc"><div>
             <dl class="facts">${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${ipaText(v)}</dd></div>`).join("")}</dl>
@@ -375,7 +389,8 @@
           </div>${visual}</div>
         </section>
         <section class="sc-sec" id="sc2"><h3>Examples</h3>
-          <table class="extable"><thead><tr><th>Example</th><th>Transcription (BrE)</th><th></th></tr></thead><tbody>${s.examples.map(([w, ipa]) => `<tr><td>${esc(w)}</td><td>${ipaBare(ipa)}</td><td>${spk(w)}</td></tr>`).join("")}</tbody></table>
+          <div class="ex-tiles">${s.examples.map(([w, ipa]) => `<button type="button" class="ex-tile" data-say="${esc(w)}" aria-label="Listen: ${esc(w)}"><b translate="no">${esc(w)}</b>${ipaBare(ipa)}<span class="et-spk" aria-hidden="true">${ICON.sound}</span></button>`).join("")}</div>
+          <p class="hint">Tap a word to hear it (British English transcription).</p>
           ${s.spell ? `<div class="spell"><b>Common spellings</b><div class="chips">${s.spell.map(x => `<span class="chip-s">${ipaText(x)}</span>`).join("")}</div></div>` : ""}
           ${(s.notes || []).length ? `<div class="lnote"><b>Note</b><ul>${s.notes.map(x => `<li>${ipaText(x)}</li>`).join("")}</ul></div>` : ""}
           ${s.ga ? gaPanel(s.ga.rows, s.ga.note) : ""}

@@ -270,3 +270,14 @@ input.wrong,textarea.wrong{border-color:var(--bad)!important;background:var(--ba
 .accb:hover{background:var(--teal-bg)}
 .sp-cell{width:46px;text-align:right}
 .sc-sym{cursor:pointer}
+
+/* sound card: the map and the examples as tiles */
+.lmap .lm-kw{font:500 18px/1.2 var(--sans);color:var(--stone)}
+.lmap .lm-f i{font-size:11px;letter-spacing:.04em;padding:0 8px}
+.ex-tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.ex-tile{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:14px 16px;background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--app);border-radius:0 14px 14px 0;cursor:pointer;text-align:left}
+.ex-tile:hover{border-color:var(--app)}
+.ex-tile b{font:700 22px/1.2 var(--serif);color:var(--sumi)}
+.ex-tile .ipa{font-size:16px;color:var(--sumi-2)}
+.et-spk{position:absolute;top:12px;right:12px;color:var(--app)}
+.et-spk svg{width:18px;height:18px}
