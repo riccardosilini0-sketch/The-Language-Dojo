@@ -1743,7 +1743,10 @@ window.DOJO_I18N = {
       "Go to practice": "Vai agli esercizi",
       "Open all": "Apri tutto",
       "Close all": "Chiudi tutto",
-      "1 battery": "1 batteria"
+      "1 battery": "1 batteria",
+      "Choose the exercises of a lesson, share them with a QR code and receive the scores.": "Scegli gli esercizi di una lezione, condividili con un codice QR e ricevi i punteggi.",
+      "Printable worksheets with the exercises you choose, with or without the answer key.": "Schede stampabili con gli esercizi che scegli, con o senza soluzioni.",
+      "Your teacher will see your name and the score of each exercise you check.": "L'insegnante vedrà il tuo nome e il punteggio di ogni esercizio che correggi."
     },
     // prefixes: the rest of the text is content and stays as it is
     prefixes: {

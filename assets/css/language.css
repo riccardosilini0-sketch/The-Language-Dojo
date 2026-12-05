@@ -2,8 +2,12 @@
 .lang-page{padding:40px 0 80px}
 .lang-title{font-size:clamp(38px,5.4vw,60px);font-weight:800;letter-spacing:-.025em;margin:6px 0 22px}
 
-/* entry point for teachers: Today's activities */
-.lang-teach{display:flex;align-items:center;gap:14px;max-width:640px;margin:0 0 26px;padding:12px 16px;border:1px solid var(--line);border-radius:16px;background:var(--paper);text-decoration:none;color:var(--sumi);transition:border-color .2s}
+/* for teachers: tools at the bottom of the page, away from the students' path */
+.lang-teachers{margin-top:56px;padding-top:24px;border-top:1px solid var(--line)}
+.lang-teachers h2{font-size:20px;color:var(--sumi-2);margin-bottom:12px}
+.lt-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+@media (max-width:860px){ .lt-grid{grid-template-columns:1fr} }
+.lang-teach{display:flex;align-items:center;gap:14px;padding:12px 16px;border:1px solid var(--line);border-radius:16px;background:var(--paper);text-decoration:none;color:var(--sumi);transition:border-color .2s}
 .lang-teach:hover{border-color:var(--sumi)}
 .lang-teach .si{width:38px;height:38px;border-radius:11px;background:var(--shu-bg);color:var(--shu);display:grid;place-items:center;flex:none}
 .lang-teach svg{width:20px;height:20px;flex:none}

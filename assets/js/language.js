@@ -13,8 +13,6 @@
   document.getElementById("langName").textContent = lang.name;
   document.getElementById("crumbName").textContent = lang.name;
 
-  // for the teacher: the activities of a lesson, shared with the class by a link or a QR code
-  document.getElementById("langName").insertAdjacentHTML("afterend", `<a class="lang-teach" href="${url("today/index.html")}"><span class="si">${icon("target")}</span><span><b>Today's activities</b><span>For teachers: choose the activities of the lesson and share them with a QR code.</span></span>${icon("arrow")}</a>`);
 
   /* ---- levels: "A1–B1" → [1, 3]; "All levels" and anything else → every level ---- */
   const CEFR = ["A1", "A2", "B1", "B2", "C1", "C2"];
@@ -46,7 +44,14 @@
         <h2 class="area-title"><span class="si">${icon(areaIcon(a))}</span>${esc(a.name)}</h2>${a.intro ? `<p class="area-intro">${esc(a.intro)}</p>` : ""}
         <div class="res-list">${res.filter(r => r.area === a.id).map(r => row(r, a)).join("")}</div></section>`).join("")}
     ${loose.length ? `<section class="area-block"><div class="res-list">${loose.map(r => row(r, null)).join("")}</div></section>` : ""}
-    <div class="card empty lang-none" hidden><h3>No topics found</h3>Try another word or another level.</div>`;
+    <div class="card empty lang-none" hidden><h3>No topics found</h3>Try another word or another level.</div>
+    <section class="lang-teachers" aria-label="For teachers">
+      <h2>For teachers</h2>
+      <div class="lt-grid">
+        <a class="lang-teach" href="${url("today/index.html")}"><span class="si">${icon("target")}</span><span><b>Today's activities</b><span>Choose the exercises of a lesson, share them with a QR code and receive the scores.</span></span>${icon("arrow")}</a>
+        <a class="lang-teach" href="${url("worksheet/index.html")}"><span class="si">${icon("file")}</span><span><b>PDF Worksheet Builder</b><span>Printable worksheets with the exercises you choose, with or without the answer key.</span></span>${icon("arrow")}</a>
+      </div>
+    </section>`;
 
   /* ---- filtering ---- */
   let q = "", lv = 0;

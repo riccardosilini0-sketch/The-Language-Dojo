@@ -267,15 +267,15 @@
   /* ---------- Today's activities: the bar that leads the students from one activity to the next ----------
      The list is opened from a link given by the teacher (today/?a=…); it is kept in this browser tab only
      (sessionStorage) and disappears when the tab is closed. When the teacher asked for it (S.rec = address of
-     the teacher's Google Sheet script), what the student does is sent there: the student's name, the activity
-     opened, the score of every exercise checked, the activities marked as done. Nothing is sent otherwise. */
+     the teacher's Google Sheet script), the score of every exercise the student checks is sent there, with the
+     student's name and class. Nothing else is sent: not the pages opened, not the activities marked as done. */
   const TODAY = "dojo-today";
   const inFrame = window.top !== window || !!new URLSearchParams(location.search).get("ws");
   const todayGet = () => { if (inFrame) return null; try { const S = JSON.parse(sessionStorage.getItem(TODAY) || "null"); return S && S.items && S.items.length ? S : null; } catch (e) { return null; } };
   const todayPut = S => { try { sessionStorage.setItem(TODAY, JSON.stringify(S)); } catch (e) {} };
-  // one line in the teacher's sheet
+  // one line in the teacher's sheet: one exercise checked, with its score
   function todaySend(S, ev, extra) {
-    if (!S || !S.rec || !S.student) return;
+    if (!S || !S.rec || !S.student || ev !== "result") return;
     const i = S.cur >= 0 ? S.cur : -1, a = S.items[i] || {};
     const data = Object.assign({ v: 1, ev, lesson: S.title, code: S.code || "", student: S.student.name, klass: S.student.klass || "",
       n: i >= 0 ? i + 1 : "", of: S.items.length, activity: a.title || "", section: a.sec || "", page: location.pathname.replace(/^.*?\/(english|japanese|today)\//, "$1/") + location.hash, at: new Date().toISOString() }, extra || {});
@@ -306,7 +306,7 @@
       S = todayGet() || S;
       const here = norm(location.href), i = S.items.findIndex(a => norm(a.href) === here);
       if (i >= 0 && i !== S.cur) S.cur = i;
-      if (i >= 0) { S.opened = S.opened || []; if (!S.opened[i]) { S.opened[i] = true; save(); todaySend(S, "open"); } else save(); }
+      if (i >= 0) save();
       const cur = S.cur >= 0 ? S.cur : 0, n = S.items.length, a = S.items[cur];
       const next = S.items.findIndex((x, j) => j > cur && !S.done[j]), anyLeft = S.done.some((d, j) => !d && j !== cur);
       bar.innerHTML = `<div class="wrap">
@@ -320,7 +320,7 @@
       if (!e.target.closest(".tb-next")) return;
       S = todayGet() || S;
       const cur = S.cur >= 0 ? S.cur : 0;
-      if (!S.done[cur]) { S.done[cur] = true; todaySend(S, "done"); }
+      S.done[cur] = true;
       const next = S.items.findIndex((x, j) => j > cur && !S.done[j]);
       if (next >= 0) { S.cur = next; save(); location.href = S.items[next].href; }
       else { save(); location.href = S.list; }

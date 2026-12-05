@@ -266,9 +266,25 @@
   $("#tabs").innerHTML = [["home", "Overview"], ...UNITS.filter(u => u.n).map(u => [u.id, u.short])].map(([k, l]) => `<a class="tab" href="#${k}" data-tab="${k}">${l}</a>`).join("");
   let session = null;
   const view = () => $("#view");
+  /* sessions that can be started from a link too (#do:practice:v-i, #do:unit-test:vowels…, used by Today's activities) */
+  function startAct(a, d) {
+    if (a === "practice") { const id = d.topic, n = +d.n || 10, make = () => selectQs(poolFor(id), n); startSession({ title: titleOf(id), qs: make(), back: "#" + id, key: id, redo: make }); }
+    else if (a === "unit-test") { const u = d.unit, make = () => selectQs(unitPool(u), 20); startSession({ title: `${unitById[u].title} – Unit test`, qs: make(), back: "#" + u, key: "test-" + u, redo: make }); }
+    else if (a === "revise") { const u = d.unit, make = () => selectQs(unitPool(u), 15); startSession({ title: `${unitById[u].title} – Revision`, qs: make(), back: "#revision", key: "rev-" + u, redo: make }); }
+    else if (a === "mixed") { const make = () => selectQs(["intro", ...SOUND_UNITS, "stress", "revision"].flatMap(unitPool), 20); startSession({ title: "Mixed revision", qs: make(), back: "#revision", key: "mixed", redo: make }); }
+    else if (a === "final") { const make = () => selectQs([...selectQs(unitPool("vowels"), 7), ...selectQs(unitPool("diphthongs"), 5), ...selectQs(unitPool("consonants"), 8), ...selectQs(unitPool("stress"), 6), ...selectQs(unitPool("revision"), 4)], 30); startSession({ title: "Final test", qs: make(), back: "#revision", key: "final", redo: make }); }
+    else return false;
+    return true;
+  }
   function route() {
     const h = decodeURIComponent(location.hash.replace(/^#\/?/, "")) || "home";
     session = null;
+    if (h.startsWith("do:")) {
+      const [, a, x] = h.split(":"), unit = unitById[x] ? x : unitOfTopic(x) || "revision";
+      $$(".tab").forEach(t => { const on = t.dataset.tab === unit; t.classList.toggle("active", on); on ? t.setAttribute("aria-current", "page") : t.removeAttribute("aria-current"); });
+      window.Dojo.toView();
+      if (startAct(a, { topic: x, unit: x, n: 10 })) return;
+    }
     const unit = unitById[h] ? h : unitOfTopic(h) || (h.startsWith("test-") ? h.slice(5) : "") || "home";
     const tab = unit === "intro" ? "home" : unit;
     $$(".tab").forEach(a => { const on = a.dataset.tab === tab; a.classList.toggle("active", on); on ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"); });
@@ -582,11 +598,7 @@
     if (a === "check") check();
     else if (a === "next") next();
     else if (a === "quit") dialog({ title: "Leave this session?", text: "Your answers in this session will not be counted.", ok: "Leave", cancel: "Keep going" }).then(y => { if (y) route(); });
-    else if (a === "practice") { const id = b.dataset.topic, n = +b.dataset.n, make = () => selectQs(poolFor(id), n); startSession({ title: titleOf(id), qs: make(), back: "#" + id, key: id, redo: make }); }
-    else if (a === "unit-test") { const u = b.dataset.unit, make = () => selectQs(unitPool(u), 20); startSession({ title: `${unitById[u].title} – Unit test`, qs: make(), back: "#" + u, key: "test-" + u, redo: make }); }
-    else if (a === "revise") { const u = b.dataset.unit, make = () => selectQs(unitPool(u), 15); startSession({ title: `${unitById[u].title} – Revision`, qs: make(), back: "#revision", key: "rev-" + u, redo: make }); }
-    else if (a === "mixed") { const make = () => selectQs(["intro", ...SOUND_UNITS, "stress", "revision"].flatMap(unitPool), 20); startSession({ title: "Mixed revision", qs: make(), back: "#revision", key: "mixed", redo: make }); }
-    else if (a === "final") { const make = () => selectQs([...selectQs(unitPool("vowels"), 7), ...selectQs(unitPool("diphthongs"), 5), ...selectQs(unitPool("consonants"), 8), ...selectQs(unitPool("stress"), 6), ...selectQs(unitPool("revision"), 4)], 30); startSession({ title: "Final test", qs: make(), back: "#revision", key: "final", redo: make }); }
+    else if (startAct(a, b.dataset)) {}
     else if (a === "repeat") startSession(Object.assign({}, session, { qs: session.redo ? session.redo() : shuffle(session.qs) }));
     else if (a === "retry") { const w = session.results.filter(r => !r.ok).map(r => r.q); startSession({ title: `${session.title} – Your mistakes`.replace(/( – Your mistakes)+$/, " – Your mistakes"), qs: shuffle(w), back: session.back }); }
     else if (a === "reset") dialog({ title: "Reset your progress?", text: "This deletes your saved progress for Sounds of English on this device.", ok: "Reset", danger: true }).then(y => { if (y) { Store.reset(); renderHome(); toast("Progress reset"); } });

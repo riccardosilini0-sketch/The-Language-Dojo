@@ -74,7 +74,6 @@
     if (!S || S.sig !== sig) S = { sig, list: location.href, title: title || "Today's activities", items: items.map(a => ({ href: new URL(href(a), location.href).href, label: label(a), title: a.title, sec: secTitle(a.sec) })), done: items.map(() => false), cur: -1,
       rec: params.get("r") === "1" ? ENDPOINT : "", code: params.get("l") || "", student: null, scores: [], opened: [] };
     const save = () => { try { sessionStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
-    const send = (ev, extra) => window.Dojo.todaySend && window.Dojo.todaySend(S, ev, extra);
     save();
     document.body.classList.add("td-student");
     $("#heroTitle").textContent = S.title; $("#heroTitle").setAttribute("translate", "no");
@@ -86,7 +85,7 @@
       $("#view").innerHTML = `
         <form class="card td-name" id="nameForm" autocomplete="off">
           <h2>Before you start</h2>
-          <p>Your teacher will see your name, the activities you open and your scores.</p>
+          <p>Your teacher will see your name and the score of each exercise you check.</p>
           <label class="fl"><span>Name and surname</span><input id="sn" type="text" required maxlength="60" value="${esc(old.name || "")}" autocomplete="name"></label>
           <label class="fl"><span>Class</span><input id="sk" type="text" maxlength="20" value="${esc(old.klass || "")}" placeholder="e.g. 2N"></label>
           <button type="submit" class="btn primary lg">Start ${ICON.arrow}</button>
@@ -96,9 +95,7 @@
         e.preventDefault();
         const name = $("#sn").value.replace(/\s+/g, " ").trim(), klass = $("#sk").value.replace(/\s+/g, " ").trim();
         if (name.length < 2) { $("#sn").focus(); return; }
-        const changed = !S.student || S.student.name !== name;
         S.student = { name, klass }; save();
-        if (changed) send("join");
         draw();
       });
     };
@@ -122,7 +119,7 @@
     };
     $("#view").addEventListener("click", e => {
       const t = e.target.closest("[data-tick]");
-      if (t) { const i = +t.dataset.tick; S.done[i] = !S.done[i]; const c = S.cur; S.cur = i; send(S.done[i] ? "done" : "undone"); S.cur = c; save(); draw(); return; }
+      if (t) { const i = +t.dataset.tick; S.done[i] = !S.done[i]; save(); draw(); return; }
       if (e.target.closest("[data-name]")) { askName(); return; }
       const o = e.target.closest("[data-open]");
       if (o) { S.cur = +o.dataset.open; save(); }
