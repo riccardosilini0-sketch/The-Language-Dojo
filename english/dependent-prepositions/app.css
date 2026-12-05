@@ -28,9 +28,7 @@
 
 /* reference */
 .ref-tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:10px}
-.search{display:flex;align-items:center;gap:8px;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:8px 14px;flex:1 1 260px}
-.search svg{width:18px;height:18px;color:var(--stone)}
-.search input{border:0;background:none;outline:none;width:100%;font-size:15px}
+.search{flex:1 1 260px}
 .rcount{font-size:13.5px;color:var(--stone);margin:6px 0 14px}
 .ref-cat{margin-bottom:26px}
 .ref-cat h3{font-size:21px;margin-bottom:10px}

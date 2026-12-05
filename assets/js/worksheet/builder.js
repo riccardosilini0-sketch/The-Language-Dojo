@@ -78,15 +78,17 @@
       <div class="ws-layout">
         <div class="ws-cat">
           <div class="vhead"><h2>Exercises</h2><p>Choose a section, filter the exercises and tick the ones you want. You can combine exercises from different sections.</p></div>
-          <div class="seg types ws-secs" role="group" aria-label="Section">${A.SECTIONS.map(s => `<button type="button" data-sec="${s.id}" class="${st.section === s.id ? "on" : ""}">${esc(s.title)}</button>`).join("")}</div>
-          <div class="ws-filters" id="filters"></div>
+          <div class="ws-filters td-filters">
+            <label class="td-sec"><span>Section</span><select id="fs" aria-label="Section">${A.SECTIONS.map(s => `<option value="${s.id}" ${st.section === s.id ? "selected" : ""}>${esc(s.title)}</option>`).join("")}</select></label>
+            <div class="td-sub" id="filters"></div>
+          </div>
           <div class="ws-bulk"><span id="shown"></span><span class="sp"></span><button type="button" class="btn soft sm" data-act="all">Select all shown</button><button type="button" class="btn soft sm" data-act="none">Clear selection</button></div>
           <div id="catList" class="ws-list"><div class="ws-loading">Loading the exercises…</div></div>
         </div>
         <aside class="ws-side card" id="side"></aside>
       </div>`;
     drawSide();
-    $(".ws-secs").addEventListener("click", e => { const b = e.target.closest("[data-sec]"); if (!b) return; st.section = b.dataset.sec; st.f = { topic: "all", belt: "all", type: "all", q: "" }; $$(".ws-secs button").forEach(x => x.classList.toggle("on", x === b)); drawCatalogue(); });
+    $("#fs").addEventListener("change", e => { st.section = e.target.value; st.f = { topic: "all", belt: "all", type: "all", q: "" }; drawCatalogue(); });
     $(".ws-bulk").addEventListener("click", e => {
       const a = e.target.closest("[data-act]"); if (!a) return;
       if (a.dataset.act === "all") { visible().forEach(ex => { if (!has(ex)) st.items.push(ex); }); }

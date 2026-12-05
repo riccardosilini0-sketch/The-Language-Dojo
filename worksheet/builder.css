@@ -4,14 +4,8 @@
 .ws-steps .tab{white-space:nowrap}
 .ws-frame{position:absolute;left:-10000px;top:0;width:1200px;height:900px;border:0;visibility:hidden}
 .ws-layout{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:26px;align-items:start}
-.ws-secs{flex-wrap:wrap;background:none;padding:0;gap:6px;margin-bottom:14px}
-.ws-secs button{border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:7px 13px;font-size:13.5px}
-.ws-secs button.on{background:var(--sumi);border-color:var(--sumi);color:var(--paper)}
 .ws-filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
-.ws-filters .search{display:flex;align-items:center;gap:8px;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:7px 14px;flex:1 1 220px;min-width:0}
-.ws-filters .search svg{width:17px;height:17px;color:var(--stone)}
-.ws-filters .search input{border:0;background:none;outline:none;width:100%;font-size:14.5px}
-.ws-filters select{border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:8px 12px;font-size:14px;max-width:100%;color:var(--sumi)}
+.ws-filters .search{flex:1 1 220px}
 .ws-bulk{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:6px 0 10px;font-size:13.5px;color:var(--stone)}
 .ws-bulk .sp{flex:1}
 .ws-g{font-size:20px;margin:22px 0 8px}
@@ -96,3 +90,11 @@
 }
 .ws-cat,.ws-side{min-width:0}
 .ws-mob-hint{margin:10px 0 0;font-size:13.5px;color:var(--stone);line-height:1.45}
+/* section, search and filters: the same block in the Worksheet Builder and in Today's activities */
+.td-filters{flex-direction:column;flex-wrap:nowrap;align-items:stretch;gap:10px;margin-bottom:6px}
+.td-sec{display:flex;flex-direction:column;gap:6px}
+.td-sec span{font:600 12px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--stone)}
+.td-sec select{font-weight:600;min-width:min(280px,100%)}
+.td-sub{display:flex;flex-wrap:wrap;gap:8px}
+.td-sub .search{flex:1 1 200px;box-sizing:border-box}
+.td-sub select{flex:0 1 auto;min-width:0;max-width:260px}
