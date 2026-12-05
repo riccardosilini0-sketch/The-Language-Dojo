@@ -23,7 +23,7 @@
   const ICON = {
     check: I('<path d="M20 6 9 17l-5-5"/>'), x: I('<path d="M18 6 6 18M6 6l12 12"/>'),
     arrow: I('<path d="M5 12h14M13 6l6 6-6 6"/>'), back: I('<path d="M19 12H5M11 18l-6-6 6-6"/>'),
-    restart: I('<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>')
+    restart: I('<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>'), chev: I('<path d="m6 9 6 6 6-6"/>')
   };
 
   const AREAS = [
@@ -249,9 +249,12 @@
 
   /* ---------------- TOPIC page: explanation + batteries ---------------- */
   const tf = { belt: "all", fam: "all" };
-  function batCard(b) {
-    return `<a class="card card-link bat-card" href="#b-${b.id}"><span class="bt-type">${typeLabel(b)}</span><h4${b.fam === "passage" || b.fam === "textTest" ? ' translate="no"' : ""}>${esc(b.title)}</h4>
-      <div class="bt-meta"><span>${bdot(b.belt)} ${B.get(b.belt).short} · ${CEFR[b.belt]}</span><span>${b.points} ${b.fam === "passage" || b.fam === "textTest" ? "gaps" : "questions"}</span></div></a>`;
+  // inTopic: on a topic page the type is the heading above and the topic is the page, so the row shows the level
+  function batCard(b, inTopic) {
+    const text = b.fam === "passage" || b.fam === "textTest";
+    const main = inTopic === true ? `${B.get(b.belt).name} · ${CEFR[b.belt]}` : typeLabel(b), sub = inTopic === true ? (text ? b.title : "") : b.title;
+    return `<a class="bat-row" href="#b-${b.id}"><span class="br-t"><b>${inTopic === true ? bdot(b.belt) + " " : ""}${main}</b>${sub ? `<span${text ? ' translate="no"' : ""}>${esc(sub)}</span>` : ""}</span>
+      ${inTopic === true ? "" : `<span class="br-m">${bdot(b.belt)} ${B.get(b.belt).short} · ${CEFR[b.belt]}</span>`}<span class="br-n">${b.points} ${text ? "gaps" : "questions"}</span><span class="br-go" aria-hidden="true">${ICON.arrow}</span></a>`;
   }
   function renderTopic(t) {
     const a = areaOf(t.area);
@@ -273,7 +276,7 @@
       </div>
       <section class="bat-sec" id="batteries">
         <div class="bat-head"><h3>Batteries</h3></div>
-        <div class="pr-tools"><div class="seg" id="tbelt" role="group" aria-label="Level"></div><div class="seg types" id="tfam" role="group" aria-label="Type"></div></div>
+        <div class="pr-bar"><div class="pr-lv"><span>Level</span><div class="seg" id="tbelt" role="group" aria-label="Level"></div></div><label class="pr-sel"><span>Type</span><select id="tfam"></select></label></div>
         <div id="tlist"></div>
       </section>`;
     const levels = [...new Set(t.bats.map(b => b.belt))].sort();
@@ -281,15 +284,15 @@
     if (tf.belt !== "all" && !levels.includes(+tf.belt)) tf.belt = "all";
     if (tf.fam !== "all" && !fams.includes(tf.fam)) tf.fam = "all";
     const draw = () => {
-      $("#tbelt").innerHTML = [["all", "All levels"], ...levels.map(l => [String(l), `${B.get(l).short} · ${CEFR[l]}`])].map(([k, l]) => `<button type="button" data-belt="${k}" class="${tf.belt === k ? "on" : ""}">${k !== "all" ? bdot(+k) : ""}${l}</button>`).join("");
-      $("#tfam").innerHTML = [["all", "All types"], ...fams.map(f => [f, EX.TYPE[f]])].map(([k, l]) => `<button type="button" data-fam="${k}" class="${tf.fam === k ? "on" : ""}">${l}</button>`).join("");
+      $("#tbelt").innerHTML = [["all", "All"], ...levels.map(l => [String(l), CEFR[l]])].map(([k, l]) => `<button type="button" data-belt="${k}" class="${tf.belt === k ? "on" : ""}">${k !== "all" ? bdot(+k) : ""}${l}</button>`).join("");
+      $("#tfam").innerHTML = [["all", "All types"], ...fams.map(f => [f, EX.TYPE[f]])].map(([k, l]) => `<option value="${k}" ${tf.fam === k ? "selected" : ""}>${esc(l)}</option>`).join("");
       const list = t.bats.filter(b => (tf.belt === "all" || b.belt === +tf.belt) && (tf.fam === "all" || b.typeKey === tf.fam));
-      $("#tlist").innerHTML = fams.filter(f => list.some(b => b.typeKey === f)).map(f => `<h4 class="fam-h">${EX.TYPE[f]}</h4><div class="bat-grid">${list.filter(b => b.typeKey === f).map(batCard).join("")}</div>`).join("")
+      $("#tlist").innerHTML = fams.filter(f => list.some(b => b.typeKey === f)).map(f => `<h4 class="fam-h">${EX.TYPE[f]}</h4><div class="bat-list">${list.filter(b => b.typeKey === f).map(b => batCard(b, true)).join("")}</div>`).join("")
         || `<div class="card empty"><h3>No batteries with these settings</h3>Choose another level or type.</div>`;
     };
     draw();
     $("#tbelt").addEventListener("click", e => { const b = e.target.closest("[data-belt]"); if (b) { tf.belt = b.dataset.belt; draw(); } });
-    $("#tfam").addEventListener("click", e => { const b = e.target.closest("[data-fam]"); if (b) { tf.fam = b.dataset.fam; draw(); } });
+    $("#tfam").addEventListener("change", e => { tf.fam = e.target.value; draw(); });
     $(".start2").addEventListener("click", e => { e.preventDefault(); $("#batteries").scrollIntoView({ behavior: "smooth" }); });
   }
 
@@ -305,7 +308,7 @@
   }
   function renderExam() {
     view().innerHTML = `<div class="vhead"><h2>Tests</h2><p>Comprehensive tests for each level, from White belt (A1) upwards. Each one mixes tenses and exercise types: you never know in advance which tense you need.</p></div>
-      ${B.list.map(({ level: L }) => { const ts = TESTS.filter(b => b.belt === L); return ts.length ? `<div class="lv-head">${beltChip(L)}</div><div class="bat-grid">${ts.map(batCard).join("")}</div>` : ""; }).join("")}
+      ${B.list.map(({ level: L }) => { const ts = TESTS.filter(b => b.belt === L); return ts.length ? `<details class="pr-group"><summary><span class="pg-t">${B.get(L).name} · ${CEFR[L]}</span><span class="pg-m">${bdot(L)}<span>${ts.length} ${ts.length === 1 ? "test" : "tests"}</span></span><span class="pg-c" aria-hidden="true">${ICON.chev}</span></summary><div class="bat-rows">${ts.map(b => batCard(b)).join("")}</div></details>` : ""; }).join("")}
       <div class="group-title"><h3>Custom test</h3><span>A new random selection every time</span></div>
       <div class="exam-setup"><div class="card" id="examBox"></div></div>`;
     const draw = () => {

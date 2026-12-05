@@ -146,22 +146,25 @@
   /* ---------------- PRACTICE list ---------------- */
   const pf = { belt: "all", type: "all" };
   function renderPractice() {
+    const used = TYPE_ORDER.filter(k => BATS.some(b => b.typeKey === k));
     view().innerHTML = `<div class="vhead"><h2>Practice</h2><p>Choose a level and a type of test. Each battery has 10–15 questions; the answers appear only after you check.</p></div>
-      <div class="pr-tools"><div class="seg" id="pbelt" role="group" aria-label="Level"></div><div class="seg types" id="ptype" role="group" aria-label="Type"></div></div>
+      <div class="pr-bar">
+        <div class="pr-lv"><span>Level</span><div class="seg" id="pbelt" role="group" aria-label="Level">${[["all", "All"], ...BELTS.map(l => [String(l), B.get(l).short])].map(([k, l]) => `<button type="button" data-belt="${k}" class="${pf.belt === k ? "on" : ""}">${k !== "all" ? `<i class="bdot" style="background:${B.get(+k).color}"></i>` : ""}${l}</button>`).join("")}</div></div>
+        <label class="pr-sel"><span>Type</span><select id="ptype"><option value="all">All types</option>${used.map(k => `<option value="${k}">${esc(EX.TYPE[k])}</option>`).join("")}</select></label>
+      </div>
+      <div class="pr-count"><span id="pcount"></span></div>
       <div id="plist"></div>`;
-    $("#pbelt").addEventListener("click", e => { const b = e.target.closest("[data-belt]"); if (b) { pf.belt = b.dataset.belt; drawPractice(); } });
-    $("#ptype").addEventListener("click", e => { const b = e.target.closest("[data-type]"); if (b) { pf.type = b.dataset.type; drawPractice(); } });
+    $("#ptype").value = pf.type;
+    $("#pbelt").addEventListener("click", e => { const b = e.target.closest("[data-belt]"); if (!b) return; pf.belt = b.dataset.belt; $$("#pbelt button").forEach(x => x.classList.toggle("on", x === b)); drawPractice(); });
+    $("#ptype").addEventListener("change", e => { pf.type = e.target.value; drawPractice(); });
     drawPractice();
   }
   function drawPractice() {
-    const used = TYPE_ORDER.filter(k => BATS.some(b => b.typeKey === k));
-    $("#pbelt").innerHTML = [["all", "All levels"], ...BELTS.map(l => [String(l), B.get(l).short])].map(([k, l]) => `<button type="button" data-belt="${k}" class="${pf.belt === k ? "on" : ""}">${k !== "all" ? `<i class="bdot" style="background:${B.get(+k).color}"></i>` : ""}${l}</button>`).join("");
-    $("#ptype").innerHTML = [["all", "All types"], ...used.map(k => [k, EX.TYPE[k]])].map(([k, l]) => `<button type="button" data-type="${k}" class="${pf.type === k ? "on" : ""}">${l}</button>`).join("");
     const list = BATS.filter(b => (pf.belt === "all" || b.belt === +pf.belt) && (pf.type === "all" || b.typeKey === pf.type));
-    $("#plist").innerHTML = BELTS.filter(l => list.some(b => b.belt === l)).map(l => `<div class="lv-head">${beltChip(l)}</div>
-      <div class="bat-grid">${list.filter(b => b.belt === l).map(b => `<a class="card card-link bat-card" href="#b-${b.id}">
-        <span class="bt-type">${EX.TYPE[b.typeKey]}</span><h4>${esc(b.title)}</h4><p>${b.instr}</p>
-        <div class="bt-meta"><span>${nItems(b)} questions</span><span>${b.source === "pack" ? "Exercise pack" : "Language Dojo"}</span></div></a>`).join("")}</div>`).join("")
+    $("#pcount").textContent = `${list.length} ${list.length === 1 ? "battery" : "batteries"}`;
+    $("#plist").innerHTML = BELTS.filter(l => list.some(b => b.belt === l)).map(l => `<details class="pr-group" open><summary><span class="pg-t">${B.get(l).name} · ${({ 1: "A1", 2: "A2", 3: "B1", 4: "B2", 5: "C1", 6: "C2" })[l]}</span><span class="pg-m"><i class="bdot" style="background:${B.get(l).color}"></i></span></summary>
+      <div class="bat-rows">${list.filter(b => b.belt === l).map(b => `<a class="bat-row" href="#b-${b.id}"><span class="br-t"><b>${EX.TYPE[b.typeKey]}</b><span>${esc(b.title)}</span></span>
+        <span class="br-m">${b.source === "pack" ? "Exercise pack" : "Language Dojo"}</span><span class="br-n">${nItems(b)} questions</span><span class="br-go" aria-hidden="true">${ICON.arrow}</span></a>`).join("")}</div></details>`).join("")
       || `<div class="card empty"><h3>No tests with these settings</h3>Choose another level or type.</div>`;
   }
 

@@ -85,21 +85,6 @@
   const pronLab = () => [["words", "Tricky words"], ["pairs", "Minimal pairs"], ["dictation", "Dictation"], ["alikes", "Sound-alikes"], ["games", "Word games"], ["record", "Record and compare"]]
     .map(([r, title]) => ({ r, label: "Activity", title, group: "", topic: "Pronunciation Lab" }));
 
-  /* ---- Mock Exams: the three parts of each exam and its training stations ---- */
-  async function mockExams(frame) {
-    const out = [];
-    for (const ex of window.MOCK_EXAMS || []) {
-      // r = "<exam folder>/<route>": the exam page is english/mock-exams/<exam folder>/index.html
-      const dir = ex.url.replace(/\/index\.html$/, "").split("/").pop(), g = ex.title;
-      [["home", "The test"], ["train", "Training"], ["mock", "Mock test"]].forEach(([r, title]) => out.push({ r: dir + "/" + r, label: "Mock exam", title, group: g, topic: "The exam" }));
-      try {
-        const st = await frame(ex.url, w => w.__mockExam, w => (w.__mockExam.X.stations || []).map(s => ({ id: s.id, name: s.name || s.title || s.id })));
-        st.forEach(s => out.push({ r: dir + "/s-" + s.id, label: "Training station", title: s.name, group: g, topic: "Training stations" }));
-      } catch (e) { /* the three parts are enough */ }
-    }
-    return out;
-  }
-
   // code: short id used in the students' link (never change a code once lists have been shared)
   const G = id => ({ id, kind: "frame", ready: w => w.__grammar && w.DojoEx && w.GL, list: grammar });
   const SOURCES = [
@@ -123,8 +108,7 @@
     Object.assign(G("word-formation"), { code: "wf" }),
     { id: "phonetics", code: "ph", kind: "frame", ready: w => w.__phon, list: phonetics },
     { id: "pronunciation-lab", code: "pl", kind: "static", list: pronLab },
-    { id: "skills", code: "sk", kind: "frame", ready: w => w.__skills, list: skills },
-    { id: "mock-exams", code: "me", kind: "custom", list: mockExams }
+    { id: "skills", code: "sk", kind: "frame", ready: w => w.__skills, list: skills }
   ];
   window.DojoToday = { SOURCES, CEFR };
 })();

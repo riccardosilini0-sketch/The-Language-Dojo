@@ -129,7 +129,7 @@
   // how it works
   const how = [["book", "Learn", "Short lessons explain each point with clear rules, examples and Italian translations."],
     ["target", "Practise", "Focused exercises of many kinds: choose, complete, transform, correct, listen and write."],
-    ["check", "Check", "Every answer is corrected at once, with an explanation. Belt tests and mock exams show how far you have come."]];
+    ["check", "Check", "Every answer is corrected at once, with an explanation. Belt tests show how far you have come."]];
   $("#how").innerHTML = how.map(([ic, t, d], i) => `<li class="reveal"><span class="how-n">${i + 1}</span><span class="how-ic">${icon(ic)}</span><h3>${t}</h3><p>${d}</p></li>`).join("");
 
   // for students and teachers

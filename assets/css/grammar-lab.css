@@ -216,3 +216,7 @@ input.wrong{border-color:var(--bad)!important;background:var(--bad-bg)!important
 .bt-img img{width:100%;max-width:640px;height:auto}
 /* final tests: score out of 100 and mark */
 .test-grade{display:flex;flex-wrap:wrap;gap:8px 22px;margin:12px 0 0;font-size:15px}
+
+/* overview: start straight away */
+.gl-start{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+@media (max-width:560px){ .gl-start .btn{flex:1 1 100%} }

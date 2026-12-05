@@ -1508,7 +1508,7 @@ window.DOJO_I18N = {
       "Learn": "Impara",
       "Short lessons explain each point with clear rules, examples and Italian translations.": "Lezioni brevi spiegano ogni argomento con regole chiare, esempi e traduzioni in italiano.",
       "Focused exercises of many kinds: choose, complete, transform, correct, listen and write.": "Esercizi mirati di molti tipi: scegli, completa, trasforma, correggi, ascolta e scrivi.",
-      "Every answer is corrected at once, with an explanation. Belt tests and mock exams show how far you have come.": "Ogni risposta viene corretta subito, con una spiegazione. I test di cintura e le simulazioni d'esame mostrano quanta strada hai fatto.",
+      "Every answer is corrected at once, with an explanation. Belt tests show how far you have come.": "Ogni risposta viene corretta subito, con una spiegazione. I test di cintura mostrano quanta strada hai fatto.",
       "Printable PDF worksheets": "Schede PDF stampabili",
       "For teachers": "Per i docenti",
       "Your own worksheet in a minute": "La tua scheda in un minuto",
@@ -1733,7 +1733,17 @@ window.DOJO_I18N = {
       "Your results are sent to your teacher as": "I tuoi risultati vengono inviati all'insegnante a nome di",
       "Change": "Cambia",
       "Ask the students' names and send their results to my Google Sheet": "Chiedi il nome agli studenti e invia i loro risultati al mio Foglio Google",
-      "Lesson code in the sheet:": "Codice della lezione nel Foglio:"
+      "Lesson code in the sheet:": "Codice della lezione nel Foglio:",
+      "Find a topic…": "Cerca un argomento…",
+      "Find a topic": "Cerca un argomento",
+      "No topics found": "Nessun argomento trovato",
+      "Try another word or another level.": "Prova con un'altra parola o un altro livello.",
+      "Choose a topic, answer all the questions, then check: you get your score and an explanation for every answer.": "Scegli un argomento, rispondi a tutte le domande e poi controlla: avrai il punteggio e una spiegazione per ogni risposta.",
+      "Start with the first lesson": "Inizia dalla prima lezione",
+      "Go to practice": "Vai agli esercizi",
+      "Open all": "Apri tutto",
+      "Close all": "Chiudi tutto",
+      "1 battery": "1 batteria"
     },
     // prefixes: the rest of the text is content and stays as it is
     prefixes: {

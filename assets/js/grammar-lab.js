@@ -29,7 +29,8 @@
     back: I('<path d="M19 12H5M11 18l-6-6 6-6"/>'), arrow: I('<path d="M5 12h14M13 6l6 6-6 6"/>'),
     check: I('<path d="M20 6 9 17l-5-5"/>'), restart: I('<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>'),
     book: I('<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/>'),
-    target: I('<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>')
+    target: I('<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>'),
+    chev: I('<path d="m6 9 6 6 6-6"/>')
   };
 
   /* ---------------- exercise headers ---------------- */
@@ -110,7 +111,8 @@
   const nQ = bs => bs.reduce((s, b) => s + b.n, 0);
   function renderHome() {
     view().innerHTML = `
-      <div class="vhead"><p>${CFG.intro}</p></div>
+      <div class="vhead"><p>${CFG.intro}</p>
+        <div class="gl-start">${LESSONS.length ? `<a class="btn primary lg" href="#l-${LESSONS[0].id}">Start with the first lesson ${ICON.arrow}</a>` : ""}<a class="btn soft lg" href="#practice">${ICON.target} Go to practice</a></div></div>
       <div class="gl-grid">
         <a class="card card-link gl-card" href="#lessons"><span class="gl-ic">${ICON.book}</span><h3>Lessons</h3><p>${LESSONS.length} lessons: form and structure, main uses with examples and Italian translations, common mistakes and comparisons.</p>
           <div class="gl-stats">${CFG.groups.map(([g, l]) => `<span>${l} <b>${LESSONS.filter(x => x.group === g).length}</b></span>`).join("")}</div></a>
@@ -167,23 +169,46 @@
     return `<a class="card card-link bat-card" href="#b-${b.id}"><span class="bt-type">${EX.TYPE[b.typeKey]}</span><h4${isText(b) ? ' translate="no"' : ""}>${esc(b.title)}</h4><p>${b.instr}</p>
       <div class="bt-meta"><span>${bdot(b.belt)} ${B.get(b.belt).short} · ${CEFR[b.belt]}</span><span>${b.n} ${isText(b) ? "gaps" : "questions"}</span></div></a>`;
   }
+  // one compact row per battery, inside the group of its lesson
+  function batRow(b, topic) {
+    const sub = b.title && b.title !== topic ? b.title : "";
+    return `<a class="bat-row" href="#b-${b.id}"><span class="br-t"><b>${EX.TYPE[b.typeKey]}</b>${sub ? `<span${isText(b) ? ' translate="no"' : ""}>${esc(sub)}</span>` : ""}</span>
+      <span class="br-m">${bdot(b.belt)} ${B.get(b.belt).short} · ${CEFR[b.belt]}</span><span class="br-n">${b.n} ${isText(b) ? "gaps" : "questions"}</span><span class="br-go" aria-hidden="true">${ICON.arrow}</span></a>`;
+  }
   function renderPractice() {
-    view().innerHTML = `<div class="vhead"><h2>Practice</h2><p>Every battery has 10–15 questions or a text with many gaps. Answer everything, then check: you will see your score, the correct answers and an explanation for each one.</p></div>
-      <div class="pr-tools"><div class="seg types" id="plesson" role="group" aria-label="Topic"></div><div class="seg" id="pbelt" role="group" aria-label="Level"></div><div class="seg types" id="ptype" role="group" aria-label="Type"></div></div>
+    const grp = Object.fromEntries(CFG.groups || []);
+    const withBats = LESSONS.filter(l => batsOf(l.id).length), groups = [...new Set(withBats.map(l => l.group))];
+    const used = TYPE_ORDER.filter(k => BATS.some(b => b.typeKey === k));
+    view().innerHTML = `<div class="vhead"><h2>Practice</h2><p>Choose a topic, answer all the questions, then check: you get your score and an explanation for every answer.</p></div>
+      <div class="pr-bar">
+        <label class="pr-sel"><span>Topic</span><select id="plesson"><option value="all">All topics</option>${groups.map(g => `<optgroup label="${esc(grp[g] || g)}">${withBats.filter(l => l.group === g).map(l => `<option value="${l.id}">${esc(l.title)}</option>`).join("")}</optgroup>`).join("")}${BATS.some(b => b.lesson === "review") ? `<option value="review">${esc(CFG.reviewTitle)}</option>` : ""}</select></label>
+        ${used.length > 1 ? `<label class="pr-sel"><span>Type</span><select id="ptype"><option value="all">All types</option>${used.map(k => `<option value="${k}">${esc(EX.TYPE[k])}</option>`).join("")}</select></label>` : ""}
+        ${BELTS.length > 1 ? `<div class="pr-lv"><span>Level</span><div class="seg" id="pbelt" role="group" aria-label="Level">${[["all", "All"], ...BELTS.map(l => [String(l), CEFR[l]])].map(([v, l]) => `<button type="button" data-v="${v}" class="${pf.belt === v ? "on" : ""}">${v !== "all" ? bdot(+v) : ""}${l}</button>`).join("")}</div></div>` : ""}
+      </div>
+      <div class="pr-count"><span id="pcount"></span><button type="button" class="pr-all" id="pall"></button></div>
       <div id="plist"></div>`;
-    ["plesson", "pbelt", "ptype"].forEach(id => $("#" + id).addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; pf[b.dataset.k] = b.dataset.v; drawPractice(); }));
+    $("#plesson").value = pf.lesson; if ($("#ptype")) $("#ptype").value = pf.type;
+    $("#plesson").addEventListener("change", e => { pf.lesson = e.target.value; drawPractice(); });
+    if ($("#ptype")) $("#ptype").addEventListener("change", e => { pf.type = e.target.value; drawPractice(); });
+    if ($("#pbelt")) $("#pbelt").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; pf.belt = b.dataset.v; $$("#pbelt button").forEach(x => x.classList.toggle("on", x === b)); drawPractice(); });
+    $("#pall").addEventListener("click", () => { const ds = $$("#plist details"), open = !ds.every(d => d.open); ds.forEach(d => { d.open = open; }); allLabel(); });
+    $("#plist").addEventListener("toggle", allLabel, true);
     drawPractice();
   }
+  function allLabel() { const ds = $$("#plist details"); $("#pall").hidden = ds.length < 2; $("#pall").textContent = ds.every(d => d.open) ? "Close all" : "Open all"; }
   function drawPractice() {
-    const topics = [["all", "All topics"], ...LESSONS.filter(l => batsOf(l.id).length).map(l => [l.id, l.title]), ...(BATS.some(b => b.lesson === "review") ? [["review", CFG.reviewTitle]] : [])];
-    const used = TYPE_ORDER.filter(k => BATS.some(b => b.typeKey === k));
-    const btn = (k, v, label, on, extra = "") => `<button type="button" data-k="${k}" data-v="${v}" class="${on ? "on" : ""}">${extra}${label}</button>`;
-    $("#plesson").innerHTML = topics.map(([v, l]) => btn("lesson", v, esc(l), pf.lesson === v)).join("");
-    $("#pbelt").innerHTML = [["all", "All levels"], ...BELTS.map(l => [String(l), `${B.get(l).short} · ${CEFR[l]}`])].map(([v, l]) => btn("belt", v, l, pf.belt === v, v !== "all" ? bdot(+v) : "")).join("");
-    $("#ptype").innerHTML = [["all", "All types"], ...used.map(k => [k, EX.TYPE[k]])].map(([v, l]) => btn("type", v, l, pf.type === v)).join("");
     const list = ORDERED.filter(b => (pf.lesson === "all" || b.lesson === pf.lesson) && (pf.belt === "all" || b.belt === +pf.belt) && (pf.type === "all" || b.typeKey === pf.type));
-    $("#plist").innerHTML = BELTS.filter(l => list.some(b => b.belt === l)).map(l => `<div class="lv-head">${beltChip(l)}</div><div class="bat-grid">${list.filter(b => b.belt === l).map(batCard).join("")}</div>`).join("")
-      || `<div class="card empty"><h3>No batteries with these settings</h3>Choose another topic, level or type.</div>`;
+    const ids = [...new Set(list.map(b => b.lesson))];
+    // with every topic shown the groups start closed: the student opens the one the teacher names
+    const open = ids.length <= 2 || pf.belt !== "all" || pf.type !== "all";
+    $("#pcount").textContent = `${list.length} ${list.length === 1 ? "battery" : "batteries"}`;
+    $("#plist").innerHTML = ids.map(id => {
+      const bs = list.filter(b => b.lesson === id), les = lessonById[id], title = les ? les.title : CFG.reviewTitle;
+      const belts = [...new Set(bs.map(b => b.belt))].sort();
+      return `<details class="pr-group" ${open ? "open" : ""}><summary><span class="pg-t">${esc(title)}</span><span class="pg-m">${belts.map(bdot).join("")}<span>${bs.length} ${bs.length === 1 ? "battery" : "batteries"}</span></span><span class="pg-c" aria-hidden="true">${ICON.chev}</span></summary>
+        <div class="bat-rows">${bs.map(b => batRow(b, title)).join("")}</div></details>`;
+    }).join("") || `<div class="card empty"><h3>No batteries with these settings</h3>Choose another topic, level or type.</div>`;
+    allLabel();
   }
 
   /* ---------------- BATTERY ---------------- */
