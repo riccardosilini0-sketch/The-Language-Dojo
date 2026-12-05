@@ -298,7 +298,7 @@
   const SECTIONS = [
     { id: "verb-tenses", title: "Verb Tenses", area: "Grammar", url: "english/verb-tenses/index.html", ready: w => w.__tenseDojo, extract: verbTenses },
     { id: "dependent-prepositions", title: "Dependent Prepositions", area: "Grammar", url: "english/dependent-prepositions/index.html", ready: w => w.__depprep, extract: depPrep },
-    { id: "english-basics", title: "English Basics", area: "Grammar", url: "english/basics/index.html", ready: w => w.__grammar, extract: grammar("english-basics", "English Basics") },
+    { id: "english-basics", title: "Basics", area: "Grammar", url: "english/basics/index.html", ready: w => w.__grammar, extract: grammar("english-basics", "English Basics") },
     { id: "comparison", title: "Comparatives and Superlatives", area: "Grammar", url: "english/comparison/index.html", ready: w => w.__grammar, extract: grammar("comparison", "Comparatives and Superlatives") },
     { id: "quantifiers", title: "Articles and Quantifiers", area: "Grammar", url: "english/quantifiers/index.html", ready: w => w.__grammar, extract: grammar("quantifiers", "Articles and Quantifiers") },
     { id: "questions", title: "Questions and Question Tags", area: "Grammar", url: "english/questions/index.html", ready: w => w.__grammar, extract: grammar("questions", "Questions and Question Tags") },

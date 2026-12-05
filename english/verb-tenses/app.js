@@ -132,8 +132,11 @@
     let pool = [];
     FAM_ORDER.filter(f => f !== "mixed" && f !== "passage").forEach(f => {
       const items = t.q.filter(q => FAM[q.type] === f).sort(byBelt);
-      const { chunks, rest } = partition(items);
-      chunks.forEach(ch => out.push({ fam: f, items: ch }));
+      // fill-in-the-gaps: one battery (or more) for every level, never mixed across levels
+      const groups = f === "gaps" ? [...new Set(items.map(q => q.belt))].map(L => items.filter(q => q.belt === L)) : [items];
+      let rest = [];
+      groups.forEach(g => { const r = partition(g); r.chunks.forEach(ch => out.push({ fam: f, items: ch })); rest = rest.concat(r.rest); });
+      if (f === "gaps" && rest.length) { const r = partition(rest.sort(byBelt)); r.chunks.forEach(ch => out.push({ fam: f, items: ch })); rest = r.rest; }
       pool = pool.concat(rest);
     });
     pool.sort(byBelt);
@@ -190,6 +193,12 @@
         while (i < order.length && w < 15) { if (w + weight(order[i]) <= 15) { items.push(order[i]); w += weight(order[i]); } i++; }
         TESTS.push(addBat({ id: `test-${L}-${c}`, fam: "test", belt: L, items: seeded(items, c * 7 + L), title: n > 1 ? `${B.get(L).name} (${CEFR[L]}) – ${c}` : `${B.get(L).name} (${CEFR[L]})`, back: "#exam", backLabel: "Tests", test: true }));
       }
+      // a fill-in-the-gaps test for the level: one sentence from each of as many topics as possible
+      const gpool = QUESTIONS.filter(q => q.belt === L && FAM[q.type] === "gaps"), gby = {};
+      seeded(gpool, 53 * L + 7).forEach(q => (gby[q.topic] = gby[q.topic] || []).push(q));
+      const gorder = []; let gmore = true; const gkeys = seeded(Object.keys(gby), L * 17);
+      while (gmore && gorder.length < 15) { gmore = false; gkeys.forEach(k => { const q = gby[k].shift(); if (q && gorder.length < 15) { gorder.push(q); gmore = true; } }); }
+      if (gorder.length >= 10) TESTS.push(addBat({ id: `test-${L}-gaps`, fam: "test", belt: L, items: gorder, title: `${B.get(L).name} (${CEFR[L]}) – Fill in the gaps`, back: "#exam", backLabel: "Tests", test: true }));
       // text tests: the passages written for the mixed area at this level
       QUESTIONS.filter(q => q.type === "passage" && q.belt === L && areaKey(byId[q.topic]) === "mixed").forEach((q, k) =>
         TESTS.push(addBat({ id: `test-${L}-text-${k + 1}`, fam: "textTest", belt: L, items: [q], title: q.title, back: "#exam", backLabel: "Tests", test: true })));

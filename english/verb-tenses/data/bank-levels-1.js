@@ -17,7 +17,6 @@
     ["g", 2, "How much ___ (this jacket / cost)?", ["does this jacket cost"], "Question with a singular subject: does + subject + base form."],
     ["x", 2, "Marta is a vet.", "She ___ (look after) sick animals.", ["looks after"], "A job description: present simple."],
     ["q", 2, "Write a question in the present simple.", "which bus / you / take / to school?", ["Which bus do you take to school?"], "Which + noun + do + subject + base form."],
-    ["k", 2, "The Earth goes round the Sun.", ["Present simple", "Present continuous", "Past simple", "Present perfect simple"], "A permanent fact."],
     ["e", 2, "[My parents] [doesn't] [live] [in Rome].", 1, ["don't", "do not"], "Plural subject: don't."],
     ["g", 3, "I ___ (not / mind) waiting – take your time.", ["do not mind"], "Mind (= be bothered) is a state verb: present simple."],
     ["m", 3, "This soup ___ salty. Did you add salt?", ["tastes", "is tasting", "taste", "has tasting"], "Taste describing a quality is a state verb."],
@@ -47,7 +46,6 @@
     ["t", 2, "Make it a question.", "Your brother is studying.", "___ studying?", ["Is your brother"], "Invert is and the subject."],
     ["g", 3, "The price of petrol ___ (go) up again.", ["is going"], "A changing situation: present continuous."],
     ["m", 3, "Sorry, I can't talk now – I ___ dinner.", ["am cooking", "cook", "cooked", "have cooked"], "An action in progress at the moment of speaking."],
-    ["k", 3, "More and more people are buying electric cars.", ["Present continuous", "Present simple", "Present perfect continuous", "Past continuous"], "A trend in progress."],
     ["d", 3, "On the phone.", [["Kim", "Hi! Is this a bad time?"], ["Ray", "A bit – we ___ (have) dinner, and the baby ___ (cry). Can I call you back?"]], [["are having"], ["is crying"]], "Actions in progress at the moment of speaking."],
     ["i", 3, "In questo periodo sto imparando a suonare la chitarra.", "These days I ___ to play the guitar.", ["am learning"], "A temporary activity around now."],
     ["g", 4, "She ___ (be) very generous today – I wonder what she wants.", ["is being"], "Be + -ing for temporary behaviour."],
@@ -76,7 +74,6 @@
     ["t", 2, "Make it a question.", "He found his wallet.", "___ his wallet?", ["Did he find"], "Did + subject + base form."],
     ["d", 3, "", [["", "I ___ (lose) my phone on the bus, but someone ___ (hand) it in."]], [["lost"], ["handed"]], "A sequence of past events."],
     ["m", 3, "When I was a teenager, I ___ to school every day.", ["cycled", "have cycled", "had cycled", "am cycling"], "A past habit: past simple (or used to)."],
-    ["k", 3, "Columbus reached the Americas in 1492.", ["Past simple", "Present perfect simple", "Past perfect simple", "Past continuous"], "A historical event with a date."],
     ["d", 3, "After the holidays.", [["Teacher", "Where ___ (you / go) in August?"], ["Elisa", "We ___ (drive) to Croatia and ___ (spend) two weeks on an island."]], [["did you go"], ["drove"], ["spent"]], "Finished events in a finished period."],
     ["i", 3, "Non ho capito la domanda, potrebbe ripeterla?", "I ___ the question – could you repeat it?", ["did not understand", "didn't understand", "didn't catch", "did not catch"], "Italian passato prossimo for a single finished event often = past simple."],
     ["g", 4, "I'd rather you ___ (not / smoke) in here.", ["did not smoke"], "I'd rather + subject + past simple (present meaning)."],
@@ -99,7 +96,6 @@
     ["c", 1, "What ___ (you / cook) tonight?", ["are you going to cook", "are you cooking"], "Asking about plans."],
     ["q", 1, "Write a sentence with be going to.", "she / learn / to swim / this summer", ["She is going to learn to swim this summer."], "A plan for the future."],
     ["x", 1, "Tom has bought a guitar.", "He ___ (take) lessons.", ["is going to take"], "Evidence of a plan."],
-    ["k", 1, "We're going to have a picnic tomorrow.", ["Be going to", "Present simple", "Past simple", "Present perfect simple"], "A plan for tomorrow."],
     ["g", 2, "Be careful! That glass ___ (fall) off the table.", ["is going to fall"], "Prediction from what we can see."],
     ["m", 2, "I'm sorry, I ___ come to your party. I have to work.", ["am not going to", "not going to", "don't going to", "am going not to"], "Negative: am not going to."],
     ["e", 2, "[Are] [you] [going] [study] [tonight]?", 3, ["to study"], "Going to + base form."],
@@ -118,7 +114,6 @@
     ["o", 2, "My dad used to work in a factory.", [], "used to + base form."],
     ["c", 2, "___ (you / use to / live) in Milan?", ["Did you use to live"], "Did + subject + use to + base form."],
     ["x", 2, "Look at this old photo of our street.", "There ___ (be) a park here, but now it's a car park.", ["used to be", "was"], "There used to be = there was (not now)."],
-    ["k", 2, "I used to hate maths, but now I love it.", ["Used to", "Past continuous", "Present perfect simple", "Past perfect simple"], "A past state that has changed."],
     ["e", 2, "[He] [use to] [walk] [to work].", 1, ["used to"], "Affirmative: used to."],
     ["j", 2, "We didn't use to have a car.", true, [], "Negative: didn't use to + base form."],
     ["t", 2, "Rewrite with used to.", "I was shy as a child, but I'm not now.", "I ___ shy as a child.", ["used to be"], "Past state no longer true."],
@@ -130,7 +125,6 @@
     ["j", 3, "I used to live in London for three years.", false, ["I lived in London for three years."], "With a specific duration of a completed period, use the past simple."],
     ["x", 3, "Talking about technology.", "People ___ (write) letters much more before email.", ["used to write", "wrote"], "A past habit."],
     ["q", 3, "Write a question with used to.", "what games / you / play / as a child?", ["What games did you use to play as a child?"], "Wh- + did + subject + use to + base form."],
-    ["k", 3, "There didn't use to be so much traffic in this town.", ["Used to", "Past simple", "Past continuous", "Present perfect simple"], "didn't use to = a past state that has changed."],
     ["h", 3, "Match the questions and answers.", [["Did you use to wear a uniform?", "Yes, I did – a grey one."], ["What did you use to do after school?", "I used to play football."], ["Where did you use to live?", "In a village near Verona."], ["Who did you use to sit next to?", "My best friend, Carla."]], "Each answer gives the information asked for."]
   ]);
 

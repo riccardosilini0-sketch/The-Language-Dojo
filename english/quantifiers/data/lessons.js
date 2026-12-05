@@ -21,7 +21,7 @@ const L = x => GL.lessons.push(x);
 
 /* ============================== ARTICLES ============================== */
 L({ id: "a-the", group: "articles", belt: 2, title: "A / an or the?", short: "First and second mention, unique things, jobs, what a…!",
-  intro: "English Basics introduces a, an and the. This lesson shows how to choose between them: [a / an] introduces something new or one of many; [the] refers to something specific that the listener can identify.",
+  intro: "Basics introduces a, an and the. This lesson shows how to choose between them: [a / an] introduces something new or one of many; [the] refers to something specific that the listener can identify.",
   form: [
     "First mention: [a / an]; second mention: [the]: I saw [a] film last night. [The] film was about a dog.",
     "Only one in the context: [the]: Can you close [the] door? · [The] sun, [the] moon, [the] internet, [the] government.",

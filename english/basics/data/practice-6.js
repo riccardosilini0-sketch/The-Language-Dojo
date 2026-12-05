@@ -46,7 +46,7 @@ P({ id: "review-errors", lesson: "review", type: "correct", belt: 2, title: "Mix
   ["My birthday is in 4th July.", ["My birthday is on 4th July.", "My birthday is on 4 July.", "My birthday is on July 4th."], "Dates: [on]."]
 ] });
 
-P({ id: "final-test", lesson: "review", type: "mc", belt: 2, test: true, title: "English Basics – Final test",
+P({ id: "final-test", lesson: "review", type: "mc", belt: 2, test: true, title: "Basics – Final test",
   instr: "25 questions, 4 points each: 100 points in all. Answer all the questions, then check your answers. The pass mark is 60 / 100 (6 / 10); the mark is the score divided by ten, rounded to the nearest half.", items: [
   ["My brother and I ___ in the same school.", ["are", "is", "am"], 0, "My brother and I = we: [are]."],
   ["___ is cold today. Wear a coat.", ["It", "He", "There"], 0, "Weather: [It]'s cold."],

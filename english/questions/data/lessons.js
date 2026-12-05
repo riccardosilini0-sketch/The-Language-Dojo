@@ -1,7 +1,7 @@
 /* Questions and Question Tags — configuration and lessons (A1–B2).
    Lesson format: see english/basics/data/lessons.js (form, table, uses, mistakes, contrasts, task).
    [words] in square brackets are highlighted; ~~text~~ marks a wrong form. Reference variety: British English.
-   The basic question words (what, who, where…) with be, can and have got are in English Basics. */
+   The basic question words (what, who, where…) with be, can and have got are in Basics. */
 window.GL = { lessons: [], batteries: [] };
 GL.config = {
   intro: "How to ask questions in English: yes / no questions and short answers, wh- questions in every tense, subject and object questions, questions that end with a preposition, question tags, indirect questions and short replies like So do I. Each lesson shows the word order step by step, the uses with examples and Italian translations, the typical mistakes of Italian speakers, and practice.",
