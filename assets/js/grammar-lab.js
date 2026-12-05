@@ -30,7 +30,8 @@
     check: I('<path d="M20 6 9 17l-5-5"/>'), restart: I('<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>'),
     book: I('<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/>'),
     target: I('<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>'),
-    chev: I('<path d="m6 9 6 6 6-6"/>')
+    chev: I('<path d="m6 9 6 6 6-6"/>'),
+    info: I('<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>')
   };
 
   /* ---------------- exercise headers ---------------- */
@@ -133,8 +134,32 @@
       }).join("");
   }
 
-  /* ---------------- LESSON page ---------------- */
-  const exList = exs => `<ul class="exs" translate="no">${exs.map(([en, it]) => `<li><span class="en">${hl(en)}</span>${it ? `<span class="it" lang="it">${esc(it)}</span>` : ""}</li>`).join("")}</ul>`;
+  /* ---------------- LESSON page ----------------
+     A visual map first (the rule in a formula, one branch per use with an example), then the details:
+     the form as cards, the uses with their examples in evidence (the explanation opens on request),
+     the common mistakes as wrong → right pairs, the comparisons side by side. */
+  const exList = (exs, big) => `<ul class="exs${big ? " big" : ""}" translate="no">${exs.map(([en, it]) => `<li><span class="en">${hl(en)}</span>${it ? `<span class="it" lang="it">${esc(it)}</span>` : ""}</li>`).join("")}</ul>`;
+  const why = t => t ? `<details class="why"><summary>${ICON.info || ""}<span>Explanation</span></summary><p>${hl(t)}</p></details>` : "";
+  // the columns of the summary table as signs: + affirmative, – negative, ? question
+  const SIGN = h => /affirm|positive/i.test(h) ? "+" : /negat/i.test(h) ? "–" : /question|interrog/i.test(h) ? "?" : /short/i.test(h) ? "↩" : "";
+  function formula(l) {
+    const t = l.table;
+    if (t && t.length === 2) {
+      const row = t[1];
+      return `<div class="lm-forms" translate="no">${t[0].slice(1).map((h, i) => row[i + 1] ? `<span class="lm-f"><i>${SIGN(h) || esc(h)}</i>${esc(row[i + 1])}</span>` : "").join("")}</div>`;
+    }
+    // several rows (zero / first conditional, I / you / he…): one line per row with its first two forms
+    if (t && t.length > 2 && t.length <= 7 && t[1][0]) return `<div class="lm-forms rows" translate="no">${t.slice(1).map(r => `<span class="lm-f"><i>${esc(r[0])}</i>${r.slice(1, 3).filter(Boolean).map(esc).join(", ")}</span>`).join("")}</div>`;
+    return l.form && l.form.length ? `<p class="lm-rule">${hl(l.form[0].split(/[.:] /)[0])}</p>` : "";
+  }
+  function lessonMap(l) {
+    const nodes = l.uses.map(([t, , exs, belt], i) => `<a href="#" class="lm-node" data-jump="use-${i}"><span class="lm-n">${i + 1}</span><span class="lm-b"><b>${hl(t)}${belt ? bdot(belt) : ""}</b>${exs && exs[0] ? `<span class="lm-ex" translate="no">${hl(exs[0][0])}</span>` : ""}</span></a>`);
+    if (l.mistakes && l.mistakes.length) nodes.push(`<a href="#" class="lm-node lm-warn" data-jump="mistakes"><span class="lm-n">!</span><span class="lm-b"><b>Common mistakes</b><span class="lm-ex" translate="no"><s class="no">${esc(l.mistakes[0][0])}</s> → ${esc(l.mistakes[0][1])}</span></span></a>`);
+    (l.contrasts || []).forEach(([t]) => nodes.push(`<a href="#" class="lm-node lm-cmp" data-jump="contrasts"><span class="lm-n">⇄</span><span class="lm-b"><b>${hl(t)}</b></span></a>`));
+    return `<section class="lmap" aria-label="Lesson map">
+      <div class="lm-center"><span class="lm-k">Lesson map</span><b class="lm-title">${esc(l.title)}</b>${formula(l)}</div>
+      <div class="lm-nodes">${nodes.join("")}</div></section>`;
+  }
   function renderLesson(l) {
     const secs = [["form", "Form and structure"], ["uses", "Main uses"], l.mistakes && l.mistakes.length ? ["mistakes", "Common mistakes"] : null, l.contrasts && l.contrasts.length ? ["contrasts", "Comparisons"] : null, l.task ? ["task", "Your turn"] : null].filter(Boolean);
     const i = LESSONS.indexOf(l), prev = LESSONS[i - 1], next = LESSONS[i + 1];
@@ -144,19 +169,24 @@
         <div class="les-head">${beltChip(l.belt)}</div>
         <h2>${esc(l.title)}</h2>
         <p class="les-intro">${hl(l.intro)}</p>
-        <nav class="les-nav" aria-label="In this lesson">${secs.map(([k, t]) => `<a href="#" data-jump="${k}">${t}</a>`).join("")}${bats.length ? `<a href="#" data-jump="practice">Practice</a>` : ""}</nav>
+        ${lessonMap(l)}
         ${secs.map(([k, t], n) => `<section class="les-sec" id="sec-${k}"><h3><span class="n">${n + 1}</span>${t}</h3>${section(l, k)}</section>`).join("")}
-        ${bats.length ? `<section class="les-practice les-sec" id="sec-practice"><h3>Practice</h3><div class="bat-grid">${bats.map(batCard).join("")}</div></section>` : ""}
+        ${bats.length ? `<section class="les-practice les-sec" id="sec-practice"><h3>Practice</h3><div class="bat-list">${bats.map(b => batRow(b, l.title)).join("")}</div></section>` : ""}
         <div class="les-next">${prev ? `<a class="btn soft" href="#l-${prev.id}">${ICON.back} ${esc(prev.title)}</a>` : "<span></span>"}${next ? `<a class="btn soft" href="#l-${next.id}">${esc(next.title)} ${ICON.arrow}</a>` : ""}</div>
       </article>`;
   }
+  function formCards(t) {
+    // a small table (one or two rows) becomes one card per column; a larger one stays a table
+    if (t.length <= 3 && t[0].length <= 6) return `<div class="fcards" translate="no">${t[0].slice(1).map((h, c) => `<div class="fcard"><span class="fc-h">${SIGN(h) ? `<i>${SIGN(h)}</i>` : ""}${esc(h)}</span>${t.slice(1).map(r => `<span class="fc-v">${t.length > 2 && r[0] ? `<small>${esc(r[0])}</small>` : ""}${esc(r[c + 1] || "")}</span>`).join("")}</div>`).join("")}</div>`;
+    return `<div class="gl-table-wrap"><table class="gl-table" translate="no"><thead><tr>${t[0].map(h => `<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>${t.slice(1).map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+  }
   function section(l, k) {
-    if (k === "form") return `<ul class="form-list">${l.form.map(f => `<li>${hl(f)}</li>`).join("")}</ul>` +
-      (l.table ? `<div class="gl-table-wrap"><table class="gl-table" translate="no"><thead><tr>${l.table[0].map(h => `<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>${l.table.slice(1).map(r => `<tr>${r.map(c => `<td>${hl(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>` : "");
-    if (k === "uses") return l.uses.map(([t, expl, exs, belt]) => `<div class="use"><h4>${hl(t)}${belt ? bdot(belt) : ""}</h4><p>${hl(expl)}</p>${exList(exs)}</div>`).join("");
-    if (k === "mistakes") return `<div class="mist">${l.mistakes.map(([w, r, why]) => `<div class="mi"><span class="w" translate="no">${esc(w)}</span><span class="r" translate="no">${esc(r)}</span><p>${hl(why)}</p></div>`).join("")}</div>`;
-    if (k === "contrasts") return l.contrasts.map(([t, expl, sides]) => `<div class="cmp"><h4>${hl(t)}</h4><p>${hl(expl)}</p>
-      <div class="cmp-pair" translate="no">${sides.map(([lab, en, it, note]) => `<div><b class="lab">${esc(lab)}</b><span class="en">${hl(en)}</span>${it ? `<span class="it" lang="it">${esc(it)}</span>` : ""}${note ? `<span class="note">${hl(note)}</span>` : ""}</div>`).join("")}</div></div>`).join("");
+    if (k === "form") return (l.table ? formCards(l.table) : "") +
+      `<ul class="form-list">${l.form.map(f => `<li class="${/~~/.test(f) ? "warn" : ""}">${hl(f)}</li>`).join("")}</ul>`;
+    if (k === "uses") return l.uses.map(([t, expl, exs, belt], i) => `<div class="use" id="sec-use-${i}"><h4><span class="un">${i + 1}</span>${hl(t)}${belt ? bdot(belt) : ""}</h4>${exList(exs, true)}${why(expl)}</div>`).join("");
+    if (k === "mistakes") return `<div class="mist">${l.mistakes.map(([w, r, y]) => `<div class="mi"><span class="w" translate="no">${esc(w)}</span><span class="r" translate="no">${esc(r)}</span><p>${hl(y)}</p></div>`).join("")}</div>`;
+    if (k === "contrasts") return l.contrasts.map(([t, expl, sides]) => `<div class="cmp"><h4>${hl(t)}</h4>
+      <div class="cmp-pair" translate="no">${sides.map(([lab, en, it, note]) => `<div><b class="lab">${esc(lab)}</b><span class="en">${hl(en)}</span>${it ? `<span class="it" lang="it">${esc(it)}</span>` : ""}${note ? `<span class="note">${hl(note)}</span>` : ""}</div>`).join("")}</div>${why(expl)}</div>`).join("");
     // guided production: [instruction, [model sentences]]
     if (k === "task") return `<div class="use task"><p>${hl(l.task[0])}</p><h4>Model answer</h4>${exList(l.task[1].map(x => [x]))}</div>`;
     return "";
