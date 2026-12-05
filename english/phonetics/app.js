@@ -519,6 +519,7 @@
   function finish() {
     window.Dojo.toView();
     const s = session, n = s.results.length, ok = s.results.filter(r => r.ok).length, pct = Math.round(ok / n * 100);
+    window.Dojo && window.Dojo.result && window.Dojo.result({ title: s.title, type: "Practice", score: ok, total: n });
     if (s.key) { Store.data.best[s.key] = Math.max(Store.data.best[s.key] || 0, pct); Store.save(); }
     const wrong = s.results.filter(r => !r.ok);
     view().innerHTML = `<div class="q"><div class="card results">

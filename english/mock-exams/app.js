@@ -363,6 +363,7 @@
     }
     function showResult(ok, n) {
       const pct = Math.round(ok / n * 100);
+      if (cur) window.Dojo && window.Dojo.result && window.Dojo.result({ title: cur.b.title || cur.b.topic || "", type: (cur.b.station && cur.b.station.name) || "Training", score: ok, total: n });
       $("#btResult").innerHTML = `<div class="card bt-result"><div class="score">${ok}<span> / ${n}</span></div><p><b>${pct >= 80 ? "Excellent work." : pct >= 60 ? "Good progress." : "Keep training."}</b> <span>Read the explanations under each answer, then try again or move on.</span></p>
         <div class="bar"><span style="width:${pct}%;background:${pct >= 80 ? "var(--ok)" : pct >= 60 ? "var(--kincha)" : "var(--shu)"}"></span></div></div>`;
       $("#btResult").scrollIntoView({ behavior: "smooth", block: "nearest" });
@@ -422,6 +423,8 @@
     function drawMockResult() {
       const per = mockScore(), tot = per.reduce((s, p) => s + p.auto + p.self, 0), pending = per.some(p => !p.done);
       const pct = Math.round(tot / mockTotal * 100), mark = markOf(pct);
+      // the result changes while the student gives the self-assessed points: send it once it settles
+      clearTimeout(drawMockResult.t); drawMockResult.t = setTimeout(() => window.Dojo && window.Dojo.result && window.Dojo.result({ title: "Mock test", type: pending ? "Mock test (self-assessment not finished)" : "Mock test", score: +tot.toFixed(1), total: mockTotal, mark }), 4000);
       $("#mockResult").innerHTML = `<div class="card me-result"><h3>Your result</h3>
         <table class="gl-table"><thead><tr><th>Part</th><th>Points</th></tr></thead><tbody>${per.map(p => `<tr><td>${esc(p.s.name)}${p.selfMax ? ` <span class="me-small">(${p.done ? "includes your self-assessment" : "self-assessment to complete"})</span>` : ""}</td><td class="me-pcol">${+(p.auto + p.self).toFixed(1)} / ${p.s.max}</td></tr>`).join("")}</tbody></table>
         <div class="me-final"><div class="score">${+tot.toFixed(1)}<span> / ${mockTotal}</span></div><div class="me-mark"><span>Mark</span><b>${mark}</b></div></div>

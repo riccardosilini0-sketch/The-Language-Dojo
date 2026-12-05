@@ -532,6 +532,7 @@
     cur.b.items.forEach((q, i) => { const [p, m] = checkItem(q, i); pts += p; max += m; });
     cur.checked = true; drawFoot();
     const pct = Math.round(pts / max * 100);
+    window.Dojo && window.Dojo.result && window.Dojo.result({ title: cur.b.title, type: cur.b.test ? "Level test" : (window.DojoEx.TYPE[cur.b.typeKey] || ""), score: pts, total: max });
     $("#btResult").innerHTML = `<div class="card bt-result"><div class="score">${pts}<span> / ${max}</span></div><p><b>${pct >= 80 ? "Excellent work." : pct >= 60 ? "Good progress." : "Keep training."}</b> <span>Read the explanations under each answer, then try again or move on.</span></p>
       <div class="bar"><span style="width:${pct}%;background:${pct >= 80 ? "var(--ok)" : pct >= 60 ? "var(--kincha)" : "var(--shu)"}"></span></div></div>`;
     $("#btResult").scrollIntoView({ behavior: "smooth", block: "nearest" });

@@ -161,6 +161,7 @@
   }
   function showResult(ok, n) {
     const pct = Math.round(ok / n * 100);
+    if (cur) window.Dojo && window.Dojo.result && window.Dojo.result({ title: cur.t.title, type: typeLabel(cur.t), score: ok, total: n });
     $("#tkResult").innerHTML = `<div class="card tk-result"><div class="score">${ok}<span> / ${n}</span></div>
       <p><b>${pct >= 80 ? "Excellent work." : pct >= 60 ? "Good progress." : "Keep training."}</b> <span>Read the explanations to see why each answer is right.</span></p>
       <div class="bar"><span style="width:${pct}%;background:${pct >= 80 ? "var(--ok)" : pct >= 60 ? "var(--kincha)" : "var(--shu)"}"></span></div></div>`;

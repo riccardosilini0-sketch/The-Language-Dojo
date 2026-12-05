@@ -53,11 +53,13 @@
     const lk = lab && lab[0] === "!" ? lab.slice(1) : null;
     return { sec: sec.id, r, lk, label: lk ? (EX.TYPE[lk] || "") : (lab || ""), title: rest.join("-") };
   }
-  function listURL(title, items) {
-    const q = new URLSearchParams(); if (title) q.set("t", title); items.forEach(a => q.append("a", encode(a)));
+  // rec: ask the students' names and send their results (only when the Google Sheet is set up); code: identifies this lesson in the sheet
+  function listURL(title, items, rec, code) {
+    const q = new URLSearchParams(); if (title) q.set("t", title); if (rec && ENDPOINT) { q.set("r", "1"); if (code) q.set("l", code); } items.forEach(a => q.append("a", encode(a)));
     return new URL(ROOT + "today/?" + q.toString(), location.href).href;
   }
 
+  const CFG = window.DOJO_TODAY_CONFIG || {}, ENDPOINT = /^https?:\/\//.test(CFG.endpoint || "") ? CFG.endpoint : "";
   const params = new URLSearchParams(location.search);
   const fromLink = params.getAll("a").map(decode).filter(Boolean);
   if (fromLink.length && !params.has("edit")) student(params.get("t") || "", fromLink);
@@ -69,14 +71,39 @@
   function student(title, items) {
     const KEY = "dojo-today", sig = location.search;
     let S = null; try { S = JSON.parse(sessionStorage.getItem(KEY) || "null"); } catch (e) {}
-    if (!S || S.sig !== sig) S = { sig, list: location.href, title: title || "Today's activities", items: items.map(a => ({ href: new URL(href(a), location.href).href, label: label(a), title: a.title, sec: secTitle(a.sec) })), done: items.map(() => false), cur: -1 };
+    if (!S || S.sig !== sig) S = { sig, list: location.href, title: title || "Today's activities", items: items.map(a => ({ href: new URL(href(a), location.href).href, label: label(a), title: a.title, sec: secTitle(a.sec) })), done: items.map(() => false), cur: -1,
+      rec: params.get("r") === "1" ? ENDPOINT : "", code: params.get("l") || "", student: null, scores: [], opened: [] };
     const save = () => { try { sessionStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+    const send = (ev, extra) => window.Dojo.todaySend && window.Dojo.todaySend(S, ev, extra);
     save();
     document.body.classList.add("td-student");
     $("#heroTitle").textContent = S.title; $("#heroTitle").setAttribute("translate", "no");
     $("#heroSub").textContent = "Do the activities in order. When you have finished one, press the Done button at the bottom of the page: it takes you to the next one.";
     document.title = `${S.title} · Language Dojo`;
+    // results are sent to the teacher: first the student's name and class
+    const askName = () => {
+      const old = S.student || {};
+      $("#view").innerHTML = `
+        <form class="card td-name" id="nameForm" autocomplete="off">
+          <h2>Before you start</h2>
+          <p>Your teacher will see your name, the activities you open and your scores.</p>
+          <label class="fl"><span>Name and surname</span><input id="sn" type="text" required maxlength="60" value="${esc(old.name || "")}" autocomplete="name"></label>
+          <label class="fl"><span>Class</span><input id="sk" type="text" maxlength="20" value="${esc(old.klass || "")}" placeholder="e.g. 2N"></label>
+          <button type="submit" class="btn primary lg">Start ${ICON.arrow}</button>
+        </form>`;
+      $("#sn").focus();
+      $("#nameForm").addEventListener("submit", e => {
+        e.preventDefault();
+        const name = $("#sn").value.replace(/\s+/g, " ").trim(), klass = $("#sk").value.replace(/\s+/g, " ").trim();
+        if (name.length < 2) { $("#sn").focus(); return; }
+        const changed = !S.student || S.student.name !== name;
+        S.student = { name, klass }; save();
+        if (changed) send("join");
+        draw();
+      });
+    };
     const draw = () => {
+      if (S.rec && !S.student) return askName();
       const n = S.items.length, d = S.done.filter(Boolean).length, next = S.done.findIndex(x => !x);
       $("#view").innerHTML = `
         <div class="td-prog"><div class="bar" aria-hidden="true"><span style="width:${Math.round(d / n * 100)}%;background:var(--ok)"></span></div><span class="sc">${d} of ${n} done</span></div>
@@ -87,18 +114,21 @@
             <a class="td-main" href="${esc(a.href)}" data-open="${i}">
               <span class="bt-type">${esc(a.label)}</span><b translate="no">${esc(a.title)}</b><small translate="no">${esc(a.sec)}</small>
             </a>
+            ${S.scores && S.scores[i] ? `<span class="td-score" title="Your last score">${esc(S.scores[i])}</span>` : ""}
             <a class="btn ${i === next ? "primary" : "soft"} sm td-go" href="${esc(a.href)}" data-open="${i}">${S.done[i] ? "Open again" : "Start"} ${ICON.arrow}</a>
           </li>`).join("")}</ol>
+        ${S.rec && S.student ? `<p class="td-who">${ICON.check}<span>Your results are sent to your teacher as <b translate="no">${esc(S.student.name)}</b>${S.student.klass ? ` <span translate="no">(${esc(S.student.klass)})</span>` : ""}.</span> <button type="button" class="td-link" data-name>Change</button></p>` : ""}
         <p class="td-teacher">Are you the teacher? <a href="${esc(location.pathname + location.search.replace(/^\?/, "?edit=1&"))}">${ICON.edit} Edit this list</a></p>`;
     };
     $("#view").addEventListener("click", e => {
       const t = e.target.closest("[data-tick]");
-      if (t) { const i = +t.dataset.tick; S.done[i] = !S.done[i]; save(); draw(); return; }
+      if (t) { const i = +t.dataset.tick; S.done[i] = !S.done[i]; const c = S.cur; S.cur = i; send(S.done[i] ? "done" : "undone"); S.cur = c; save(); draw(); return; }
+      if (e.target.closest("[data-name]")) { askName(); return; }
       const o = e.target.closest("[data-open]");
       if (o) { S.cur = +o.dataset.open; save(); }
     });
     // coming back with the browser's Back button: show the ticks set on the other pages
-    window.addEventListener("pageshow", () => { try { const s = JSON.parse(sessionStorage.getItem(KEY) || "null"); if (s && s.sig === sig) S = s; } catch (e) {} draw(); });
+    window.addEventListener("pageshow", e => { if (!e.persisted) return; try { const s = JSON.parse(sessionStorage.getItem(KEY) || "null"); if (s && s.sig === sig) S = s; } catch (x) {} draw(); });
     draw();
   }
 
@@ -107,11 +137,12 @@
      ================================================================= */
   function planner() {
     const DRAFT = "dojo-today-draft";
-    const st = { sec: SECS[0].id, f: { q: "", topic: "all", belt: "all" }, cache: {}, loading: {}, items: [], title: "" };
-    try { const d = JSON.parse(sessionStorage.getItem(DRAFT) || "null"); if (d) { st.items = d.items || []; st.title = d.title || ""; if (byId[d.sec]) st.sec = d.sec; } } catch (e) {}
-    if (fromLink.length) { st.items = fromLink; st.title = params.get("t") || ""; history.replaceState(null, "", location.pathname); }
+    const newCode = () => { const c = "abcdefghjkmnpqrstuvwxyz23456789"; let x = ""; for (let i = 0; i < 5; i++) x += c[Math.floor(Math.random() * c.length)]; return x; };
+    const st = { sec: SECS[0].id, f: { q: "", topic: "all", belt: "all" }, cache: {}, loading: {}, items: [], title: "", rec: true, code: newCode() };
+    try { const d = JSON.parse(sessionStorage.getItem(DRAFT) || "null"); if (d) { st.items = d.items || []; st.title = d.title || ""; if (byId[d.sec]) st.sec = d.sec; if (d.rec === false) st.rec = false; if (d.code) st.code = d.code; } } catch (e) {}
+    if (fromLink.length) { st.items = fromLink; st.title = params.get("t") || ""; st.rec = params.get("r") === "1"; st.code = params.get("l") || newCode(); history.replaceState(null, "", location.pathname); }
     st.items = st.items.filter(a => byId[a.sec]);
-    const save = () => { try { sessionStorage.setItem(DRAFT, JSON.stringify({ items: st.items, title: st.title, sec: st.sec })); } catch (e) {} };
+    const save = () => { try { sessionStorage.setItem(DRAFT, JSON.stringify({ items: st.items, title: st.title, sec: st.sec, rec: st.rec, code: st.code })); } catch (e) {} };
     save();
 
     /* ---- loading a section (hidden page, ?ws=1) ---- */
@@ -206,6 +237,7 @@
         ${n ? `<ol class="ws-sel" id="sel">${st.items.map((a, i) => `<li draggable="true" data-i="${i}"><span class="grip" title="Drag to reorder">${ICON.grip}</span><span class="n">${i + 1}</span>
             <span class="ws-st"><span class="bt-type">${esc(label(a))}</span><b translate="no">${esc(a.title)}</b><small>${esc(secTitle(a.sec))}</small></span>
             <span class="ws-act"><button type="button" data-mv="-1" aria-label="Move up" ${i ? "" : "disabled"}>${ICON.up}</button><button type="button" data-mv="1" aria-label="Move down" ${i < n - 1 ? "" : "disabled"}>${ICON.down}</button><button type="button" data-rm aria-label="Remove">${ICON.x}</button></span></li>`).join("")}</ol>
+          ${ENDPOINT ? `<label class="td-rec"><input type="checkbox" id="rec" ${st.rec ? "checked" : ""}><span><b>Ask the students' names and send their results to my Google Sheet</b><small>Lesson code in the sheet: <span translate="no">${esc(st.code)}</span></small></span></label>` : ""}
           <div class="td-share">
             <button type="button" class="btn primary" data-act="qr">${ICON.qr} Show the QR code</button>
             <div class="td-share-2"><button type="button" class="btn soft sm" data-act="copy">${ICON.link} Copy the link</button><a class="btn soft sm" data-act="open" href="#" target="_blank" rel="noopener">${ICON.eye} Open as a student</a></div>
@@ -213,6 +245,7 @@
           </div>`
         : `<p class="ws-empty">No activities yet. Tick the activities you want in the list: they will appear here, in order.</p>`}`;
       $("#tt").addEventListener("input", e => { st.title = e.target.value; save(); });
+      if ($("#rec")) $("#rec").addEventListener("change", e => { st.rec = e.target.checked; save(); });
       const sel = $("#sel");
       if (sel) {
         let drag = null;
@@ -230,11 +263,11 @@
       }
       $("#side").onclick = e => {
         const a = e.target.closest("[data-act]"); if (!a) return;
-        const link = listURL(st.title.trim(), st.items);
+        const link = listURL(st.title.trim(), st.items, st.rec, st.code);
         if (a.dataset.act === "open") { a.href = link; return; }
         if (a.dataset.act === "copy") copy(link);
         if (a.dataset.act === "qr") showQR(link);
-        if (a.dataset.act === "clear") { st.items = []; save(); drawSide(); if (st.cache[st.sec]) drawList(); }
+        if (a.dataset.act === "clear") { st.items = []; st.code = newCode(); save(); drawSide(); if (st.cache[st.sec]) drawList(); }
       };
     }
     function copy(link) {

@@ -265,20 +265,47 @@
 
   /* ---------- Today's activities: the bar that leads the students from one activity to the next ----------
      The list is opened from a link given by the teacher (today/?a=…); it is kept in this browser tab only
-     (sessionStorage) and disappears when the tab is closed. */
+     (sessionStorage) and disappears when the tab is closed. When the teacher asked for it (S.rec = address of
+     the teacher's Google Sheet script), what the student does is sent there: the student's name, the activity
+     opened, the score of every exercise checked, the activities marked as done. Nothing is sent otherwise. */
+  const TODAY = "dojo-today";
+  const inFrame = window.top !== window || !!new URLSearchParams(location.search).get("ws");
+  const todayGet = () => { if (inFrame) return null; try { const S = JSON.parse(sessionStorage.getItem(TODAY) || "null"); return S && S.items && S.items.length ? S : null; } catch (e) { return null; } };
+  const todayPut = S => { try { sessionStorage.setItem(TODAY, JSON.stringify(S)); } catch (e) {} };
+  // one line in the teacher's sheet
+  function todaySend(S, ev, extra) {
+    if (!S || !S.rec || !S.student) return;
+    const i = S.cur >= 0 ? S.cur : -1, a = S.items[i] || {};
+    const data = Object.assign({ v: 1, ev, lesson: S.title, code: S.code || "", student: S.student.name, klass: S.student.klass || "",
+      n: i >= 0 ? i + 1 : "", of: S.items.length, activity: a.title || "", section: a.sec || "", page: location.pathname.replace(/^.*?\/(english|japanese|today)\//, "$1/") + location.hash, at: new Date().toISOString() }, extra || {});
+    const body = JSON.stringify(data);
+    try { fetch(S.rec, { method: "POST", mode: "no-cors", keepalive: true, body }).catch(() => { try { navigator.sendBeacon(S.rec, body); } catch (e) {} }); }
+    catch (e) { try { navigator.sendBeacon(S.rec, body); } catch (x) {} }
+  }
+  // called by every exercise engine when the answers are checked: { title, type, score, total, mark? }
+  let lastResult = "";
+  function result(r) {
+    const S = todayGet(); if (!S || !r || !(r.total > 0)) return;
+    const k = [location.pathname, location.hash, r.title, r.score, r.total].join("|"), now = Date.now();
+    if (k === lastResult.k && now - lastResult.t < 5000) return; // the same result drawn twice
+    lastResult = { k, t: now };
+    const i = S.cur >= 0 ? S.cur : 0;
+    S.scores = S.scores || []; S.scores[i] = `${r.score}/${r.total}`; todayPut(S);
+    if (S.rec && S.student) { todaySend(S, "result", { title: r.title || "", type: r.type || "", score: r.score, total: r.total, pct: Math.round(r.score / r.total * 100), mark: r.mark || "" }); toast(t("Result sent to your teacher")); }
+  }
   (function todayBar() {
-    const KEY = "dojo-today";
-    if (window.top !== window || new URLSearchParams(location.search).get("ws") || PAGE === "today") return;
-    let S = null; try { S = JSON.parse(sessionStorage.getItem(KEY) || "null"); } catch (e) {}
-    if (!S || !S.items || !S.items.length) return;
-    const save = () => { try { sessionStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+    if (inFrame || PAGE === "today") return;
+    let S = todayGet(); if (!S) return;
+    const save = () => todayPut(S);
     // which activity is open: the address of this page (the interface language does not count)
     const norm = u => { const x = new URL(u, location.href); x.searchParams.delete("lang"); return x.pathname.replace(/index\.html$/, "") + x.search + x.hash; };
     const bar = document.createElement("div");
     bar.className = "today-bar"; bar.setAttribute("role", "region"); bar.setAttribute("aria-label", "Today's activities");
     const draw = () => {
+      S = todayGet() || S;
       const here = norm(location.href), i = S.items.findIndex(a => norm(a.href) === here);
-      if (i >= 0 && i !== S.cur) { S.cur = i; save(); }
+      if (i >= 0 && i !== S.cur) S.cur = i;
+      if (i >= 0) { S.opened = S.opened || []; if (!S.opened[i]) { S.opened[i] = true; save(); todaySend(S, "open"); } else save(); }
       const cur = S.cur >= 0 ? S.cur : 0, n = S.items.length, a = S.items[cur];
       const next = S.items.findIndex((x, j) => j > cur && !S.done[j]), anyLeft = S.done.some((d, j) => !d && j !== cur);
       bar.innerHTML = `<div class="wrap">
@@ -288,9 +315,11 @@
         <button type="button" class="tb-x" aria-label="Close the bar">${icon("close")}</button></div>`;
     };
     bar.addEventListener("click", e => {
-      if (e.target.closest(".tb-x")) { try { sessionStorage.removeItem(KEY); } catch (x) {} bar.remove(); body.classList.remove("has-today-bar"); return; }
+      if (e.target.closest(".tb-x")) { try { sessionStorage.removeItem(TODAY); } catch (x) {} bar.remove(); body.classList.remove("has-today-bar"); return; }
       if (!e.target.closest(".tb-next")) return;
-      const cur = S.cur >= 0 ? S.cur : 0; S.done[cur] = true;
+      S = todayGet() || S;
+      const cur = S.cur >= 0 ? S.cur : 0;
+      if (!S.done[cur]) { S.done[cur] = true; todaySend(S, "done"); }
       const next = S.items.findIndex((x, j) => j > cur && !S.done[j]);
       if (next >= 0) { S.cur = next; save(); location.href = S.items[next].href; }
       else { save(); location.href = S.list; }
@@ -299,7 +328,7 @@
     draw(); body.appendChild(bar); body.classList.add("has-today-bar");
   })();
 
-  window.Dojo = { ROOT, url, esc, mark, icon, status, STATUS, catalog: C, toast, dialog, reveal, toView, lang: LANG, t };
+  window.Dojo = { ROOT, url, esc, mark, icon, status, STATUS, catalog: C, toast, dialog, reveal, toView, lang: LANG, t, result, todaySend };
   // translate the page now, and everything the apps draw later
   if (DICT) {
     translate(document.body); translate(document.querySelector("title"));

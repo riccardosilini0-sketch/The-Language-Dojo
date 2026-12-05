@@ -140,6 +140,7 @@
     }
     function results() {
       const pct = Math.round(ok / qs.length * 100); saveBest(setId, pct);
+      window.Dojo && window.Dojo.result && window.Dojo.result({ title: kind.title, type: kind.type, score: ok, total: qs.length });
       box.innerHTML = `${head()}<div class="card results"><div class="score">${ok}<small>/${qs.length}</small></div>
         <h3>${pct >= 90 ? "Excellent ears!" : pct >= 70 ? "Well done." : pct >= 50 ? "Good effort: listen again and retry." : "Keep training: try this set again."}</h3>
         <p>${pct}% correct</p>
@@ -283,7 +284,7 @@
           $("[data-act=next]", box).hidden = false;
         }
         if (a && a.dataset.act === "back") menu();
-        if (a && a.dataset.act === "next") { i++; if (i < qs.length) draw(); else { const pct = Math.round(ok / qs.length * 100); saveBest(S.id, pct);
+        if (a && a.dataset.act === "next") { i++; if (i < qs.length) draw(); else { const pct = Math.round(ok / qs.length * 100); saveBest(S.id, pct); window.Dojo && window.Dojo.result && window.Dojo.result({ title: S.title, type: kind.type, score: ok, total: qs.length });
           box.innerHTML = `<div class="card results"><div class="score">${ok}<small>/${qs.length}</small></div><h3>${pct >= 80 ? "Sharp eyes and ears!" : "Keep training."}</h3><p>${pct}% correct</p>
             ${wrong.length ? `<div class="review"><h4>Listen again</h4><ul>${wrong.map(w => `<li>${spk(w, "sm")}<span translate="no">${esc(w)}</span></li>`).join("")}</ul></div>` : ""}
             <div class="q-actions"><button type="button" class="btn soft" data-act="back">${ICON.back} Exercises</button><button type="button" class="btn primary" data-act="again">Try again ${ICON.arrow}</button></div></div>`; } }

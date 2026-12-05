@@ -1723,7 +1723,17 @@ window.DOJO_I18N = {
       "Training": "Allenamento",
       "Mock test": "Simulazione",
       "Verb list": "Elenco dei verbi",
-      "Verbs, adjectives and nouns + prepositions": "Verbi, aggettivi e nomi + preposizioni"
+      "Verbs, adjectives and nouns + prepositions": "Verbi, aggettivi e nomi + preposizioni",
+      "Result sent to your teacher": "Risultato inviato all'insegnante",
+      "Before you start": "Prima di iniziare",
+      "Your teacher will see your name, the activities you open and your scores.": "L'insegnante vedrà il tuo nome, le attività che apri e i tuoi punteggi.",
+      "Name and surname": "Nome e cognome",
+      "e.g. 2N": "es. 2N",
+      "Your last score": "Il tuo ultimo punteggio",
+      "Your results are sent to your teacher as": "I tuoi risultati vengono inviati all'insegnante a nome di",
+      "Change": "Cambia",
+      "Ask the students' names and send their results to my Google Sheet": "Chiedi il nome agli studenti e invia i loro risultati al mio Foglio Google",
+      "Lesson code in the sheet:": "Codice della lezione nel Foglio:"
     },
     // prefixes: the rest of the text is content and stays as it is
     prefixes: {

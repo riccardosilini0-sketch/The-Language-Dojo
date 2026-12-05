@@ -207,6 +207,7 @@
   const fb = (ok, answer, why) => `<div class="fbk ${ok ? "good" : "bad"}"><b>${ok ? "Correct." : "Not quite."}</b>${answer ? ` <span class="ans" translate="no">${answer}</span>` : ""}${why ? ` <span class="why" translate="no">${hl(why)}</span>` : ""}</div>`;
   function showResult(ok, n) {
     const pct = Math.round(ok / n * 100);
+    if (cur) window.Dojo && window.Dojo.result && window.Dojo.result({ title: cur.b.title, type: EX.TYPE[cur.b.typeKey] || "", score: ok, total: n });
     $("#btResult").innerHTML = `<div class="card bt-result"><div class="score">${ok}<span> / ${n}</span></div><p><b>${pct >= 80 ? "Excellent work." : pct >= 60 ? "Good progress." : "Keep training."}</b> <span>Read the explanations under each answer, then try again or move on.</span></p>
       <div class="bar"><span style="width:${pct}%;background:${pct >= 80 ? "var(--ok)" : pct >= 60 ? "var(--kincha)" : "var(--shu)"}"></span></div>${cur && cur.b.test ? testGrade(ok, n) : ""}</div>`;
     $("#btResult").scrollIntoView({ behavior: "smooth", block: "nearest" });

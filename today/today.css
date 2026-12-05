@@ -76,3 +76,20 @@ body.td-noscroll{overflow:hidden}
   .td-sub select{flex:1 1 40%}
   .td-qr-x{top:10px;right:10px}
 }
+
+/* ---------- results sent to the teacher's Google Sheet ---------- */
+.td-rec{display:flex;gap:10px;align-items:flex-start;margin-top:12px;padding:10px 12px;border-radius:12px;background:var(--washi);cursor:pointer}
+.td-rec input{margin-top:3px;width:17px;height:17px;accent-color:var(--shu);flex:none}
+.td-rec span{display:flex;flex-direction:column;gap:2px}
+.td-rec b{font-size:13.5px;line-height:1.35;font-weight:600}
+.td-rec small{font-size:12px;color:var(--stone)}
+.td-name{max-width:520px;padding:28px}
+.td-name h2{font-size:28px}
+.td-name > p{color:var(--stone);margin:6px 0 18px}
+.td-name .fl input[type=text]{font-size:17px;padding:12px 14px}
+.td-name .btn{margin-top:6px}
+.td-score{grid-column:2;justify-self:start;font:700 13px/1 var(--sans);color:var(--ok);background:var(--ok-bg);border-radius:999px;padding:5px 10px;margin-top:-6px}
+.td-who{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:22px 0 0;font-size:14px;color:var(--sumi-2);max-width:780px}
+.td-who svg{width:16px;height:16px;color:var(--ok)}
+.td-link{border:0;background:none;padding:0;color:var(--stone);text-decoration:underline;font-size:13.5px;cursor:pointer}
+@media (min-width:561px){ .td-score{grid-column:3;grid-row:1;margin:0;align-self:center} .td-item{grid-template-columns:auto minmax(0,1fr) auto auto} .td-go{grid-column:4;grid-row:1} }

@@ -432,6 +432,7 @@
     next() { if (!qz.answered) return; if (qz.i < qz.qs.length - 1) { qz.i++; qz.answered = false; this.render(); } else this.finish(); },
     finish() {
       qz.phase = "done";
+      window.Dojo && window.Dojo.result && window.Dojo.result({ title: MODES[qz.mode].name + (LV.b ? " – " + levelName() : ""), type: "Practice", score: qz.score, total: qz.qs.length });
       const h = Store.data.quiz.history; h.unshift({ d: Date.now(), m: qz.mode, s: qz.score, n: qz.qs.length }); Store.data.quiz.history = h.slice(0, 20); Store.save();
       this.render();
     },
