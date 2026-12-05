@@ -236,23 +236,20 @@
   function renderDojo() {
     view().innerHTML = `
       <div class="vhead"><p>Every activity is a battery of 10–15 questions or a text with many gaps. Answer everything, then check: you get your score, the correct answers and an explanation for each one.</p></div>
-      <div class="areas">${AREAS.map(a => { const bs = areaBats(a.id); return `<a class="card card-link area ${a.id === "exam" ? "exam" : ""}" href="#${a.id}"><h3>${a.title}</h3><span class="c">${bs.length} batteries · ${wsum(bs.flatMap(b => b.items))} questions</span></a>`; }).join("")}</div>
-      <div class="card belt-legend">
-        <h3>Levels (CEFR)</h3>
-        <div class="legend-grid">${B.list.map(b => `<div class="lg"><i style="background:${b.color}"></i><b>${b.name}</b><span>${BELT_LEVEL[b.level]}</span></div>`).join("")}</div>
-      </div>`;
+      ${window.Dojo.list(AREAS.map((a, i) => { const bs = areaBats(a.id); return window.Dojo.row({ href: `#${a.id}`, badge: a.id === "exam" ? ICON.target || "✓" : i + 1, title: a.title, sub: esc(a.lead || ""), meta: `${bs.length} batteries · ${wsum(bs.flatMap(b => b.items))} questions` }); }))}
+      ${window.Dojo.list(B.list.map(b => window.Dojo.row({ badge: CEFR[b.level], color: b.level === 1 ? "#b9b2a5" : b.color, title: b.name, sub: BELT_LEVEL[b.level] })), "Levels (CEFR)")}`;
   }
 
   /* ---------------- AREA pages ---------------- */
   const beltRange = bs => { const ls = [...new Set(bs.map(b => b.belt))].sort(); return `<span class="belt-range" title="${ls.map(l => B.get(l).short).join(", ")}">${ls.map(l => `<i style="background:${B.get(l).color}"></i>`).join("")}</span>`; };
   function renderArea(a) {
+    let n = 0;
     view().innerHTML = `<div class="vhead"><h2>${a.title}</h2><p>${a.lead}</p></div>` +
       a.groups.map(([g, label]) => {
         const ts = TOPICS.filter(t => areaKey(t) === a.id && groupKey(t) === g);
         if (!ts.length) return "";
-        return `${label ? `<div class="group-title"><h3>${label}</h3></div>` : ""}<div class="topics">${ts.map(t =>
-          `<a class="card card-link topic" href="#t-${t.id}"><h4>${esc(t.title)}</h4><p>${esc(t.short || "")}</p>
-            <div class="meta"><span>${t.bats.length} batteries · ${((n) => `${n} text${n === 1 ? "" : "s"}`)(t.bats.filter(b => b.fam === "passage").length)}</span>${beltRange(t.bats)}</div></a>`).join("")}</div>`;
+        return window.Dojo.list(ts.map(t => window.Dojo.row({ href: `#t-${t.id}`, badge: ++n, title: esc(t.title), sub: esc(t.short || ""),
+          meta: `${beltRange(t.bats)} ${t.bats.length} batteries` })), label || "");
       }).join("");
   }
 

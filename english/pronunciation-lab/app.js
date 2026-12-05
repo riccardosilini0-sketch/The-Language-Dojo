@@ -158,14 +158,14 @@
     draw(); toView();
   }
   const listenBox = text => `<div class="listen">${spk(text, "xl", "Listen")}<button type="button" class="btn soft sm slow" data-say="${esc(text)}" data-rate="0.75">${ICON.slow} Slower</button></div>`;
-  const card = (s, extra) => `<button type="button" class="card set" data-set="${esc(s.id)}">
-      <span class="set-top">${beltChip(s.belt)}${best(s.id)}</span><b translate="no">${esc(s.title)}</b>${s.hint ? `<span class="hint" translate="no">${esc(s.hint)}</span>` : ""}<span class="n">${extra(s)}</span></button>`;
+  // one row of the compact index of the site for each set
+  const card = (s, extra) => window.Dojo.row({ attrs: `data-set="${esc(s.id)}"`, title: esc(s.title), notr: true, sub: s.hint ? esc(s.hint) : "", meta: `${extra(s)}${best(s.id)}` });
   // the sets of one activity, in order of level, under a heading for each belt; only the chosen level when a filter is on
   const setCards = (sets, extra = s => "") => {
     const list = shown(sets);
     if (!list.length) return `${levelBar()}<p class="note">There are no exercises of this type at this level yet. Choose another level.</p>`;
     const belts = [...new Set(list.map(x => x.belt))];
-    return levelBar() + belts.map(b => `<section class="lv-group"><h3 class="lv-h">${beltName(b)}</h3><div class="set-grid">${list.filter(x => x.belt === b).map(x => card(x, extra)).join("")}</div></section>`).join("");
+    return levelBar() + belts.map(b => `<section class="lv-group"><h3 class="lv-h">${beltName(b)}</h3><div class="idx-list">${list.filter(x => x.belt === b).map(x => card(x, extra)).join("")}</div></section>`).join("");
   };
 
   /* ---------- Overview ---------- */
@@ -178,7 +178,7 @@
       ["games", ICON.game, "Word games", "Find the silent letter and count the syllables."],
       ["record", ICON.mic, "Record and compare", "Record yourself, listen to your voice next to the model and see if the computer understands you."]];
     box.innerHTML = `<div class="vhead"><h2>Train your ears and your voice</h2><p>Short, practical activities with recordings in British English. For the theory of English sounds, see <a href="../phonetics/index.html">Sounds of English</a>.</p></div>
-      <div class="ov-grid">${blocks.map(([k, ic, t, d]) => `<a class="card card-link ov-card" href="#${k}"><span class="ov-ic">${ic}</span><h3>${t}</h3><p>${d}</p><span class="link-arrow">Start ${ICON.arrow}</span></a>`).join("")}</div>
+      ${window.Dojo.list(blocks.map(([k, ic, t, d]) => window.Dojo.row({ href: `#${k}`, badge: ic, title: t, sub: d })))}
       <p class="note">Tip: use headphones. You can replay every recording, and the Slower button plays it at a lower speed.</p>`;
   };
 

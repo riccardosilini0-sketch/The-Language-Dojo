@@ -107,11 +107,10 @@
   function renderHome() {
     view().innerHTML = `
       <div class="vhead"><p>Practise the four skills tested in international English exams at levels B1, B2 and C1. Every text and task is original, and every answer comes with an explanation.</p></div>
-      <div class="sk-grid">${SKILLS.map(([k, name, desc]) => {
+      ${window.Dojo.list(SKILLS.map(([k, name, desc]) => {
         const ts = TASKS.filter(t => t.skill === k);
-        return `<a class="card card-link sk-card" href="#${k}"><span class="sk-ic">${ICON[k]}</span><h3>${name}</h3><p>${desc}</p>
-          <div class="sk-levels">${LEVELS.map(l => `<span><i style="background:${B.get(l).color}"></i>${CEFR[l]} <b>${ts.filter(t => t.level === l).length}</b></span>`).join("")}</div></a>`;
-      }).join("")}</div>
+        return window.Dojo.row({ href: `#${k}`, badge: ICON[k], title: name, sub: desc, meta: LEVELS.map(l => `<i class="bdot" style="background:${B.get(l).color}"></i>${CEFR[l]} ${ts.filter(t => t.level === l).length}`).join(" ") });
+      }))}
       <div class="card sk-note"><h3>How it works</h3><ul>
         <li>Choose a skill and a level, then a task.</li>
         <li>Do the task, then press “Check answers” to see what is right and why.</li>
@@ -128,9 +127,7 @@
       $("#skLevels").innerHTML = [["all", "All levels"], ...LEVELS.map(l => [String(l), CEFR[l]])].map(([v, l]) => `<button type="button" data-level="${v}" class="${filter.level === v ? "on" : ""}">${v !== "all" ? `<i class="bdot" style="background:${B.get(+v).color}"></i>` : ""}${l}</button>`).join("");
       $("#skList").innerHTML = LEVELS.filter(l => ts.some(t => t.level === l)).map(l => `
         <div class="lv-head">${chip(l)}</div>
-        <div class="task-grid">${ts.filter(t => t.level === l).map(t => `<a class="card card-link task-card" href="#t-${t.id}">
-          <span class="tk-type">${esc(typeLabel(t))}</span><h4>${esc(t.title)}</h4>
-          <div class="tk-meta"><span>${esc(t.topic)}</span><span>${ICON.clock}${t.time} min</span></div></a>`).join("")}</div>`).join("")
+        ${window.Dojo.list(ts.filter(t => t.level === l).map(t => window.Dojo.row({ href: `#t-${t.id}`, title: esc(t.title), notr: true, sub: `${esc(typeLabel(t))} · ${esc(t.topic)}`, meta: `${ICON.clock}${t.time} min` })))}`).join("")
         || `<div class="card empty"><h3>No tasks at this level yet</h3>New tasks are added regularly.</div>`;
     };
     view().innerHTML = `<div class="vhead"><h2>${skillName(k)}</h2><p>${desc}</p></div>

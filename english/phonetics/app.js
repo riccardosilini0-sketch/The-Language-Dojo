@@ -309,31 +309,29 @@
     view().innerHTML = `
       <div class="intro-block">
         <h2>Start here</h2>
-        <div class="lesson-list">${LESSONS.filter(l => l.unit === "intro").map(l => lessonLink(l)).join("")}</div>
+        <div class="idx-list">${LESSONS.filter(l => l.unit === "intro").map(l => lessonLink(l)).join("")}</div>
       </div>
-      <div class="units">${UNITS.filter(u => u.n).map(u => `<a class="card card-link unit-card" href="#${u.id}">
-        <span class="un">Unit ${u.n}</span><h3>${u.title}</h3><p>${u.sub}</p>
-        <div class="bar" title="${unitProgress(u.id)}% visited"><span style="width:${unitProgress(u.id)}%;background:var(--app)"></span></div></a>`).join("")}</div>`;
+      ${window.Dojo.list(UNITS.filter(u => u.n).map(u => window.Dojo.row({ href: `#${u.id}`, badge: u.n, title: u.title, sub: u.sub, meta: unitProgress(u.id) ? `${unitProgress(u.id)}% visited` : "" })), "Units")}`;
   }
-  const lessonLink = l => `<a class="lesson-link" href="#${l.id}"><span class="ll-ic">${ICON.book}</span><span class="ll-t">${ipaText(l.title)}</span>${doneMark(l.id)}<span class="ll-go">${ICON.arrow}</span></a>`;
-  const soundTile = s => `<a class="card card-link stile" href="#${s.id}"><span class="ipa big">${esc(s.ipa)}</span><small>${esc(s.keyword)}</small>${doneMark(s.id)}</a>`;
+  // every list uses the compact index of the site (Dojo.row)
+  const lessonLink = l => window.Dojo.row({ href: `#${l.id}`, badge: ICON.book, title: ipaText(l.title), meta: doneMark(l.id) });
+  const soundTile = s => window.Dojo.row({ href: `#${s.id}`, badge: `<span class="ipa">${esc(s.ipa)}</span>`, title: `as in “${esc(s.keyword)}”`, notr: true, sub: [s.length, s.height, s.voice, s.place, s.manner].filter(Boolean).map(x => esc(String(x))).join(" · "), meta: doneMark(s.id) });
 
   /* ---------------- UNIT pages ---------------- */
   function renderUnit(u) {
     const ls = LESSONS.filter(l => l.unit === u.id);
     let body = "";
-    if (u.id === "vowels") body = `<div class="ublock"><h3>Lessons</h3><div class="lesson-list">${ls.map(lessonLink).join("")}</div></div>` +
-      VOWEL_GROUPS.map(([g, t]) => `<div class="ublock"><h3>${t}</h3><div class="stiles">${SOUNDS.filter(s => s.unit === "vowels" && s.groups.includes(g)).map(soundTile).join("")}</div></div>`).join("");
-    else if (u.id === "diphthongs") body = `<div class="ublock"><h3>Lessons</h3><div class="lesson-list">${ls.map(lessonLink).join("")}</div></div>` +
-      [["centring", "Centring diphthongs"], ["closing", "Closing diphthongs"]].map(([t, h]) => `<div class="ublock"><h3>${h}</h3><div class="stiles">${SOUNDS.filter(s => s.unit === "diphthongs" && s.type === t).map(soundTile).join("")}</div></div>`).join("");
-    else if (u.id === "consonants") body = `<div class="ublock"><h3>Classification</h3><div class="lesson-list">${ls.filter(l => !l.group).map(lessonLink).join("")}</div></div>` +
-      [["plosive", "Plosives"], ["fricative", "Fricatives"], ["affricate", "Affricates"], ["nasal", "Nasals"], ["approximant", "Approximants"]].map(([m, h]) => `<div class="ublock"><h3>${h}</h3><div class="stiles">${SOUNDS.filter(s => s.unit === "consonants" && s.manner.endsWith(m)).map(soundTile).join("")}</div></div>`).join("") +
-      `<div class="ublock"><h3>Sound and spelling</h3><div class="lesson-list">${ls.filter(l => l.group === "spelling").map(lessonLink).join("")}</div></div>`;
-    else if (u.id === "stress") body = `<div class="ublock"><div class="lesson-list">${ls.map(lessonLink).join("")}</div></div>`;
-    else if (u.id === "revision") body = `<div class="ublock"><h3>Revision by unit</h3><div class="rev-grid">${SOUND_UNITS.concat("stress").map(id => `<button class="card card-link rev" type="button" data-act="revise" data-unit="${id}"><b>${unitById[id].title}</b><span>15 mixed questions</span></button>`).join("")}</div></div>
-      <div class="ublock"><h3>Transcription and accents</h3><div class="lesson-list">${ls.map(lessonLink).join("")}</div></div>
-      <div class="ublock"><h3>Mixed practice</h3><div class="rev-grid"><button class="card card-link rev" type="button" data-act="mixed"><b>Mixed exercises</b><span>20 questions from every unit</span></button>
-      <button class="card card-link rev final" type="button" data-act="final"><b>Final test</b><span>30 questions · all units</span>${Store.data.best.final != null ? `<small>Best score: ${Store.data.best.final}%</small>` : ""}</button></div></div>`;
+    if (u.id === "vowels") body = `<div class="ublock"><h3>Lessons</h3><div class="idx-list">${ls.map(lessonLink).join("")}</div></div>` +
+      VOWEL_GROUPS.map(([g, t]) => `<div class="ublock"><h3>${t}</h3><div class="idx-list">${SOUNDS.filter(s => s.unit === "vowels" && s.groups.includes(g)).map(soundTile).join("")}</div></div>`).join("");
+    else if (u.id === "diphthongs") body = `<div class="ublock"><h3>Lessons</h3><div class="idx-list">${ls.map(lessonLink).join("")}</div></div>` +
+      [["centring", "Centring diphthongs"], ["closing", "Closing diphthongs"]].map(([t, h]) => `<div class="ublock"><h3>${h}</h3><div class="idx-list">${SOUNDS.filter(s => s.unit === "diphthongs" && s.type === t).map(soundTile).join("")}</div></div>`).join("");
+    else if (u.id === "consonants") body = `<div class="ublock"><h3>Classification</h3><div class="idx-list">${ls.filter(l => !l.group).map(lessonLink).join("")}</div></div>` +
+      [["plosive", "Plosives"], ["fricative", "Fricatives"], ["affricate", "Affricates"], ["nasal", "Nasals"], ["approximant", "Approximants"]].map(([m, h]) => `<div class="ublock"><h3>${h}</h3><div class="idx-list">${SOUNDS.filter(s => s.unit === "consonants" && s.manner.endsWith(m)).map(soundTile).join("")}</div></div>`).join("") +
+      `<div class="ublock"><h3>Sound and spelling</h3><div class="idx-list">${ls.filter(l => l.group === "spelling").map(lessonLink).join("")}</div></div>`;
+    else if (u.id === "stress") body = `<div class="ublock"><div class="idx-list">${ls.map(lessonLink).join("")}</div></div>`;
+    else if (u.id === "revision") body = `<div class="ublock"><h3>Revision by unit</h3><div class="idx-list">${SOUND_UNITS.concat("stress").map((id, i) => window.Dojo.row({ act: "revise", attrs: `data-unit="${id}"`, badge: i + 1, title: unitById[id].title, sub: "15 mixed questions" })).join("")}</div></div>
+      <div class="ublock"><h3>Transcription and accents</h3><div class="idx-list">${ls.map(lessonLink).join("")}</div></div>
+      <div class="ublock"><h3>Mixed practice</h3><div class="idx-list">${window.Dojo.row({ act: "mixed", badge: "∑", title: "Mixed exercises", sub: "20 questions from every unit" })}${window.Dojo.row({ act: "final", badge: "★", title: "Final test", sub: "30 questions · all units", meta: Store.data.best.final != null ? `Best score: ${Store.data.best.final}%` : "" })}</div></div>`;
     view().innerHTML = `<div class="vhead"><h2>${u.n ? `<span class="un">Unit ${u.n}</span> ` : ""}${u.title}</h2></div>${body}
       ${u.id !== "revision" && u.id !== "intro" ? `<div class="unit-test card"><div><b>Unit test</b><span>20 questions on the whole unit, from easier to harder.</span>${Store.data.best["test-" + u.id] != null ? `<small>Best score: ${Store.data.best["test-" + u.id]}%</small>` : ""}</div><button class="btn primary" type="button" data-act="unit-test" data-unit="${u.id}">Start the test ${ICON.arrow}</button></div>` : ""}`;
   }

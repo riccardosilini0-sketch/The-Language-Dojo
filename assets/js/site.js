@@ -329,7 +329,20 @@
     draw(); body.appendChild(bar); body.classList.add("has-today-bar");
   })();
 
-  window.Dojo = { ROOT, url, esc, mark, icon, status, STATUS, catalog: C, toast, dialog, reveal, toView, lang: LANG, t, result, todaySend };
+  /* ---------- the compact index used for every list of the site ----------
+     row({ href | act, title, sub, meta, badge, color, attrs, notr }) → one line: badge, title and one line of text,
+     details on the right, arrow. list(rows, title) wraps them in one card, with an optional heading. */
+  function row(o) {
+    const tag = o.href ? "a" : o.act || o.attrs ? "button" : "div";
+    const at = o.href ? `href="${o.href}"` : tag === "button" ? `type="button" ${o.act ? `data-act="${o.act}"` : ""}` : "";
+    return `<${tag} class="idx-row${o.cls ? " " + o.cls : ""}" ${at} ${o.attrs || ""}>
+      ${o.badge != null ? `<span class="idx-b" style="${o.color ? `background:${o.color}` : ""}" aria-hidden="true">${o.badge}</span>` : ""}
+      <span class="idx-t"><b${o.notr ? ' translate="no"' : ""}>${o.title}</b>${o.sub ? `<span>${o.sub}</span>` : ""}</span>
+      ${o.meta ? `<span class="idx-m">${o.meta}</span>` : ""}${tag !== "div" ? `<span class="idx-go" aria-hidden="true">${icon("arrow")}</span>` : ""}</${tag}>`;
+  }
+  const list = (rows, title, id) => `${title ? `<h3 class="idx-h"${id ? ` id="${id}"` : ""}>${title}</h3>` : ""}<div class="idx-list">${rows.join("")}</div>`;
+
+  window.Dojo = { ROOT, url, esc, mark, icon, row, list, status, STATUS, catalog: C, toast, dialog, reveal, toView, lang: LANG, t, result, todaySend };
   // translate the page now, and everything the apps draw later
   if (DICT) {
     translate(document.body); translate(document.querySelector("title"));

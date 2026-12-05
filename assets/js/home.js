@@ -110,16 +110,11 @@
 
   // what you can train: one tile per area of the language page
   const areas = (C.areas || []).filter(a => res.some(r => r.area === a.id));
-  $("#areasGrid").innerHTML = areas.map((a, i) => {
-    const list = res.filter(r => r.area === a.id), max = i === 0 ? 12 : 5;
-    return `<a class="card card-link area-tile reveal" href="${url(lang.url)}#area-${esc(a.id)}">
-      <span class="at-ic">${icon(a.icon)}</span>
-      <h3>${esc(a.name)}</h3>
-      <p>${esc(a.intro || "")}</p>
-      <ul>${list.slice(0, max).map(r => `<li>${esc(r.title)}</li>`).join("")}${list.length > max ? `<li class="more">+ ${list.length - max} more</li>` : ""}</ul>
-      <span class="at-foot"><span class="at-n">${list.length} ${list.length === 1 ? "resource" : "resources"}</span><span class="link-arrow">Open ${icon("arrow")}</span></span>
-    </a>`;
-  }).join("");
+  const grid = $("#areasGrid"); grid.className = "areas-index reveal";
+  grid.innerHTML = window.Dojo.list(areas.map(a => {
+    const list = res.filter(r => r.area === a.id);
+    return window.Dojo.row({ href: `${url(lang.url)}#area-${esc(a.id)}`, badge: icon(a.icon), title: esc(a.name), sub: list.map(r => esc(r.title)).join(" · "), meta: `${list.length} ${list.length === 1 ? "resource" : "resources"}` });
+  }));
 
   // the belt system
   const CEFR = ["A1", "A2", "B1", "B2", "C1", "C2"];

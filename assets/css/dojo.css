@@ -228,3 +228,32 @@ body.has-today-bar{padding-bottom:78px}
   .tb-now{border-left:0;padding-left:0}
   .tb-next{order:5;flex:1 1 100%}
 }
+
+/* ---------- the compact index: every list of the site (sections, lessons, topics, exercises, tasks…) ---------- */
+.idx-h{font-size:19px;margin:26px 0 10px}
+.idx-list{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:6px;margin-bottom:10px}
+.idx-row{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;align-items:center;gap:14px;width:100%;padding:10px 12px;border:0;border-radius:10px;background:none;text-decoration:none;color:var(--sumi);font:inherit;text-align:left;cursor:pointer}
+div.idx-row{cursor:default}
+.idx-row:not(:has(.idx-b)){grid-template-columns:minmax(0,1fr) auto auto}
+a.idx-row:hover,button.idx-row:hover{background:var(--washi)}
+.idx-row + .idx-row{box-shadow:0 -1px 0 var(--line-2)}
+.idx-b{width:38px;height:38px;border-radius:11px;background:var(--app,var(--ai));color:#fff;display:grid;place-items:center;font:700 15px/1 var(--sans);flex:none}
+.idx-b svg{width:19px;height:19px}
+.idx-b .ipa{font-size:19px;color:#fff}
+.idx-t{display:flex;flex-direction:column;gap:2px;min-width:0}
+.idx-t b{font:700 17px/1.25 var(--serif)}
+.idx-t > span{font-size:13px;color:var(--stone);line-height:1.35;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.idx-m{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--stone);white-space:nowrap}
+.idx-m .bdot{margin:0}
+.idx-go{display:grid;color:var(--stone-2)}
+.idx-go svg{width:17px;height:17px}
+a.idx-row:hover .idx-go,button.idx-row:hover .idx-go{color:var(--shu)}
+@media (max-width:620px){
+  .idx-row{grid-template-columns:auto minmax(0,1fr) auto;gap:4px 12px}
+  .idx-row:not(:has(.idx-b)){grid-template-columns:minmax(0,1fr) auto}
+  .idx-row .idx-m{grid-column:2;grid-row:2;white-space:normal}
+  .idx-row:not(:has(.idx-b)) .idx-m{grid-column:1}
+  .idx-go{grid-column:-2;grid-row:1}
+  .idx-t > span{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+}
+.idx-m svg{width:15px;height:15px;flex:none}

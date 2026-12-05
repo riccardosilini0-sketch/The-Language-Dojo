@@ -171,7 +171,7 @@
       const steps = [["list", ICON.list, "Verb Lists", `All ${VERBS.length} verbs with audio`], ["cards", ICON.cards, "Flashcards", "Flip, check, repeat"], ["practice", ICON.practice, "Practice and Progress", "Six exercise types"]];
       $("#view-overview").innerHTML = `
         <div class="ov">
-          <div class="card steps">${steps.map(s => `<a class="step" href="#${s[0]}"><span class="num">${s[1]}</span><div><h3>${s[2]}</h3><p>${s[3]}</p></div><span class="go">${ICON.arrow}</span></a>`).join("")}</div>
+          ${window.Dojo.list(steps.map(s => window.Dojo.row({ href: `#${s[0]}`, badge: s[1], title: s[2], sub: s[3] })))}
           <div class="side">
             <a class="card rank" href="#progress" style="text-decoration:none">
               <div><small>Your progress</small><h3>${n} of ${VERBS.length} verbs learnt</h3></div>
@@ -487,7 +487,7 @@
             <div>Verbs <span class="seg"><button type="button" data-q="src" data-s="all" class="${qz.src !== "practise" ? "on" : ""}">${levelName()} (${POOL().length})</button><button type="button" data-q="src" data-s="practise" class="${qz.src === "practise" ? "on" : ""}" ${nt ? "" : "disabled"}>Tricky verbs (${nt})</button></span></div>
             <div>Forms <span class="seg" role="group" aria-label="Forms to practise">${Object.entries(FORM_SETS).map(([k, l]) => `<button type="button" data-q="forms" data-f="${k}" class="${FM() === k ? "on" : ""}">${l}</button>`).join("")}</span></div>
           </div>
-          <div class="modes">${Object.keys(MODES).filter(k => FM() === "all" || k !== "three").map(k => [k, modeInfo(k)]).map(([k, m]) => `<button type="button" class="mode ${k === "mix" ? "feat" : ""}" data-q="start" data-mode="${k}"><span><span class="kind">${m.kind}</span><b>${m.name}</b><p>${m.desc}</p><span class="ex">${m.ex}</span></span></button>`).join("")}</div>
+          <div class="idx-list">${Object.keys(MODES).filter(k => FM() === "all" || k !== "three").map(k => [k, modeInfo(k)]).map(([k, m]) => window.Dojo.row({ attrs: `data-q="start" data-mode="${k}"`, badge: ICON.target || "▶", title: m.name, sub: `${m.kind} · ${m.desc}`, meta: `<span class="ex">${m.ex}</span>` })).join("")}</div>
           <div id="progressBox"></div>`;
         if (!progress.ready) { progress.init(); progress.ready = true; }
         progress.show();

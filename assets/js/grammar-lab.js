@@ -110,27 +110,26 @@
 
   /* ---------------- OVERVIEW ---------------- */
   const nQ = bs => bs.reduce((s, b) => s + b.n, 0);
+  const { row, list } = window.Dojo;
   function renderHome() {
     view().innerHTML = `
       <div class="vhead"><p>${CFG.intro}</p>
         <div class="gl-start">${LESSONS.length ? `<a class="btn primary lg" href="#l-${LESSONS[0].id}">Start with the first lesson ${ICON.arrow}</a>` : ""}<a class="btn soft lg" href="#practice">${ICON.target} Go to practice</a></div></div>
-      <div class="gl-grid">
-        <a class="card card-link gl-card" href="#lessons"><span class="gl-ic">${ICON.book}</span><h3>Lessons</h3><p>${LESSONS.length} lessons: form and structure, main uses with examples and Italian translations, common mistakes and comparisons.</p>
-          <div class="gl-stats">${CFG.groups.map(([g, l]) => `<span>${l} <b>${LESSONS.filter(x => x.group === g).length}</b></span>`).join("")}</div></a>
-        <a class="card card-link gl-card" href="#practice"><span class="gl-ic">${ICON.target}</span><h3>Practice</h3><p>${BATS.length} batteries, ${nQ(BATS)} questions in all: multiple choice, gap filling, transformations, error correction and texts.</p>
-          <div class="gl-stats">${BELTS.map(l => `<span><i style="background:${B.get(l).color}"></i>${B.get(l).short} <b>${BATS.filter(b => b.belt === l).length}</b></span>`).join("")}</div></a>
-      </div>
-      <div class="card gl-levels"><h3>Levels</h3><div class="gl-lv">${BELTS.map(l => `<div><i style="background:${B.get(l).color}"></i><b>${B.get(l).name} · ${CEFR[l]}</b><span>${CFG.levels[l] || ""}</span></div>`).join("")}</div></div>`;
+      ${list([
+        row({ href: "#lessons", badge: ICON.book, title: "Lessons", sub: `${LESSONS.length} lessons: form, main uses with examples, common mistakes and comparisons.`, meta: CFG.groups.map(([g, l]) => `${l} ${LESSONS.filter(x => x.group === g).length}`).join(" · ") }),
+        row({ href: "#practice", badge: ICON.target, title: "Practice", sub: `${BATS.length} batteries, ${nQ(BATS)} questions in all.`, meta: BELTS.map(l => `${bdot(l)}${BATS.filter(b => b.belt === l).length}`).join(" ") })
+      ])}
+      ${list(BELTS.map(l => row({ badge: CEFR[l], color: B.get(l).color === "#f4f1ea" || l === 1 ? "#b9b2a5" : B.get(l).color, title: `${B.get(l).name} · ${CEFR[l]}`, sub: CFG.levels[l] || "" })), "Levels")}`;
   }
 
   /* ---------------- LESSONS list ---------------- */
   function renderLessons() {
+    let n = 0;
     view().innerHTML = `<div class="vhead"><h2>Lessons</h2><p>${CFG.lessonsLead}</p></div>` +
       CFG.groups.map(([g, label]) => {
         const ls = LESSONS.filter(l => l.group === g);
-        return ls.length ? `<div class="group-title"><h3>${label}</h3></div><div class="les-grid">${ls.map(l =>
-          `<a class="card card-link les-card" href="#l-${l.id}"><h4>${esc(l.title)}</h4><p>${esc(l.short)}</p>
-            <div class="les-meta"><span>${bdot(l.belt)} ${B.get(l.belt).short} · ${CEFR[l.belt]}</span><span>${batsOf(l.id).length} batteries</span></div></a>`).join("")}</div>` : "";
+        return ls.length ? list(ls.map(l => row({ href: `#l-${l.id}`, badge: ++n, title: esc(l.title), sub: esc(l.short),
+          meta: `${bdot(l.belt)} ${B.get(l.belt).short} · ${CEFR[l.belt]} · ${batsOf(l.id).length} batteries` })), label) : "";
       }).join("");
   }
 

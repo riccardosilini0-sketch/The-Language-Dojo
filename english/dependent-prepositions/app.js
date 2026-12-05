@@ -97,13 +97,11 @@
     const total = CATS.reduce((s, [k]) => s + REF[k].length, 0);
     view().innerHTML = `
       <div class="vhead"><p>Some verbs, adjectives and nouns are always followed by the same preposition: <i>depend <b class="pp">on</b></i>, <i>interested <b class="pp">in</b></i>, <i>reason <b class="pp">for</b></i>. Learn them in context, then test yourself.</p></div>
-      <div class="dp-grid">
-        <a class="card card-link dp-card" href="#reference"><span class="dp-ic">${ICON.book}</span><h3>Reference</h3><p>${total} expressions with examples and Italian translations, grouped by category and level.</p>
-          <div class="dp-cats">${CATS.map(([k, l]) => `<span>${l.split(" ")[0]} <b>${REF[k].length}</b></span>`).join("")}</div></a>
-        <a class="card card-link dp-card" href="#practice"><span class="dp-ic">${ICON.target}</span><h3>Practice</h3><p>${BATS.length} test batteries of 10–15 questions: multiple choice, gap filling, error correction, transformations and more.</p>
-          <div class="dp-cats">${BELTS.map(l => `<span><i style="background:${B.get(l).color}"></i>${B.get(l).short} <b>${BATS.filter(b => b.belt === l).length}</b></span>`).join("")}</div></a>
-      </div>
-      <div class="card dp-levels"><h3>Levels</h3><div class="dp-lv">${BELTS.map(l => `<div><i style="background:${B.get(l).color}"></i><b>${B.get(l).name}</b><span>${["Fundamental, very frequent combinations", "Intermediate combinations", "More complex expressions, B1–B2"][l - 1]}</span></div>`).join("")}</div></div>`;
+      ${window.Dojo.list([
+        window.Dojo.row({ href: "#reference", badge: ICON.book, title: "Reference", sub: `${total} expressions with examples and Italian translations, grouped by category and level.`, meta: CATS.map(([k, l]) => `${l.split(" ")[0]} ${REF[k].length}`).join(" · ") }),
+        window.Dojo.row({ href: "#practice", badge: ICON.target, title: "Practice", sub: `${BATS.length} test batteries of 10–15 questions.`, meta: BELTS.map(l => `<i class="bdot" style="background:${B.get(l).color}"></i>${BATS.filter(b => b.belt === l).length}`).join(" ") })
+      ])}
+      ${window.Dojo.list(BELTS.map(l => window.Dojo.row({ badge: ({ 1: "A1", 2: "A2", 3: "B1" })[l] || l, color: l === 1 ? "#b9b2a5" : B.get(l).color, title: B.get(l).name, sub: ["Fundamental, very frequent combinations", "Intermediate combinations", "More complex expressions, B1–B2"][l - 1] })), "Levels")}`;
   }
 
   /* ---------------- REFERENCE ---------------- */
