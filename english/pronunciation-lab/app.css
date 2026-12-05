@@ -10,7 +10,7 @@
 .app-badge small{position:absolute;bottom:7px;font:600 8px/1 var(--sans);letter-spacing:.14em;color:#a9b6d3}
 .app-title h1{font-size:clamp(30px,4.4vw,44px)}
 .app-title p{margin:4px 0 0;color:var(--stone)}
-.tabs{position:sticky;top:76px;z-index:40;background:rgba(246,241,231,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line);margin-top:26px}
+.tabs{position:relative;z-index:40;background:rgba(246,241,231,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line);margin-top:26px}
 .tabs .wrap{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
 .tabs .wrap::-webkit-scrollbar{display:none}
 .tab{flex:none;text-decoration:none;display:flex;align-items:center;gap:8px;padding:16px 16px 14px;font-weight:600;font-size:15px;color:var(--stone);border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap}

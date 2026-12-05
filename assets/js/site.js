@@ -229,7 +229,7 @@
 
   /* In-page navigation of the learning apps (#routes): the app re-renders the view itself, so the
      browser must not restore old scroll positions, and after a route change the page scrolls back to
-     the top of the view (just under the sticky header and tabs) when the reader was further down. */
+     the top of the view (at the section tabs) when the reader was further down. */
   // The site no longer saves anything: remove progress stored by earlier versions.
   try { Object.keys(localStorage).filter(k => k.startsWith("language-dojo:")).forEach(k => localStorage.removeItem(k)); } catch (e) {}
   if (document.querySelector(".app-hero") && "scrollRestoration" in history) history.scrollRestoration = "manual";
@@ -241,9 +241,9 @@
   });
   function viewTop() {
     const view = document.getElementById("view") || [...document.querySelectorAll(".view")].find(v => !v.hidden); if (!view) return null;
-    const header = document.getElementById("site-header"), tabs = document.querySelector(".tabs");
-    const offset = (header ? header.getBoundingClientRect().height : 0) + (tabs ? tabs.getBoundingClientRect().height : 0);
-    return Math.max(0, view.getBoundingClientRect().top + window.scrollY - offset);
+    // The header and tabs scroll with the page: go back to the tabs, so the section menu is in view.
+    const tabs = document.querySelector(".tabs"), el = tabs && !tabs.hidden ? tabs : view;
+    return Math.max(0, el.getBoundingClientRect().top + window.scrollY - 12);
   }
   // Scroll back to the top of the view after a route change. Done twice: now, and again once the new
   // content has been drawn (mobile browsers can move the page while the old view is replaced).

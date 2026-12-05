@@ -28,7 +28,7 @@
 .ws-m span{margin-left:6px}
 .bdot{display:inline-block;width:16px;height:6px;border-radius:2px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.14)}
 .ws-loading{padding:26px;text-align:center;color:var(--stone)}
-.ws-side{position:sticky;top:96px;padding:20px;max-height:calc(100vh - 120px);display:flex;flex-direction:column}
+.ws-side{position:sticky;top:20px;padding:20px;max-height:calc(100vh - 40px);display:flex;flex-direction:column}
 .ws-side-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
 .ws-side-h h3{font-size:21px}
 .ws-count{font-weight:700;color:var(--shu);font-size:14px}

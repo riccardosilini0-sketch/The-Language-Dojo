@@ -7,7 +7,7 @@
 .app-title h1{font-size:clamp(30px,4.4vw,44px)}
 .app-title p{margin:4px 0 0;color:var(--stone)}
 .app-title p.sub{font-family:var(--serif);font-style:italic;font-size:17px}
-.tabs{position:sticky;top:76px;z-index:40;background:rgba(246,241,231,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line);margin-top:26px}
+.tabs{position:relative;z-index:40;background:rgba(246,241,231,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line);margin-top:26px}
 .tabs .wrap{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
 .tabs .wrap::-webkit-scrollbar{display:none}
 .tab{flex:none;text-decoration:none;display:flex;align-items:center;gap:8px;padding:16px 15px 14px;font-weight:600;font-size:15px;color:var(--stone);border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap}

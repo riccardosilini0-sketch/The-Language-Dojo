@@ -116,7 +116,7 @@
       <div class="vhead"><p>${CFG.intro}</p>
         <div class="gl-start">${LESSONS.length ? `<a class="btn primary lg" href="#l-${LESSONS[0].id}">Start with the first lesson ${ICON.arrow}</a>` : ""}<a class="btn soft lg" href="#practice">${ICON.target} Go to practice</a></div></div>
       ${list([
-        row({ href: "#lessons", badge: ICON.book, title: "Lessons", sub: `${LESSONS.length} lessons: form, main uses with examples, common mistakes and comparisons.`, meta: CFG.groups.map(([g, l]) => `${l} ${LESSONS.filter(x => x.group === g).length}`).join(" · ") }),
+        row({ href: "#lessons", badge: ICON.book, title: "Lessons", sub: `${LESSONS.length} lessons: form, main uses with examples, common mistakes and comparisons.` }),
         row({ href: "#practice", badge: ICON.target, title: "Practice", sub: `${BATS.length} batteries, ${nQ(BATS)} questions in all.`, meta: BELTS.map(l => `${bdot(l)}${BATS.filter(b => b.belt === l).length}`).join(" ") })
       ])}
       ${list(BELTS.map(l => row({ badge: CEFR[l], color: B.get(l).color === "#f4f1ea" || l === 1 ? "#b9b2a5" : B.get(l).color, title: `${B.get(l).name} · ${CEFR[l]}`, sub: CFG.levels[l] || "" })), "Levels")}`;

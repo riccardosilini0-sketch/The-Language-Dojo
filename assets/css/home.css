@@ -88,16 +88,6 @@
 .perk{padding:20px 18px;border:1px solid var(--line);border-radius:var(--r);background:var(--paper)}
 .perk svg{width:26px;height:26px;color:var(--shu);margin-bottom:12px}
 .perk h3{font:600 15.5px/1.35 var(--sans);color:var(--sumi)}
-.teach{margin-top:26px;display:grid;grid-template-columns:1.3fr .7fr;gap:30px;align-items:center;padding:40px 44px;overflow:hidden}
-.teach h3{font-size:clamp(26px,3vw,34px);margin:12px 0 10px}
-.teach p{margin:0 0 24px;color:var(--sumi-2);font-size:16.5px;line-height:1.6;max-width:560px}
-.teach .btn svg{width:18px;height:18px}
-.teach-art{position:relative;height:200px}
-.teach-art .sheet{position:absolute;right:16%;top:6px;width:140px;height:188px;background:#fff;border:1px solid var(--line);border-radius:8px;box-shadow:var(--shadow-lg);transform:rotate(-4deg);padding:22px 18px;display:grid;gap:10px;align-content:start;z-index:1}
-.teach-art .sheet i{display:block;height:6px;border-radius:3px;background:var(--line)}
-.teach-art .sheet i:first-child{height:10px;width:70%;background:var(--sumi)}
-.teach-art .sheet i.s{width:60%}
-.teach-art .sheet.back{right:4%;top:22px;transform:rotate(6deg);background:var(--shu-bg);z-index:0;box-shadow:var(--shadow)}
 
 @media (max-width:1000px){
   .hero .wrap{grid-template-columns:1fr}
@@ -106,8 +96,6 @@
   .belt-path{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:28px}
   .belt-path::before{display:none}
   .how{grid-template-columns:1fr}
-  .teach{grid-template-columns:1fr}
-  .teach-art{display:none}
 }
 @media (max-width:720px){
   .hero{padding:28px 0 10px}
@@ -120,7 +108,6 @@
   .perks{grid-template-columns:repeat(2,minmax(0,1fr))}
   .bp-belt{width:76px;height:76px}
   .bp-belt svg{width:50px;height:50px}
-  .teach{padding:28px 24px}
 }
 /* hero preview: minimal pairs, record and compare, word formation */
 .demo-listen{display:flex;align-items:center;gap:14px;margin:2px 0 16px}

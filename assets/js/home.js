@@ -130,10 +130,6 @@
   // for students and teachers
   const perks = [["free", "Free to use"], ["shield", "Ad-free"], ["save", "No account needed"], ["device", "Phone, tablet and computer"], ["sound", "Audio for listening and pronunciation"], ["file", "Printable PDF worksheets"]];
   $("#perks").innerHTML = perks.map(p => `<div class="perk reveal">${icon(p[0])}<h3>${p[1]}</h3></div>`).join("");
-  $("#teach").innerHTML = `<div class="teach-txt"><span class="eyebrow">For teachers</span><h3>Your own worksheet in a minute</h3>
-      <p>Choose exercises from any section, put them in order, add a title and download a printable PDF: a student version, or a teacher's version with the answer key.</p>
-      <a class="btn primary" href="${url("worksheet/index.html")}">${icon("file")} Create a PDF worksheet</a></div>
-    <div class="teach-art" aria-hidden="true"><div class="sheet"><i></i><i></i><i class="s"></i><i></i><i class="s"></i><i></i></div><div class="sheet back"></div></div>`;
 
   window.Dojo.reveal();
 })();

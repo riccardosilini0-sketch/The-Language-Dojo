@@ -16,7 +16,7 @@
 .lang-teach > span:nth-child(2) span{font-size:13.5px;color:var(--stone)}
 
 /* search and level */
-.lang-tools{position:sticky;top:76px;z-index:30;display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:12px 0;margin-bottom:12px;background:rgba(246,241,231,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.lang-tools{position:relative;z-index:30;display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:12px 0;margin-bottom:12px;background:rgba(246,241,231,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
 .lang-search{flex:1 1 320px;display:flex;align-items:center;gap:10px;background:var(--paper);border:1.5px solid var(--line);border-radius:999px;padding:10px 16px;min-width:0}
 .lang-search:focus-within{border-color:var(--sumi)}
 .lang-search svg{width:18px;height:18px;color:var(--stone);flex:none}
@@ -26,7 +26,7 @@
 .lang-lv button.on{background:var(--paper);color:var(--sumi);box-shadow:0 1px 3px rgba(29,27,24,.12)}
 
 /* areas */
-.area-block{margin:26px 0 8px;scroll-margin-top:150px}
+.area-block{margin:26px 0 8px;scroll-margin-top:20px}
 .area-title{display:flex;align-items:center;gap:10px;font-size:22px;margin-bottom:4px}
 .area-title .si{width:34px;height:34px;border-radius:10px;background:var(--paper);border:1px solid var(--line);display:grid;place-items:center}
 .area-title .si svg{width:18px;height:18px}
