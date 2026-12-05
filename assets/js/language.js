@@ -11,6 +11,8 @@ To open a new language: copy english/index.html into a new
   document.title = `${lang.name} · Language Dojo`;
   document.getElementById("langName").textContent = lang.name;
   document.getElementById("crumbName").textContent = lang.name;
+  // for the teacher: the activities of a lesson, shared with the class by a link or a QR code
+  document.getElementById("langName").insertAdjacentHTML("afterend", `<a class="lang-teach" href="${url("today/index.html")}"><span class="si">${icon("target")}</span><span><b>Today's activities</b><span>For teachers: choose the activities of the lesson and share them with a QR code.</span></span>${icon("arrow")}</a>`);
 
   // resources grouped by area (catalog order); each resource can be opened on its own, in any order
   const card = (r, n, steps) => `

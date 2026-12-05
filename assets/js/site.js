@@ -127,14 +127,14 @@
   ];
   const navItems = [
     { k: "home", label: "Home", href: "index.html" },
-    { k: "about", label: "About", href: "index.html#about", menu: [["How it works", "Learn, practise, check", "index.html#about"], ["The belt system", "Levels from White to Black", "index.html#belts"], ["For teachers", "PDF worksheets and class use", "index.html#teachers"]] },
+    { k: "about", label: "About", href: "index.html#about", menu: [["How it works", "Learn, practise, check", "index.html#about"], ["The belt system", "Levels from White to Black", "index.html#belts"], ["For teachers", "PDF worksheets and class use", "index.html#teachers"], ["Today's activities", "Choose the activities of a lesson and share them with a QR code", "today/index.html"]] },
     // with one language the menu is the language itself (English → its topics); with several, "Languages" lists them all
     liveLangs.length === 1
       ? { k: "languages", label: liveLangs[0].name, href: liveLangs[0].url, groups: [{ l: liveLangs[0], items: C.resources.filter(r => r.lang === liveLangs[0].id && r.status === "available") }] }
       : { k: "languages", label: "Languages", href: "index.html#train", groups: liveLangs.map(l => ({ l, items: C.resources.filter(r => r.lang === l.id && r.status === "available") })) }
   ];
   // language pages and their resources highlight "Languages"
-  const ACTIVE = ["home", "about"].includes(PAGE) ? PAGE : "languages";
+  const ACTIVE = PAGE === "today" ? "about" : ["home", "about"].includes(PAGE) ? PAGE : "languages";
   const header = document.getElementById("site-header");
   if (header) {
     header.className = "site-header";
@@ -178,7 +178,7 @@
       <div class="top">
         <div>${lockup(url("index.html"))}<p>A training space for language learners. Short, focused practice that builds real skills over time.</p></div>
         ${liveLangs.map(l => `<div><h4>${esc(l.name)}</h4><ul>${(C.areas || []).filter(a => C.resources.some(r => r.lang === l.id && r.area === a.id && r.status === "available")).map(a => `<li><a href="${url(l.url)}#area-${a.id}">${esc(a.name)}</a></li>`).join("")}</ul></div>`).join("")}
-        <div><h4>Tools</h4><ul><li><a href="${url("worksheet/index.html")}">PDF Worksheet Builder</a></li></ul></div>
+        <div><h4>Tools</h4><ul><li><a href="${url("today/index.html")}">Today's activities</a></li><li><a href="${url("worksheet/index.html")}">PDF Worksheet Builder</a></li></ul></div>
         <div><h4>Language Dojo</h4><ul><li><a href="${url("index.html#about")}">How it works</a></li><li><a href="${url("index.html#belts")}">The belt system</a></li><li><a href="${url("index.html#teachers")}">For teachers</a></li></ul></div>
       </div>
       <div class="bottom"><span>© ${year} Language Dojo · Created by Riccardo Silini Nedrotti. All rights reserved.</span><span>Learn. Train. Master.</span></div>
@@ -262,6 +262,43 @@
     const id = decodeURIComponent(location.hash.slice(1));
     if (window.scrollY > 0 && !(id && document.getElementById(id))) { const t = viewTop(); window.scrollTo({ top: location.hash.length > 1 && t ? Math.min(window.scrollY, t) : 0, behavior: "instant" }); }
   });
+
+  /* ---------- Today's activities: the bar that leads the students from one activity to the next ----------
+     The list is opened from a link given by the teacher (today/?a=…); it is kept in this browser tab only
+     (sessionStorage) and disappears when the tab is closed. */
+  (function todayBar() {
+    const KEY = "dojo-today";
+    if (window.top !== window || new URLSearchParams(location.search).get("ws") || PAGE === "today") return;
+    let S = null; try { S = JSON.parse(sessionStorage.getItem(KEY) || "null"); } catch (e) {}
+    if (!S || !S.items || !S.items.length) return;
+    const save = () => { try { sessionStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+    // which activity is open: the address of this page (the interface language does not count)
+    const norm = u => { const x = new URL(u, location.href); x.searchParams.delete("lang"); return x.pathname.replace(/index\.html$/, "") + x.search + x.hash; };
+    const bar = document.createElement("div");
+    bar.className = "today-bar"; bar.setAttribute("role", "region"); bar.setAttribute("aria-label", "Today's activities");
+    const draw = () => {
+      const here = norm(location.href), i = S.items.findIndex(a => norm(a.href) === here);
+      if (i >= 0 && i !== S.cur) { S.cur = i; save(); }
+      const cur = S.cur >= 0 ? S.cur : 0, n = S.items.length, a = S.items[cur];
+      const next = S.items.findIndex((x, j) => j > cur && !S.done[j]), anyLeft = S.done.some((d, j) => !d && j !== cur);
+      bar.innerHTML = `<div class="wrap">
+        <a class="tb-list" href="${esc(S.list)}">${icon("menu")}<span>Today's activities</span></a>
+        <span class="tb-now"><b>Activity ${cur + 1} of ${n}</b><span translate="no">${esc(a.title)}</span></span>
+        <button type="button" class="btn primary sm tb-next">${icon("check")}<span>${next >= 0 ? "Done – next activity" : anyLeft ? "Done – back to the list" : "Done – finish"}</span></button>
+        <button type="button" class="tb-x" aria-label="Close the bar">${icon("close")}</button></div>`;
+    };
+    bar.addEventListener("click", e => {
+      if (e.target.closest(".tb-x")) { try { sessionStorage.removeItem(KEY); } catch (x) {} bar.remove(); body.classList.remove("has-today-bar"); return; }
+      if (!e.target.closest(".tb-next")) return;
+      const cur = S.cur >= 0 ? S.cur : 0; S.done[cur] = true;
+      const next = S.items.findIndex((x, j) => j > cur && !S.done[j]);
+      if (next >= 0) { S.cur = next; save(); location.href = S.items[next].href; }
+      else { save(); location.href = S.list; }
+    });
+    window.addEventListener("hashchange", draw);
+    draw(); body.appendChild(bar); body.classList.add("has-today-bar");
+  })();
+
   window.Dojo = { ROOT, url, esc, mark, icon, status, STATUS, catalog: C, toast, dialog, reveal, toView, lang: LANG, t };
   // translate the page now, and everything the apps draw later
   if (DICT) {

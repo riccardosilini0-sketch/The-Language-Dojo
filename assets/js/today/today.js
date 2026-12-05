@@ -1,0 +1,269 @@
+/* =====================================================================
+   Language Dojo — Today's activities
+   Teacher: choose activities from any section, put them in order, then share
+   them with a link or a QR code (projected on the board).
+   Students: the link opens the list of activities; each one opens in its own
+   section and a bar at the bottom of the page leads to the next one (site.js).
+
+   The list lives entirely in the link: ?t=<title>&a=<activity>&a=<activity>…
+   activity = code~route~label~title   (code: see sources.js; label "!mc" = DojoEx.TYPE.mc)
+   Nothing is sent anywhere. The students' progress (activities done) is kept
+   only in the browser tab (sessionStorage) and disappears when it is closed.
+   ===================================================================== */
+(function () {
+  "use strict";
+  const { esc, toast, catalog: C } = window.Dojo;
+  const ROOT = window.Dojo.ROOT || "../";
+  const { SOURCES, CEFR } = window.DojoToday;
+  const B = window.DojoBelts, EX = window.DojoEx;
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const I = p => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+  const ICON = {
+    grip: I('<circle cx="9" cy="6" r="1"/><circle cx="15" cy="6" r="1"/><circle cx="9" cy="12" r="1"/><circle cx="15" cy="12" r="1"/><circle cx="9" cy="18" r="1"/><circle cx="15" cy="18" r="1"/>'),
+    up: I('<path d="m18 15-6-6-6 6"/>'), down: I('<path d="m6 9 6 6 6-6"/>'), x: I('<path d="M18 6 6 18M6 6l12 12"/>'),
+    arrow: I('<path d="M5 12h14M13 6l6 6-6 6"/>'), search: I('<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>'),
+    qr: I('<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"/>'),
+    link: I('<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>'),
+    eye: I('<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>'),
+    check: I('<path d="M20 6 9 17l-5-5"/>'), edit: I('<path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/>')
+  };
+  const res = id => C.resources.find(r => r.id === id);
+  // only the sections published on the site
+  const SECS = SOURCES.filter(s => { const r = res(s.id); return r && r.status === "available"; });
+  const byCode = Object.fromEntries(SECS.map(s => [s.code, s])), byId = Object.fromEntries(SECS.map(s => [s.id, s]));
+  const secTitle = id => (res(id) || {}).title || id;
+  const bdot = l => l ? `<i class="bdot" style="background:${B.get(l).color}"></i>` : "";
+  const beltTxt = l => l ? `${B.get(l).short} · ${CEFR[l]}` : "";
+
+  /* ---------------- links ---------------- */
+  const key = a => a.sec + "~" + a.r;
+  const label = a => a.lk ? (EX.TYPE[a.lk] || a.label) : a.label;
+  // where an activity opens, from the site root
+  function href(a) {
+    let page = res(a.sec).url, r = a.r;
+    if (r.includes("/")) { const k = r.indexOf("/"); page = page.replace(/index\.html$/, "") + r.slice(0, k) + "/index.html"; r = r.slice(k + 1); }
+    return ROOT + page + (r.includes("#") ? "?" + r : "#" + r);
+  }
+  const clean = s => String(s || "").replace(/~/g, "-").replace(/\s+/g, " ").trim();
+  const encode = a => [byId[a.sec].code, a.r, a.lk ? "!" + a.lk : clean(a.label), clean(a.title)].join("~");
+  function decode(s) {
+    const [code, r, lab, ...rest] = String(s).split("~"), sec = byCode[code];
+    if (!sec || !r) return null;
+    const lk = lab && lab[0] === "!" ? lab.slice(1) : null;
+    return { sec: sec.id, r, lk, label: lk ? (EX.TYPE[lk] || "") : (lab || ""), title: rest.join("-") };
+  }
+  function listURL(title, items) {
+    const q = new URLSearchParams(); if (title) q.set("t", title); items.forEach(a => q.append("a", encode(a)));
+    return new URL(ROOT + "today/?" + q.toString(), location.href).href;
+  }
+
+  const params = new URLSearchParams(location.search);
+  const fromLink = params.getAll("a").map(decode).filter(Boolean);
+  if (fromLink.length && !params.has("edit")) student(params.get("t") || "", fromLink);
+  else planner();
+
+  /* =================================================================
+     STUDENT VIEW
+     ================================================================= */
+  function student(title, items) {
+    const KEY = "dojo-today", sig = location.search;
+    let S = null; try { S = JSON.parse(sessionStorage.getItem(KEY) || "null"); } catch (e) {}
+    if (!S || S.sig !== sig) S = { sig, list: location.href, title: title || "Today's activities", items: items.map(a => ({ href: new URL(href(a), location.href).href, label: label(a), title: a.title, sec: secTitle(a.sec) })), done: items.map(() => false), cur: -1 };
+    const save = () => { try { sessionStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+    save();
+    document.body.classList.add("td-student");
+    $("#heroTitle").textContent = S.title; $("#heroTitle").setAttribute("translate", "no");
+    $("#heroSub").textContent = "Do the activities in order. When you have finished one, press the Done button at the bottom of the page: it takes you to the next one.";
+    document.title = `${S.title} · Language Dojo`;
+    const draw = () => {
+      const n = S.items.length, d = S.done.filter(Boolean).length, next = S.done.findIndex(x => !x);
+      $("#view").innerHTML = `
+        <div class="td-prog"><div class="bar" aria-hidden="true"><span style="width:${Math.round(d / n * 100)}%;background:var(--ok)"></span></div><span class="sc">${d} of ${n} done</span></div>
+        ${d === n ? `<div class="card td-well"><span class="td-ok">${ICON.check}</span><div><h3>Well done!</h3><p>You have finished today's activities.</p></div></div>` : ""}
+        <ol class="td-list">${S.items.map((a, i) => `
+          <li class="card td-item ${S.done[i] ? "done" : ""} ${i === next ? "next" : ""}">
+            <button type="button" class="td-tick" data-tick="${i}" aria-pressed="${S.done[i]}" aria-label="${S.done[i] ? "Mark as not done" : "Mark as done"}">${S.done[i] ? ICON.check : `<span>${i + 1}</span>`}</button>
+            <a class="td-main" href="${esc(a.href)}" data-open="${i}">
+              <span class="bt-type">${esc(a.label)}</span><b translate="no">${esc(a.title)}</b><small translate="no">${esc(a.sec)}</small>
+            </a>
+            <a class="btn ${i === next ? "primary" : "soft"} sm td-go" href="${esc(a.href)}" data-open="${i}">${S.done[i] ? "Open again" : "Start"} ${ICON.arrow}</a>
+          </li>`).join("")}</ol>
+        <p class="td-teacher">Are you the teacher? <a href="${esc(location.pathname + location.search.replace(/^\?/, "?edit=1&"))}">${ICON.edit} Edit this list</a></p>`;
+    };
+    $("#view").addEventListener("click", e => {
+      const t = e.target.closest("[data-tick]");
+      if (t) { const i = +t.dataset.tick; S.done[i] = !S.done[i]; save(); draw(); return; }
+      const o = e.target.closest("[data-open]");
+      if (o) { S.cur = +o.dataset.open; save(); }
+    });
+    // coming back with the browser's Back button: show the ticks set on the other pages
+    window.addEventListener("pageshow", () => { try { const s = JSON.parse(sessionStorage.getItem(KEY) || "null"); if (s && s.sig === sig) S = s; } catch (e) {} draw(); });
+    draw();
+  }
+
+  /* =================================================================
+     TEACHER VIEW: choose the activities
+     ================================================================= */
+  function planner() {
+    const DRAFT = "dojo-today-draft";
+    const st = { sec: SECS[0].id, f: { q: "", topic: "all", belt: "all" }, cache: {}, loading: {}, items: [], title: "" };
+    try { const d = JSON.parse(sessionStorage.getItem(DRAFT) || "null"); if (d) { st.items = d.items || []; st.title = d.title || ""; if (byId[d.sec]) st.sec = d.sec; } } catch (e) {}
+    if (fromLink.length) { st.items = fromLink; st.title = params.get("t") || ""; history.replaceState(null, "", location.pathname); }
+    st.items = st.items.filter(a => byId[a.sec]);
+    const save = () => { try { sessionStorage.setItem(DRAFT, JSON.stringify({ items: st.items, title: st.title, sec: st.sec })); } catch (e) {} };
+    save();
+
+    /* ---- loading a section (hidden page, ?ws=1) ---- */
+    function frame(page, ready, extract) {
+      return new Promise((resolve, reject) => {
+        const fr = document.createElement("iframe");
+        fr.className = "ws-frame"; fr.setAttribute("aria-hidden", "true"); fr.tabIndex = -1; fr.src = ROOT + page + "?ws=1";
+        let tries = 0;
+        const poll = () => {
+          let w = null; try { w = fr.contentWindow; } catch (e) {}
+          try { if (w && w.document.readyState === "complete" && ready(w)) { const out = extract(w); fr.remove(); resolve(out); return; } }
+          catch (e) { fr.remove(); reject(e); return; }
+          if (++tries > 150) { fr.remove(); reject(new Error("timeout")); return; }
+          setTimeout(poll, 100);
+        };
+        fr.addEventListener("load", poll); $("#loader").appendChild(fr);
+      });
+    }
+    function load(id) {
+      if (st.cache[id]) return Promise.resolve(st.cache[id]);
+      if (st.loading[id]) return st.loading[id];
+      const s = byId[id];
+      const p = s.kind === "frame" ? frame(res(id).url, s.ready, s.list) : s.kind === "custom" ? s.list(frame) : Promise.resolve(s.list());
+      return (st.loading[id] = p.then(list => { list.forEach(a => { a.sec = id; }); st.cache[id] = list; return list; }, e => { delete st.loading[id]; throw e; }));
+    }
+
+    $("#heroTitle").textContent = "Today's activities";
+    $("#heroSub").textContent = "Choose the activities for your lesson. The students open them with a link or a QR code and find them in order, one after the other.";
+    // sections grouped by area, in the order of the site
+    const areaName = id => ((C.areas || []).find(a => a.id === (res(id) || {}).area) || {}).name || "";
+    const areas = [...new Set(SECS.map(s => areaName(s.id)))];
+    $("#view").innerHTML = `
+      <div class="ws-layout td-layout">
+        <div class="ws-cat">
+          <div class="ws-filters td-filters">
+            <label class="td-sec"><span>Section</span><select id="fs" aria-label="Section">${areas.map(a => `<optgroup label="${esc(a)}">${SECS.filter(s => areaName(s.id) === a).map(s => `<option value="${s.id}" ${st.sec === s.id ? "selected" : ""}>${esc(secTitle(s.id))}</option>`).join("")}</optgroup>`).join("")}</select></label>
+            <div class="td-sub" id="filters"></div>
+          </div>
+          <div id="catList" class="ws-list"><div class="ws-loading">Loading the activities…</div></div>
+        </div>
+        <aside class="ws-side card td-side" id="side"></aside>
+      </div>
+      <div class="td-qr" id="qr" hidden></div>`;
+    $("#fs").addEventListener("change", e => { st.sec = e.target.value; st.f = { q: "", topic: "all", belt: "all" }; save(); drawCatalogue(); });
+    drawSide(); drawCatalogue();
+
+    const has = a => st.items.some(x => key(x) === key(a));
+    function visible() {
+      const q = st.f.q.trim().toLowerCase();
+      return (st.cache[st.sec] || []).filter(a => (st.f.topic === "all" || a.topic === st.f.topic) && (st.f.belt === "all" || String(a.belt) === st.f.belt)
+        && (!q || (a.title + " " + a.topic + " " + label(a) + " " + a.group).toLowerCase().includes(q)));
+    }
+    async function drawCatalogue() {
+      const id = st.sec;
+      $("#catList").innerHTML = `<div class="ws-loading">Loading the activities…</div>`; $("#filters").innerHTML = "";
+      try { await load(id); } catch (e) { $("#catList").innerHTML = `<div class="card empty"><h3>This section could not be loaded</h3>Check your connection and try again.</div>`; return; }
+      if (st.sec !== id) return;
+      const list = st.cache[id], uniq = a => [...new Set(a)];
+      const topics = uniq(list.map(a => a.topic)), belts = uniq(list.map(a => a.belt).filter(Boolean)).sort();
+      $("#filters").innerHTML = `
+        <label class="search">${ICON.search}<input id="fq" type="search" placeholder="Search" value="${esc(st.f.q)}" autocomplete="off" aria-label="Search the activities"></label>
+        ${topics.length > 1 ? `<select id="ft" aria-label="Topic"><option value="all">All topics</option>${topics.map(t => `<option ${st.f.topic === t ? "selected" : ""}>${esc(t)}</option>`).join("")}</select>` : ""}
+        ${belts.length > 1 ? `<select id="fb" aria-label="Level"><option value="all">All levels</option>${belts.map(l => `<option value="${l}" ${st.f.belt === String(l) ? "selected" : ""}>${B.get(l).name} · ${CEFR[l]}</option>`).join("")}</select>` : ""}`;
+      $("#fq").addEventListener("input", e => { st.f.q = e.target.value; drawList(); });
+      if ($("#ft")) $("#ft").addEventListener("change", e => { st.f.topic = e.target.value; drawList(); });
+      if ($("#fb")) $("#fb").addEventListener("change", e => { st.f.belt = e.target.value; drawList(); });
+      drawList();
+    }
+    function drawList() {
+      const list = visible();
+      if (!list.length) { $("#catList").innerHTML = `<div class="card empty"><h3>Nothing found</h3>Change the search or the filters.</div>`; return; }
+      const groups = [...new Set(list.map(a => a.group || ""))];
+      $("#catList").innerHTML = groups.map(g => {
+        const inG = list.filter(a => (a.group || "") === g), topics = [...new Set(inG.map(a => a.topic))];
+        return `${g ? `<h3 class="ws-g">${esc(g)}</h3>` : ""}${topics.map(t => `<div class="ws-topic">${t && t !== g ? `<h4>${esc(t)}</h4>` : ""}${inG.filter(a => a.topic === t).map(a => `
+          <label class="ws-row ${has(a) ? "on" : ""}"><input type="checkbox" data-k="${esc(key(a))}" ${has(a) ? "checked" : ""}>
+            <span class="ws-t"><span class="bt-type">${esc(label(a))}</span><b translate="no">${esc(a.title)}</b></span>
+            <span class="ws-m">${bdot(a.belt)}${beltTxt(a.belt)}</span></label>`).join("")}</div>`).join("")}`;
+      }).join("");
+      $("#catList").onchange = e => {
+        const c = e.target.closest("input[data-k]"); if (!c) return;
+        const a = st.cache[st.sec].find(x => key(x) === c.dataset.k);
+        if (c.checked) { if (!has(a)) st.items.push({ sec: a.sec, r: a.r, lk: a.lk || null, label: a.label, title: a.title }); }
+        else st.items = st.items.filter(x => key(x) !== key(a));
+        c.closest(".ws-row").classList.toggle("on", c.checked); save(); drawSide();
+      };
+    }
+    function drawSide() {
+      const n = st.items.length;
+      $("#side").innerHTML = `<div class="ws-side-h"><h3>Your lesson</h3><span class="ws-count">${n} ${n === 1 ? "activity" : "activities"}</span></div>
+        <label class="fl td-title"><span>Title for the students</span><input id="tt" type="text" value="${esc(st.title)}" placeholder="e.g. 2N · Past simple" maxlength="60"></label>
+        ${n ? `<ol class="ws-sel" id="sel">${st.items.map((a, i) => `<li draggable="true" data-i="${i}"><span class="grip" title="Drag to reorder">${ICON.grip}</span><span class="n">${i + 1}</span>
+            <span class="ws-st"><span class="bt-type">${esc(label(a))}</span><b translate="no">${esc(a.title)}</b><small>${esc(secTitle(a.sec))}</small></span>
+            <span class="ws-act"><button type="button" data-mv="-1" aria-label="Move up" ${i ? "" : "disabled"}>${ICON.up}</button><button type="button" data-mv="1" aria-label="Move down" ${i < n - 1 ? "" : "disabled"}>${ICON.down}</button><button type="button" data-rm aria-label="Remove">${ICON.x}</button></span></li>`).join("")}</ol>
+          <div class="td-share">
+            <button type="button" class="btn primary" data-act="qr">${ICON.qr} Show the QR code</button>
+            <div class="td-share-2"><button type="button" class="btn soft sm" data-act="copy">${ICON.link} Copy the link</button><a class="btn soft sm" data-act="open" href="#" target="_blank" rel="noopener">${ICON.eye} Open as a student</a></div>
+            <button type="button" class="td-clear" data-act="clear">Remove all</button>
+          </div>`
+        : `<p class="ws-empty">No activities yet. Tick the activities you want in the list: they will appear here, in order.</p>`}`;
+      $("#tt").addEventListener("input", e => { st.title = e.target.value; save(); });
+      const sel = $("#sel");
+      if (sel) {
+        let drag = null;
+        sel.addEventListener("dragstart", e => { const li = e.target.closest("li"); drag = +li.dataset.i; li.classList.add("drag"); e.dataTransfer.effectAllowed = "move"; try { e.dataTransfer.setData("text/plain", String(drag)); } catch (x) {} });
+        sel.addEventListener("dragend", e => { const li = e.target.closest("li"); if (li) li.classList.remove("drag"); $$(".over", sel).forEach(x => x.classList.remove("over")); });
+        sel.addEventListener("dragover", e => { e.preventDefault(); const li = e.target.closest("li"); $$(".over", sel).forEach(x => x.classList.remove("over")); if (li) li.classList.add("over"); });
+        sel.addEventListener("drop", e => { e.preventDefault(); const li = e.target.closest("li"); if (!li || drag === null) return; const [m] = st.items.splice(drag, 1); st.items.splice(+li.dataset.i, 0, m); drag = null; save(); drawSide(); });
+        sel.addEventListener("click", e => {
+          const li = e.target.closest("li"); if (!li) return; const i = +li.dataset.i;
+          const mv = e.target.closest("[data-mv]"), rm = e.target.closest("[data-rm]");
+          if (mv) { const j = i + +mv.dataset.mv; [st.items[i], st.items[j]] = [st.items[j], st.items[i]]; }
+          else if (rm) st.items.splice(i, 1); else return;
+          save(); drawSide(); if (st.cache[st.sec]) drawList();
+        });
+      }
+      $("#side").onclick = e => {
+        const a = e.target.closest("[data-act]"); if (!a) return;
+        const link = listURL(st.title.trim(), st.items);
+        if (a.dataset.act === "open") { a.href = link; return; }
+        if (a.dataset.act === "copy") copy(link);
+        if (a.dataset.act === "qr") showQR(link);
+        if (a.dataset.act === "clear") { st.items = []; save(); drawSide(); if (st.cache[st.sec]) drawList(); }
+      };
+    }
+    function copy(link) {
+      const done = () => toast("Link copied");
+      if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(link).then(done, () => fallback());
+      else fallback();
+      function fallback() { const t = document.createElement("textarea"); t.value = link; t.style.position = "fixed"; t.style.opacity = "0"; document.body.appendChild(t); t.select(); try { document.execCommand("copy"); done(); } catch (e) { toast("Select the link and copy it"); } t.remove(); }
+    }
+    // full screen, for the projector: the title, a large QR code and the link
+    function showQR(link) {
+      const box = $("#qr");
+      let code = ""; try { code = window.DojoQR.svg(link, { ecl: "L", border: 3, label: "QR code of the link" }); } catch (e) { code = `<p class="td-qr-err">The link is too long for a QR code: remove some activities.</p>`; }
+      box.innerHTML = `<div class="td-qr-in" role="dialog" aria-modal="true" aria-label="QR code">
+          <button type="button" class="td-qr-x" data-close aria-label="Close">${ICON.x}</button>
+          <span class="eyebrow">Today's activities</span>
+          <h2 translate="no">${esc(st.title.trim() || "Today's activities")}</h2>
+          <div class="td-qr-code">${code}</div>
+          <p class="td-qr-how">Scan the code with your phone or tablet, or open the link:</p>
+          <div class="td-qr-link"><input type="text" readonly value="${esc(link)}" aria-label="Link"><button type="button" class="btn soft sm" data-copy>${ICON.link} Copy</button></div>
+          <p class="td-qr-n">${st.items.length} ${st.items.length === 1 ? "activity" : "activities"}</p>
+        </div>`;
+      box.hidden = false; document.body.classList.add("td-noscroll");
+      const close = () => { box.hidden = true; box.innerHTML = ""; document.body.classList.remove("td-noscroll"); document.removeEventListener("keydown", onKey); };
+      const onKey = e => { if (e.key === "Escape") close(); };
+      document.addEventListener("keydown", onKey);
+      box.onclick = e => { if (e.target === box || e.target.closest("[data-close]")) close(); if (e.target.closest("[data-copy]")) copy(link); };
+      box.querySelector("input").addEventListener("focus", e => e.target.select());
+      box.querySelector("[data-close]").focus();
+    }
+  }
+  window.__today = { href, encode, decode, listURL }; // used by automated tests
+})();

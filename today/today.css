@@ -1,0 +1,78 @@
+/* Language Dojo — Today's activities (the planner reuses the PDF Worksheet Builder styles) */
+:root{ --app:#2f5d50; --app-2:#3f7566; --app-bg:#e3eee9; }
+.app-badge{background:var(--app)}
+.td-hero{padding-bottom:6px}
+.view{padding-top:26px}
+
+/* ---------- teacher: choose ---------- */
+.td-filters{flex-direction:column;flex-wrap:nowrap;align-items:stretch;gap:10px;margin-bottom:6px}
+.td-sec{display:flex;flex-direction:column;gap:6px}
+.td-sec span{font:600 12px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--stone)}
+.td-sec select{font:600 18px/1.3 var(--serif);color:var(--sumi);border:1.5px solid var(--sumi);background:var(--paper);border-radius:14px;padding:12px 14px;max-width:100%}
+.td-sub{display:flex;flex-wrap:wrap;gap:8px}
+.td-sub .search{flex:1 1 260px;box-sizing:border-box}
+.td-sub select{flex:0 1 auto;min-width:0}
+.td-layout .ws-row .ws-m{min-width:84px;justify-content:flex-end}
+.td-title{margin:12px 0 10px}
+.td-title input[type=text]{font-size:15px}
+.td-side .ws-sel{max-height:46vh}
+.td-share{display:flex;flex-direction:column;gap:8px;margin-top:14px;padding-top:14px;border-top:1px solid var(--line-2)}
+.td-share .btn.primary{width:100%}
+.td-share-2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.td-share-2 .btn{padding:9px 10px;font-size:13.5px;gap:6px}
+.td-clear{align-self:center;border:0;background:none;color:var(--stone);font-size:13px;text-decoration:underline;cursor:pointer;padding:4px}
+.td-clear:hover{color:var(--shu)}
+
+/* ---------- teacher: QR code for the projector ---------- */
+.td-qr{position:fixed;inset:0;z-index:200;background:rgba(246,241,231,.97);display:grid;place-items:center;padding:20px;overflow:auto}
+.td-qr-in{position:relative;width:min(900px,100%);display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px}
+.td-qr-in h2{font-size:clamp(28px,4.4vw,52px);margin:2px 0 6px;overflow-wrap:anywhere}
+.td-qr-code{width:min(62vh,82vw,620px);aspect-ratio:1;background:#fff;border-radius:18px;padding:10px;box-shadow:var(--shadow)}
+.td-qr-code svg{width:100%;height:100%;display:block}
+.td-qr-how{margin:8px 0 0;color:var(--stone);font-size:17px}
+.td-qr-link{display:flex;gap:8px;width:min(640px,100%)}
+.td-qr-link input{flex:1;min-width:0;border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:9px 16px;font-size:13.5px;color:var(--sumi-2)}
+.td-qr-n{margin:0;color:var(--stone);font-size:14px}
+.td-qr-x{position:fixed;top:18px;right:18px;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--paper);display:grid;place-items:center;cursor:pointer}
+.td-qr-x svg{width:22px;height:22px}
+.td-qr-err{color:var(--bad);font-weight:600;padding:30px}
+body.td-noscroll{overflow:hidden}
+
+/* ---------- students: the list ---------- */
+.td-student .td-hero .app-title p{max-width:640px}
+.td-prog{display:flex;align-items:center;gap:14px;max-width:780px;margin-bottom:18px}
+.td-prog .bar{flex:1;height:10px}
+.td-prog .sc{font-size:15px;color:var(--stone);white-space:nowrap}
+.td-prog .sc b{color:var(--sumi)}
+.td-list{list-style:none;margin:0;padding:0;display:grid;gap:12px;max-width:780px}
+.td-item{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:16px;padding:16px 18px;border-radius:18px}
+.td-item.next{border-color:var(--shu);box-shadow:0 0 0 3px var(--shu-bg),var(--shadow)}
+.td-item.done{background:#fbfaf6}
+.td-item.done .td-main b{color:var(--stone)}
+.td-tick{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:var(--paper);display:grid;place-items:center;font:700 17px/1 var(--sans);color:var(--sumi-2);cursor:pointer;flex:none}
+.td-tick:hover{border-color:var(--sumi)}
+.td-item.next .td-tick{border-color:var(--shu);color:var(--shu)}
+.td-item.done .td-tick{background:var(--ok);border-color:var(--ok);color:#fff}
+.td-tick svg{width:22px;height:22px}
+.td-main{display:flex;flex-direction:column;gap:3px;text-decoration:none;min-width:0}
+.td-main b{font:700 21px/1.25 var(--serif);color:var(--sumi);overflow-wrap:anywhere}
+.td-main small{font-size:13px;color:var(--stone)}
+.td-go{white-space:nowrap}
+.td-well{display:flex;align-items:center;gap:16px;padding:18px 20px;margin-bottom:14px;max-width:780px;background:var(--ok-bg);border-color:#cfe3d2}
+.td-well h3{font-size:22px}
+.td-well p{margin:2px 0 0;color:var(--sumi-2)}
+.td-ok{width:46px;height:46px;border-radius:50%;background:var(--ok);color:#fff;display:grid;place-items:center;flex:none}
+.td-ok svg{width:24px;height:24px}
+.td-teacher{margin:34px 0 0;font-size:13.5px;color:var(--stone)}
+.td-teacher a{color:var(--stone);display:inline-flex;align-items:center;gap:5px}
+.td-teacher svg{width:14px;height:14px}
+
+@media (max-width:560px){
+  .td-item{grid-template-columns:auto minmax(0,1fr);gap:12px;padding:14px}
+  .td-go{grid-column:1 / -1;justify-self:stretch}
+  .td-main b{font-size:19px}
+  .td-share-2{grid-template-columns:1fr}
+  .td-sub .search{flex-basis:100%}
+  .td-sub select{flex:1 1 40%}
+  .td-qr-x{top:10px;right:10px}
+}
