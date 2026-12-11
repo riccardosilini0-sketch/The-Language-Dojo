@@ -232,3 +232,14 @@ div.lm-node:hover{transform:none;box-shadow:none}
   .app-title h1{font-size:28px}
   .app-title p{font-size:14.5px;line-height:1.45}
 }
+/* word bank of a vocabulary lesson: one card per group of words, English and Italian */
+.wbank{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
+.wb-card{background:var(--paper);border:1px solid var(--line);border-top:4px solid var(--app);border-radius:14px;padding:12px 14px 8px}
+.wb-card h4{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:16.5px;margin:0 0 6px}
+.wb-card h4 span{font:600 12px/1 var(--sans);color:var(--stone)}
+.wb-card ul{list-style:none;margin:0;padding:0}
+.wb-card li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2px 12px;padding:6px 0;border-top:1px solid var(--line-2,#eee8dc);font-size:15px;line-height:1.35}
+.wb-card li:first-child{border-top:0}
+.wb-card li b{color:var(--sumi);font-weight:600}
+.wb-card li span{color:var(--stone);text-align:right}
+.wb-card li em{grid-column:1 / -1;font-style:normal;font-size:13.5px;color:var(--sumi-2)}

@@ -7,7 +7,7 @@
    [words] in square brackets are highlighted; ~~words~~ are wrong forms. Reference variety: British English. */
 window.GL = { lessons: [], batteries: [] };
 GL.config = {
-  intro: "The words you need for everyday topics, from family and food (A1) to the environment and the media (B2). Each lesson groups the words by meaning, gives the Italian translation and an example, points out the mistakes Italian speakers make, and ends with practice.",
+  intro: "The words you need for twenty everyday topics, from family and food (A1) to crime and science (B2). Each lesson opens with a word bank grouped by meaning, with the Italian translation of every word, then shows the words in context, points out the mistakes Italian speakers make and ends with practice.",
   lessonsLead: "Each lesson covers one topic: the key words grouped by meaning, a table with translations, the words in context, common mistakes and confusing pairs.",
   groups: [["me", "Me and my world"], ["daily", "Everyday life"], ["world", "The wider world"]],
   levels: { 1: "Family, the house, food and drink", 2: "Daily routine, school, clothes and shopping", 3: "Travel, health, work, personality and feelings", 4: "The environment, technology and the media" },

@@ -286,6 +286,7 @@ window.DOJO_I18N = {
       "The recording is being prepared.": "La registrazione è in preparazione.",
       "Show transcript": "Mostra la trascrizione", "Hide transcript": "Nascondi la trascrizione",
       "Cambridge Exams": "Esami Cambridge",
+      "Word bank": "Banca di parole",
       "B1 Preliminary and B2 First, part by part: the same task types as in the real exams.": "B1 Preliminary e B2 First, parte per parte: gli stessi tipi di esercizio dell’esame vero.",
       "Practise every part of the Cambridge English exams B1 Preliminary and B2 First. All the texts and tasks are original, written in the format of the exam, and every answer comes with an explanation.": "Esercitati su ogni parte degli esami Cambridge English B1 Preliminary e B2 First. Tutti i testi e le attività sono originali, scritti nel formato dell’esame, e ogni risposta ha una spiegazione.",
       "{0} tasks": "{0} attività",
@@ -764,7 +765,7 @@ window.DOJO_I18N = {
       "Adverbs, verbs and nouns": "Avverbi, verbi e nomi",
       "Somebody, anything, nowhere": "Somebody, anything, nowhere",
       /* Topic Vocabulary, Collocations and Idioms (November 2026) */
-      "The words you need for everyday topics, from family and food (A1) to the environment and the media (B2). Each lesson groups the words by meaning, gives the Italian translation and an example, points out the mistakes Italian speakers make, and ends with practice.": "Le parole che servono per gli argomenti di tutti i giorni, dalla famiglia e il cibo (A1) all'ambiente e ai media (B2). Ogni lezione raggruppa le parole per significato, dà la traduzione italiana e un esempio, segnala gli errori tipici di chi parla italiano e si chiude con gli esercizi.",
+      "The words you need for twenty everyday topics, from family and food (A1) to crime and science (B2). Each lesson opens with a word bank grouped by meaning, with the Italian translation of every word, then shows the words in context, points out the mistakes Italian speakers make and ends with practice.": "Le parole che servono per venti argomenti di tutti i giorni, dalla famiglia e il cibo (A1) alla criminalità e la scienza (B2). Ogni lezione si apre con una banca di parole raggruppate per significato, con la traduzione italiana di ogni parola, poi mostra le parole nel contesto, segnala gli errori tipici degli italiani e si chiude con gli esercizi.",
       "Each lesson covers one topic: the key words grouped by meaning, a table with translations, the words in context, common mistakes and confusing pairs.": "Ogni lezione tratta un argomento: le parole chiave raggruppate per significato, una tabella con le traduzioni, le parole nel contesto, gli errori comuni e le coppie che si confondono.",
       "Mixed vocabulary": "Lessico: ripasso misto",
       "Me and my world": "Io e il mio mondo",

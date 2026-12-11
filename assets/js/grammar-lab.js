@@ -147,6 +147,7 @@
   // the columns of the summary table as signs: + affirmative, – negative, ? question
   const SIGN = h => /affirm|positive/i.test(h) ? "+" : /negat/i.test(h) ? "–" : /question|interrog/i.test(h) ? "?" : /short/i.test(h) ? "↩" : "";
   function formula(l) {
+    if (l.words) return `<div class="lm-forms rows" translate="no">${l.words.map(([g, ws]) => `<span class="lm-f"><i>${esc(g)}</i>${ws.slice(0, 3).map(w => esc(w[0])).join(", ")}…</span>`).join("")}</div>`;
     const t = l.table;
     if (t && t.length === 2) {
       const row = t[1];
@@ -170,7 +171,7 @@
       <div class="lm-nodes">${nodes.join("")}</div></section>`;
   }
   function renderLesson(l) {
-    const secs = [["form", "Form and structure"], ["uses", "Main uses"], l.mistakes && l.mistakes.length ? ["mistakes", "Common mistakes"] : null, l.contrasts && l.contrasts.length ? ["contrasts", "Comparisons"] : null].filter(Boolean);
+    const secs = [["form", l.words ? "Word bank" : "Form and structure"], ["uses", "Main uses"], l.mistakes && l.mistakes.length ? ["mistakes", "Common mistakes"] : null, l.contrasts && l.contrasts.length ? ["contrasts", "Comparisons"] : null].filter(Boolean);
     const i = LESSONS.indexOf(l), prev = LESSONS[i - 1], next = LESSONS[i + 1];
     const bats = batsOf(l.id);
     view().innerHTML = `<a class="back" href="#lessons">${ICON.back} Lessons</a>
@@ -189,7 +190,11 @@
     if (t.length <= 3 && t[0].length <= 6) return `<div class="fcards" translate="no">${t[0].slice(1).map((h, c) => `<div class="fcard"><span class="fc-h">${SIGN(h) ? `<i>${SIGN(h)}</i>` : ""}${esc(h)}</span>${t.slice(1).map(r => `<span class="fc-v">${t.length > 2 && r[0] ? `<small>${esc(r[0])}</small>` : ""}${esc(r[c + 1] || "")}</span>`).join("")}</div>`).join("")}</div>`;
     return `<div class="gl-table-wrap"><table class="gl-table" translate="no"><thead><tr>${t[0].map(h => `<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>${t.slice(1).map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
   }
+  // a topic's words, grouped by meaning: one card per group, English and Italian side by side
+  const wordBank = groups => `<div class="wbank">${groups.map(([g, ws]) => `<div class="wb-card"><h4>${esc(g)}<span>${ws.length}</span></h4>
+    <ul translate="no">${ws.map(([en, it, note]) => `<li><b>${esc(en)}</b><span lang="it">${esc(it)}</span>${note ? `<em>${esc(note)}</em>` : ""}</li>`).join("")}</ul></div>`).join("")}</div>`;
   function section(l, k) {
+    if (k === "form" && l.words) return wordBank(l.words);
     if (k === "form") return (l.table && !l.shift ? formCards(l.table) : "") +
       `<ul class="form-list">${l.form.map(f => `<li class="${/~~/.test(f) ? "warn" : ""}">${hl(f)}</li>`).join("")}</ul>`;
     if (k === "uses") return l.uses.map(([t, expl, exs, belt], i) => `<div class="use" id="sec-use-${i}"><h4><span class="un">${i + 1}</span>${hl(t)}${belt ? bdot(belt) : ""}</h4>${exList(exs, true)}${why(expl)}</div>`).join("");
