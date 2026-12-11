@@ -8,7 +8,7 @@
 window.GL = { lessons: [], batteries: [] };
 GL.config = {
   intro: "The words you need for thirty-seven everyday topics, from family and food (A1) to crime and science (B2). Each lesson opens with a word bank grouped by meaning, with the Italian translation of every word, then shows the words in context, points out the mistakes Italian speakers make and ends with practice.",
-  lessonsLead: "Each lesson covers one topic: the key words grouped by meaning, a table with translations, the words in context, common mistakes and confusing pairs.",
+  lessonsLead: "Each lesson covers one topic: a word bank grouped by meaning with Italian translations, the words in context, common mistakes and confusing pairs, then four exercises.",
   groups: [["me", "Me and my world"], ["daily", "Everyday life"], ["world", "The wider world"]],
   levels: { 1: "Family, the house, food and drink", 2: "Daily routine, school, clothes and shopping", 3: "Travel, health, work, personality and feelings", 4: "The environment, technology and the media" },
   reviewTitle: "Mixed vocabulary",
@@ -217,7 +217,7 @@ L({ id: "school", group: "daily", belt: 2, title: "School and education", short:
   task: ["Describe your school in five sentences: your favourite subjects, your timetable and how you prepare for tests.",
     ["I go to a liceo in Brescia and I'm in my second year.", "My favourite subjects are English and history, but I'm not very good at maths.", "We have six lessons a day and PE twice a week.", "Before a test I revise with my classmates in the library.", "Last week I took a physics test and I passed with a 7!"]] });
 
-L({ id: "shopping", group: "daily", belt: 2, title: "Clothes and shopping", short: "Trousers, try on, size, refund",
+L({ id: "shopping", group: "daily", belt: 2, title: "Shops and shopping", short: "Trousers, try on, size, refund",
   intro: "The words for clothes, accessories, shops and what we do when we buy things.",
   form: [
     "Clothes: [T-shirt], [shirt], [jumper] (maglione; AmE sweater), [jeans], [trousers] (pantaloni; AmE pants), [skirt], [dress], [jacket], [coat], [suit].",
@@ -296,7 +296,7 @@ L({ id: "travel", group: "world", belt: 3, title: "Travel and transport", short:
   task: ["Describe a trip you took in five sentences: how you travelled, where you stayed and if anything went wrong.",
     ["Last summer my family and I went to Barcelona.", "We booked the flights and the accommodation online.", "We went to the airport by train, but the train had a delay and we almost missed the plane.", "We stayed in a small flat near the beach.", "The journey home was long, but the trip was fantastic."]] });
 
-L({ id: "health", group: "world", belt: 3, title: "Health and the body", short: "Headache, sore throat, prescription, get better",
+L({ id: "health", group: "world", belt: 3, title: "Health and illness", short: "Headache, sore throat, prescription, get better",
   intro: "The words for parts of the body, illnesses and injuries, and what happens at the doctor's.",
   form: [
     "Body: [head], [neck], [shoulder], [arm], [elbow], [wrist] (polso), [back], [knee], [ankle] (caviglia), [stomach].",
@@ -415,7 +415,7 @@ L({ id: "feelings", group: "world", belt: 3, title: "Personality and feelings", 
   task: ["Describe a person you admire: their personality and a moment when you felt proud, worried or relieved. Five sentences.",
     ["The person I admire most is my grandmother.", "She's generous, hard-working and very sensible.", "She's also quite sensitive, and she always knows when I'm upset.", "Last year she was ill and we were all very worried.", "When she got better, we were so relieved, and I was proud of how strong she was."]] });
 
-L({ id: "environment", group: "world", belt: 4, title: "The environment and the weather", short: "Pollution, recycle, climate change, heatwave",
+L({ id: "environment", group: "world", belt: 4, title: "The environment", short: "Pollution, recycle, climate change, heatwave",
   intro: "The words for weather, environmental problems and the solutions people propose.",
   form: [
     "Weather: [sunny], [cloudy], [foggy], [windy], [a shower] (acquazzone), [a storm], [thunder and lightning], [a heatwave] (ondata di caldo), [a drought] (siccità), [a flood] (alluvione).",
@@ -453,7 +453,7 @@ L({ id: "environment", group: "world", belt: 4, title: "The environment and the 
   task: ["Write five sentences about the environmental problems in your area and what people could do about them.",
     ["In my town the biggest problem is air pollution from traffic.", "In winter there is often fog and the air is very polluted.", "Last summer we also had a long drought and a heatwave.", "People should use public transport and cycle more.", "The town could also put solar panels on public buildings and recycle more waste."]] });
 
-L({ id: "media", group: "world", belt: 4, title: "Technology and the media", short: "Download, the news, follower, headline",
+L({ id: "media", group: "world", belt: 4, title: "The media", short: "Download, the news, follower, headline",
   intro: "The words for devices, the internet, social media and the news.",
   form: [
     "Devices: [laptop], [tablet], [smartphone], [charger] (caricabatterie), [headphones], [screen], [keyboard].",
