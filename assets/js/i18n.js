@@ -286,6 +286,8 @@ window.DOJO_I18N = {
       "The recording is being prepared.": "La registrazione è in preparazione.",
       "Show transcript": "Mostra la trascrizione", "Hide transcript": "Nascondi la trascrizione",
       "Cambridge Exams": "Esami Cambridge",
+      "Past Simple vs Present Perfect": "Past Simple o Present Perfect",
+      "Complete the second sentence so that it means the same as the first.": "Completa la seconda frase in modo che abbia lo stesso significato della prima.",
       "Town and country": "Città e campagna",
       "Money": "Il denaro",
       "Sport": "Lo sport",
