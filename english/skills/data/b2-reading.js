@@ -2,7 +2,7 @@
    Original texts and tasks written for Language Dojo in the format of the exam. */
 Skills.add(
   /* ---------- Part 5 · multiple choice ---------- */
-  { id: "b2-u5-miniature", skill: "reading", level: 4, type: "rmc", time: 18, exam: "b2", part: "u5",
+  { id: "b2-u5-miniature", skill: "reading", level: 4, type: "rmc", time: 18, voice: "en-GB-SoniaNeural", exam: "b2", part: "u5",
     title: "A life in miniature", topic: "Hobbies and leisure",
     text: [
       "The first thing you notice in Elena Ruiz’s studio is the silence. There is no radio, no music, just the occasional click of a tool as she bends over a table no bigger than a chessboard. On it stands a kitchen the size of a shoebox: a wooden table, a sink with a dripping tap, a loaf of bread with a single slice cut from it. Everything is one-twelfth of its real size. ‘People think the hardest thing is the small scale,’ she tells me without looking up. ‘It isn’t. The hardest thing is knowing when to stop.’",
@@ -33,7 +33,7 @@ Skills.add(
         "Nobody will read the letter and the client doesn’t know it exists, yet she writes it ‘because a kitchen like that would have had a letter … And because I would know.’"]
     ] },
 
-  { id: "b2-u5-offline", skill: "reading", level: 4, type: "rmc", time: 18, exam: "b2", part: "u5",
+  { id: "b2-u5-offline", skill: "reading", level: 4, type: "rmc", time: 18, voice: "en-GB-RyanNeural", exam: "b2", part: "u5",
     title: "My year without social media", topic: "Entertainment and media",
     text: [
       "It started as a bet. My cousin Ruth claimed I couldn’t last a month without checking social media, and I, being stubborn, said I could manage a year. That was my first mistake: I hadn’t really thought about what I was promising. I deleted every app the next morning, feeling rather heroic. By lunchtime I had picked up my phone forty times, looked at an empty screen and put it down again.",
@@ -64,7 +64,7 @@ Skills.add(
     ] },
 
   /* ---------- Part 6 · gapped text (six gaps, one extra sentence) ---------- */
-  { id: "b2-u6-museum-night", skill: "reading", level: 4, type: "gapped", time: 15, exam: "b2", part: "u6",
+  { id: "b2-u6-museum-night", skill: "reading", level: 4, type: "gapped", time: 15, voice: "en-GB-RyanNeural", exam: "b2", part: "u6",
     title: "The night shift at the museum", topic: "Work",
     instr: ["Six sentences have been removed from the article. Choose the sentence which fits each gap.", "There is one extra sentence which you do not need to use."],
     text: [
@@ -85,7 +85,7 @@ Skills.add(
       ["That is why the museum decided to install cameras in every gallery.", 0, "Extra: nothing before any gap explains why cameras would be needed."]
     ] },
 
-  { id: "b2-u6-kilimanjaro", skill: "reading", level: 4, type: "gapped", time: 15, exam: "b2", part: "u6",
+  { id: "b2-u6-kilimanjaro", skill: "reading", level: 4, type: "gapped", time: 15, voice: "en-GB-SoniaNeural", exam: "b2", part: "u6",
     title: "Slowly, slowly up Kilimanjaro", topic: "Sport and travel",
     instr: ["Six sentences have been removed from the article. Choose the sentence which fits each gap.", "There is one extra sentence which you do not need to use."],
     text: [
@@ -107,7 +107,7 @@ Skills.add(
     ] },
 
   /* ---------- Part 7 · multiple matching ---------- */
-  { id: "b2-u7-young-chefs", skill: "reading", level: 4, type: "match", time: 18, exam: "b2", part: "u7",
+  { id: "b2-u7-young-chefs", skill: "reading", level: 4, type: "match", time: 18, voice: "en-GB-RyanNeural", exam: "b2", part: "u7",
     title: "Four young chefs", topic: "Food and drink",
     instr: ["You are going to read an article in which four young chefs talk about their careers. For each question, choose the correct chef.", "The chefs may be chosen more than once."],
     which: "Which chef…",
@@ -130,7 +130,7 @@ Skills.add(
       ["cooks food connected to their family’s traditions?", "D", "Lucía: her grandmother’s recipes, the food she grew up with."]
     ] },
 
-  { id: "b2-u7-adult-learners", skill: "reading", level: 4, type: "match", time: 18, exam: "b2", part: "u7",
+  { id: "b2-u7-adult-learners", skill: "reading", level: 4, type: "match", time: 18, voice: "en-GB-SoniaNeural", exam: "b2", part: "u7",
     title: "Never too late to learn", topic: "Education and study",
     instr: ["You are going to read an article in which four adults talk about learning a new language. For each question, choose the correct person.", "The people may be chosen more than once."],
     which: "Which person…",

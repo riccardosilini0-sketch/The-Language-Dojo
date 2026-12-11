@@ -80,7 +80,9 @@ PL.shadow.forEach(s => s.items.forEach(pl));
 /* ---------- Skill Development: one recording per task (several voices in one track) ---------- */
 const sctx = { window: {} }; vm.createContext(sctx);
 vm.runInContext("var window = this.window;", sctx);
-for (const f of ["core", "reading", "reading-2", "use", "use-2", "writing", "writing-2", "listening"]) {
+// every data file loaded by the Skills page (except the generated audio map), in the same order
+const skillFiles = [...read("english/skills/index.html").matchAll(/src="data\/([a-z0-9-]+)\.js/g)].map(m => m[1]).filter(f => f !== "audio");
+for (const f of skillFiles) {
   let src = read(`english/skills/data/${f}.js`);
   if (f === "core") src = src.replace("window.Skills =", "window.Skills = this.Skills =");
   vm.runInContext(src.replace(/^Skills\./m, "window.Skills."), sctx);
@@ -91,6 +93,7 @@ sctx.window.Skills.tasks.forEach(t => {
   else if (t.skill === "reading" && t.voice) {
     if (t.text) parts = t.text.map(p => [t.voice, p.replace(/\s*\[\d+\]\s*/g, " ")]);
     if (t.sections) parts = t.sections.flatMap(([l, name, text]) => [[t.voice, `${l}. ${name}.`], [t.voice, text]]);
+    if (t.type === "notices") parts = t.items.map(([kind, text], i) => [t.voice, `${i + 1}. ${text.replace(/\n/g, ". ").replace(/\.\s*\./g, ".")}`]);
   }
   if (parts) jobs.set("skills|" + t.id, { set: "skills", key: t.id, parts, rate: t.skill === "listening" ? (t.level <= 3 ? "-6%" : "0%") : "-4%" });
 });

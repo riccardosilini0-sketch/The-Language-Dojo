@@ -18,9 +18,8 @@ on:
       - "english/irregular-verbs/verbs-data.js"
       - "english/phrasal-verbs/phrasal-data.js"
       - "english/pronunciation-lab/data.js"
-      - "english/skills/data/reading.js"
-      - "english/skills/data/reading-2.js"
-      - "english/skills/data/listening.js"
+      - "english/skills/data/**"
+      - "!english/skills/data/audio.js"
 
 permissions:
   contents: write
@@ -57,4 +56,5 @@ jobs:
           git config user.name "Language Dojo audio bot"
           git config user.email "actions@users.noreply.github.com"
           git add -A english/phonetics/audio english/phonetics/data/audio.js english/irregular-verbs/audio english/irregular-verbs/audio-data.js english/phrasal-verbs/audio english/phrasal-verbs/audio-data.js english/pronunciation-lab/audio english/pronunciation-lab/audio-data.js english/skills/audio english/skills/data/audio.js tools/audio/jobs.json
-          git diff --cached --quiet || (git commit -m "Audio: regenerate with Azure neural voices" && git pull --rebase origin main && git push)
+          # if another run committed first, keep this run's files (they are generated from the same content)
+          git diff --cached --quiet || (git commit -m "Audio: regenerate with Azure neural voices" && git pull --rebase -X theirs origin main && git push)

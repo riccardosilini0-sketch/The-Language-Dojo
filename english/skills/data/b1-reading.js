@@ -2,7 +2,7 @@
    Original texts and tasks written for Language Dojo in the format of the exam. */
 Skills.add(
   /* ---------- Part 1 · short texts ---------- */
-  { id: "b1-r1-school", skill: "reading", level: 3, type: "notices", time: 10, exam: "b1", part: "r1",
+  { id: "b1-r1-school", skill: "reading", level: 3, type: "notices", time: 10, voice: "en-GB-SoniaNeural", exam: "b1", part: "r1",
     title: "Around school", topic: "Education and study",
     items: [
       ["sign", "LIBRARY\nSilent study on the first floor.\nGroup work in Room 4 only.",
@@ -22,7 +22,7 @@ Skills.add(
         "Two rules: wear eye protection, and ask a teacher before switching on. Glasses alone are not enough – permission is needed too."]
     ] },
 
-  { id: "b1-r1-shops", skill: "reading", level: 3, type: "notices", time: 10, exam: "b1", part: "r1",
+  { id: "b1-r1-shops", skill: "reading", level: 3, type: "notices", time: 10, voice: "en-GB-RyanNeural", exam: "b1", part: "r1",
     title: "Shops and services", topic: "Shopping and services",
     items: [
       ["sign", "SUMMER SALE\nEverything half price – this weekend only\nNo refunds on sale items",
@@ -42,7 +42,7 @@ Skills.add(
         "‘Can you let the others know?’ = please tell the others that the time is now 8. The booking exists, and without Mia there are five people."]
     ] },
 
-  { id: "b1-r1-out", skill: "reading", level: 3, type: "notices", time: 10, exam: "b1", part: "r1",
+  { id: "b1-r1-out", skill: "reading", level: 3, type: "notices", time: 10, voice: "en-GB-SoniaNeural", exam: "b1", part: "r1",
     title: "Out and about", topic: "Travel and leisure",
     items: [
       ["sign", "PLATFORM 3\nTrains to the airport every 20 minutes.\nPlease buy your ticket before boarding – no tickets sold on the train.",
@@ -63,7 +63,7 @@ Skills.add(
     ] },
 
   /* ---------- Part 2 · matching: people and short texts ---------- */
-  { id: "b1-r2-courses", skill: "reading", level: 3, type: "match", time: 15, exam: "b1", part: "r2",
+  { id: "b1-r2-courses", skill: "reading", level: 3, type: "match", time: 15, voice: "en-GB-RyanNeural", exam: "b1", part: "r2",
     title: "Summer courses", topic: "Hobbies and leisure",
     instr: ["The people below all want to do a course this summer. There are eight descriptions of courses.", "Decide which course would be the most suitable for each person."],
     which: "Which course is the best for…",
@@ -90,7 +90,7 @@ Skills.add(
         "H: weekday mornings, in a museum (indoors), history, and cheaper for couples who sign up together."]
     ] },
 
-  { id: "b1-r2-days-out", skill: "reading", level: 3, type: "match", time: 15, exam: "b1", part: "r2",
+  { id: "b1-r2-days-out", skill: "reading", level: 3, type: "match", time: 15, voice: "en-GB-SoniaNeural", exam: "b1", part: "r2",
     title: "Days out", topic: "Travel and holidays",
     instr: ["The people below all want to go on a day out. There are eight descriptions of places to visit.", "Decide which place would be the most suitable for each person or group."],
     which: "Which place is the best for…",
@@ -118,7 +118,7 @@ Skills.add(
     ] },
 
   /* ---------- Part 3 · multiple choice ---------- */
-  { id: "b1-r3-lifeguard", skill: "reading", level: 3, type: "rmc", time: 15, exam: "b1", part: "r3",
+  { id: "b1-r3-lifeguard", skill: "reading", level: 3, type: "rmc", time: 15, voice: "en-GB-SoniaNeural", exam: "b1", part: "r3",
     title: "My summer as a junior lifeguard", topic: "Work",
     text: [
       "Last summer, instead of lying on the beach, I spent eight weeks watching other people lie on it. I had joined the junior lifeguard programme at Porthmore, the beach where I learned to swim as a little girl. I’d always admired the lifeguards in their red and yellow uniforms, but to be honest, I mainly applied because my best friend Nina was doing it and I didn’t want to spend the summer on my own.",
@@ -146,7 +146,7 @@ Skills.add(
         "Paragraph 6: the café is better paid, but the programme gave her ‘something more valuable than money: I now know I can stay calm’. Nina, not Jess, will work in the café, and Jess was the calm one during the rescue."]
     ] },
 
-  { id: "b1-r3-robots", skill: "reading", level: 3, type: "rmc", time: 15, exam: "b1", part: "r3",
+  { id: "b1-r3-robots", skill: "reading", level: 3, type: "rmc", time: 15, voice: "en-GB-RyanNeural", exam: "b1", part: "r3",
     title: "The boy who builds robots", topic: "Science and technology",
     text: [
       "When Karim Haddad was eleven, his family’s old washing machine broke down. While his parents were deciding which new one to buy, Karim asked if he could keep the old one. ‘My dad thought I wanted to play in the box,’ he laughs. ‘Actually, I wanted the motor.’",
@@ -175,7 +175,7 @@ Skills.add(
     ] },
 
   /* ---------- Part 4 · gapped text (five gaps, three extra sentences) ---------- */
-  { id: "b1-r4-sailing", skill: "reading", level: 3, type: "gapped", time: 15, exam: "b1", part: "r4",
+  { id: "b1-r4-sailing", skill: "reading", level: 3, type: "gapped", time: 15, voice: "en-GB-RyanNeural", exam: "b1", part: "r4",
     title: "Learning to sail", topic: "Sport",
     instr: ["Five sentences have been removed from the text below. For each question, choose the correct answer.", "There are three extra sentences which you do not need to use."],
     text: [
@@ -196,7 +196,7 @@ Skills.add(
       ["What mattered was that we had sailed the whole race without any help.", 5, "Gap 5: they didn’t win, but what mattered was doing it alone – which explains why the writer is now excited to go back."]
     ] },
 
-  { id: "b1-r4-garden", skill: "reading", level: 3, type: "gapped", time: 15, exam: "b1", part: "r4",
+  { id: "b1-r4-garden", skill: "reading", level: 3, type: "gapped", time: 15, voice: "en-GB-SoniaNeural", exam: "b1", part: "r4",
     title: "Our school garden", topic: "The natural world",
     instr: ["Five sentences have been removed from the text below. For each question, choose the correct answer.", "There are three extra sentences which you do not need to use."],
     text: [

@@ -245,7 +245,7 @@
 
   /* ----- short texts (B1 Preliminary Reading Part 1): items [kind, text, [3 options], answer index, why] ----- */
   function buildNotices(t, box) {
-    box.innerHTML = `<div class="ntc-list">${t.items.map(([kind, text, opts], i) => `
+    box.innerHTML = `${player(t.id, "Listen to the texts")}<div class="ntc-list">${t.items.map(([kind, text, opts], i) => `
       <div class="qitem ntc" data-q="${i}"><span class="qn">${i + 1}</span>
         <div class="ntc-text ntc-${esc(kind)}" translate="no">${esc(text).split("\n").map(l => `<p>${l}</p>`).join("")}</div>
         <div class="ch" translate="no">${shuffle(opts.map((o, j) => j)).map((j, pos) => `<button type="button" class="chb" data-o="${j}"><span class="k">${"ABC"[pos]}</span><span>${esc(opts[j])}</span></button>`).join("")}</div><div class="exp"></div></div>`).join("")}</div>`;
