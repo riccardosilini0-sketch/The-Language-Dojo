@@ -301,6 +301,10 @@
     const save = () => todayPut(S);
     // which activity is open: the address of this page (the interface language does not count)
     const norm = u => { const x = new URL(u, location.href); x.searchParams.delete("lang"); return x.pathname.replace(/index\.html$/, "") + x.search + x.hash; };
+    // an exercise must be checked (or a practice session finished) before moving on; flashcards, recording
+    // and writing tasks have no score, so they can be left at any time
+    const needsCheck = i => { const a = S.items[i] || {}; return !/#(cards|record)$/.test(a.href || "") && !/^Writing/i.test(a.label || ""); };
+    const checked = i => !!(S.scores && S.scores[i]);
     const bar = document.createElement("div");
     bar.className = "today-bar"; bar.setAttribute("role", "region"); bar.setAttribute("aria-label", "Today's activities");
     const draw = () => {
@@ -317,13 +321,14 @@
         <a class="tb-list" href="${esc(S.list)}">${icon("menu")}<span>Today's activities</span></a>
         <span class="tb-now"><b>Activity ${cur + 1} of ${n}</b><span translate="no">${esc(a.title)}</span></span>
         <span class="tb-score${pct == null ? "" : pct >= 80 ? " good" : pct >= 60 ? " mid" : " low"}" title="Score so far"><b>${pct == null ? "–" : pct + "%"}</b><span>${tot ? `Score so far · ${sc}/${tot}` : "Score so far"}</span></span>
-        <button type="button" class="btn primary sm tb-next">${icon("check")}<span>${next >= 0 ? "Done – next activity" : anyLeft ? "Done – back to the list" : "Done – finish"}</span></button>
+        <button type="button" class="btn primary sm tb-next${needsCheck(cur) && !checked(cur) ? " locked" : ""}">${icon("check")}<span>${next >= 0 ? "Done – next activity" : anyLeft ? "Done – back to the list" : "Done – finish"}</span></button>
 </div>`;
     };
     bar.addEventListener("click", e => {
       if (!e.target.closest(".tb-next")) return;
       S = todayGet() || S;
       const cur = S.cur >= 0 ? S.cur : 0;
+      if (needsCheck(cur) && !checked(cur)) { toast(t("First finish the exercise and check your answers.")); return; }
       S.done[cur] = true;
       const next = S.items.findIndex((x, j) => j > cur && !S.done[j]);
       if (next >= 0) { S.cur = next; save(); window.scrollTo(0, 0); location.href = S.items[next].href; }
