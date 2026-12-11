@@ -75,6 +75,7 @@
       rec: params.get("r") === "1" ? ENDPOINT : "", code: params.get("l") || "", student: null, scores: [], opened: [] };
     const save = () => { try { sessionStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
     save();
+    if (window.Dojo && Dojo.todayLock) Dojo.todayLock();
     document.body.classList.add("td-student");
     $("#heroTitle").textContent = S.title; $("#heroTitle").setAttribute("translate", "no");
     $("#heroSub").textContent = "Do the activities in order. When you have finished one, press the Done button at the bottom of the page: it takes you to the next one.";

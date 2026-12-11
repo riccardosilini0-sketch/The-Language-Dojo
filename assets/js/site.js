@@ -313,10 +313,9 @@
         <a class="tb-list" href="${esc(S.list)}">${icon("menu")}<span>Today's activities</span></a>
         <span class="tb-now"><b>Activity ${cur + 1} of ${n}</b><span translate="no">${esc(a.title)}</span></span>
         <button type="button" class="btn primary sm tb-next">${icon("check")}<span>${next >= 0 ? "Done – next activity" : anyLeft ? "Done – back to the list" : "Done – finish"}</span></button>
-        <button type="button" class="tb-x" aria-label="Close the bar">${icon("close")}</button></div>`;
+</div>`;
     };
     bar.addEventListener("click", e => {
-      if (e.target.closest(".tb-x")) { try { sessionStorage.removeItem(TODAY); } catch (x) {} bar.remove(); body.classList.remove("has-today-bar"); return; }
       if (!e.target.closest(".tb-next")) return;
       S = todayGet() || S;
       const cur = S.cur >= 0 ? S.cur : 0;
@@ -328,6 +327,52 @@
     window.addEventListener("hashchange", draw);
     draw(); body.appendChild(bar); body.classList.add("has-today-bar");
   })();
+
+  /* ---------- Today's activities: a closed track ----------
+     While a student follows the teacher's list (this browser tab), the site only lets them move between the
+     activities of the list and the list itself: the menus, the section tabs, the breadcrumbs and every link or
+     button that would lead elsewhere (next battery, back to practice…) are hidden, and any other address is
+     brought back to the activity. The bar at the bottom is the only way forward. Closing the tab ends it. */
+  function todayLock() {
+    if (inFrame || body.classList.contains("today-lock")) return;
+    const S = todayGet(); if (!S) return;
+    if (PAGE === "today" && !/[?&]a=/.test(location.search)) return; // the teacher's planner
+    const norm = u => { try { const x = new URL(u, location.href); x.searchParams.delete("lang"); return x.pathname.replace(/index\.html$/, "") + x.search + x.hash; } catch (e) { return ""; } };
+    const OK = new Set(S.items.map(a => norm(a.href)).concat(norm(S.list)));
+    const ok = u => OK.has(norm(u));
+    body.classList.add("today-lock");
+    // where to go back to: this address if it is on the list, otherwise the activity in progress
+    const back = () => { const T = todayGet() || S, i = T.cur >= 0 ? T.cur : 0; return (T.items[i] || T.items[0]).href; };
+    let good = ok(location.href) ? location.href : null;
+    if (!good) { location.replace(back()); return; }
+    const say = () => toast(t("Stay on today's activities: when you have finished, press “Done – next activity” at the bottom."));
+    // links that leave the track disappear (also those drawn later by the exercises)
+    const hide = () => document.querySelectorAll("a[href]").forEach(a => {
+      if (a.closest(".today-bar")) return;
+      if (a.closest(".site-header")) { a.removeAttribute("href"); return; }
+      if (!ok(a.href)) a.classList.add("tl-off");
+    });
+    let queued = false;
+    new MutationObserver(() => { if (queued) return; queued = true; requestAnimationFrame(() => { queued = false; hide(); }); }).observe(body, { childList: true, subtree: true });
+    hide();
+    // a click on anything that would still lead elsewhere is stopped
+    document.addEventListener("click", e => {
+      const a = e.target.closest && e.target.closest("a[href]");
+      if (!a || a.closest(".today-bar") || ok(a.href)) return;
+      e.preventDefault(); e.stopImmediatePropagation(); say();
+    }, true);
+    // an exercise button or the browser's Back button that changes the address: back to the activity
+    const guard = e => {
+      if (ok(location.href)) { good = location.href; return; }
+      e.stopImmediatePropagation();
+      history.replaceState(history.state, "", good);
+      if (e.type === "hashchange") window.dispatchEvent(new HashChangeEvent("hashchange"));
+      say();
+    };
+    window.addEventListener("hashchange", guard, true);
+    window.addEventListener("popstate", guard, true);
+  }
+  todayLock(); // the list page calls it again once it has saved the list (assets/js/today/today.js)
 
   /* ---------- the compact index used for every list of the site ----------
      row({ href | act, title, sub, meta, badge, color, attrs, notr }) → one line: badge, title and one line of text,
@@ -342,7 +387,7 @@
   }
   const list = (rows, title, id) => `${title ? `<h3 class="idx-h"${id ? ` id="${id}"` : ""}>${title}</h3>` : ""}<div class="idx-list">${rows.join("")}</div>`;
 
-  window.Dojo = { ROOT, url, esc, mark, icon, row, list, status, STATUS, catalog: C, toast, dialog, reveal, toView, lang: LANG, t, result, todaySend };
+  window.Dojo = { ROOT, url, esc, mark, icon, row, list, status, STATUS, catalog: C, toast, dialog, reveal, toView, lang: LANG, t, result, todaySend, todayLock };
   // translate the page now, and everything the apps draw later
   if (DICT) {
     translate(document.body); translate(document.querySelector("title"));
