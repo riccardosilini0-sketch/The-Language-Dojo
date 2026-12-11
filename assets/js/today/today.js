@@ -100,16 +100,33 @@
         draw();
       });
     };
+    // the final page: the score of all the activities, in colour, with a message
+    const band = p => p >= 85 ? ["top", "Excellent work!", "You really know this. Well done!"] : p >= 70 ? ["good", "Good job!", "Most of your answers are right: look again at the few mistakes."]
+      : p >= 50 ? ["mid", "Not bad!", "You are on the right track. Read the explanations of your mistakes and try again."] : ["low", "Keep training!", "Read the explanations under each answer, then try the activities again."];
+    const pctOf = x => { const m = /^(\d+)\/(\d+)$/.exec(x || ""); return m && +m[2] ? Math.round(+m[1] / +m[2] * 100) : null; };
+    function summary(sc, tot) {
+      const n = S.items.length;
+      if (!tot) return `<div class="card td-end top"><div class="td-end-main"><div><h3>Well done!</h3><p>You have finished today's activities.</p></div></div></div>`;
+      const p = Math.round(sc / tot * 100), [k, h, msg] = band(p);
+      return `<div class="card td-end ${k}">
+        <div class="td-end-main">
+          <div class="td-ring" style="--p:${p}"><b>${p}%</b></div>
+          <div><span class="td-end-k">Today's result</span><h3>${h}</h3><p>${msg}</p>
+            <p class="td-end-n"><b>${sc}/${tot}</b> <span>correct answers</span> · <span>${n} ${n === 1 ? "activity" : "activities"} completed</span></p></div>
+        </div>
+        <ol class="td-end-list">${S.items.map((a, i) => { const q = pctOf(S.scores && S.scores[i]); return `<li><span translate="no">${esc(a.title)}</span><span class="td-end-s ${q == null ? "" : band(q)[0]}">${S.scores && S.scores[i] ? `${esc(S.scores[i])} · ${q}%` : "–"}</span></li>`; }).join("")}</ol>
+      </div>`;
+    }
     const draw = () => {
       if (S.rec && !S.student) return askName();
       const n = S.items.length, d = S.done.filter(Boolean).length, next = S.done.findIndex(x => !x);
       let sc = 0, tot = 0; (S.scores || []).forEach(x => { const m = /^(\d+)\/(\d+)$/.exec(x || ""); if (m) { sc += +m[1]; tot += +m[2]; } });
       $("#view").innerHTML = `
-        <div class="td-prog"><div class="bar" aria-hidden="true"><span style="width:${Math.round(d / n * 100)}%;background:var(--ok)"></span></div><span class="sc">${d} of ${n} done</span>${tot ? `<span class="sc td-sofar">Score so far · <b>${Math.round(sc / tot * 100)}%</b> · ${sc}/${tot}</span>` : ""}</div>
-        ${d === n ? `<div class="card td-well"><span class="td-ok">${ICON.check}</span><div><h3>Well done!</h3><p>You have finished today's activities.</p></div></div>` : ""}
+        <div class="td-prog"><div class="bar" aria-hidden="true"><span style="width:${Math.round(d / n * 100)}%;background:var(--ok)"></span></div><span class="sc">${d} of ${n} done</span>${tot ? `<span class="sc td-sofar"><span>Score so far</span> · <b>${Math.round(sc / tot * 100)}%</b> · ${sc}/${tot}</span>` : ""}</div>
+        ${d === n ? summary(sc, tot) : ""}
         <ol class="td-list">${S.items.map((a, i) => `
           <li class="card td-item ${S.done[i] ? "done" : ""} ${i === next ? "next" : ""}">
-            <button type="button" class="td-tick" data-tick="${i}" aria-pressed="${S.done[i]}" aria-label="${S.done[i] ? "Mark as not done" : "Mark as done"}">${S.done[i] ? ICON.check : `<span>${i + 1}</span>`}</button>
+            <button type="button" class="td-tick" data-tick="${i}" tabindex="-1" aria-label="${S.done[i] ? "Done" : "Activity " + (i + 1)}">${S.done[i] ? ICON.check : `<span>${i + 1}</span>`}</button>
             <a class="td-main" href="${esc(a.href)}" data-open="${i}">
               <span class="bt-type">${esc(a.label)}</span><b translate="no">${esc(a.title)}</b><small translate="no">${esc(a.sec)}</small>
             </a>
@@ -121,7 +138,7 @@
     };
     $("#view").addEventListener("click", e => {
       const t = e.target.closest("[data-tick]");
-      if (t) { const i = +t.dataset.tick; S.done[i] = !S.done[i]; save(); draw(); return; }
+      if (t) return; // activities are marked as done by the bar at the bottom, once the answers are checked
       if (e.target.closest("[data-name]")) { askName(); return; }
       const o = e.target.closest("[data-open]");
       if (o) { S.cur = +o.dataset.open; save(); }
