@@ -45,12 +45,13 @@
   /* ---------------- answer checking ---------------- */
   // Answers are stored in full. Contractions typed by the student are expanded before comparing.
   function variants(s) {
-    s = String(s || "").toLowerCase().replace(/[’‘`´]/g, "'").replace(/\s+/g, " ").trim().replace(/[.!?,;:]+$/g, "").trim();
-    s = s.replace(/\bwon't\b/g, "will not").replace(/\bshan't\b/g, "shall not").replace(/\bcan't\b/g, "cannot")
+    s = String(s || "").toLowerCase().replace(/[’‘`´ʼ′]/g, "'").replace(/\s+/g, " ").trim().replace(/[.!?,;:]+$/g, "").trim();
+    s = s.replace(/\blet's\b/g, "let us").replace(/\bwon't\b/g, "will not").replace(/\bshan't\b/g, "shall not").replace(/\bcan't\b/g, "cannot").replace(/\bcan not\b/g, "cannot")
       .replace(/n't\b/g, " not").replace(/'m\b/g, " am").replace(/'re\b/g, " are").replace(/'ve\b/g, " have").replace(/'ll\b/g, " will");
+    // 's (is / has) and 'd (had / would) are read one by one: "If you'd known, you'd have come" = had … would
     let out = [s];
-    if (/'s\b/.test(s)) out = out.flatMap(x => [x.replace(/'s\b/g, " is"), x.replace(/'s\b/g, " has")]);
-    if (/'d\b/.test(s)) out = out.flatMap(x => [x.replace(/'d\b/g, " had"), x.replace(/'d\b/g, " would")]);
+    for (const [re, a, b] of [[/'s\b/, " is", " has"], [/'d\b/, " had", " would"]])
+      while (out.length < 64 && out.some(x => re.test(x))) out = out.flatMap(x => re.test(x) ? [x.replace(re, a), x.replace(re, b)] : [x]);
     return out.map(x => x.replace(/\s+/g, " ").trim());
   }
   // q.text = text up to the gap ("___"); the student may also type the subject before the verb
@@ -66,11 +67,21 @@
       return variants(subject + " " + a).some(x => ins.includes(x));
     });
   }
-  // whole sentences: commas and quotes are ignored, contractions expanded, case ignored
-  const sentV = x => variants(String(x || "").replace(/[,"“”]/g, " "));
+  // whole sentences: punctuation, dashes and quotes are ignored, contractions expanded, case ignored
+  const sentV = x => variants(String(x || "").replace(/[.,!?;:–—"“”]/g, " ").replace(/\s-\s/g, " "));
   const checkSentence = (answers, given) => { const g = sentV(given); return answers.some(a => sentV(a).some(v => g.includes(v))); };
   const segs = q => { const out = []; q.raw.replace(/\[([^\]]+)\]/g, (_, t) => out.push(t)); return out; };
   const plainError = q => q.raw.replace(/\[([^\]]+)\]/g, "$1");
+  // the correction of an error item: the corrected part as shown in the solution, with or without its subject
+  // ("I'm meeting" or "am meeting" for "[I will meet]"), or the whole corrected sentence
+  function fixOk(q, corr) {
+    if (!String(corr || "").trim()) return false;
+    const g = variants(corr), same = a => variants(a).some(v => g.includes(v));
+    const subj = (segs(q)[q.wrong].match(/^(I|you|he|she|it|we|they)\b/i) || [])[0];
+    const bare = a => subj ? a.replace(new RegExp("^" + subj + "(\\s+|(?='))", "i"), "") : a;
+    if (q.answers.some(a => same(a) || same(bare(a)))) return true;
+    return q.answers.some(a => { let k = 0; return checkSentence([q.raw.replace(/\[([^\]]+)\]/g, (m, t) => (k++ === q.wrong ? a : t))], corr); });
+  }
 
   /* ---------------- solutions ---------------- */
   const fill = (q, ans) => {
@@ -496,7 +507,7 @@
       }
       case "error": {
         const x = $(`.fi[data-i="${i}"]`), corr = x.value;
-        ok = st.sel === q.wrong && q.answers.some(a => variants(a).some(v => variants(corr).includes(v)));
+        ok = st.sel === q.wrong && fixOk(q, corr);
         $$(`.seg-btn[data-i="${i}"]`).forEach((b, k) => { b.disabled = true; if (k === q.wrong) b.classList.add("bad-seg"); else if (k === st.sel) b.classList.add("miss"); });
         mark(x, ok);
         if (st.sel != null && st.sel !== q.wrong) extra = `The mistake is in “${esc(segs(q)[q.wrong])}”, not in “${esc(segs(q)[st.sel])}”.`;
@@ -597,5 +608,5 @@
 
   route();
   // used by automated tests
-  window.__tenseDojo = { instruction, typeLabel, byId, areaKey, AREAS, FAM_LABELS: null, checkText, checkSentence, variants, QUESTIONS, TOPICS, BATS, TESTS, segs, plainError, weight, get current() { return cur; } };
+  window.__tenseDojo = { instruction, typeLabel, byId, areaKey, AREAS, FAM_LABELS: null, checkText, checkSentence, fixOk, variants, QUESTIONS, TOPICS, BATS, TESTS, segs, plainError, weight, get current() { return cur; } };
 })();

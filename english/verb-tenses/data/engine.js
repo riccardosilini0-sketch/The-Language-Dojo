@@ -63,7 +63,14 @@ window.TenseDojo = {
       case "m": return Object.assign(q, { type: "mc", text: r[2], answers: r[3], expl: r[4] });
       case "c": return Object.assign(q, { type: "comp", text: r[2], answers: r[3], expl: r[4] });
       case "t": return Object.assign(q, { type: "trans", instr: r[2], source: r[3], text: r[4], answers: r[5], expl: r[6] });
-      case "e": return Object.assign(q, { type: "error", raw: r[2], wrong: r[3], answers: r[4], expl: r[5] });
+      case "e": {
+        // the correction replaces the whole part marked as wrong: when that part begins with its subject
+        // ("[I will meet]") and a correction leaves it out ("am meeting", "'m meeting"), the subject is put back
+        // ("I am meeting", "I'm meeting"), so the solution reads well and the student may write it as shown
+        const seg = (r[2].match(/\[([^\]]+)\]/g) || [])[r[3]] || "", subj = (seg.slice(1, -1).match(/^(I|you|he|she|it|we|they)\b/i) || [])[0];
+        const fix = a => !subj || new RegExp("\\b" + subj + "\\b", "i").test(a) ? a : a[0] === "'" ? subj + a : subj + " " + a;
+        return Object.assign(q, { type: "error", raw: r[2], wrong: r[3], answers: r[4].map(fix), expl: r[5] });
+      }
       case "k": return Object.assign(q, { type: "tense", text: r[2], answers: r[3], expl: r[4] });
       case "i": return Object.assign(q, { type: "ita", it: r[2], text: r[3], answers: r[4], expl: r[5] });
       case "x": return Object.assign(q, { type: "context", context: r[2], text: r[3], answers: r[4], expl: r[5] });

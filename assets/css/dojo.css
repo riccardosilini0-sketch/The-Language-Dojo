@@ -219,6 +219,14 @@ body.has-today-bar{padding-bottom:78px}
 .tb-now b{font:600 11.5px/1.3 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--shu)}
 .tb-now span{font:600 15px/1.3 var(--serif);color:var(--sumi);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tb-next{white-space:nowrap}
+.tb-steps{display:flex;gap:3px;height:5px}
+.tb-steps i{flex:1;background:var(--line);border-radius:0 0 2px 2px}
+.tb-steps i.done{background:var(--ok)}
+.tb-steps i.now{background:var(--shu)}
+.tb-score{display:flex;flex-direction:column;align-items:flex-end;line-height:1.15;padding:0 4px;white-space:nowrap}
+.tb-score b{font:700 22px/1.1 var(--sans);color:var(--sumi)}
+.tb-score.good b{color:var(--ok)}.tb-score.mid b{color:#a8740a}.tb-score.low b{color:var(--shu)}
+.tb-score span{font-size:11.5px;color:var(--stone)}
 .tb-x{width:34px;height:34px;border-radius:50%;border:0;background:none;color:var(--stone);display:grid;place-items:center;cursor:pointer;flex:none}
 .tb-x:hover{background:var(--line-2);color:var(--sumi)}
 @media (max-width:640px){
@@ -226,6 +234,7 @@ body.has-today-bar{padding-bottom:78px}
   .today-bar .wrap{flex-wrap:wrap;gap:8px 10px}
   .tb-list span{display:none}
   .tb-now{border-left:0;padding-left:0}
+  .tb-score b{font-size:19px}
   .tb-next{order:5;flex:1 1 100%}
 }
 

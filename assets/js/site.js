@@ -292,6 +292,7 @@
     lastResult = { k, t: now };
     const i = S.cur >= 0 ? S.cur : 0;
     S.scores = S.scores || []; S.scores[i] = `${r.score}/${r.total}`; todayPut(S);
+    document.dispatchEvent(new Event("dojo-today")); // the bar shows the new score
     if (S.rec && S.student) { todaySend(S, "result", { title: r.title || "", type: r.type || "", score: r.score, total: r.total, pct: Math.round(r.score / r.total * 100), mark: r.mark || "" }); toast(t("Result sent to your teacher")); }
   }
   (function todayBar() {
@@ -309,9 +310,13 @@
       if (i >= 0) save();
       const cur = S.cur >= 0 ? S.cur : 0, n = S.items.length, a = S.items[cur];
       const next = S.items.findIndex((x, j) => j > cur && !S.done[j]), anyLeft = S.done.some((d, j) => !d && j !== cur);
-      bar.innerHTML = `<div class="wrap">
+      // the score so far: every activity checked until now, added up (the last attempt of each one)
+      let sc = 0, tot = 0; (S.scores || []).forEach(x => { const m = /^(\d+)\/(\d+)$/.exec(x || ""); if (m) { sc += +m[1]; tot += +m[2]; } });
+      const pct = tot ? Math.round(sc / tot * 100) : null;
+      bar.innerHTML = `<div class="tb-steps" aria-hidden="true">${S.items.map((x, j) => `<i class="${j === cur ? "now" : S.done[j] ? "done" : ""}"></i>`).join("")}</div><div class="wrap">
         <a class="tb-list" href="${esc(S.list)}">${icon("menu")}<span>Today's activities</span></a>
         <span class="tb-now"><b>Activity ${cur + 1} of ${n}</b><span translate="no">${esc(a.title)}</span></span>
+        <span class="tb-score${pct == null ? "" : pct >= 80 ? " good" : pct >= 60 ? " mid" : " low"}" title="Score so far"><b>${pct == null ? "–" : pct + "%"}</b><span>${tot ? `Score so far · ${sc}/${tot}` : "Score so far"}</span></span>
         <button type="button" class="btn primary sm tb-next">${icon("check")}<span>${next >= 0 ? "Done – next activity" : anyLeft ? "Done – back to the list" : "Done – finish"}</span></button>
 </div>`;
     };
@@ -325,6 +330,7 @@
       else { save(); location.href = S.list; }
     });
     window.addEventListener("hashchange", draw);
+    document.addEventListener("dojo-today", draw);
     draw(); body.appendChild(bar); body.classList.add("has-today-bar");
   })();
 

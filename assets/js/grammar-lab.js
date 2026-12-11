@@ -69,24 +69,29 @@
 
   /* ---------------- answer checking ---------------- */
   function variants(s) {
-    s = String(s || "").toLowerCase().replace(/[’‘`´]/g, "'").replace(/[“”]/g, "\"").replace(/\s+/g, " ").trim().replace(/[.!?,;:]+$/g, "").trim();
+    s = String(s || "").toLowerCase().replace(/[’‘`´ʼ′]/g, "'").replace(/[“”]/g, "\"").replace(/\s+/g, " ").trim().replace(/[.!?,;:]+$/g, "").trim();
+    s = s.replace(/\blet's\b/g, "let us");
     s = s.replace(/\bamn't\b/g, "amn_t"); // ‘amn't’ does not exist: never read it as ‘am not’
     s = s.replace(/\bwon't\b/g, "will not").replace(/\bshan't\b/g, "shall not").replace(/\bcan't\b/g, "cannot").replace(/\bcan not\b/g, "cannot").replace(/n't\b/g, " not")
       .replace(/'m\b/g, " am").replace(/'re\b/g, " are").replace(/'ve\b/g, " have").replace(/'ll\b/g, " will");
+    // 's (is / has) and 'd (had / would) are read one by one: "If you'd known, you'd have come" = had … would
     let out = [s];
-    if (/'s\b/.test(s)) out = out.flatMap(x => [x.replace(/'s\b/g, " is"), x.replace(/'s\b/g, " has")]);
-    if (/'d\b/.test(s)) out = out.flatMap(x => [x.replace(/'d\b/g, " had"), x.replace(/'d\b/g, " would")]);
+    for (const [re, a, b] of [[/'s\b/, " is", " has"], [/'d\b/, " had", " would"]])
+      while (out.length < 64 && out.some(x => re.test(x))) out = out.flatMap(x => re.test(x) ? [x.replace(re, a), x.replace(re, b)] : [x]);
     return out.map(x => x.replace(/\s+/g, " ").trim());
   }
   // exact: true on a battery (e.g. the possessive 's) compares the words as written, without reading 's as is / has
-  const exactNorm = x => String(x || "").toLowerCase().replace(/[’‘`´]/g, "'").replace(/\s+/g, " ").trim().replace(/[.!?,;:]+$/g, "").trim();
+  const exactNorm = x => String(x || "").toLowerCase().replace(/[’‘`´ʼ′]/g, "'").replace(/\s+/g, " ").trim().replace(/[.!?,;:]+$/g, "").trim();
   const acceptsExact = (list, given) => !!String(given || "").trim() && list.some(a => exactNorm(a) === exactNorm(given));
   const accepts = (list, given) => { if (!String(given || "").trim()) return false; const g = variants(given); return list.some(a => variants(a).some(v => g.includes(v))); };
   const sentNorm = x => variants(String(x || "").replace(/[.,!?;:–—"“”]/g, " ").replace(/\s-\s/g, " "));
   // a contraction at the end of a clause (‘Yes, I'm.’) is kept as it is, so it never matches the full form:
   // affirmative short answers need the full form (Yes, I am). A final possessive (at the doctor's.) is marked the same way on both sides.
-  const clauseEnd = x => String(x || "").replace(/[’‘`´]/g, "'").replace(/([A-Za-z])'(m|re|s|ve|ll|d)(?=\s*(?:[.,!?;:–—)]|$))/g, "$1_$2");
+  const clauseEnd = x => String(x || "").replace(/[’‘`´ʼ′]/g, "'").replace(/([A-Za-z])'(m|re|s|ve|ll|d)(?=\s*(?:[.,!?;:–—)]|$))/g, "$1_$2");
   const sameSentence = (list, given) => { if (!String(given || "").trim()) return false; const g = sentNorm(clauseEnd(given)); return list.some(a => sentNorm(clauseEnd(a)).some(v => g.includes(v))); };
+
+  // the key word of a transformation is in the answer (every reading of 's and 'd counts: HAS = he's, WOULD = I'd)
+  const keyUsed = (key, given) => { if (!key) return true; const ks = sentNorm(key); return sentNorm(given).some(v => { const a = " " + v + " "; return ks.some(k => a.includes(" " + k + " ") || v.split(" ").some(w => w && w.startsWith(k))); }); };
 
   /* ---------------- router ---------------- */
   $("#tabs").innerHTML = [["home", "Overview"], ["lessons", "Lessons"], ["practice", "Practice"]].map(([k, l]) => `<a class="tab" href="#${k}" data-tab="${k}">${l}</a>`).join("");
@@ -387,8 +392,7 @@
       b.items.forEach(([first, key, start, end, acc, why], i) => {
         const li = $(`.qi[data-q="${i}"]`, box), x = $("input", li);
         // the key word must be used (contractions are expanded: NEEDN'T = need not, CAN = can / cannot)
-        const ans = " " + sentNorm(x.value)[0] + " ", k = sentNorm(key)[0];
-        const keyOk = !key || ans.includes(" " + k + " ") || ans.split(" ").some(w => w && w.startsWith(k));
+        const keyOk = keyUsed(key, x.value);
         const good = accepts(acc, x.value) && keyOk; if (good) ok++;
         x.disabled = true; x.classList.add(good ? "right" : "wrong");
         $(".fbx", li).innerHTML = fb(good, `${esc(start)} <b>${esc(acc[0])}</b> ${esc(end)}`, why);
@@ -493,5 +497,5 @@
   view().addEventListener("keydown", e => { if (e.key === "Enter" && e.target.matches("#btBody input") && !cur?.checked) { e.preventDefault(); const ins = $$("#btBody input:not([disabled])"); const i = ins.indexOf(e.target); if (ins[i + 1]) ins[i + 1].focus(); } });
 
   route();
-  window.__grammar = { variants, accepts, acceptsExact, sameSentence, BATS, LESSONS, ORDERED }; // used by automated tests
+  window.__grammar = { variants, accepts, acceptsExact, sameSentence, keyUsed, BATS, LESSONS, ORDERED }; // used by automated tests
 })();

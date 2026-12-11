@@ -60,12 +60,14 @@
 
   /* ---------------- answer checking ---------------- */
   function variants(s) {
-    s = String(s || "").toLowerCase().replace(/[’‘`´]/g, "'").replace(/[“”]/g, "\"").replace(/\s+/g, " ").trim().replace(/[.!?,;:]+$/g, "").trim();
-    s = s.replace(/\bwon't\b/g, "will not").replace(/\bcan't\b/g, "cannot").replace(/n't\b/g, " not")
+    s = String(s || "").toLowerCase().replace(/[’‘`´ʼ′]/g, "'").replace(/[“”]/g, "\"").replace(/\s+/g, " ").trim().replace(/[.!?,;:]+$/g, "").trim();
+    s = s.replace(/\blet's\b/g, "let us");
+    s = s.replace(/\bwon't\b/g, "will not").replace(/\bshan't\b/g, "shall not").replace(/\bcan't\b/g, "cannot").replace(/\bcan not\b/g, "cannot").replace(/n't\b/g, " not")
       .replace(/'m\b/g, " am").replace(/'re\b/g, " are").replace(/'ve\b/g, " have").replace(/'ll\b/g, " will");
+    // 's (is / has) and 'd (had / would) are read one by one: "If you'd known, you'd have come" = had … would
     let out = [s];
-    if (/'s\b/.test(s)) out = out.flatMap(x => [x.replace(/'s\b/g, " is"), x.replace(/'s\b/g, " has")]);
-    if (/'d\b/.test(s)) out = out.flatMap(x => [x.replace(/'d\b/g, " had"), x.replace(/'d\b/g, " would")]);
+    for (const [re, a, b] of [[/'s\b/, " is", " has"], [/'d\b/, " had", " would"]])
+      while (out.length < 64 && out.some(x => re.test(x))) out = out.flatMap(x => re.test(x) ? [x.replace(re, a), x.replace(re, b)] : [x]);
     return out.map(x => x.replace(/\s+/g, " ").trim());
   }
   const accepts = (list, given) => { if (!String(given || "").trim()) return false; const g = variants(given); return list.some(a => variants(a).some(v => g.includes(v))); };
@@ -249,7 +251,7 @@
       let ok = 0;
       b.items.forEach(([first, key, start, end, acc, why], i) => {
         const li = $(`.qi[data-q="${i}"]`, box), x = $("input", li);
-        const good = accepts(acc, x.value) && sentNorm(x.value)[0].split(" ").some(w => w.replace(/[^a-z]/g, "") === key.toLowerCase()); if (good) ok++;
+        const good = accepts(acc, x.value) && sentNorm(x.value).some(v => v.split(" ").some(w => w.replace(/[^a-z]/g, "") === key.toLowerCase())); if (good) ok++;
         x.disabled = true; x.classList.add(good ? "right" : "wrong");
         $(".fbx", li).innerHTML = fb(good, good ? "" : `${esc(start)} <b>${esc(acc[0])}</b> ${esc(end)}`, why);
       });

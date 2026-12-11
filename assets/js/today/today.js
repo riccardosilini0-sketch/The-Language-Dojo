@@ -103,8 +103,9 @@
     const draw = () => {
       if (S.rec && !S.student) return askName();
       const n = S.items.length, d = S.done.filter(Boolean).length, next = S.done.findIndex(x => !x);
+      let sc = 0, tot = 0; (S.scores || []).forEach(x => { const m = /^(\d+)\/(\d+)$/.exec(x || ""); if (m) { sc += +m[1]; tot += +m[2]; } });
       $("#view").innerHTML = `
-        <div class="td-prog"><div class="bar" aria-hidden="true"><span style="width:${Math.round(d / n * 100)}%;background:var(--ok)"></span></div><span class="sc">${d} of ${n} done</span></div>
+        <div class="td-prog"><div class="bar" aria-hidden="true"><span style="width:${Math.round(d / n * 100)}%;background:var(--ok)"></span></div><span class="sc">${d} of ${n} done</span>${tot ? `<span class="sc td-sofar">Score so far · <b>${Math.round(sc / tot * 100)}%</b> · ${sc}/${tot}</span>` : ""}</div>
         ${d === n ? `<div class="card td-well"><span class="td-ok">${ICON.check}</span><div><h3>Well done!</h3><p>You have finished today's activities.</p></div></div>` : ""}
         <ol class="td-list">${S.items.map((a, i) => `
           <li class="card td-item ${S.done[i] ? "done" : ""} ${i === next ? "next" : ""}">

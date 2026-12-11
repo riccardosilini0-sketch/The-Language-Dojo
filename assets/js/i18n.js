@@ -1726,6 +1726,7 @@ window.DOJO_I18N = {
       "Verb list": "Elenco dei verbi",
       "Verbs, adjectives and nouns + prepositions": "Verbi, aggettivi e nomi + preposizioni",
       "Result sent to your teacher": "Risultato inviato all'insegnante",
+      "Score so far": "Punteggio finora",
       "Stay on today's activities: when you have finished, press “Done – next activity” at the bottom.": "Resta nelle attività di oggi: quando hai finito, premi “Fatto – attività successiva” in basso.",
       "Before you start": "Prima di iniziare",
       "Your teacher will see your name, the activities you open and your scores.": "L'insegnante vedrà il tuo nome, le attività che apri e i tuoi punteggi.",

@@ -33,8 +33,8 @@ body.td-noscroll{overflow:hidden}
 
 /* ---------- students: the list ---------- */
 .td-student .td-hero .app-title p{max-width:640px}
-.td-prog{display:flex;align-items:center;gap:14px;max-width:780px;margin-bottom:18px}
-.td-prog .bar{flex:1;height:10px}
+.td-prog{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;max-width:780px;margin-bottom:18px}
+.td-prog .bar{flex:1 1 200px;height:10px}
 .td-prog .sc{font-size:15px;color:var(--stone);white-space:nowrap}
 .td-prog .sc b{color:var(--sumi)}
 .td-list{list-style:none;margin:0;padding:0;display:grid;gap:12px;max-width:780px}
