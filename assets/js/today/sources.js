@@ -56,7 +56,10 @@
   /* ---- Skill Development ---- */
   function skills(w) {
     const K = w.__skills, SK = { reading: "Reading", use: "Use of English", writing: "Writing", listening: "Listening" };
-    return K.TASKS.map(t => ({ r: "t-" + t.id, label: K.typeLabel(t), title: t.title, group: SK[t.skill] || t.skill, topic: SK[t.skill] || t.skill, belt: t.level }));
+    // tasks of the Cambridge exams are grouped by exam and part (B1 Preliminary · Reading Part 1…)
+    const ep = t => K.partOf && K.partOf(t);
+    const rank = t => { const e = ep(t); return e ? K.EXAMS.indexOf(e.exam) * 20 + e.exam.parts.indexOf(e.part) : 100 + ["reading", "use", "writing", "listening"].indexOf(t.skill); };
+    return [...K.TASKS].sort((a, b) => rank(a) - rank(b)).map(t => { const e = ep(t); return { r: "t-" + t.id, label: K.typeLabel(t), title: t.title, group: e ? e.exam.name : SK[t.skill] || t.skill, topic: e ? `${e.exam.name} · ${e.part[1]}` : SK[t.skill] || t.skill, belt: t.level }; });
   }
 
   /* ---- Sounds of English ---- */

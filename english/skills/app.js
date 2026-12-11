@@ -22,7 +22,7 @@
     use: I('<path d="M4 20 10 4h1l6 16M6.5 14h9"/><path d="M19 4v6"/>'),
     writing: I('<path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/><path d="M13.5 6.5l4 4"/>'),
     listening: I('<path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="7" rx="1.5"/><rect x="17" y="14" width="4" height="7" rx="1.5"/>'),
-    clock: I('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'), copy: I('<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/>')
+    clock: I('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'), exam: I('<path d="M9 4h6l1 2h3v15H5V6h3z"/><path d="M9 12l2 2 4-4"/>'), copy: I('<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/>')
   };
 
   const SKILLS = [
@@ -32,12 +32,39 @@
     ["listening", "Listening", "Authentic videos – talks, interviews and more – with questions at every level."]
   ];
   const skillName = k => (SKILLS.find(s => s[0] === k) || [k, k])[1];
+  /* Cambridge English exams, part by part: every task with exam + part belongs to one part (data/exams.js) */
+  const EXAMS = [
+    { id: "b1", name: "B1 Preliminary", level: 3, desc: "Cambridge English B1 Preliminary (PET): Reading in six parts and Writing in two.", parts: [
+      ["r1", "Reading Part 1", "Short texts", "Five short texts – notices, labels, messages, emails. For each one, choose what it says (3 options)."],
+      ["r2", "Reading Part 2", "Matching", "Five people want something: read eight short texts and choose the best one for each person."],
+      ["r3", "Reading Part 3", "Multiple choice", "A longer text with five questions (4 options) on details, opinions, feelings and the writer’s purpose."],
+      ["r4", "Reading Part 4", "Gapped text", "Five sentences have been removed from a text: choose the one that fits each gap. Three sentences are extra."],
+      ["r5", "Reading Part 5", "Multiple-choice cloze", "A short text with six gaps: choose the word that fits each gap (4 options). Vocabulary: collocations, phrasal verbs, words that are easily confused."],
+      ["r6", "Reading Part 6", "Open cloze", "A short text with six gaps: write one word in each gap. Grammar words: prepositions, pronouns, auxiliaries, articles…"],
+      ["w1", "Writing Part 1", "Email", "Read an email and the notes on it, then write your answer using all the notes. About 100 words."],
+      ["w2", "Writing Part 2", "Article or story", "Choose one task: an article or a story. About 100 words."]
+    ] },
+    { id: "b2", name: "B2 First", level: 4, desc: "Cambridge English B2 First (FCE): Reading and Use of English in seven parts and Writing in two.", parts: [
+      ["u1", "Reading and Use of English Part 1", "Multiple-choice cloze", "A text with eight gaps: choose the word that fits each gap (4 options). Collocations, fixed phrases, phrasal verbs, linking words."],
+      ["u2", "Reading and Use of English Part 2", "Open cloze", "A text with eight gaps: write one word in each gap. Grammar and fixed expressions."],
+      ["u3", "Reading and Use of English Part 3", "Word formation", "A text with eight gaps: change the word in capitals to make the word that fits (prefixes, suffixes, plurals…)."],
+      ["u4", "Reading and Use of English Part 4", "Key word transformation", "Six sentences: complete the second sentence so that it means the same as the first, using the word given (2–5 words)."],
+      ["u5", "Reading and Use of English Part 5", "Multiple choice", "A long text with six questions (4 options) on detail, opinion, attitude, purpose and meaning from context."],
+      ["u6", "Reading and Use of English Part 6", "Gapped text", "Six sentences have been removed from a text: choose the one that fits each gap. One sentence is extra."],
+      ["u7", "Reading and Use of English Part 7", "Multiple matching", "One long text in sections or several short texts: match ten statements to the right section."],
+      ["w1", "Writing Part 1", "Essay", "Write an essay giving your opinion on a question, using the two notes and an idea of your own. 140–190 words."],
+      ["w2", "Writing Part 2", "Article, email, letter, review, report or story", "Choose one task from a choice of formats. 140–190 words."]
+    ] }
+  ];
+  const examById = Object.fromEntries(EXAMS.map(x => [x.id, x]));
+  const partOf = t => { const x = examById[t.exam]; const p = x && x.parts.find(p => p[0] === t.part); return p ? { exam: x, part: p } : null; };
   const CEFR = { 3: "B1", 4: "B2", 5: "C1" };
   const LEVELS = [3, 4, 5];
-  const TYPES = { rmc: "Multiple choice", gapped: "Gapped text", match: "Multiple matching", mcc: "Multiple-choice cloze", open: "Open cloze",
+  const TYPES = { notices: "Short texts", rmc: "Multiple choice", gapped: "Gapped text", match: "Multiple matching", mcc: "Multiple-choice cloze", open: "Open cloze",
     wf: "Word formation", kwt: "Key word transformation", lmc: "Multiple choice", complete: "Sentence completion",
     vmc: "Multiple choice", vtf: "True or false", vmatch: "Matching", vcomplete: "Note completion" };
   const INSTR = {
+    notices: ["For each question, choose the correct answer."],
     rmc: ["Read the text and the questions. For each question, choose the correct answer."],
     gapped: ["Some sentences have been removed from the article. Choose the sentence that fits each gap.", "There is one extra sentence that you do not need."],
     match: ["Read the texts. For each question, choose the correct person.", "Each person may be chosen more than once."],
@@ -55,11 +82,11 @@
   const chip = l => B.chip(l, `${B.get(l).name} · ${CEFR[l]}`);
   /* Exercise headers (shared vocabulary in assets/js/exercises.js): TYPE · Title · Instruction */
   const EX = window.DojoEx;
-  const TYPE_KEY = { rmc: "readingMC", gapped: "readingGapped", match: "readingMatch", mcc: "useMCC", open: "useOpen", wf: "useWF", kwt: "useKWT",
+  const TYPE_KEY = { notices: "readingShort", rmc: "readingMC", gapped: "readingGapped", match: "readingMatch", mcc: "useMCC", open: "useOpen", wf: "useWF", kwt: "useKWT",
     lmc: "listeningMC", complete: "listeningSentences", vmc: "listeningMC", vtf: "listeningTF", vmatch: "listeningMatch", vcomplete: "listeningNotes" };
   const typeLabel = t => t.type === "write" ? EX.TYPE.writing(t.genre) : EX.TYPE[TYPE_KEY[t.type]];
   const instruction = t => t.type === "write" ? "Read the task and write your answer. Then check it with the checklist and compare it with the model answer."
-    : INSTR[t.type].map(x => `<span>${x}</span>`).join(" ") + (t.type === "kwt" ? ` <span>Use between ${t.words.split("–")[0]} and ${t.words.split("–")[1]} words, including the word given.</span>` : "");
+    : (t.instr || INSTR[t.type]).map(x => `<span>${x}</span>`).join(" ") + (t.type === "kwt" ? ` <span>Use between ${t.words.split("–")[0]} and ${t.words.split("–")[1]} words, including the word given.</span>` : "");
 
   /* ---------------- answer checking ---------------- */
   // capital letters, extra spaces, final punctuation and curly apostrophes are ignored; contractions are expanded
@@ -76,9 +103,9 @@
   const accepts = (list, given) => { const g = variants(given); return !!String(given || "").trim() && list.some(a => variants(a).some(v => g.includes(v))); };
 
   /* ---------------- audio ---------------- */
+  // the recording of a text, when there is one (texts without a recording simply have none)
   const player = (id, label) => AUDIO[id]
-    ? `<div class="audio-box"><span class="al">${ICON.listening}${label}</span><audio controls preload="none" src="audio/${esc(AUDIO[id])}"></audio></div>`
-    : `<div class="audio-box off"><span class="al">${ICON.listening}${label}</span><span class="soon">The recording is being prepared.</span></div>`;
+    ? `<div class="audio-box"><span class="al">${ICON.listening}${label}</span><audio controls preload="none" src="audio/${esc(AUDIO[id])}"></audio></div>` : "";
 
   /* ---------------- authentic video (official embedded player, privacy-enhanced mode) ---------------- */
   const mmss = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
@@ -90,15 +117,18 @@
     <a class="btn soft sm" id="trLink" href="${esc(v.transcript)}" target="_blank" rel="noopener" hidden>Official transcript ↗</a></div>`; };
 
   /* ---------------- router ---------------- */
-  $("#tabs").innerHTML = [["home", "Overview"], ...SKILLS.map(s => [s[0], s[1]])].map(([k, l]) => `<a class="tab" href="#${k}" data-tab="${k}">${l}</a>`).join("");
+  $("#tabs").innerHTML = [["home", "Overview"], ...SKILLS.map(s => [s[0], s[1]]), ["exams", "Cambridge Exams"]].map(([k, l]) => `<a class="tab" href="#${k}" data-tab="${k}">${l}</a>`).join("");
   const view = () => $("#view");
   function route() {
     const h = location.hash.replace(/^#\/?/, "") || "home";
     const task = h.startsWith("t-") ? byId[h.slice(2)] : null;
-    const tab = task ? task.skill : SKILLS.some(s => s[0] === h) ? h : "home";
+    const pm = /^p-(b1|b2)-([a-z]\d)$/.exec(h), part = pm && examById[pm[1]] && examById[pm[1]].parts.find(p => p[0] === pm[2]);
+    const tab = task ? (task.exam ? "exams" : task.skill) : part || h === "exams" ? "exams" : SKILLS.some(s => s[0] === h) ? h : "home";
     $$(".tab").forEach(a => { const on = a.dataset.tab === tab; a.classList.toggle("active", on); on ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"); });
     window.Dojo.toView();
     if (task) return renderTask(task);
+    if (part) return renderPart(examById[pm[1]], part);
+    if (tab === "exams") return renderExams();
     if (tab === "home") return renderHome();
     return renderSkill(tab);
   }
@@ -111,7 +141,8 @@
       ${window.Dojo.list(SKILLS.map(([k, name, desc]) => {
         const ts = TASKS.filter(t => t.skill === k);
         return window.Dojo.row({ href: `#${k}`, badge: ICON[k], title: name, sub: desc, meta: LEVELS.map(l => `<i class="bdot" style="background:${B.get(l).color}"></i>${CEFR[l]} ${ts.filter(t => t.level === l).length}`).join(" ") });
-      }))}
+      }).concat(window.Dojo.row({ href: "#exams", badge: ICON.exam, title: "Cambridge Exams", sub: "B1 Preliminary and B2 First, part by part: the same task types as in the real exams.",
+        meta: EXAMS.map(x => `<i class="bdot" style="background:${B.get(x.level).color}"></i>${CEFR[x.level]} ${TASKS.filter(t => t.exam === x.id).length}`).join(" ") })))}
       <div class="card sk-note"><h3>How it works</h3><ul>
         <li>Choose a skill and a level, then a task.</li>
         <li>Do the task, then press “Check answers” to see what is right and why.</li>
@@ -137,16 +168,33 @@
     $("#skLevels").addEventListener("click", e => { const b = e.target.closest("[data-level]"); if (b) { filter.level = b.dataset.level; draw(); } });
   }
 
+  /* ---------------- CAMBRIDGE EXAMS: the parts of B1 Preliminary and B2 First ---------------- */
+  const inPart = (x, p) => TASKS.filter(t => t.exam === x.id && t.part === p[0]);
+  function renderExams() {
+    view().innerHTML = `<div class="vhead"><h2>Cambridge Exams</h2><p>Practise every part of the Cambridge English exams B1 Preliminary and B2 First. All the texts and tasks are original, written in the format of the exam, and every answer comes with an explanation.</p></div>
+      ${EXAMS.map(x => `<div class="lv-head">${chip(x.level)}</div>${window.Dojo.list(x.parts.map(p => {
+        const n = inPart(x, p).length;
+        return window.Dojo.row({ href: `#p-${x.id}-${p[0]}`, badge: p[0].toUpperCase().replace(/^([A-Z])/, (m, c) => c === "W" ? "W" : "P"), color: B.get(x.level).color, title: `${p[1]} · ${p[2]}`, sub: p[3], meta: `${n} ${n === 1 ? "task" : "tasks"}` });
+      }), x.name)}`).join("")}`;
+  }
+  function renderPart(x, p) {
+    const ts = inPart(x, p);
+    view().innerHTML = `<a class="back" href="#exams">${ICON.back} Cambridge Exams</a>
+      <div class="vhead"><div class="tk-chips">${chip(x.level)}<span class="tk-type">${esc(x.name)}</span></div><h2>${esc(p[1])} · ${esc(p[2])}</h2><p>${esc(p[3])}</p></div>
+      ${ts.length ? window.Dojo.list(ts.map(t => window.Dojo.row({ href: `#t-${t.id}`, title: esc(t.title), notr: true, sub: `${esc(typeLabel(t))} · ${esc(t.topic)}`, meta: `${ICON.clock}${t.time} min` }))) : `<div class="card empty"><h3>No tasks yet</h3>New tasks are added regularly.</div>`}`;
+  }
+
   /* ---------------- TASK page ---------------- */
   let cur = null; // {t, checked, check(), reset(), reveal()}
   function renderTask(t) {
     cur = { t, checked: false };
-    const head = `<a class="back" href="#${t.skill}">${ICON.back} ${skillName(t.skill)}</a>
-      <div class="tk-head"><div class="tk-chips">${chip(t.level)}<span class="tk-type">${esc(typeLabel(t))}</span><span class="tk-time">${ICON.clock}${t.time} min</span></div>
+    const ep = partOf(t);
+    const head = `<a class="back" href="${ep ? `#p-${ep.exam.id}-${ep.part[0]}` : `#${t.skill}`}">${ICON.back} ${ep ? esc(`${ep.exam.name} · ${ep.part[1]}`) : skillName(t.skill)}</a>
+      <div class="tk-head"><div class="tk-chips">${chip(t.level)}${ep ? `<span class="tk-exam">${esc(ep.exam.name)} · ${esc(ep.part[1])}</span>` : ""}<span class="tk-type">${esc(typeLabel(t))}</span><span class="tk-time">${ICON.clock}${t.time} min</span></div>
       <h2>${esc(t.title)}</h2><p class="tk-intro">${instruction(t)}</p></div>
       ${t.intro ? `<p class="tk-context">${esc(t.intro)}</p>` : ""}`;
     const foot = `<div class="tk-foot" id="tkFoot"></div><div id="tkResult" aria-live="polite"></div>`;
-    const builders = { rmc: buildChoice, lmc: buildChoice, gapped: buildGapped, match: buildMatch, mcc: buildCloze, open: buildCloze, wf: buildCloze, kwt: buildKwt, complete: buildComplete, write: buildWriting,
+    const builders = { notices: buildNotices, rmc: buildChoice, lmc: buildChoice, gapped: buildGapped, match: buildMatch, mcc: buildCloze, open: buildCloze, wf: buildCloze, kwt: buildKwt, complete: buildComplete, write: buildWriting,
       vmc: buildChoice, vtf: buildTrueFalse, vmatch: buildVideoMatch, vcomplete: buildComplete };
     view().innerHTML = head + `<div id="tkBody"></div>` + (t.type === "write" ? "" : foot);
     builders[t.type](t, $("#tkBody"));
@@ -195,6 +243,30 @@
     cur.reveal = () => {};
   }
 
+  /* ----- short texts (B1 Preliminary Reading Part 1): items [kind, text, [3 options], answer index, why] ----- */
+  function buildNotices(t, box) {
+    box.innerHTML = `<div class="ntc-list">${t.items.map(([kind, text, opts], i) => `
+      <div class="qitem ntc" data-q="${i}"><span class="qn">${i + 1}</span>
+        <div class="ntc-text ntc-${esc(kind)}" translate="no">${esc(text).split("\n").map(l => `<p>${l}</p>`).join("")}</div>
+        <div class="ch" translate="no">${shuffle(opts.map((o, j) => j)).map((j, pos) => `<button type="button" class="chb" data-o="${j}"><span class="k">${"ABC"[pos]}</span><span>${esc(opts[j])}</span></button>`).join("")}</div><div class="exp"></div></div>`).join("")}</div>`;
+    const sel = {};
+    box.addEventListener("click", e => {
+      const b = e.target.closest(".chb"); if (!b || cur.checked) return;
+      const q = b.closest(".qitem"); sel[q.dataset.q] = +b.dataset.o; $$(".chb", q).forEach(x => x.classList.toggle("on", x === b));
+    });
+    cur.check = () => {
+      if (Object.keys(sel).length < t.items.length && !confirm1()) return false;
+      let ok = 0;
+      t.items.forEach(([, , , ans, w], i) => {
+        const q = $(`.qitem[data-q="${i}"]`, box), good = sel[i] === ans; if (good) ok++;
+        $$(".chb", q).forEach(x => { x.disabled = true; const o = +x.dataset.o; if (o === ans) x.classList.add("right"); else if (o === sel[i]) x.classList.add("wrong"); });
+        $(".exp", q).innerHTML = why(w, good);
+      });
+      showResult(ok, t.items.length); return true;
+    };
+    cur.reveal = () => {};
+  }
+
   /* ----- gapped text ----- */
   function buildGapped(t, box) {
     const L = t.sentences.map((_, i) => "ABCDEFGH"[i]);
@@ -212,8 +284,7 @@
         const slot = $(`.gslot[data-g="${n}"]`, box); slot.classList.add(good ? "right" : "wrong"); $("select", slot).disabled = true;
         return `<div class="exp-i"><b>${n} → ${L[i]}</b>${why(t.sentences[i][2], good)}</div>`;
       });
-      const extra = t.sentences.findIndex(s => !s[1]);
-      if (extra >= 0) exp.push(`<div class="exp-i"><b>${L[extra]}</b><div class="why">${esc(t.sentences[extra][2])}</div></div>`);
+      t.sentences.forEach((x, i) => { if (!x[1]) exp.push(`<div class="exp-i"><b>${L[i]} – extra</b><div class="why">${esc(x[2])}</div></div>`); });
       $("#gexp").innerHTML = exp.join(""); showResult(ok, gaps.length); return true;
     };
     cur.reveal = () => gaps.forEach(n => { const i = t.sentences.findIndex(s => s[1] === n); const s = $(`select[data-g="${n}"]`, box); s.value = L[i]; s.parentElement.querySelector(".gtext").textContent = t.sentences[i][0]; });
@@ -223,7 +294,7 @@
   function buildMatch(t, box) {
     const letters = t.sections.map(s => s[0]);
     box.innerHTML = `<div class="split"><div class="pane">${player(t.id, "Listen to the texts")}<article class="passage" translate="no">${t.sections.map(([l, name, text]) => `<section class="msec"><h4><span class="k">${l}</span>${esc(name)}</h4><p>${esc(text)}</p></section>`).join("")}</article></div>
-      <div class="pane qs"><p class="which">Which person…</p>${t.statements.map(([s], i) => `<div class="qitem" data-q="${i}"><p class="qq" translate="no"><span class="qn">${i + 1}</span>${esc(s)}</p>
+      <div class="pane qs"><p class="which">${esc(t.which || "Which person…")}</p>${t.statements.map(([s], i) => `<div class="qitem" data-q="${i}"><p class="qq" translate="no"><span class="qn">${i + 1}</span>${esc(s)}</p>
         <div class="ml">${letters.map(l => `<button type="button" class="mlb" data-l="${l}">${l}</button>`).join("")}</div><div class="exp"></div></div>`).join("")}</div></div>`;
     const sel = {};
     box.addEventListener("click", e => { const b = e.target.closest(".mlb"); if (!b || cur.checked) return; const q = b.closest(".qitem"); sel[q.dataset.q] = b.dataset.l; $$(".mlb", q).forEach(x => x.classList.toggle("on", x === b)); });
@@ -395,5 +466,5 @@
   });
 
   route();
-  window.__skills = { variants, accepts, TASKS, typeLabel, instruction }; // used by automated tests
+  window.__skills = { variants, accepts, TASKS, typeLabel, instruction, EXAMS, partOf }; // used by automated tests
 })();

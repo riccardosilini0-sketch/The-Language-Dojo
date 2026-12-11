@@ -120,7 +120,8 @@
   function skills(w) {
     const K = w.__skills, B = w.DojoBelts;
     const SK = { reading: "Reading", use: "Use of English", writing: "Writing", listening: "Listening" };
-    return K.TASKS.map(t => {
+    const rank = t => { const e = K.partOf && K.partOf(t); return e ? K.EXAMS.indexOf(e.exam) * 20 + e.exam.parts.indexOf(e.part) : 100 + ["reading", "use", "writing", "listening"].indexOf(t.skill); };
+    return [...K.TASKS].sort((a, b) => rank(a) - rank(b)).map(t => {
       const parts = [];
       const media = () => {
         if (t.video) parts.push({ k: "media", label: `Video: ${t.video.speaker}, “${t.video.title}” (${t.video.source})`, detail: `Watch the segment ${mmss(t.video.start || 0)}–${mmss(t.video.end)} on Language Dojo (Skill Development › Listening) or at ${t.video.page}. ${t.video.credit || ""}`.trim() });
@@ -128,6 +129,7 @@
       };
       if (t.intro && t.skill !== "reading") parts.push({ k: "p", text: t.intro, style: "instr" });
       switch (t.type) {
+        case "notices": parts.push({ k: "q", items: t.items.map(([kind, text, o, a, why]) => mc(text.replace(/\n/g, " – "), o, a, why, null)) }); break;
         case "rmc": parts.push({ k: "passage", paras: t.text }); parts.push({ k: "q", items: t.questions.map(([q, o, a, why]) => mc(q, o, a, why, null)) }); break;
         case "gapped": {
           const letters = t.sentences.map((_, i) => L[i].toUpperCase());
@@ -158,7 +160,8 @@
       }
       // options of vmatch: one per paragraph
       parts.forEach(p => { if (p.k === "p" && p.text.includes("\n")) { const lines = p.text.split("\n"); p.k = "box"; p.items = lines; } });
-      return { uid: "sk:" + t.id, section: "skills", sectionTitle: "Skill Development", area: "English · " + SK[t.skill], group: SK[t.skill], topic: t.topic || SK[t.skill], belt: t.level, beltLabel: beltName(B, t.level),
+      const ep = K.partOf && K.partOf(t);
+      return { uid: "sk:" + t.id, section: "skills", sectionTitle: "Skill Development", area: "English · " + SK[t.skill], group: ep ? ep.exam.name : SK[t.skill], topic: ep ? `${ep.exam.name} · ${ep.part[1]}` : t.topic || SK[t.skill], belt: t.level, beltLabel: beltName(B, t.level),
         type: K.typeLabel(t), title: t.title, instr: strip(K.instruction(t)), parts };
     });
   }

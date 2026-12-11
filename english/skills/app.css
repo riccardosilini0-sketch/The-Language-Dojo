@@ -200,3 +200,19 @@
   .split:not(.lis) > .pane:first-child{display:flex;flex-direction:column}
   .split:not(.lis) > .pane:first-child > .passage:not(.cloze){position:sticky;top:20px;max-height:calc(100vh - 40px)}
 }
+
+/* Cambridge Exams: exam and part on the task page */
+.tk-exam{font:600 12px/1.2 var(--sans);color:var(--sumi-2);background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:4px 10px}
+/* short texts (B1 Reading Part 1): the text on the left, the three options on the right */
+.ntc-list{display:grid;gap:14px}
+.ntc{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1fr);gap:14px 18px;align-items:start}
+.ntc .exp{grid-column:2 / -1}
+.ntc-text{font-size:16px;line-height:1.5;color:var(--sumi);padding:14px 16px;border-radius:10px;border:1px solid var(--line);background:#fff}
+.ntc-text p{margin:0 0 4px}.ntc-text p:last-child{margin:0}
+.ntc-sign{text-align:center;font-weight:700;letter-spacing:.02em;border:2.5px solid var(--sumi);text-transform:none}
+.ntc-note{background:#fff8d6;border-color:#eadb8a;font-family:"Comic Sans MS","Segoe Print",cursive;transform:rotate(-.6deg)}
+.ntc-message{background:#e8f1fb;border-color:#c5d8ee;border-radius:16px 16px 16px 4px}
+.ntc-email p:first-child{font:600 13px/1.4 var(--sans);color:var(--stone);border-bottom:1px solid var(--line);padding-bottom:6px;margin-bottom:8px}
+.ntc-label{background:#f4f1ea;border-style:dashed}
+.ntc-ad{background:#fdf0ec;border-color:#efc9bd}
+@media (max-width:760px){ .ntc{grid-template-columns:auto minmax(0,1fr)} .ntc .ch,.ntc .exp{grid-column:1 / -1} }

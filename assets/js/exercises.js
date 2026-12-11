@@ -31,6 +31,7 @@ window.DojoEx = (function () {
     mixed: "Mixed practice",
     test: "Level test",
     readingMC: "Reading – multiple choice",
+    readingShort: "Reading – short texts",
     readingGapped: "Reading – gapped text",
     readingMatch: "Reading – multiple matching",
     useMCC: "Use of English – multiple-choice cloze",
