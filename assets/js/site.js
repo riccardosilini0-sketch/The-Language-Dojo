@@ -242,7 +242,7 @@
   function viewTop() {
     const view = document.getElementById("view") || [...document.querySelectorAll(".view")].find(v => !v.hidden); if (!view) return null;
     // The header and tabs scroll with the page: go back to the tabs, so the section menu is in view.
-    const tabs = document.querySelector(".tabs"), el = tabs && !tabs.hidden ? tabs : view;
+    const tabs = document.querySelector(".tabs"), el = tabs && tabs.offsetParent ? tabs : view; // the tabs are hidden in Today's activities
     return Math.max(0, el.getBoundingClientRect().top + window.scrollY - 12);
   }
   // Scroll back to the top of the view after a route change. Done twice: now, and again once the new
@@ -326,7 +326,7 @@
       const cur = S.cur >= 0 ? S.cur : 0;
       S.done[cur] = true;
       const next = S.items.findIndex((x, j) => j > cur && !S.done[j]);
-      if (next >= 0) { S.cur = next; save(); location.href = S.items[next].href; }
+      if (next >= 0) { S.cur = next; save(); window.scrollTo(0, 0); location.href = S.items[next].href; }
       else { save(); location.href = S.list; }
     });
     window.addEventListener("hashchange", draw);
