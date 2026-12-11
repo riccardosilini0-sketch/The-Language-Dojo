@@ -320,7 +320,7 @@
       bar.innerHTML = `<div class="tb-steps" aria-hidden="true">${S.items.map((x, j) => `<i class="${j === cur ? "now" : S.done[j] ? "done" : ""}"></i>`).join("")}</div><div class="wrap">
         <a class="tb-list" href="${esc(S.list)}">${icon("menu")}<span>Today's activities</span></a>
         <span class="tb-now"><b>Activity ${cur + 1} of ${n}</b><span translate="no">${esc(a.title)}</span></span>
-        <span class="tb-score${pct == null ? "" : pct >= 80 ? " good" : pct >= 60 ? " mid" : " low"}" title="Score so far"><b>${pct == null ? "–" : pct + "%"}</b><span>${tot ? `Score so far · ${sc}/${tot}` : "Score so far"}</span></span>
+        <span class="tb-score${pct == null ? "" : pct >= 75 ? " good" : pct >= 50 ? " mid" : " low"}" title="Score so far"><b>${pct == null ? "–" : pct + "%"}</b><span>${tot ? `Score so far · ${sc}/${tot}` : "Score so far"}</span></span>
         <button type="button" class="btn primary sm tb-next${needsCheck(cur) && !checked(cur) ? " locked" : ""}">${icon("check")}<span>${next >= 0 ? "Done – next activity" : anyLeft ? "Done – back to the list" : "Done – finish"}</span></button>
 </div>`;
     };

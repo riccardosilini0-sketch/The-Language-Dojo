@@ -101,7 +101,7 @@
       });
     };
     // the final page: the score of all the activities, in colour, with a message
-    const band = p => p >= 85 ? ["top", "Excellent work!", "You really know this. Well done!"] : p >= 70 ? ["good", "Good job!", "Most of your answers are right: look again at the few mistakes."]
+    const band = p => p >= 85 ? ["top", "Excellent work!", "You really know this. Well done!"] : p >= 75 ? ["good", "Good job!", "Most of your answers are right: look again at the few mistakes."]
       : p >= 50 ? ["mid", "Not bad!", "You are on the right track. Read the explanations of your mistakes and try again."] : ["low", "Keep training!", "Read the explanations under each answer, then try the activities again."];
     const pctOf = x => { const m = /^(\d+)\/(\d+)$/.exec(x || ""); return m && +m[2] ? Math.round(+m[1] / +m[2] * 100) : null; };
     function summary(sc, tot) {
