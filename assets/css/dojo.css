@@ -277,3 +277,5 @@ a.idx-row:hover .idx-go,button.idx-row:hover .idx-go{color:var(--shu)}
 /* Today's activities, closed track: nothing that leads away from the teacher's list */
 body.today-lock .site-nav,body.today-lock .menu-btn,body.today-lock .crumbs,body.today-lock .tabs,body.today-lock .site-footer,body.today-lock .tl-off{display:none!important}
 body.today-lock .site-header a{cursor:default}
+/* Today's activities: while the answers of an activity opened again are put back */
+body.today-restoring main{opacity:.35;pointer-events:none;transition:opacity .2s}

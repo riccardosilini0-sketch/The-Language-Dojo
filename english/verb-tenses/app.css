@@ -193,6 +193,9 @@
 .bt-n{font-size:13.5px;color:var(--stone)}
 .bt-head h2{font-size:clamp(26px,3.6vw,36px);margin-top:10px}
 .bt-goal{margin:6px 0 0;color:var(--sumi-2);font-size:16.5px}
+.bt-tenses{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:10px 0 2px}
+.bt-tenses span{font:600 12px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--stone);margin-right:2px}
+.bt-tenses b{font:600 14px/1.2 var(--sans);background:var(--ink-bg,#e9eef5);color:var(--sumi);border:1px solid var(--line);border-radius:999px;padding:5px 11px}
 .instr{margin-top:14px;padding:12px 16px;border-left:3px solid var(--app);background:var(--app-bg);border-radius:0 12px 12px 0}
 .instr p{margin:0;font-size:15px;color:var(--sumi-2)}
 .qlist{list-style:none;margin:0;padding:0;display:grid;gap:12px}

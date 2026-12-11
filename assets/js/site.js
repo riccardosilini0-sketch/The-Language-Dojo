@@ -286,7 +286,7 @@
   // called by every exercise engine when the answers are checked: { title, type, score, total, mark? }
   let lastResult = "";
   function result(r) {
-    const S = todayGet(); if (!S || !r || !(r.total > 0)) return;
+    const S = todayGet(); if (!S || !r || !(r.total > 0) || replaying) return;
     const k = [location.pathname, location.hash, r.title, r.score, r.total].join("|"), now = Date.now();
     if (k === lastResult.k && now - lastResult.t < 5000) return; // the same result drawn twice
     lastResult = { k, t: now };
@@ -377,6 +377,68 @@
     };
     window.addEventListener("hashchange", guard, true);
     window.addEventListener("popstate", guard, true);
+    if (PAGE !== "today") todayMemory(norm(location.href));
+  }
+
+  /* ---------- Today's activities: the answers stay ----------
+     While the list is open in this tab, what the student does in an activity (answers typed, options chosen,
+     Check, Try again…) is written down in this tab only (sessionStorage). When the activity is opened again, the
+     same exercise is drawn (the random choices of the page start from the same point) and the steps are done
+     again, so the student finds the answers and the result as they left them. Nothing is sent again. */
+  let replaying = false;
+  function todayMemory(page) {
+    const KEY = "dojo-today-log:" + page;
+    // the same random choices every time this activity is opened in this tab
+    let seed = 2166136261; for (const ch of page) seed = Math.imul(seed ^ ch.charCodeAt(0), 16777619) >>> 0;
+    Math.random = function () { seed = (seed + 0x6D2B79F5) >>> 0; let x = seed; x = Math.imul(x ^ (x >>> 15), x | 1); x ^= x + Math.imul(x ^ (x >>> 7), x | 61); return ((x ^ (x >>> 14)) >>> 0) / 4294967296; };
+    let log = []; try { log = JSON.parse(sessionStorage.getItem(KEY) || "[]"); } catch (e) {}
+    const save = () => { try { sessionStorage.setItem(KEY, JSON.stringify(log.slice(-800))); } catch (e) {} };
+    // an element is found again by its place inside the page content (main) or inside the open dialog
+    const roots = () => ({ m: document.querySelector("main") || body, d: [...document.querySelectorAll(".modal")].pop() });
+    const where = el => { const r = roots(); for (const k of ["d", "m"]) if (r[k] && r[k].contains(el)) return [k, [...r[k].getElementsByTagName("*")].indexOf(el)]; return null; };
+    const find = (k, i) => { const r = roots()[k]; return r ? r.getElementsByTagName("*")[i] : null; };
+    const skip = el => !el || el.closest(".today-bar, .site-header, .site-footer, #toast");
+    document.addEventListener("click", e => {
+      if (replaying || !e.isTrusted || skip(e.target)) return;
+      const lab = e.target.closest("label"); if (lab && lab.control && lab.control !== e.target) return; // the click it passes on to its control is noted
+      const w = where(e.target); if (w) { log.push(["c", ...w]); save(); }
+    }, true);
+    const val = e => {
+      const x = e.target; if (replaying || !e.isTrusted || skip(x) || !("value" in x)) return;
+      const w = where(x); if (!w) return;
+      const last = log[log.length - 1];
+      if (last && last[0] === "v" && last[1] === w[0] && last[2] === w[1]) last[3] = x.value; else log.push(["v", ...w, x.value]);
+      save();
+    };
+    document.addEventListener("input", val, true); document.addEventListener("change", val, true);
+    document.addEventListener("keydown", e => {
+      if (replaying || !e.isTrusted || e.key !== "Enter" || skip(e.target)) return;
+      const w = where(e.target); if (w) { log.push(["k", ...w]); save(); }
+    }, true);
+    if (!log.length) return;
+    // opened again: do the same steps once the exercise is on the page
+    const wait = ms => new Promise(r => setTimeout(r, ms));
+    window.addEventListener("load", async () => {
+      replaying = true;
+      const play = HTMLMediaElement.prototype.play, speak = window.speechSynthesis && speechSynthesis.speak;
+      HTMLMediaElement.prototype.play = function () { return Promise.resolve(); };
+      if (speak) speechSynthesis.speak = () => {};
+      body.classList.add("today-restoring");
+      try {
+        await wait(250);
+        for (const [t, k, i, v] of log) {
+          const el = find(k, i); if (!el) { await wait(120); continue; }
+          if (t === "c") el.click();
+          else if (t === "v") { el.value = v; el.dispatchEvent(new Event("input", { bubbles: true })); if (el.tagName === "SELECT") el.dispatchEvent(new Event("change", { bubbles: true })); }
+          else if (t === "k") el.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true }));
+          await wait(t === "v" ? 0 : 40);
+        }
+        await wait(200);
+      } catch (e) {}
+      HTMLMediaElement.prototype.play = play; if (speak) speechSynthesis.speak = speak;
+      body.classList.remove("today-restoring"); replaying = false;
+      window.scrollTo(0, 0);
+    });
   }
   todayLock(); // the list page calls it again once it has saved the list (assets/js/today/today.js)
 

@@ -365,13 +365,20 @@
   const qn = i => `<span class="qn">${i + 1}</span>`;
   const sub = s => `<p class="q-sub">${s}</p>`;
 
+  // which tense(s) the battery practises, so the students know which forms are expected (the topics of its questions)
+  function tensesLine(b) {
+    const ts = [...new Set(b.items.map(q => q.topic))].map(id => byId[id]).filter(Boolean).map(t => t.title);
+    if (!ts.length) return "";
+    const shown = ts.length > 6 ? ts.slice(0, 6).concat("…") : ts;
+    return `<p class="bt-tenses"><span>${ts.length > 1 ? "Tenses" : "Tense"}</span>${shown.map(t => `<b>${esc(t)}</b>`).join("")}</p>`;
+  }
   function renderBattery(b) {
     cur = { b, checked: false, st: [], warned: false };
     const single = b.items.length === 1 && b.items[0].type === "passage";
     const q0 = b.items[0];
     view().innerHTML = `<a class="back" href="${b.back}">${ICON.back} ${esc(b.backLabel)}</a>
       <div class="bt-head"><div class="bt-chips">${beltChip(b.belt)}<span class="bt-type">${typeLabel(b)}</span><span class="bt-n">${b.points} ${single ? "gaps" : "questions"}</span></div>
-        <h2${single ? ' translate="no"' : ""}>${esc(b.title)}</h2><p class="bt-goal">${instruction(b)}</p></div>
+        <h2${single ? ' translate="no"' : ""}>${esc(b.title)}</h2>${tensesLine(b)}<p class="bt-goal">${instruction(b)}</p></div>
       <div id="btBody">${single ? passageHTML(q0, 0) : `<ol class="qlist">${b.items.map((q, i) => itemHTML(q, i)).join("")}</ol>`}</div>
       <div class="bt-foot" id="btFoot"></div><div id="btResult" aria-live="polite"></div>`;
     drawFoot();
