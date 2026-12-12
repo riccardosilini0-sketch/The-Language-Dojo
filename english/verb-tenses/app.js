@@ -503,7 +503,10 @@
         break;
       }
       case "gap": case "comp": case "context": case "trans": case "ita": {
-        const x = $(`.gi[data-i="${i}"]`); ok = checkText(q, x.value); mark(x, ok); break;
+        const x = $(`.gi[data-i="${i}"]`);
+        // translations accept synonyms and other natural variants (window.Dojo.transOk)
+        ok = q.type === "ita" && window.Dojo.transOk ? window.Dojo.transOk(q.answers, x.value, (as, g) => checkText(Object.assign({}, q, { answers: as }), g)) : checkText(q, x.value);
+        mark(x, ok); break;
       }
       case "build": { const x = $(`.si[data-i="${i}"]`); ok = checkSentence(q.answers, x.value); mark(x, ok); break; }
       case "order": {

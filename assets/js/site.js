@@ -264,6 +264,44 @@
     if (window.scrollY > 0 && !(id && document.getElementById(id))) { const t = viewTop(); window.scrollTo({ top: location.hash.length > 1 && t ? Math.min(window.scrollY, t) : 0, behavior: "instant" }); }
   });
 
+
+  /* ---------- Translations: accept the reasonable ways of saying the same thing ----------
+     transForms(sentence) gives the forms used to compare a student's translation with the model answers:
+     common synonyms and British / American pairs become one word (speak = talk, this = it, film = movie…),
+     "have got" = "have", an optional "that" after verbs like think / say, and a time expression at the start
+     (Yesterday I went…) is moved to the end (I went… yesterday). Only translation exercises use it, so the
+     vocabulary exercises that teach the difference between two words are not affected. */
+  const SYN = [
+    ["it", "this", "that"], ["talk", "speak"], ["talks", "speaks"], ["talking", "speaking"], ["talked", "spoke", "spoken"],
+    ["start", "begin"], ["starts", "begins"], ["starting", "beginning"], ["started", "began", "begun"],
+    ["call", "phone", "ring"], ["calls", "phones", "rings"], ["calling", "phoning", "ringing"], ["called", "phoned", "rang", "rung"],
+    ["big", "large"], ["small", "little"], ["film", "movie"], ["films", "movies"], ["mum", "mother", "mom", "mummy"], ["dad", "father", "daddy"],
+    ["kids", "children"], ["kid", "child"], ["holiday", "vacation"], ["holidays", "vacations"], ["flat", "apartment"], ["flats", "apartments"],
+    ["shop", "store"], ["shops", "stores"], ["rubbish", "garbage", "trash"], ["underground", "subway", "metro", "tube"], ["pavement", "sidewalk"],
+    ["jumper", "sweater", "pullover"], ["trainers", "sneakers"], ["chips", "fries"], ["mobile", "cellphone", "smartphone", "phone"],
+    ["often", "frequently"], ["maybe", "perhaps"], ["nearly", "almost"], ["really", "very"], ["whole", "entire"], ["sure", "certain"],
+    ["quickly", "fast"], ["happy", "glad", "pleased"], ["beautiful", "lovely", "nice", "pretty"], ["town", "city"], ["towns", "cities"],
+    ["answer", "reply"], ["answered", "replied"], ["a lot of", "lots of", "many", "plenty of"], ["at the moment", "now", "right now", "currently"],
+    ["photo", "picture", "photograph"], ["photos", "pictures", "photographs"], ["got", "received"], ["each", "every"], ["till", "until"], ["toilet", "bathroom", "loo"], ["okay", "ok", "all right", "alright", "fine"]
+  ];
+  const SYNRE = SYN.map(g => [new RegExp("\\b(" + g.slice(1).map(w => w.replace(/ /g, "\\s+")).join("|") + ")\\b", "g"), g[0]]);
+  const TIME = "(yesterday|today|tomorrow|tonight|now|at the moment|recently|lately|nowadays|these days|(last|next|this|every) (night|morning|afternoon|evening|day|week|weekend|month|year|summer|winter|spring|autumn|time)|on (monday|tuesday|wednesday|thursday|friday|saturday|sunday)s?|in the (morning|afternoon|evening)|at the weekend|on sundays|\\w+ (days?|weeks?|months?|years?|hours?|minutes?) ago)";
+  function transForms(str) {
+    let s = String(str || "").toLowerCase().replace(/[’‘`´ʼ]/g, "'").replace(/[.!?;:,"“”]/g, " ").replace(/\s+/g, " ").trim();
+    s = s.replace(/\b(have|has|had|'ve|'s|'d)\s+got\b/g, "$1").replace(/\s+/g, " ");
+    const m = s.match(new RegExp("^" + TIME + " (.+)$"));
+    if (m) s = m[m.length - 1] + " " + m[1];
+    const out = new Set([s]);
+    out.add(s.replace(/\b(think|thought|say|said|know|knew|hope|hoped|believe|feel|felt|sure|told \w+) that\b/g, "$1"));
+    // prepositions that change nothing: talk to / with, different from / to / than, at / on the weekend
+    const PREP = [[/\b(talk|talks|talking|talked) with\b/g, "$1 to"], [/\bdifferent (to|than)\b/g, "different from"], [/\bon the weekend\b/g, "at the weekend"], [/\bin the weekend\b/g, "at the weekend"]];
+    return [...out].map(x => { SYNRE.forEach(([re, w]) => { x = x.replace(re, w); }); PREP.forEach(([re, w]) => { x = x.replace(re, w); }); return x.replace(/\s+/g, " ").trim(); });
+  }
+  // true if the student's translation matches one of the answers, directly or after transForms;
+  // same(answers, given) is the exercise's own comparison (contractions, punctuation…)
+  const transOk = (answers, given, same) => same(answers, given) ||
+    transForms(given).some(g => same(answers.flatMap(transForms), g));
+
   /* ---------- Today's activities: the bar that leads the students from one activity to the next ----------
      The list is opened from a link given by the teacher (today/?a=…); it is kept in this browser tab only
      (sessionStorage) and disappears when the tab is closed. When the teacher asked for it (S.rec = address of
@@ -460,7 +498,7 @@
   }
   const list = (rows, title, id) => `${title ? `<h3 class="idx-h"${id ? ` id="${id}"` : ""}>${title}</h3>` : ""}<div class="idx-list">${rows.join("")}</div>`;
 
-  window.Dojo = { ROOT, url, esc, mark, icon, row, list, status, STATUS, catalog: C, toast, dialog, reveal, toView, lang: LANG, t, result, todaySend, todayLock };
+  window.Dojo = { ROOT, url, esc, mark, icon, row, list, status, STATUS, catalog: C, toast, dialog, reveal, toView, lang: LANG, t, result, todaySend, todayLock, transForms, transOk };
   // translate the page now, and everything the apps draw later
   if (DICT) {
     translate(document.body); translate(document.querySelector("title"));

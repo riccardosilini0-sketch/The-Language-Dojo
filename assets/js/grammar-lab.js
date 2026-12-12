@@ -381,7 +381,7 @@
       if ($$("input", box).some(x => !x.value.trim() || x.value === b.items[+x.dataset.q][0]) && incomplete()) return false;
       let ok = 0;
       b.items.forEach(([s, acc, why], i) => {
-        const li = $(`.qi[data-q="${i}"]`, box), x = $("input", li), good = sameSentence(acc, x.value); if (good) ok++;
+        const li = $(`.qi[data-q="${i}"]`, box), x = $("input", li), good = window.Dojo.transOk ? window.Dojo.transOk(acc, x.value, sameSentence) : sameSentence(acc, x.value); if (good) ok++;
         x.disabled = true; x.classList.add(good ? "right" : "wrong");
         $(".fbx", li).innerHTML = fb(good, esc(acc[0]), why);
       });
@@ -413,7 +413,7 @@
       if ($$("input", box).some(x => { const cue = b.items[+x.dataset.q][3]; return !x.value.trim() || (cue && x.value.trim() === cue); }) && incomplete()) return false;
       let ok = 0;
       b.items.forEach(([s, acc, why], i) => {
-        const li = $(`.qi[data-q="${i}"]`, box), x = $("input", li), good = sameSentence(acc, x.value); if (good) ok++;
+        const li = $(`.qi[data-q="${i}"]`, box), x = $("input", li), good = window.Dojo.transOk ? window.Dojo.transOk(acc, x.value, sameSentence) : sameSentence(acc, x.value); if (good) ok++;
         x.disabled = true; x.classList.add(good ? "right" : "wrong");
         $(".fbx", li).innerHTML = fb(good, esc(acc[0]) + (acc.length > 1 ? `<br><span class="why">Also accepted: ${acc.slice(1).map(esc).join(" · ")}</span>` : ""), why);
       });
@@ -437,7 +437,7 @@
       if ($$("input", box).some(x => !x.value.trim()) && incomplete()) return false;
       let ok = 0;
       b.items.forEach(([s, acc, why], i) => {
-        const li = $(`.qi[data-q="${i}"]`, box), x = $("input", li), good = sameSentence(acc, x.value); if (good) ok++;
+        const li = $(`.qi[data-q="${i}"]`, box), x = $("input", li), good = window.Dojo.transOk ? window.Dojo.transOk(acc, x.value, sameSentence) : sameSentence(acc, x.value); if (good) ok++;
         x.disabled = true; x.classList.add(good ? "right" : "wrong"); $$("button", li).forEach(o => { o.disabled = true; });
         $(".fbx", li).innerHTML = fb(good, esc(acc[0]) + (acc.length > 1 ? `<br><span class="why">Also accepted: ${acc.slice(1).map(esc).join(" · ")}</span>` : ""), why);
       });
@@ -452,7 +452,7 @@
       if ($$("input", box).some(x => !x.value.trim()) && incomplete()) return false;
       let ok = 0;
       b.items.forEach(([it, hint, acc, model, why], i) => {
-        const li = $(`.qi[data-q="${i}"]`, box), x = $("input", li), good = sameSentence(acc, x.value); if (good) ok++;
+        const li = $(`.qi[data-q="${i}"]`, box), x = $("input", li), good = window.Dojo.transOk ? window.Dojo.transOk(acc, x.value, sameSentence) : sameSentence(acc, x.value); if (good) ok++;
         x.disabled = true; x.classList.add(good ? "right" : "wrong");
         const others = acc.filter(a => a !== model);
         $(".fbx", li).innerHTML = fb(good, esc(model) + (others.length ? `<br><span class="why">Also accepted: ${others.map(esc).join(" · ")}</span>` : ""), why);
