@@ -87,8 +87,8 @@
 
   /* ---------- BE GOING TO (A1–B1) ---------- */
   D.extend("be-going-to", [
-    ["g", 1, "I ___ (visit) my grandparents on Sunday.", ["am going to visit"], "A plan: am going to + base form."],
-    ["g", 1, "My brother ___ (buy) a new bike next week.", ["is going to buy"], "He/she: is going to."],
+    ["g", 1, "I ___ (visit) my grandparents on Sunday.", ["am going to visit", "am visiting"], "A plan: am going to + base form."],
+    ["g", 1, "My brother ___ (buy) a new bike next week.", ["is going to buy", "is buying"], "He/she: is going to."],
     ["m", 1, "We ___ watch a film tonight.", ["are going to", "is going to", "going to", "are go to"], "We are going to + base form."],
     ["i", 1, "Domani vado a fare una passeggiata (ho deciso).", "Tomorrow I ___ for a walk.", ["am going to go"], "Intention: going to go."],
     ["o", 1, "They are going to paint the kitchen.", [], "be going to + base form."],
@@ -155,6 +155,6 @@
     ["j", 4, "By the time you read this, I will be in Australia.", true, [], "by the time + present simple."],
     ["t", 4, "Rewrite with “in case”.", "Take a map, because you might get lost.", "Take a map in case you ___ lost.", ["get"], "in case + present simple."],
     ["x", 4, "A message to a colleague.", "As soon as the report ___ (be) ready, I'll send it to you.", ["is"], "as soon as + present simple."],
-    ["q", 4, "Join the ideas with “the moment”.", "I'll let you know – I / hear / anything", ["I'll let you know the moment I hear anything."], "the moment + present simple."]
+    ["q", 4, "Join the ideas with “the moment”.", "I'll let you know – I / hear / anything", ["I'll let you know the moment I hear anything.", "I'll let you know as soon as I hear anything.", "I'll let you know when I hear anything.", "I'll let you know if I hear anything."], "the moment + present simple."]
   ]);
 })(window.TenseDojo);

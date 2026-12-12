@@ -30,7 +30,7 @@ P({ id: "sc-text", lesson: "second", type: "text", belt: 3, title: "If I ruled t
     ["", "Of course, if I really {8} (run) the school, I {9} (probably / make) lots of mistakes. But it's nice to dream!"]
   ],
   gaps: [
-    [["were", "was"], "Second conditional: [were]."], [["would start", "'d start"], "[would start]."], [["slept"], "[slept]."],
+    [["were", "was"], "Second conditional: [were]."], [["would start", "'d start", "could start"], "[would start]."], [["slept"], "[slept]."],
     [["had"], "[had]."], [["would build", "'d build"], "[would build]."], [["gave"], "[gave]."], [["would have", "'d have", "could have"], "[would have]."],
     [["ran"], "[ran]."], [["would probably make", "'d probably make"], "[would probably make]."]
   ] });
@@ -128,7 +128,7 @@ P({ id: "fm-mc", lesson: "formal", type: "mc", belt: 5, items: [
 /* ---------- review ---------- */
 P({ id: "rev-mixed", lesson: "review", type: "gap", belt: 4, title: "All the conditionals", instr: "Complete the sentences with the correct form of the verbs in brackets.", items: [
   ["If you mix red and blue, you ___ (get) purple.", [["get"]], "Zero."],
-  ["If it's sunny tomorrow, we ___ (have) a picnic.", [["'ll have", "will have"]], "First."],
+  ["If it's sunny tomorrow, we ___ (have) a picnic.", [["'ll have", "will have", "are going to have", "'re going to have"]], "First."],
   ["If I ___ (have) a million euros, I'd buy an island.", [["had"]], "Second."],
   ["If she ___ (study), she would have passed.", [["had studied", "'d studied"]], "Third."],
   ["If I had gone to bed earlier, I ___ (not / be) so tired now.", [["wouldn't be", "would not be"]], "Mixed."],

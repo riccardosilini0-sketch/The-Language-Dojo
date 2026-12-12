@@ -77,7 +77,7 @@ P({ id: "inf-mc", lesson: "inferiority", type: "mc", belt: 2, items: [
   ["There were ___ people than yesterday.", ["fewer", "less", "least"], 0, "Plural noun: [fewer]."],
   ["Today isn't ___ cold as yesterday.", ["as", "less", "so much"], 0, "[not as … as]."],
   ["I spend less money ___ my brother.", ["than", "as", "of"], 0, "less … [than]."],
-  ["My room is ___ than yours.", ["smaller", "less big", "less bigger"], 0, "Short adjective: use the opposite: [smaller]."],
+  ["My room is ___ than yours.", ["smaller", "more small", "less bigger"], 0, "Short adjective: use the opposite: [smaller]."],
   ["I don't read ___ my sister.", ["as much as", "less than", "as many as"], 0, "Verb: [not … as much as]."],
   ["We have ___ homework this week.", ["less", "fewer", "few"], 0, "Uncountable: [less] homework."],
   ["The film wasn't as good ___ the book.", ["as", "than", "like"], 0, "Not as … [as]."],
@@ -104,7 +104,7 @@ P({ id: "inf-rewrite", lesson: "inferiority", type: "rewrite", belt: 3, instr: "
   ["Maths is more difficult than English for me. (AS)", ["English isn't as difficult as maths for me.", "For me English isn't as difficult as maths.", "English is not as difficult as maths for me."], "[not as difficult as]."],
   ["She works more than her husband. (AS MUCH)", ["Her husband doesn't work as much as her.", "Her husband doesn't work as much as she does.", "Her husband does not work as much as her."], "[not … as much as]."],
   ["Milan is bigger than Brescia. (AS)", ["Brescia isn't as big as Milan.", "Brescia is not as big as Milan."], "[not as big as]."],
-  ["This shop is cheaper than that one. (LESS)", ["That shop is less expensive than this one.", "This shop is less expensive than that one."], "[less expensive]."]
+  ["This shop is cheaper than that one. (LESS)", ["This shop is less expensive than that one.", "That shop is less cheap than this one."], "This shop costs less: [less expensive]."]
 ] });
 
 /* ---------- adverbs ---------- */
@@ -126,7 +126,7 @@ P({ id: "adv-mc", lesson: "adverbs", type: "mc", belt: 2, items: [
   ["Who works ___ in your family?", ["the hardest", "the most hard", "the most hardly"], 0, "[the hardest]."],
   ["I can't swim as ___ as you.", ["well", "good", "better"], 0, "Adverb: as [well] as."],
   ["My grandma walks ___ than she used to.", ["more slowly", "slowlier", "more slow"], 0, "[more slowly]."],
-  ["He did ___ in the test than he expected.", ["worse", "more badly", "worst"], 0, "badly → [worse]."],
+  ["He did ___ in the test than he expected.", ["worse", "badder", "worst"], 0, "badly → [worse]."],
   ["The train left ___ than we thought.", ["earlier", "more early", "earliest"], 0, "[earlier]."],
   ["She's a better singer – she sings ___.", ["better", "more good", "best"], 0, "Adverb comparative of well: [better]."],
   ["We should meet ___ often.", ["more", "much", "very"], 0, "[more] often."],
@@ -139,7 +139,7 @@ P({ id: "adv-errors", lesson: "adverbs", type: "correct", belt: 2, items: [
   ["I arrived more early than you.", ["I arrived earlier than you.", "I arrived earlier than you did."], "[earlier]."],
   ["She drives more careful than her husband.", ["She drives more carefully than her husband.", "She drives more carefully than her husband does."], "Adverb: [more carefully]."],
   ["He works more hardly than me.", ["He works harder than me.", "He works harder than I do."], "[harder]."],
-  ["I did more badly than last time.", ["I did worse than last time."], "badly → [worse]."],
+  ["I did more bad than last time.", ["I did worse than last time.", "I did more badly than last time."], "badly → [worse]."],
   ["She speaks English better as me.", ["She speaks English better than me.", "She speaks English better than I do."], "Comparative + [than]."]
 ] });
 P({ id: "adv-translate", lesson: "adverbs", type: "translate", belt: 3, items: [
@@ -172,7 +172,7 @@ P({ id: "vn-mc", lesson: "verbs-nouns", type: "mc", belt: 2, items: [
   ["We had ___ problems this time.", ["fewer", "less", "least"], 0, "Plural: [fewer]."],
   ["He doesn't study ___ his brother.", ["as much as", "as many as", "more than"], 0, "Verb, equal: [as much as]."],
   ["There isn't ___ snow as last winter.", ["as much", "as many", "less"], 0, "Uncountable: [as much]."],
-  ["I ___ this song.", ["like much more", "more like", "much like more"], 0, "Verb + [much more]."],
+  ["I like this song ___ than the other one.", ["much more", "more much", "much"], 0, "Verb + object + [much more]."],
   ["They've got ___ children as we have.", ["as many", "as much", "more"], 0, "Plural: [as many]."],
   ["You should spend ___ time on your phone.", ["less", "fewer", "least"], 0, "Uncountable: [less] time."],
   ["Who reads ___, you or your sister?", ["more", "most", "much"], 0, "Two people: [more]."],
@@ -194,7 +194,7 @@ P({ id: "vn-errors", lesson: "verbs-nouns", type: "correct", belt: 3, items: [
   ["I have more money of you.", ["I have more money than you.", "I've got more money than you."], "[than]."],
   ["She has as much friends as me.", ["She has as many friends as me.", "She has as many friends as I do."], "Plural: [as many]."],
   ["We had less problems this time.", ["We had fewer problems this time."], "Plural: [fewer]."],
-  ["I like much more this song.", ["I like this song much more."], "Verb + object + [much more]."],
+  ["I like much more this song.", ["I like this song much more.", "I like this song a lot more."], "Verb + object + [much more]."],
   ["There is more traffics than yesterday.", ["There is more traffic than yesterday.", "There's more traffic than yesterday."], "Traffic is uncountable: no -s."],
   ["He eats as much than his dad.", ["He eats as much as his dad.", "He eats as much as his dad does."], "As much [as]."]
 ] });

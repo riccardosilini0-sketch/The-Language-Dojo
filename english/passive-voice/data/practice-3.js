@@ -4,12 +4,12 @@
 P({ id: "hd-rewrite", lesson: "have-done", type: "rewrite", belt: 4, instr: "Write a sentence with have something done for each situation. Use the correct tense.", items: [
   ["His laptop broke down last week. Somebody fixed it for him.", ["He had his laptop fixed last week."], "Past simple: [had his laptop fixed].", "He"],
   ["Mark lost his keys. Someone will change the locks for him.", ["Mark will have the locks changed.", "Mark will have his locks changed."], "Future: [will have the locks changed].", "Mark"],
-  ["I went to the hairdresser's yesterday. She cut my hair.", ["I had my hair cut yesterday."], "[had my hair cut].", "I"],
+  ["I went to the hairdresser's yesterday. She cut my hair.", ["I had my hair cut yesterday.", "Yesterday I had my hair cut.", "I had my hair cut at the hairdresser's yesterday."], "[had my hair cut].", "I"],
   ["Next month I'm going to the dentist. She's going to clean my teeth.", ["Next month I'm going to have my teeth cleaned.", "I'm going to have my teeth cleaned next month."], "Going to: [am going to have my teeth cleaned].", "Next month I'm"],
-  ["Tiffany is getting married. A famous designer is making her wedding dress.", ["Tiffany is having her wedding dress made by a famous designer."], "Present continuous + agent: [is having her dress made by…]", "Tiffany"],
+  ["Tiffany is getting married. A famous designer is making her wedding dress.", ["Tiffany is having her wedding dress made by a famous designer.", "Tiffany is having her wedding dress made."], "Present continuous + agent: [is having her dress made by…]", "Tiffany"],
   ["Miranda's identity card had expired. Someone was renewing it for her.", ["Miranda was having her identity card renewed."], "Past continuous: [was having … renewed].", "Miranda"],
   ["A mechanic services our car every year.", ["We have our car serviced every year."], "Present simple: [have our car serviced].", "We"],
-  ["Someone stole Laura's bag on the train.", ["Laura had her bag stolen on the train."], "Unpleasant experience: [had her bag stolen].", "Laura"],
+  ["Someone stole Laura's bag on the train.", ["Laura had her bag stolen on the train.", "Laura got her bag stolen on the train."], "Unpleasant experience: [had her bag stolen].", "Laura"],
   ["A photographer is going to take our wedding photos.", ["We are going to have our wedding photos taken.", "We're going to have our wedding photos taken."], "[are going to have … taken].", "We"],
   ["Someone has repaired my watch.", ["I have had my watch repaired.", "I've had my watch repaired."], "Present perfect: [have had my watch repaired].", "I"],
   ["The builders are painting our house this week.", ["We are having our house painted this week.", "We're having our house painted this week."], "Present continuous: [are having our house painted].", "We"],
@@ -95,7 +95,7 @@ P({ id: "adv-mc", lesson: "advanced", type: "mc", belt: 5, items: [
   ["The letter ___ this morning.", ["arrived", "was arrived", "has been arrived"], 0, "Arrive has no object: active only."],
   ["He was heard ___ that he was leaving the company.", ["to say", "say", "saying to"], 0, "Hear in the passive: [be heard to] + base form."],
   ["My grandmother's flat ___ broken into while she was on holiday.", ["got", "had", "did"], 0, "Get-passive for an unwelcome event: [got broken into]."],
-  ["What is this sauce made ___?", ["of", "by", "with"], 0, "Material: [made of]."],
+  ["What is this sauce made ___?", ["of", "by", "at"], 0, "Material: [made of]."],
   ["The new employee was laughed ___ when he arrived in a suit.", ["at", "about", "to"], 0, "Laugh at sb → [was laughed at]."],
   ["The old man ___ to have been seen near the station.", ["was reported", "reported", "was reporting"], 0, "Reporting verb in the passive: [was reported to have been seen]."]
 ] });
@@ -121,8 +121,8 @@ P({ id: "review-yellow", lesson: "review", type: "text", belt: 3, title: "The st
   ],
   gaps: [
     [["is made"], "A general fact, passive: [is made]."],
-    [["grows"], "The tree grows (no object): active present simple."],
-    [["drank"], "The Maya did the action: active past simple [drank]."],
+    [["grows", "is grown"], "The tree grows (no object): active present simple."],
+    [["drank", "used to drink"], "The Maya did the action: active past simple [drank]."],
     [["were brought"], "Past event, passive: [were brought]."],
     [["was added"], "Past, passive: [was added]."],
     [["was considered"], "Past, passive: [was considered]."],
@@ -149,7 +149,7 @@ P({ id: "review-green", lesson: "review", type: "text", belt: 4, title: "A museu
     [["didn't go off", "did not go off"], "Active, negative: [didn't go off]."],
     [["was painted"], "Past, passive with agent: [was painted]."],
     [["is valued"], "Present, passive: [is valued]."],
-    [["have been questioned", "have been being questioned"], "Since this morning: present perfect passive [have been questioned]."],
+    [["have been questioned", "have been being questioned", "are being questioned"], "Since this morning: present perfect passive [have been questioned]."],
     [["have been examined", "are being examined"], "Present perfect passive: [have been examined]."],
     [["will be closed", "has been closed", "is closed", "is going to be closed"], "Until further notice: [will be closed] / has been closed."]
   ] });

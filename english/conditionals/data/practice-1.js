@@ -28,7 +28,7 @@ P({ id: "zf-mc", lesson: "zero-first", type: "mc", belt: 2, items: [
   ["I'll text you ___ I arrive at the station.", ["when", "if", "unless"], 0, "Sure to happen: [when]."],
   ["If you ___ me, I'll help you.", ["help", "will help", "helped"], 0, "After if: present simple."],
   ["If you see Laura, ___ her I'm sorry.", ["tell", "you tell", "will tell"], 0, "Imperative in the main clause."],
-  ["If I finish early, I ___ come to the party.", ["can", "could", "would"], 0, "A real possibility: [can]."],
+  ["If I finish early, I ___ come to the party.", ["can", "can to", "would"], 0, "A real possibility: [can]."],
   ["She ___ angry if you're late again.", ["will be", "is being", "would have been"], 0, "Result in the future: [will be]."],
   ["If you don't water this plant, it ___.", ["dies", "died", "would die"], 0, "A general truth: present simple."],
   ["When the film ___, we'll have dinner.", ["finishes", "will finish", "finished"], 0, "After when (future): present simple."],
@@ -133,7 +133,7 @@ P({ id: "tc-rewrite", lesson: "third", type: "rewrite", belt: 4, instr: "Read th
   ["She didn't take an umbrella, so she got wet.", ["If she had taken an umbrella, she wouldn't have got wet.", "If she'd taken an umbrella, she wouldn't have got wet.", "If she had taken an umbrella, she wouldn't have gotten wet."], "if + past perfect.", "If she"],
   ["We didn't book a table, so we couldn't eat there.", ["If we had booked a table, we could have eaten there.", "If we'd booked a table, we could have eaten there.", "If we had booked a table, we would have eaten there."], "could have + participle.", "If we"],
   ["He didn't revise, so he failed.", ["If he had revised, he wouldn't have failed.", "If he'd revised, he wouldn't have failed.", "If he had revised, he would have passed."], "if + past perfect.", "If he"],
-  ["I didn't know you were in hospital, so I didn't visit you.", ["If I had known you were in hospital, I would have visited you.", "If I'd known you were in hospital, I'd have visited you.", "If I had known you were in hospital, I'd have visited you."], "if + past perfect, would have + participle.", "If I"],
+  ["I didn't know you were in hospital, so I didn't visit you.", ["If I had known you were in hospital, I would have visited you.", "If I'd known you were in hospital, I'd have visited you.", "If I had known you were in hospital, I'd have visited you.", "If I had known that you were in hospital, I would have visited you."], "if + past perfect, would have + participle.", "If I"],
   ["They missed the bus because they left late.", ["If they hadn't left late, they wouldn't have missed the bus.", "If they had left earlier, they wouldn't have missed the bus.", "If they had left on time, they wouldn't have missed the bus."], "if + past perfect.", "If they"],
   ["You didn't call me, so I didn't come.", ["If you had called me, I would have come.", "If you'd called me, I'd have come.", "If you had called me, I'd have come."], "if + past perfect.", "If you"],
   ["The weather was bad, so the plane didn't leave.", ["If the weather hadn't been bad, the plane would have left.", "If the weather had been good, the plane would have left.", "If the weather had been better, the plane would have left."], "if + past perfect.", "If the weather"]
@@ -214,7 +214,7 @@ P({ id: "uw-rewrite", lesson: "unless-wish", type: "rewrite", belt: 4, instr: "R
   ["I can't speak Chinese. I'd like to.", ["I wish I could speak Chinese."], "A wish about an ability: could.", "I wish"],
   ["Take some money. You might need it.", ["Take some money in case you need it."], "A precaution: [in case].", "Take some money"],
   ["You can go out, but only if you're back by ten.", ["You can go out as long as you're back by ten.", "You can go out provided you're back by ten.", "You can go out provided that you're back by ten.", "You can go out as long as you are back by ten."], "Only if: [as long as / provided].", "You can go out"],
-  ["I ate too much. I regret it now.", ["I wish I hadn't eaten so much.", "I wish I hadn't eaten too much.", "If only I hadn't eaten so much."], "A regret: past perfect.", "I wish"]
+  ["I ate too much. I regret it now.", ["I wish I hadn't eaten so much.", "I wish I hadn't eaten too much.", "If only I hadn't eaten so much.", "If only I hadn't eaten too much."], "A regret: past perfect.", "I wish"]
 ] });
 P({ id: "uw-errors", lesson: "unless-wish", type: "correct", belt: 4, items: [
   ["Unless you don't hurry, you'll be late.", ["Unless you hurry, you'll be late.", "If you don't hurry, you'll be late."], "Unless = if … not."],

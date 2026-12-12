@@ -33,7 +33,7 @@ P({ id: "ing-mc", lesson: "ing", type: "mc", belt: 2, items: [
 P({ id: "ing-errors", lesson: "ing", type: "correct", belt: 2, items: [
   ["I enjoy to read detective stories.", ["I enjoy reading detective stories."], "enjoy + [-ing]."],
   ["Have you finished to eat?", ["Have you finished eating?"], "finish + [-ing]."],
-  ["He suggested to go to the cinema.", ["He suggested going to the cinema.", "He suggested that we go to the cinema.", "He suggested that we should go to the cinema."], "suggest + [-ing]."],
+  ["He suggested to go to the cinema.", ["He suggested going to the cinema.", "He suggested that we go to the cinema.", "He suggested that we should go to the cinema.", "He suggested we go to the cinema.", "He suggested we should go to the cinema."], "suggest + [-ing]."],
   ["Do you mind to wait a moment?", ["Do you mind waiting a moment?"], "mind + [-ing]."],
   ["Smoke is bad for your health.", ["Smoking is bad for your health."], "Subject: [-ing]."],
   ["I'd like going to Japan one day.", ["I'd like to go to Japan one day.", "I would like to go to Japan one day."], "would like + [to]."],
@@ -65,7 +65,7 @@ P({ id: "to-gap", lesson: "to-inf", type: "gap", belt: 2, instr: "Complete the s
   ["Did you manage ___ (finish) your project?", [["to finish"]], "manage + [to]."],
   ["We can't afford ___ (buy) a new car.", [["to buy"]], "afford + [to]."],
   ["They offered ___ (help) us with the move.", [["to help"]], "offer + [to]."],
-  ["I'm saving money ___ (buy) a guitar.", [["to buy"]], "Purpose: [to] + verb."],
+  ["I'm saving money ___ (buy) a guitar.", [["to buy", "in order to buy"]], "Purpose: [to] + verb."],
   ["She decided ___ (not / go) to the party.", [["not to go"]], "Negative: [not to]."],
   ["I don't know what ___ (say).", [["to say"]], "Question word + [to]."],
   ["We're planning ___ (visit) Edinburgh in May.", [["to visit"]], "plan + [to]."]

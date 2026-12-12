@@ -20,13 +20,12 @@
     ["g", 4, "She ___ (always / borrow) my clothes without asking!", ["is always borrowing"], "Always + present continuous = an annoying habit."],
     ["g", 4, "How many times ___ (I / tell) you to close the door?", ["have I told"], "How many times up to now: present perfect simple."],
     ["g", 4, "The world's population ___ (grow) every year.", ["is growing", "grows"], "A changing situation: present continuous (present simple also possible)."],
-    ["g", 4, "I ___ (learn) English for six years, but I still find phrasal verbs hard.", ["have been learning"], "Six years up to now: present perfect continuous."],
+    ["g", 4, "I ___ (learn) English for six years, but I still find phrasal verbs hard.", ["have been learning", "have learnt", "have learned"], "Six years up to now: present perfect continuous."],
     ["g", 4, "This soup ___ (taste) delicious. Did you make it?", ["tastes"], "Taste describing a quality: state verb, present simple."],
     ["g", 5, "We ___ (look into) your complaint and will reply within ten days.", ["are looking into"], "A process in progress (formal): present continuous."],
     ["g", 5, "Prices ___ (rise) steadily since the beginning of the year.", ["have been rising", "have risen"], "A trend up to now: present perfect continuous (or simple)."],
     ["g", 5, "Ronaldo ___ (shoot)… and it's a goal! (live commentary)", ["shoots"], "Live commentary: present simple."],
-    ["g", 5, "I ___ (see) my lawyer this afternoon about the contract.", ["am seeing"], "See = meet (an arrangement): present continuous."],
-    ["g", 5, "By the time the email arrives, he ___ (usually / leave) the office.", ["has usually left"], "A routine result: present perfect after a time clause."],
+    ["g", 5, "I ___ (see) my lawyer this afternoon about the contract.", ["am seeing", "am going to see"], "See = meet (an arrangement): present continuous."],
     ["g", 5, "Not only ___ (she / speak) five languages, she also writes poetry in two of them.", ["does she speak"], "Not only at the start: inversion with do."]
   ]);
 
@@ -67,7 +66,7 @@
     ["g", 4, "Her eyes were red: she ___ (cry).", ["had been crying"], "A past result of a longer earlier activity: past perfect continuous."],
     ["g", 4, "They ___ (know) each other for years before they got married.", ["had known"], "A state before a past moment: past perfect simple."],
     ["g", 4, "At midnight we ___ (still / dance).", ["were still dancing"], "In progress at a past moment: past continuous."],
-    ["g", 4, "My grandfather ___ (would / tell) us stories every evening.", ["would tell"], "Would for repeated past actions."],
+    ["g", 4, "My grandfather ___ (would / tell) us stories every evening.", ["would tell", "used to tell"], "Would for repeated past actions."],
     ["g", 4, "I recognised him because I ___ (meet) him before.", ["had met"], "Before the moment of recognising: past perfect."],
     ["g", 4, "She ___ (drive) for six hours when she finally stopped for a rest.", ["had been driving"], "Duration up to a past moment: past perfect continuous."],
     ["g", 5, "Scarcely ___ (the plane / take off) when the pilot announced a problem.", ["had the plane taken off"], "Scarcely … when: inversion with the past perfect."],
@@ -81,22 +80,22 @@
   D.extend("all-future", [
     ["g", 3, "Look at those clouds! It ___ (rain).", ["is going to rain"], "A prediction based on present evidence: going to."],
     ["g", 3, "I'm meeting Sara tomorrow. – Oh, I ___ (come) with you!", ["will come"], "A decision made now: will."],
-    ["g", 3, "The train ___ (leave) at 7.15 tomorrow morning.", ["leaves"], "A timetable: present simple."],
-    ["g", 3, "We ___ (have) a party on Saturday. Can you come?", ["are having"], "A fixed arrangement: present continuous."],
-    ["g", 3, "I think Italy ___ (win) the match.", ["will win"], "An opinion about the future: will."],
-    ["g", 3, "What ___ (you / study) at university? Have you decided?", ["are you going to study"], "A plan or intention: going to."],
+    ["g", 3, "The train ___ (leave) at 7.15 tomorrow morning.", ["leaves", "is leaving"], "A timetable: present simple."],
+    ["g", 3, "We ___ (have) a party on Saturday. Can you come?", ["are having", "are going to have"], "A fixed arrangement: present continuous."],
+    ["g", 3, "I think Italy ___ (win) the match.", ["will win", "are going to win", "is going to win"], "An opinion about the future: will."],
+    ["g", 3, "What ___ (you / study) at university? Have you decided?", ["are you going to study", "are you studying", "will you study"], "A plan or intention: going to."],
     ["g", 4, "This time tomorrow I ___ (lie) on a beach in Greece.", ["will be lying"], "In progress at a future moment: future continuous."],
     ["g", 4, "By June I ___ (finish) all my exams.", ["will have finished"], "Completed before a future moment: future perfect."],
     ["g", 4, "Don't call at eight – we ___ (have) dinner.", ["will be having"], "In progress at a future time: future continuous."],
     ["g", 4, "I'll phone you as soon as I ___ (arrive).", ["arrive"], "After as soon as: present simple with future meaning."],
-    ["g", 4, "___ (you / use) the car tonight? I need to borrow it.", ["will you be using"], "Polite question about plans: future continuous."],
+    ["g", 4, "___ (you / use) the car tonight? I need to borrow it.", ["will you be using", "are you using", "are you going to use"], "Polite question about plans: future continuous."],
     ["g", 4, "By the end of this year, she ___ (work) here for ten years.", ["will have been working", "will have worked"], "Duration up to a future point: future perfect continuous."],
     ["g", 5, "The Prime Minister ___ (visit) Japan next week.", ["is to visit", "is visiting", "will visit", "will be visiting"], "Formal arrangement: be to (also present continuous)."],
-    ["g", 5, "Hurry up! The concert ___ (start).", ["is about to start"], "Be about to = very soon."],
+    ["g", 5, "Hurry up! The concert ___ (start).", ["is about to start", "is starting", "is going to start", "is just about to start"], "Be about to = very soon."],
     ["g", 5, "By the time you read this, I ___ (leave) the country.", ["will have left"], "Completed before a future moment: future perfect."],
     ["g", 5, "Once you ___ (sign) the contract, you can't change your mind.", ["have signed", "sign"], "After once: present perfect for a completed action in the future."],
     ["g", 5, "She's bound ___ (pass) – she's worked so hard.", ["to pass"], "Be bound to + infinitive = certainly will."],
-    ["g", 5, "In fifty years' time, people ___ (probably / live) on Mars.", ["will probably be living", "will probably live"], "A prediction about a situation in progress: future continuous."]
+    ["g", 5, "In fifty years' time, people ___ (probably / live) on Mars.", ["will probably be living", "will probably live", "are probably going to live"], "A prediction about a situation in progress: future continuous."]
   ]);
 
   D.extend("mixed-texts", [
@@ -109,14 +108,14 @@
     ["p", 2, "The new neighbours", [
       "A new family ___ (move) into the house next door last month. They ___ (come) from Brazil and they ___ (have) two children.",
       "I ___ (already / make) friends with Lucas, their son. Yesterday we ___ (play) video games for three hours! Next week his family ___ (have) a barbecue and they ___ (invite) everyone in the street."
-    ], [["moved"], ["come"], ["have"], ["have already made"], ["played"], ["are having", "are going to have"], ["have invited"]], [
+    ], [["moved"], ["come"], ["have"], ["have already made"], ["played"], ["are having", "are going to have"], ["have invited", "are inviting", "are going to invite", "invited"]], [
       "Last month: past simple.", "Where they are from: present simple.", "A state: present simple.", "Already: present perfect.", "Yesterday: past simple.", "An arrangement: present continuous.", "A result now: present perfect."
     ], "Read the text first. Which tense fits each gap?"],
     ["p", 3, "The lost wallet", [
       "Last Tuesday I ___ (walk) to work when I ___ (notice) a wallet on the pavement. Someone ___ (drop) it just a few minutes before.",
       "Inside there was €300 and an ID card. I ___ (take) it to the police station. Since then I ___ (receive) a lovely letter from the owner, a student who ___ (study) in my town this year.",
       "She ___ (invite) me to her graduation next month, and I ___ (definitely / go)."
-    ], [["was walking"], ["noticed"], ["had dropped"], ["took"], ["have received"], ["is studying"], ["has invited"], ["will definitely go", "am definitely going"]], [
+    ], [["was walking"], ["noticed"], ["had dropped"], ["took"], ["have received"], ["is studying"], ["has invited", "invited"], ["will definitely go", "am definitely going"]], [
       "Background: past continuous.", "Interrupting action: past simple.", "Earlier: past perfect.", "A finished action: past simple.", "Since then: present perfect.", "Temporary: present continuous.", "A result now: present perfect.", "A decision about the future: will."
     ], "Read the text first. Which tense fits each gap?"],
     ["p", 4, "From hobby to business", [
@@ -130,7 +129,7 @@
       "Archaeologists ___ (dig) on the site for nearly three years when, last spring, one of them ___ (uncover) a small bronze box. Nobody ___ (expect) to find anything so well preserved.",
       "Since then the box ___ (study) by experts all over Europe. Tests ___ (show) that it is over 2,000 years old, and researchers ___ (now / try) to decipher the inscription on its lid.",
       "If they succeed, it ___ (change) what we know about the region. By the time the museum opens next year, the team ___ (hopefully / publish) their results."
-    ], [["had been digging"], ["uncovered"], ["had expected"], ["has been studied"], ["have shown"], ["are now trying"], ["will change", "could change", "may change", "might change"], ["will hopefully have published"]], [
+    ], [["had been digging"], ["uncovered"], ["had expected"], ["has been studied"], ["have shown", "showed"], ["are now trying"], ["will change", "could change", "may change", "might change"], ["will hopefully have published"]], [
       "Duration up to a past moment: past perfect continuous.", "Last spring: past simple.", "Before the discovery: past perfect.", "Since then, passive: present perfect.", "A result now: present perfect.", "In progress now: present continuous.", "First conditional: will / could.", "Before a future moment: future perfect."
     ], "Read the article first. Which tense fits each gap?"]
   ]);

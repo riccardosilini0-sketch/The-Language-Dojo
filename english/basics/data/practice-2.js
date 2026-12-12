@@ -21,7 +21,7 @@ P({ id: "art-the", lesson: "articles", type: "mc", belt: 1, instr: "Choose the c
   ["I love ___ chocolate.", ["— (no article)", "the", "a"], 0, "Chocolate in general: no article."],
   ["___ maths is my favourite subject.", ["— (no article)", "The", "A"], 0, "School subjects: no article."],
   ["Where is ___ remote control? It isn't on the sofa.", ["the", "a", "— (no article)"], 0, "A specific thing that both people know: [the]."],
-  ["___ breakfast is at half past seven.", ["— (no article)", "The", "A"], 0, "Meals: no article."],
+  ["___ breakfast is at half past seven.", ["— (no article)", "An", "A"], 0, "Meals: no article."],
   ["Is ___ teacher in the classroom?", ["the", "a", "— (no article)"], 0, "Our teacher, a specific person: [the]."],
   ["___ cats are independent animals.", ["— (no article)", "The", "A"], 0, "Cats in general: no article."],
   ["Lisbon is the capital of ___ Portugal.", ["— (no article)", "the", "a"], 0, "Most countries: no article."],
@@ -143,7 +143,7 @@ P({ id: "dem-mc", lesson: "demonstratives", type: "mc", belt: 1, instr: "Choose 
 P({ id: "dem-gap", lesson: "demonstratives", type: "gap", belt: 1, instr: "Complete the sentences with this, that, these or those and, where there are two gaps, is or are.", items: [
   ["___ cakes here ___ delicious.", [["These"], ["are"]], "Plural, near: [these are]."],
   ["___ girl over there ___ my cousin.", [["That"], ["is", "'s"]], "Singular, far: [that is]."],
-  ["___ cup of tea here ___ for you.", [["This"], ["is"]], "Singular, near: [this is]."],
+  ["___ cup of tea here ___ for you.", [["This"], ["is", "'s"]], "Singular, near: [this is]."],
   ["___ boys over there ___ in my class.", [["Those"], ["are"]], "Plural, far: [those are]."],
   ["Look at ___ stars over there!", [["those"]], "Plural, far: [those]."],
   ["___ bag in my hand is very heavy.", [["This"]], "Singular, near: [this]."],

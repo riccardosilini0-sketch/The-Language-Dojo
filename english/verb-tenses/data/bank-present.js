@@ -48,7 +48,7 @@
     ["i", 5, "Sto assaggiando la salsa per vedere se è salata.", "I ___ the sauce to see if it's salty.", ["am tasting"], "“Taste” as a deliberate action can be continuous."],
     ["x", 5, "You meet a friend who started a new job last month.", "How ___ (you / get on) in your new job?", ["are you getting on"], "A developing, temporary situation: present continuous."],
     ["e", 5, "[Hurry up!] [Everyone] [waits] [for you].", 2, ["is waiting"], "Something happening now: everyone is waiting."],
-    ["t", 6, "Rewrite with “forever” to express annoyance.", "He constantly interrupts me.", "He ___ me.", ["is forever interrupting"], "Forever/always/constantly + present continuous criticise a repeated habit."],
+    ["t", 6, "Rewrite with “forever” to express annoyance.", "He constantly interrupts me.", "He ___ me.", ["is forever interrupting", "is always interrupting", "is constantly interrupting", "is continually interrupting", "keeps interrupting"], "Forever/always/constantly + present continuous criticise a repeated habit."],
     ["g", 6, "I ___ (have) second thoughts about the trip.", ["am having"], "“Have second thoughts” is an experience in progress, so it can be continuous."],
     ["e", 6, "[I] [am seeing] [what you mean], [but I disagree].", 1, ["see"], "“See” meaning “understand” is a state verb: I see what you mean."]
   ]);
@@ -72,7 +72,7 @@
     ["m", 5, "She ___ three novels since 2020.", ["has written", "wrote", "writes", "had written"], "“Since 2020” connects the past to now: present perfect."],
     ["i", 5, "È la terza volta che perdi l'autobus questa settimana.", "It's the third time you ___ the bus this week.", ["have missed"], "“It's the third time” + present perfect."],
     ["x", 5, "The office is a mess: papers everywhere and the window is open.", "Someone ___ (break) in!", ["has broken"], "We see the present result of a recent past event: present perfect."],
-    ["t", 5, "Rewrite using “never … before”.", "It's my first time in Paris.", "I ___ in Paris before.", ["have never been"], "First time now = never before up to now: present perfect."],
+    ["t", 5, "Rewrite using “never … before”.", "It's my first time in Paris.", "I ___ in Paris before.", ["have never been", "have not been"], "First time now = never before up to now: present perfect."],
     ["g", 6, "That's the third time this year the printer ___ (break down).", ["has broken down"], "“That's the third time” + present perfect."],
     ["e", 6, "[Since] [I was born], [I] [live] [in this town].", 3, ["have lived"], "From a past point (“since I was born”) up to now: present perfect."],
     ["i", 6, "Da quando è arrivato, non ha fatto altro che lamentarsi.", "Since he arrived, he ___ nothing but complain.", ["has done"], "Since + past simple, main clause in the present perfect."]
@@ -94,9 +94,9 @@
     ["t", 4, "Rewrite to focus on the activity.", "I've written emails all morning.", "I ___ emails all morning.", ["have been writing"], "The continuous form focuses on the activity and its duration."],
     ["e", 4, "[He] [has been writing] [three emails] [this morning].", 1, ["has written"], "With a number of completed items, use the present perfect simple."],
     ["g", 5, "Lately, I ___ (feel) a bit tired.", ["have been feeling", "have felt"], "“Lately” + a situation continuing up to now."],
-    ["m", 5, "Who ___ my chocolate? There's only half left!", ["has been eating", "has eaten", "ate", "is eating"], "Half is left, so the activity is unfinished: has been eating."],
+    ["m", 5, "Who ___ my chocolate? There's only half left!", ["has been eating", "eats", "ate", "is eating"], "Half is left, so the activity is unfinished: has been eating."],
     ["i", 5, "Ultimamente lavoro troppo.", "Lately I ___ too much.", ["have been working"], "“Lately” suggests a recent, continuing activity."],
-    ["x", 5, "The neighbours are complaining.", "They say our dog ___ (bark) all night.", ["has been barking"], "A continuous activity up to now with consequences in the present."],
+    ["x", 5, "The neighbours are complaining.", "They say our dog ___ (bark) all night.", ["has been barking", "barked", "was barking"], "A continuous activity up to now with consequences in the present."],
     ["e", 5, "[It] [has been raining] [twice] [this week].", 1, ["has rained"], "Counting occurrences (“twice”) takes the present perfect simple."],
     ["t", 6, "Begin with “How long…”.", "She started teaching here in 2015.", "How long ___ here?", ["has she been teaching", "has she taught"], "How long + present perfect continuous for an activity still going on."],
     ["c", 6, "You look exhausted. ___ (you / sleep) properly lately?", ["Have you been sleeping"], "A question about a recent, ongoing pattern."],

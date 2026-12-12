@@ -47,9 +47,9 @@ P({ id: "rf-gap", lesson: "reflexive", type: "gap", belt: 3, instr: "Complete th
 ] });
 P({ id: "rf-errors", lesson: "reflexive", type: "correct", belt: 3, items: [
   ["I wake myself up at 6.30.", ["I wake up at 6.30."], "Not reflexive: [wake up]."],
-  ["He dressed himself and went out.", ["He got dressed and went out."], "[get dressed]."],
+  ["He dressed himself and went out.", ["He got dressed and went out.", "He dressed and went out."], "[get dressed]."],
   ["We met ourselves in the park.", ["We met in the park."], "[meet]."],
-  ["Marco and Luca hate themselves. They always fight.", ["Marco and Luca hate each other. They always fight."], "Reciprocal: [each other]."],
+  ["Marco and Luca hate themselves. They always fight.", ["Marco and Luca hate each other. They always fight.", "Marco and Luca hate one another. They always fight."], "Reciprocal: [each other]."],
   ["I always relax myself after school.", ["I always relax after school."], "[relax]."],
   ["She lives by her own.", ["She lives by herself.", "She lives on her own."], "[by herself] / [on her own]."]
 ] });
@@ -122,7 +122,7 @@ P({ id: "br-text", lesson: "review", type: "text", belt: 3, title: "A walk in th
     ["", "On the way back we stopped at a {11} old mountain hut and had some {12} hot chocolate. It was the best I've ever had."]
   ],
   gaps: [
-    [["ourselves"], "[by ourselves]."], [["early"], "[early]."], [["along", "up"], "[along] a path."], [["beside", "by", "near", "along"], "[beside] the river."],
+    [["ourselves"], "[by ourselves]."], [["early"], "[early]."], [["along", "up", "on", "down"], "[along] a path."], [["beside", "by", "near", "along"], "[beside] the river."],
     [["through", "into"], "[through] a forest."], [["across", "over"], "[across] a bridge."], [["fast", "quickly"], "Adverb: [fast]."], [["quickly", "fast", "faster"], "Adverb: [quickly]."],
     [["each"], "[each other]."], [["ourselves"], "[enjoyed ourselves]."], [["lovely", "nice", "beautiful", "small", "little", "charming"], "Opinion → age."], [["delicious", "lovely", "nice", "good"], "Opinion adjective."]
   ] });

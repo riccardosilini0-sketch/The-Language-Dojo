@@ -136,7 +136,7 @@
   D.extend("used-to", [
     ["q", 2, "Write a sentence with used to.", "I / have / long hair", ["I used to have long hair."], "used to + base form."],
     ["q", 2, "Write a question with used to.", "you / play / video games?", ["Did you use to play video games?"], "Did + subject + use to + base form (no -d)."],
-    ["q", 3, "Write a negative sentence with used to.", "my dad / not / like / vegetables", ["My dad did not use to like vegetables.", "My dad never used to like vegetables."], "didn't use to + base form."],
+    ["q", 3, "Write a negative sentence with used to.", "my dad / not / like / vegetables", ["My dad did not use to like vegetables.", "My dad never used to like vegetables.", "My dad used not to like vegetables."], "didn't use to + base form."],
     ["q", 3, "Write a sentence with There used to be.", "a bakery / on this corner", ["There used to be a bakery on this corner."], "There used to be = there was (but not now)."],
     ["o", 2, "We used to go camping every summer.", ["Every summer we used to go camping."], "used to + base form for past habits."],
     ["o", 3, "Did your school use to have a uniform?", [], "Did + subject + use to + base form."],
@@ -153,7 +153,7 @@
   D.extend("past-perfect-simple", [
     ["q", 3, "Write a sentence in the past perfect.", "when we arrived / the film / already / start", ["When we arrived, the film had already started."], "The earlier action: had + past participle."],
     ["q", 3, "Write a question in the past perfect.", "you / ever / fly / before that trip?", ["Had you ever flown before that trip?"], "Had + subject + ever + past participle."],
-    ["q", 4, "Join the sentences with because. Use the past perfect.", "She was hungry. – She / not / eat / all day", ["She was hungry because she had not eaten all day."], "The earlier cause: past perfect."],
+    ["q", 4, "Join the sentences with because. Use the past perfect.", "She was hungry. – She / not / eat / all day", ["She was hungry because she had not eaten all day.", "She had not eaten all day.", "She was hungry because she hadn't eaten all day."], "The earlier cause: past perfect."],
     ["q", 4, "Write a sentence in the past perfect.", "by the time the police came / the thieves / escape", ["By the time the police came, the thieves had escaped."], "By the time + past simple, past perfect for the earlier action."],
     ["o", 3, "I had never seen the sea before.", [], "had + never + past participle."],
     ["o", 4, "They had left before we arrived.", ["Before we arrived they had left."], "The earlier action: past perfect."],
@@ -181,7 +181,7 @@
 
   /* ---------------- FUTURE SIMPLE (WILL) ---------------- */
   D.extend("future-simple", [
-    ["q", 2, "Write a prediction with will.", "I think / it / rain / tomorrow", ["I think it will rain tomorrow."], "Prediction based on opinion: will + base form."],
+    ["q", 2, "Write a prediction with will.", "I think / it / rain / tomorrow", ["I think it will rain tomorrow.", "I think it is going to rain tomorrow."], "Prediction based on opinion: will + base form."],
     ["q", 2, "Write a promise with will.", "I / not / tell / anyone", ["I will not tell anyone."], "won't + base form."],
     ["q", 3, "Write an offer with Shall.", "I / open / the window?", ["Shall I open the window?"], "Offers: Shall I…?"],
     ["q", 3, "Write a sentence with will and probably.", "she / probably / be / late", ["She will probably be late."], "Probably goes after will."],
@@ -226,8 +226,8 @@
   /* ---------------- PRESENT SIMPLE FOR THE FUTURE (TIMETABLES, TIME CLAUSES) ---------------- */
   D.extend("present-simple-future", [
     ["q", 2, "Write a sentence about a timetable.", "the train / leave / at 8.15", ["The train leaves at 8.15."], "Timetables: present simple."],
-    ["q", 3, "Join the ideas with as soon as.", "I'll call you – I / get / home", ["I'll call you as soon as I get home.", "As soon as I get home, I'll call you."], "Time clauses take the present simple."],
-    ["q", 3, "Join the ideas with until.", "We'll wait here – the rain / stop", ["We'll wait here until the rain stops."], "until + present simple."],
+    ["q", 3, "Join the ideas with as soon as.", "I'll call you – I / get / home", ["I'll call you as soon as I get home.", "As soon as I get home, I'll call you.", "I'll call you when I get home.", "When I get home, I'll call you."], "Time clauses take the present simple."],
+    ["q", 3, "Join the ideas with until.", "We'll wait here – the rain / stop", ["We'll wait here until the rain stops.", "We'll wait here till the rain stops."], "until + present simple."],
     ["q", 4, "Join the ideas with when.", "She'll be happy – she / hear / the news", ["She'll be happy when she hears the news.", "When she hears the news, she'll be happy."], "when + present simple for the future."],
     ["o", 3, "I'll phone you when I arrive.", ["When I arrive I'll phone you."], "when + present simple."],
     ["o", 3, "What time does the concert start?", [], "Timetabled event: present simple."],
@@ -262,7 +262,7 @@
 
   /* ---------------- FUTURE PERFECT CONTINUOUS ---------------- */
   D.extend("future-perfect-continuous", [
-    ["q", 5, "Write a sentence in the future perfect continuous.", "by June / I / work / here / for ten years", ["By June I will have been working here for ten years."], "will have been + -ing for duration up to a future point."],
+    ["q", 5, "Write a sentence in the future perfect continuous.", "by June / I / work / here / for ten years", ["By June I will have been working here for ten years.", "By June I will have worked here for ten years."], "will have been + -ing for duration up to a future point."],
     ["o", 5, "In May we will have been living here for a year.", ["We will have been living here for a year in May."], "Duration up to a future moment."],
     ["j", 5, "By midnight I will have been studying for six hours.", true, [], "Duration up to a future moment."],
     ["j", 5, "Next month she will be teaching here for twenty years.", false, ["Next month she will have been teaching here for twenty years."], "Duration up to a future point: future perfect continuous."]

@@ -11,7 +11,7 @@ D.add({ id: "all-present", area: "mixed", group: "groups", title: "All Present T
     ["m", 3, "How long ___ for me? I'm so sorry I'm late.", ["have you been waiting", "are you waiting", "do you wait", "you have waited"], "The waiting started in the past and continues up to now: present perfect continuous."],
     ["g", 3, "She ___ (never / be) to the United States.", ["has never been"], "A life experience up to now: present perfect simple."],
     ["m", 3, "My cousin ___ three languages fluently.", ["speaks", "is speaking", "has been speaking", "speak"], "An ability or permanent situation: present simple."],
-    ["g", 4, "This is the first time I ___ (cook) for so many people.", ["have cooked"], "After ‘This is the first time…’ we use the present perfect."],
+    ["g", 4, "This is the first time I ___ (cook) for so many people.", ["have cooked", "have ever cooked"], "After ‘This is the first time…’ we use the present perfect."],
     ["m", 4, "Prices ___ steadily over the last few months.", ["have been rising", "rise", "are rise", "rises"], "A trend continuing over a period up to now: present perfect continuous."],
     ["g", 4, "Why ___ (you / always / interrupt) me? It's so annoying!", ["are you always interrupting"], "Always + present continuous expresses an annoying, repeated habit."],
     ["m", 4, "I ___ this restaurant — the food is always excellent.", ["love", "am loving", "have been loving", "loves"], "Love describes a lasting preference (a state): present simple."],
@@ -43,7 +43,7 @@ D.add({ id: "all-future", area: "mixed", group: "groups", title: "All Future For
   uses: [["Will", "'I haven't got a pen.' 'I'll lend you mine.'"], ["Be going to", "Look at the sky! It's going to rain."], ["Present continuous", "I'm seeing the dentist on Thursday."], ["Present simple", "Our train leaves at 8.15."], ["Future continuous", "This time next month we'll be living in our new house."], ["Future perfect simple", "By the end of the year, I'll have saved enough."], ["Future perfect continuous", "By 2030, I'll have been working here for twenty years."]],
   q: [
     ["m", 3, "Look at the sky! It ___ .", ["is going to rain", "rains", "rained", "has rain"], "A prediction based on present evidence: be going to."],
-    ["g", 3, "Our train ___ (leave) at 8.15, so we need to be at the station by eight.", ["leaves"], "A timetabled event: present simple."],
+    ["g", 3, "Our train ___ (leave) at 8.15, so we need to be at the station by eight.", ["leaves", "is leaving"], "A timetabled event: present simple."],
     ["m", 3, "'I haven't got a pen.' 'I ___ you mine.'", ["will lend", "am lending", "lend", "lent"], "A spontaneous offer: will."],
     ["g", 3, "I ___ (see) the dentist on Thursday at 4 p.m.", ["am seeing", "am going to see"], "A fixed appointment: present continuous."],
     ["m", 4, "This time next month, we ___ in our new house.", ["will be living", "live", "lived", "will have lived"], "A situation in progress at a future time: future continuous."],
@@ -51,9 +51,9 @@ D.add({ id: "all-future", area: "mixed", group: "groups", title: "All Future For
     ["m", 4, "By 2030, I ___ here for twenty years.", ["will have been working", "will work", "work", "worked"], "Duration up to a future point: future perfect continuous."],
     ["g", 4, "We ___ (have) a party on Saturday — would you like to come?", ["are having", "are going to have"], "An arrangement already made: present continuous."],
     ["m", 5, "I'll phone you as soon as I ___ the results.", ["get", "will get", "got", "will be getting"], "After as soon as we use the present simple with future meaning."],
-    ["g", 5, "I ___ (be) on holiday when the results come out, so could you check them for me?", ["will be"], "A future state: will be. (When the results come out uses the present simple after when.)"],
+    ["g", 5, "I ___ (be) on holiday when the results come out, so could you check them for me?", ["will be", "am going to be"], "A future state: will be. (When the results come out uses the present simple after when.)"],
     ["m", 5, "Don't phone me between two and three — I ___ an important exam.", ["will be taking", "will take", "take", "took"], "During that period the exam will be in progress: future continuous."],
-    ["g", 5, "I'm not sure, but I think I ___ (probably / stay) at home this weekend.", ["will probably stay"], "An uncertain prediction or decision (I think, probably): will."]
+    ["g", 5, "I'm not sure, but I think I ___ (probably / stay) at home this weekend.", ["will probably stay", "am probably going to stay"], "An uncertain prediction or decision (I think, probably): will."]
   ] });
 
 D.add({ id: "present-past-mixed", area: "mixed", group: "groups", title: "Present and Past Mixed", short: "Experiences, finished actions, ongoing situations and earlier events",
@@ -67,9 +67,9 @@ D.add({ id: "present-past-mixed", area: "mixed", group: "groups", title: "Presen
     ["m", 4, "I ___ that film three times. It's my favourite.", ["have seen", "saw", "had seen", "am seeing"], "Repeated experience up to now: present perfect."],
     ["g", 4, "By the time we got to the beach, the sun ___ (already / set).", ["had already set"], "The sunset happened before we arrived: past perfect."],
     ["m", 4, "She ___ for the same company since she left university.", ["has worked", "worked", "had worked", "works"], "Since + past event, situation continuing now: present perfect."],
-    ["g", 4, "I ___ (study) for three hours, so I'm taking a break now.", ["have been studying"], "Activity lasting up to now, with a present consequence: present perfect continuous."],
+    ["g", 4, "I ___ (study) for three hours, so I'm taking a break now.", ["have been studying", "have studied"], "Activity lasting up to now, with a present consequence: present perfect continuous."],
     ["m", 5, "This week, I ___ to the gym twice so far.", ["have been", "went", "had been", "go"], "‘So far’ means up to now in an unfinished period: present perfect."],
-    ["g", 5, "I ___ (not / know) about the meeting because nobody had told me.", ["did not know"], "The main past situation is in the past simple; the earlier action (nobody had told me) is in the past perfect."],
+    ["g", 5, "I ___ (not / know) about the meeting because nobody had told me.", ["did not know", "had not known"], "The main past situation is in the past simple; the earlier action (nobody had told me) is in the past perfect."],
     ["m", 5, "When I was younger, I ___ chess every weekend with my grandad.", ["played", "have played", "had played", "was playing"], "A past habit in a finished period: past simple."],
     ["g", 5, "She ___ (just / finish) her exams and is celebrating with her friends.", ["has just finished"], "A very recent action with a present result: present perfect with just."]
   ] });
@@ -114,7 +114,7 @@ D.add({ id: "challenge-upper", area: "challenges", group: "challenges", title: "
     ["m", 4, "I'm sorry, I ___ what you said. Could you repeat it?", ["didn't catch", "don't catch", "hadn't caught", "wasn't catching"], "The moment of hearing is finished: past simple."],
     ["g", 5, "We ___ (drive) for about an hour when we realised we had left the passports at home.", ["had been driving"], "Duration up to a past moment of realisation: past perfect continuous."],
     ["m", 5, "Next year, my parents ___ in this house for thirty years.", ["will have lived", "will live", "are living", "lived"], "Looking back from a future point over a period: future perfect."],
-    ["g", 4, "As soon as she ___ (get) the email, she phoned me.", ["got"], "One past action immediately followed by another: past simple."]
+    ["g", 4, "As soon as she ___ (get) the email, she phoned me.", ["got", "had got"], "One past action immediately followed by another: past simple."]
   ] });
 
 D.add({ id: "challenge-advanced", area: "challenges", group: "challenges", title: "Mixed Tenses – Advanced", short: "All tenses, formal style, inversion and fine distinctions",

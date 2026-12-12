@@ -82,7 +82,7 @@ P({ id: "deduction-text", lesson: "deduction", type: "text", belt: 4, title: "Wh
     [["must be"], "Strong evidence (she plays beautifully): [must be]."],
     [["might be", "could be", "may be"], "A possibility, not a certainty (see the next sentence): [might be]."],
     [["might have", "could have", "may have"], "Another possibility: [might have]."],
-    [["must work"], "Strong evidence (out all night, every night): [must work]."],
+    [["must work", "must be working"], "Strong evidence (out all night, every night): [must work]."],
     [["must be having", "might be having", "could be having"], "Action in progress, strong evidence: [must be having]."],
     [["might be talking", "could be talking", "may be talking"], "An alternative possibility, in progress: [might be talking]."],
     [["might knock", "could knock", "will knock", "may knock"], "A possible plan: [might / could knock]."]

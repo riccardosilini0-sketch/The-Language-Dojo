@@ -28,12 +28,12 @@
     ["g", 3, "We ___ (not / see) each other since we left school.", ["have not seen"], "Since + a point in the past: present perfect."],
     ["g", 4, "This is the third time you ___ (forget) your homework this week.", ["have forgotten"], "It's the first / second / third time + present perfect."],
     ["g", 4, "Unemployment ___ (fall) by two per cent over the last year.", ["has fallen"], "A change measured up to now: present perfect."],
-    ["g", 4, "I ___ (just / realise) that I left my wallet at home.", ["have just realised", "have just realized"], "Just + present perfect for a very recent event."],
+    ["g", 4, "I ___ (just / realise) that I left my wallet at home.", ["have just realised", "have just realized", "just realised", "just realized"], "Just + present perfect for a very recent event."],
     ["g", 4, "___ (you / ever / be) so tired that you fell asleep standing up?", ["have you ever been"], "Ever + present perfect for experience up to now."],
     ["g", 5, "Since the factory closed, the town ___ (lose) almost a third of its population.", ["has lost"], "A result up to now, from a starting point (since…)."],
     ["g", 5, "It's the most convincing argument I ___ (hear) so far.", ["have heard"], "Superlative + so far: present perfect."],
     ["g", 5, "Scientists ___ (not / yet / find) a cure for the common cold.", ["have not yet found"], "Not yet: something expected that hasn't happened up to now."],
-    ["g", 5, "Hardly a day ___ (go) by without a new scandal in the papers.", ["has gone"], "Period up to now (lately): present perfect."],
+    ["g", 5, "Hardly a day ___ (go) by without a new scandal in the papers.", ["has gone", "goes"], "Period up to now (lately): present perfect."],
     ["g", 5, "The government ___ (repeatedly / promise) to cut taxes, but nothing has changed.", ["has repeatedly promised"], "Repeated actions over a period that continues to now."],
     ["g", 5, "Now that she ___ (retire), she finally has time for painting.", ["has retired"], "Now that + present perfect: a past change with a present result."],
     ["g", 5, "Not once ___ (he / apologise) for what he said.", ["has he apologised", "has he apologized"], "Negative adverb at the start (not once) → inversion: has he apologised."]
@@ -64,7 +64,7 @@
   ]);
 
   D.extend("future-simple", [
-    ["g", 3, "I'm sure you ___ (love) the new album – it's brilliant.", ["will love"], "A prediction based on opinion (I'm sure): will."],
+    ["g", 3, "I'm sure you ___ (love) the new album – it's brilliant.", ["will love", "are going to love"], "A prediction based on opinion (I'm sure): will."],
     ["g", 4, "Don't worry about the dishes – I ___ (do) them later.", ["will do"], "An offer made at the moment of speaking: will."]
   ]);
 

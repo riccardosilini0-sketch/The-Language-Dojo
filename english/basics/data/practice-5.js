@@ -33,7 +33,7 @@ P({ id: "place-gap", lesson: "place", type: "gap", belt: 1, instr: "Complete the
 P({ id: "place-errors", lesson: "place", type: "correct", belt: 1, items: [
   ["The book is in the table.", ["The book is on the table."], "A surface: [on]."],
   ["I'm in home.", ["I'm at home.", "I am at home."], "[at] home."],
-  ["The pharmacy is near to the bank.", ["The pharmacy is near the bank."], "No to after near."],
+  ["The pharmacy is near to the bank.", ["The pharmacy is near the bank.", "The pharmacy is close to the bank."], "No to after near."],
   ["The dog is next the sofa.", ["The dog is next to the sofa."], "[next to]."],
   ["The bus stop is in front the cinema.", ["The bus stop is in front of the cinema."], "[in front of]."],
   ["My aunt is at London.", ["My aunt is in London."], "Cities: [in]."],
@@ -62,7 +62,7 @@ P({ id: "place-check", lesson: "place", type: "mc", belt: 2, title: "Preposition
   ["The car is ___ the house.", ["in front of", "in front", "front of"], 0, "[in front of]."],
   ["The lamp is ___ the table, not on the floor.", ["on", "in", "at"], 0, "A surface: [on]."],
   ["Your shoes are ___ the bed.", ["under", "below of", "under of"], 0, "[under], without of."],
-  ["Sit ___ me, please.", ["next to", "next", "near to"], 0, "[next to]."],
+  ["Sit ___ me, please.", ["next to", "next", "next of"], 0, "[next to]."],
   ["My cousins are ___ Paris.", ["in", "at", "on"], 0, "Cities: [in]."],
   ["The clock is on the wall, ___ the door.", ["above", "on", "in"], 0, "Higher, not touching: [above]."]
 ] });
@@ -101,7 +101,7 @@ P({ id: "time-mc", lesson: "time", type: "mc", belt: 2, instr: "Choose in, on, a
   ["There are a lot of tourists here ___ summer.", ["in", "on", "at"], 0, "Seasons: [in]."]
 ] });
 P({ id: "time-errors", lesson: "time", type: "correct", belt: 2, items: [
-  ["My birthday is in 5th May.", ["My birthday is on 5th May.", "My birthday is on 5 May.", "My birthday is on May 5th."], "Dates: [on]."],
+  ["My birthday is in 5th May.", ["My birthday is on 5th May.", "My birthday is on 5 May.", "My birthday is on May 5th.", "My birthday is on the 5th of May.", "My birthday is on May 5."], "Dates: [on]."],
   ["The film is on 9 o'clock.", ["The film is at 9 o'clock.", "The film is at nine o'clock."], "Clock times: [at]."],
   ["We're at the seaside on August.", ["We're at the seaside in August.", "We are at the seaside in August."], "Months: [in]."],
   ["See you on next Monday!", ["See you next Monday!"], "No preposition with next."],

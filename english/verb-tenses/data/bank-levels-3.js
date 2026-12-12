@@ -93,7 +93,7 @@
     ["j", 3, "I'm not believing a word he says.", false, ["I don't believe a word he says."], "Believe is a state verb."]
   ]);
   D.extend("present-perfect-simple", [
-    ["m", 4, "I can't find my glasses anywhere. ___ them?", ["Have you seen", "Did you see", "Are you seeing", "Had you seen"], "A recent past action with present relevance, no time given."],
+    ["m", 4, "I can't find my glasses anywhere. ___ them?", ["Have you seen", "Were you seeing", "Are you seeing", "Had you seen"], "A recent past action with present relevance, no time given."],
     ["j", 4, "We've already bought the tickets for tonight.", true, [], "already + present perfect."]
   ]);
   D.extend("past-simple", [

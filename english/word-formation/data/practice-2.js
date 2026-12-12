@@ -75,7 +75,7 @@ P({ id: "adv-correct", lesson: "adverbs", type: "correct", belt: 4, items: [
   ["He drives very careful.", ["He drives very carefully."], "After the verb drives: adverb [carefully]."],
   ["You speak English very good.", ["You speak English very well."], "The adverb of good is [well]."],
   ["I worked hardly all day.", ["I worked hard all day."], "With effort = [hard]."],
-  ["Have you seen any good films late?", ["Have you seen any good films lately?"], "Recently = [lately]."],
+  ["Have you seen any good films late?", ["Have you seen any good films lately?", "Have you seen any good films recently?"], "Recently = [lately]."],
   ["The test was surprising easy.", ["The test was surprisingly easy."], "Before an adjective we need an adverb: [surprisingly]."],
   ["She sang beautifuly.", ["She sang beautifully."], "beautiful + ly = [beautifully] (double l)."],
   ["He answered angryly.", ["He answered angrily."], "y → i: [angrily]."],

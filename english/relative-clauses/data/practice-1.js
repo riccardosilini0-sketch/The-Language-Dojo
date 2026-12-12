@@ -105,13 +105,13 @@ P({ id: "wh-mc", lesson: "whose-where", type: "mc", belt: 3, items: [
 ] });
 P({ id: "wh-errors", lesson: "whose-where", type: "correct", belt: 3, items: [
   ["The boy who's dad is a pilot is in my class.", ["The boy whose dad is a pilot is in my class."], "Possession: [whose]."],
-  ["That's the restaurant which we had dinner.", ["That's the restaurant where we had dinner.", "That's the restaurant which we had dinner in.", "That's the restaurant in which we had dinner."], "A place: [where]."],
+  ["That's the restaurant which we had dinner.", ["That's the restaurant where we had dinner.", "That's the restaurant which we had dinner in.", "That's the restaurant in which we had dinner.", "That's the restaurant we had dinner in.", "That's the restaurant that we had dinner in."], "A place: [where]."],
   ["This is the town where I was born in.", ["This is the town where I was born.", "This is the town I was born in."], "Where already means ‘in which’."],
   ["The man whose his car was stolen called the police.", ["The man whose car was stolen called the police."], "Whose replaces his."],
-  ["I remember the day where I met you.", ["I remember the day when I met you.", "I remember the day I met you."], "A time: [when]."],
-  ["That's the reason because I left.", ["That's the reason why I left.", "That's why I left."], "[the reason why]."],
+  ["I remember the day where I met you.", ["I remember the day when I met you.", "I remember the day I met you.", "I remember the day that I met you."], "A time: [when]."],
+  ["That's the reason because I left.", ["That's the reason why I left.", "That's why I left.", "That's the reason I left.", "That's the reason that I left."], "[the reason why]."],
   ["The woman who her bag was stolen is crying.", ["The woman whose bag was stolen is crying."], "Possession: [whose]."],
-  ["Is there a place which I can park?", ["Is there a place where I can park?"], "A place: [where]."]
+  ["Is there a place which I can park?", ["Is there a place where I can park?", "Is there a place I can park?"], "A place: [where]."]
 ] });
 P({ id: "wh-check", lesson: "whose-where", type: "mc", belt: 3, title: "Whose, where, when – Check yourself", instr: "Choose the correct option. Then read the explanations of the answers you got wrong.", items: [
   ["The writer ___ book I'm reading lives in Turin.", ["whose", "who's", "which"], 0, "Possession: [whose]."],

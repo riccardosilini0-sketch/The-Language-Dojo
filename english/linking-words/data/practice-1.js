@@ -26,13 +26,13 @@ P({ id: "b-halves", lesson: "basic", type: "halves", belt: 2, instr: "Match the 
 /* ---------- sequence ---------- */
 P({ id: "sq-gap", lesson: "sequence", type: "gap", belt: 2, instr: "Complete the sentences with when, as soon as, until, while, before or after.", items: [
   ["I'll call you ___ I get home.", [["when", "as soon as"]], "[when / as soon as] + present."],
-  ["Wait here ___ I come back.", [["until"]], "[until] = finché non."],
+  ["Wait here ___ I come back.", [["until", "till"]], "[until] = finché non."],
   ["___ I was having a shower, the phone rang.", [["While", "When"]], "Longer action: [While]."],
   ["Wash your hands ___ eating.", [["before"]], "[before] + -ing."],
   ["___ finishing school, she went to university.", [["After"]], "[After] + -ing."],
   ["Text me ___ the film ends. I'll pick you up.", [["when", "as soon as"]], "[as soon as]."],
-  ["Don't open your presents ___ everyone is here.", [["until"]], "[until]."],
-  ["We stayed at the beach ___ the sun went down.", [["until"]], "[until]."],
+  ["Don't open your presents ___ everyone is here.", [["until", "till"]], "[until]."],
+  ["We stayed at the beach ___ the sun went down.", [["until", "till"]], "[until]."],
   ["Think carefully ___ you answer.", [["before"]], "[before]."],
   ["___ I was walking home, I met an old friend.", [["While", "As", "When"]], "[While] + continuous."]
 ] });
@@ -56,10 +56,10 @@ P({ id: "sq-text", lesson: "sequence", type: "text", belt: 2, title: "A disastro
     [["While", "As", "When"], "[While] + continuous."],
     [["After"], "[After that]."],
     [["just"], "[just as] = proprio mentre."],
-    [["until"], "[until]."],
+    [["until", "till"], "[until]."],
     [["When", "By the time"], "[When]."],
     [["Luckily", "Fortunately", "Finally"], "Result: [Luckily]."],
-    [["before"], "[before]."]
+    [["before", "when"], "[before]."]
   ] });
 
 /* ---------- contrast ---------- */
@@ -77,19 +77,19 @@ P({ id: "ct-mc", lesson: "contrast", type: "mc", belt: 3, items: [
 ] });
 P({ id: "ct-rewrite", lesson: "contrast", type: "rewrite", belt: 4, instr: "Rewrite each sentence using the word in capitals. Keep the same meaning.", items: [
   ["It was cold, but we went swimming. (ALTHOUGH)", ["Although it was cold, we went swimming.", "We went swimming although it was cold."], "[Although] + clause."],
-  ["It was cold, but we went swimming. (DESPITE)", ["Despite the cold, we went swimming.", "We went swimming despite the cold.", "Despite the fact that it was cold, we went swimming.", "Despite it being cold, we went swimming."], "[Despite] + noun."],
-  ["She was tired, but she finished the race. (IN SPITE OF)", ["In spite of being tired, she finished the race.", "She finished the race in spite of being tired.", "In spite of her tiredness, she finished the race."], "[In spite of] + -ing."],
-  ["The hotel was cheap, but it was dirty. (HOWEVER)", ["The hotel was cheap. However, it was dirty.", "The hotel was cheap; however, it was dirty."], "New sentence: [However],"],
-  ["He's rich, but he isn't happy. (EVEN THOUGH)", ["Even though he's rich, he isn't happy.", "He isn't happy even though he's rich.", "Even though he is rich, he is not happy."], "[Even though] + clause."],
+  ["It was cold, but we went swimming. (DESPITE)", ["Despite the cold, we went swimming.", "We went swimming despite the cold.", "Despite the fact that it was cold, we went swimming.", "Despite it being cold, we went swimming.", "We went swimming despite the fact that it was cold.", "Despite the cold weather, we went swimming.", "We went swimming despite the cold weather."], "[Despite] + noun."],
+  ["She was tired, but she finished the race. (IN SPITE OF)", ["In spite of being tired, she finished the race.", "She finished the race in spite of being tired.", "In spite of her tiredness, she finished the race.", "In spite of the fact that she was tired, she finished the race.", "She finished the race in spite of her tiredness.", "She finished the race in spite of the fact that she was tired."], "[In spite of] + -ing."],
+  ["The hotel was cheap, but it was dirty. (HOWEVER)", ["The hotel was cheap. However, it was dirty.", "The hotel was cheap; however, it was dirty.", "The hotel was cheap. It was, however, dirty.", "The hotel was cheap, however, it was dirty."], "New sentence: [However],"],
+  ["He's rich, but he isn't happy. (EVEN THOUGH)", ["Even though he's rich, he isn't happy.", "He isn't happy even though he's rich.", "Even though he is rich, he is not happy.", "He isn't happy even though he is rich."], "[Even though] + clause."],
   ["I love maths, but my brother hates it. (WHEREAS)", ["I love maths, whereas my brother hates it.", "Whereas I love maths, my brother hates it."], "[whereas]."]
 ] });
 P({ id: "ct-errors", lesson: "contrast", type: "correct", belt: 4, items: [
   ["Although it was late but we stayed.", ["Although it was late, we stayed.", "It was late, but we stayed."], "One linker only."],
-  ["Despite it was raining, we played.", ["Although it was raining, we played.", "Despite the rain, we played.", "Even though it was raining, we played."], "[despite] + noun."],
+  ["Despite it was raining, we played.", ["Although it was raining, we played.", "Despite the rain, we played.", "Even though it was raining, we played.", "Despite the fact that it was raining, we played.", "In spite of the rain, we played."], "[despite] + noun."],
   ["Despite of the noise, I slept well.", ["Despite the noise, I slept well.", "In spite of the noise, I slept well."], "[despite] without of."],
   ["In spite the problems, we finished.", ["In spite of the problems, we finished."], "[in spite of]."],
   ["It was expensive, however I bought it.", ["It was expensive. However, I bought it.", "It was expensive; however, I bought it."], "[However] starts a new sentence."],
-  ["Even if he was ill, he came to school.", ["Even though he was ill, he came to school."], "A fact: [even though]."]
+  ["Even if he was ill, he came to school.", ["Even though he was ill, he came to school.", "Although he was ill, he came to school.", "He came to school even though he was ill."], "A fact: [even though]."]
 ] });
 P({ id: "ct-translate", lesson: "contrast", type: "translate", belt: 4, items: [
   T("Anche se era stanco, ha continuato a studiare.", "", ["Although he was tired, he kept studying.", "Although he was tired, he continued studying.", "Even though he was tired, he kept studying.", "Although he was tired, he went on studying.", "Even though he was tired, he continued to study."], "[Although] + clause."),
@@ -101,13 +101,13 @@ P({ id: "ct-translate", lesson: "contrast", type: "translate", belt: 4, items: [
 
 /* ---------- reason / result ---------- */
 P({ id: "rr-gap", lesson: "reason", type: "gap", belt: 3, instr: "Complete the sentences with because, because of, so, such or as a result.", items: [
-  ["The match was cancelled ___ the snow.", [["because of", "due to"]], "+ noun: [because of]."],
+  ["The match was cancelled ___ the snow.", [["because of", "due to", "owing to"]], "+ noun: [because of]."],
   ["The match was cancelled ___ it was snowing.", [["because", "as", "since"]], "+ clause: [because]."],
   ["It was snowing, ___ the match was cancelled.", [["so"]], "Result: [so]."],
   ["It was ___ a cold day that the lake froze.", [["such"]], "[such a] + adjective + noun."],
   ["It was ___ cold that the lake froze.", [["so"]], "[so] + adjective."],
-  ["The factory closed. ___, 200 people lost their jobs.", [["As a result", "Consequently", "Therefore"]], "New sentence: [As a result],"],
-  ["We couldn't hear him ___ the noise.", [["because of", "due to"]], "+ noun: [because of]."],
+  ["The factory closed. ___, 200 people lost their jobs.", [["As a result", "Consequently", "Therefore", "As a consequence", "Because of this"]], "New sentence: [As a result],"],
+  ["We couldn't hear him ___ the noise.", [["because of", "due to", "over", "owing to"]], "+ noun: [because of]."],
   ["She's ___ a good singer that she won the competition.", [["such"]], "[such a]."],
   ["___ it was late, we took a taxi.", [["As", "Since", "Because"]], "[As] + clause at the start."],
   ["He spoke ___ fast that nobody understood him.", [["so"]], "[so] + adverb."]
@@ -126,23 +126,23 @@ P({ id: "rr-mc", lesson: "reason", type: "mc", belt: 4, items: [
 /* ---------- purpose ---------- */
 P({ id: "pu-gap", lesson: "purpose", type: "gap", belt: 3, instr: "Complete the sentences with to, so that, so as not to or for.", items: [
   ["I went to the chemist's ___ buy some aspirin.", [["to", "in order to"]], "[to] + infinitive."],
-  ["I'll write the address down ___ you don't forget it.", [["so that"]], "Different subject: [so that]."],
+  ["I'll write the address down ___ you don't forget it.", [["so that", "so"]], "Different subject: [so that]."],
   ["We left at six ___ miss the train.", [["so as not to", "in order not to"]], "Negative purpose: [so as not to]."],
   ["Let's go out ___ a pizza tonight.", [["for"]], "+ noun: [for]."],
   ["She's saving money ___ buy a car.", [["to", "in order to"]], "[to]."],
-  ["Speak louder ___ everyone can hear you.", [["so that"]], "[so that] + can."],
+  ["Speak louder ___ everyone can hear you.", [["so that", "so"]], "[so that] + can."],
   ["What's this button ___?", [["for"]], "[What … for]?"],
   ["I whispered ___ wake the baby.", [["so as not to", "in order not to"]], "[so as not to]."],
   ["He went to Dublin ___ improve his English.", [["to", "in order to"]], "[to]."],
-  ["I'm telling you now ___ you can plan your weekend.", [["so that"]], "[so that] + can."]
+  ["I'm telling you now ___ you can plan your weekend.", [["so that", "so"]], "[so that] + can."]
 ] });
 P({ id: "pu-errors", lesson: "purpose", type: "correct", belt: 3, items: [
-  ["I came to London for study English.", ["I came to London to study English."], "[to] + infinitive."],
-  ["She went out for buying some bread.", ["She went out to buy some bread."], "[to buy]."],
-  ["We left early for not to miss the bus.", ["We left early so as not to miss the bus.", "We left early in order not to miss the bus.", "We left early so that we wouldn't miss the bus."], "[so as not to]."],
+  ["I came to London for study English.", ["I came to London to study English.", "I came to London in order to study English."], "[to] + infinitive."],
+  ["She went out for buying some bread.", ["She went out to buy some bread.", "She went out in order to buy some bread."], "[to buy]."],
+  ["We left early for not to miss the bus.", ["We left early so as not to miss the bus.", "We left early in order not to miss the bus.", "We left early so that we wouldn't miss the bus.", "We left early so we wouldn't miss the bus."], "[so as not to]."],
   ["I study hard for to pass.", ["I study hard to pass.", "I study hard in order to pass."], "[to]."],
   ["Turn it up so that I hear can it.", ["Turn it up so that I can hear it."], "[so that I can hear]."],
-  ["I phoned her for to ask about the party.", ["I phoned her to ask about the party."], "[to ask]."]
+  ["I phoned her for to ask about the party.", ["I phoned her to ask about the party.", "I phoned her in order to ask about the party."], "[to ask]."]
 ] });
 
 /* ---------- addition ---------- */
@@ -187,8 +187,8 @@ P({ id: "es-text", lesson: "essay", type: "text", belt: 4, title: "Should mobile
     [["one"], "[On the one hand]."],
     [["for"], "[for example]."],
     [["hand"], "[On the other hand]."],
-    [["Firstly", "First", "Indeed"], "Listing: [Firstly]."],
-    [["Moreover", "Furthermore", "Secondly", "Additionally", "Also"], "Adding: [Moreover]."],
+    [["Firstly", "First", "Indeed", "Unfortunately"], "Listing: [Firstly]."],
+    [["Moreover", "Furthermore", "Secondly", "Additionally", "Also", "Besides"], "Adding: [Moreover]."],
     [["In"], "[In my opinion]."],
     [["conclusion"], "[In conclusion]."]
   ] });

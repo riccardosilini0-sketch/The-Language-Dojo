@@ -66,7 +66,7 @@ P({ id: "nouns-mc", lesson: "nouns", type: "mc", belt: 4, items: [
   ["He wants to be a ___ and work in Parliament.", ["politician", "politics", "political"], 0, "The person: [politician]. Politics is the subject."],
   ["The ___ of the bridge took two years.", ["construction", "constructor", "constructing"], 0, "The process: [construction]."],
   ["We admire her ___ and her honesty.", ["generosity", "generousness", "generous"], 0, "Generous → [generosity] (-ous → -osity)."],
-  ["The ___ in the room was unbearable.", ["heat", "hotness", "heating"], 0, "Hot → [heat]: an irregular noun. Heating is the system that warms a building."],
+  ["The ___ in the room was unbearable.", ["heat", "hotness", "heatness"], 0, "Hot → [heat]: an irregular noun. Heating is the system that warms a building."],
   ["I can't stand the ___ of the city.", ["noise", "noisiness", "noisy"], 0, "The usual noun is [noise]; noisy is the adjective."],
   ["A few ___ walked out before the end of the film.", ["viewers", "views", "viewings"], 0, "People who watch: [viewers]."],
   ["Children need ___ to explore and play.", ["freedom", "freeness", "freedomship"], 0, "Free → [freedom] (-dom = state)."],

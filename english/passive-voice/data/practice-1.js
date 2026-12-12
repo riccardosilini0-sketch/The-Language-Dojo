@@ -64,7 +64,7 @@ P({ id: "pp-errors", lesson: "present-past", type: "correct", belt: 2, items: [
 P({ id: "cp-gap", lesson: "continuous-perfect", type: "gap", belt: 3, instr: "Complete the sentences with the correct passive form (present continuous, past continuous, present perfect or past perfect) of the verbs in brackets.", items: [
   ["Sorry, you can't use this room: it ___ (paint) at the moment.", [["is being painted"]], "In progress now: [is being painted]."],
   ["Your order ___ (just / send). It will arrive tomorrow.", [["has just been sent"]], "Recent action with a present result: [has just been sent]."],
-  ["When I got home, dinner ___ (cook) by my brother.", [["was being cooked"]], "In progress at a past moment: [was being cooked]."],
+  ["When I got home, dinner ___ (cook) by my brother.", [["was being cooked", "had been cooked"]], "In progress at a past moment: [was being cooked]."],
   ["By the time the firefighters arrived, the building ___ (evacuate).", [["had been evacuated", "had already been evacuated"]], "Before a past moment: [had been evacuated]."],
   ["Three new schools ___ (build) in our town since 2020.", [["have been built"]], "Since + present perfect passive: [have been built]."],
   ["I'm sure we ___ (follow): that car has been behind us for miles.", [["are being followed"]], "In progress now: [are being followed]."],
@@ -122,7 +122,7 @@ P({ id: "at-gap", lesson: "all-tenses", type: "gap", belt: 3, instr: "Complete t
 P({ id: "at-rewrite", lesson: "all-tenses", type: "rewrite", belt: 4, items: [
   ["People don't invite Jasper to parties very often.", ["Jasper isn't invited to parties very often.", "Jasper is not invited to parties very often."], "Present simple passive, negative.", "Jasper"],
   ["We didn't write that graffiti.", ["That graffiti wasn't written by us.", "That graffiti was not written by us."], "Past simple passive, negative; by us is needed here because it's the point.", "That graffiti"],
-  ["The judges won't choose the winners until Saturday.", ["The winners won't be chosen until Saturday.", "The winners will not be chosen until Saturday."], "Future passive: [won't be chosen].", "The winners"],
+  ["The judges won't choose the winners until Saturday.", ["The winners won't be chosen until Saturday.", "The winners will not be chosen until Saturday.", "The winners won't be chosen by the judges until Saturday.", "The winners will not be chosen by the judges until Saturday."], "Future passive: [won't be chosen].", "The winners"],
   ["Someone has to do something to stop them.", ["Something has to be done to stop them."], "Have to + passive infinitive: [has to be done].", "Something"],
   ["My aunt gave me this watch for my birthday.", ["I was given this watch for my birthday by my aunt.", "I was given this watch by my aunt for my birthday.", "This watch was given to me by my aunt for my birthday.", "This watch was given to me for my birthday by my aunt.", "I was given this watch for my birthday.", "This watch was given to me for my birthday."], "Two objects: the personal construction (I was given…) is the most natural.", "I"],
   ["People are going to talk about him for a long time.", ["He is going to be talked about for a long time."], "Going to + passive of a prepositional verb: [is going to be talked about].", "He"],

@@ -87,7 +87,7 @@ P({ id: "cp-text", lesson: "continuous-perfect", type: "text", belt: 4, title: "
     [["had been removed"], "Before the work started: [had been removed]."],
     [["have been delivered"], "Since then: [have been delivered]."],
     [["had been planned"], "Before it began: [had been planned]."],
-    [["will be opened"], "Future passive: [will be opened]."],
+    [["will be opened", "is going to be opened"], "Future passive: [will be opened]."],
     [["will have been spent"], "By then: [will have been spent]."],
     [["has been needed"], "Up to now: [has been needed]."]
   ] });

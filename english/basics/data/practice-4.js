@@ -37,12 +37,12 @@ P({ id: "hg-errors", lesson: "have-got", type: "correct", belt: 2, items: [
   ["My sister have got long hair.", ["My sister has got long hair.", "My sister's got long hair."], "She: [has got]."],
   ["I've a new bike.", ["I've got a new bike.", "I have got a new bike.", "I have a new bike."], "Contracted form: [’ve got]."],
   ["Do you have got a pen?", ["Have you got a pen?", "Do you have a pen?"], "[Have you got]…? or [Do you have]…?, never both."],
-  ["She hasn't got some friends here.", ["She hasn't got any friends here."], "Negative: [any]."],
+  ["She hasn't got some friends here.", ["She hasn't got any friends here.", "She doesn't have any friends here."], "Negative: [any]."],
   ["Have you got a car? – Yes, I've got.", ["Have you got a car? – Yes, I have."], "Short answer: Yes, I [have]."],
-  ["He has got twelve years.", ["He is twelve.", "He's twelve."], "Age: [be]."],
+  ["He has got twelve years.", ["He is twelve.", "He's twelve.", "He is twelve years old.", "He's twelve years old."], "Age: [be]."],
   ["Has got your brother a phone?", ["Has your brother got a phone?"], "Has + subject + got."],
   ["We have got hungry.", ["We are hungry.", "We're hungry."], "Hungry: [be]."],
-  ["My dad has got the black hair.", ["My dad has got black hair.", "My dad's got black hair."], "No article with physical features."],
+  ["My dad has got the black hair.", ["My dad has got black hair.", "My dad's got black hair.", "My dad has black hair."], "No article with physical features."],
   ["They haven't a garden.", ["They haven't got a garden.", "They don't have a garden."], "[haven't got] or [don't have]."]
 ] });
 P({ id: "hg-check", lesson: "have-got", type: "mc", belt: 2, title: "Have got – Check yourself", instr: "Choose the correct option. Then read the explanations of the answers you got wrong.", items: [
@@ -50,7 +50,7 @@ P({ id: "hg-check", lesson: "have-got", type: "mc", belt: 2, title: "Have got �
   ["___ you got a dictionary?", ["Have", "Has", "Do"], 0, "Question: [Have] you got…?"],
   ["We ___ any bread. Let's go to the shop.", ["haven't got", "hasn't got", "aren't"], 0, "We + [haven't got]."],
   ["Has your school got a gym? – Yes, ___.", ["it has", "it's got", "it is"], 0, "Short answer: Yes, it [has]."],
-  ["I ___ a sore throat.", ["'ve got", "'ve", "am"], 0, "Contracted form: I['ve got]."],
+  ["I ___ a sore throat.", ["'ve got", "'m got", "am"], 0, "Contracted form: I['ve got]."],
   ["Lisa ___ a brother, but she's got two sisters.", ["hasn't got", "haven't got", "isn't"], 0, "She + [hasn't got]."],
   ["How many cousins ___ got?", ["have you", "you have", "has you"], 0, "Question order: [have you] got?"],
   ["Our dog's got ___ long tail.", ["a", "the", "— (no article)"], 0, "One tail: [a] long tail."],
@@ -162,7 +162,7 @@ P({ id: "q-errors", lesson: "questions", type: "correct", belt: 2, items: [
   ["How is your name?", ["What is your name?", "What's your name?"], "‘Come ti chiami?’ = [What's] your name?"],
   ["Who's is this jacket?", ["Whose is this jacket?", "Whose jacket is this?"], "The owner: [whose]."],
   ["Why you are angry?", ["Why are you angry?"], "Why + be + subject."],
-  ["How many brothers you have got?", ["How many brothers have you got?"], "Have before the subject."],
+  ["How many brothers you have got?", ["How many brothers have you got?", "How many brothers do you have?"], "Have before the subject."],
   ["Where can I to buy a ticket?", ["Where can I buy a ticket?"], "No to after can."]
 ] });
 P({ id: "q-check", lesson: "questions", type: "mc", belt: 2, title: "Question words – Check yourself", instr: "Choose the correct option. Then read the explanations of the answers you got wrong.", items: [
