@@ -80,8 +80,8 @@ D.extend("pps-vs-ppc", [
 D.extend("pst-vs-pcont", [
   ["p", 2, "A strange afternoon", [
     "Last Sunday I ___ (walk) in the park with my dog when I ___ (see) something strange. A man ___ (stand) in the middle of the lake! The water ___ (come) up to his knees and he ___ (hold) a fishing net.",
-    "I ___ (stop) and watched him. Suddenly he ___ (bend) down and ___ (pull) a phone out of the water. While he ___ (dry) it with his shirt, a little girl ___ (run) towards him, shouting “That's mine!” She ___ (drop) it from the bridge an hour earlier."
-  ], [["was walking"], ["saw"], ["was standing"], ["was coming"], ["was holding"], ["stopped"], ["bent"], ["pulled"], ["was drying"], ["ran"], ["had dropped", "dropped"]], [
+    "I ___ (stop) and watched him. Suddenly he ___ (bend) down and ___ (pull) a phone out of the water. While he ___ (dry) it with his shirt, a little girl ___ (run) towards him, shouting “That's mine!” She had dropped it from the bridge an hour earlier."
+  ], [["was walking"], ["saw"], ["was standing"], ["was coming"], ["was holding"], ["stopped"], ["bent"], ["pulled"], ["was drying"], ["ran"]], [
     "The longer background activity that was interrupted: was walking.",
     "A short completed action that interrupts the background: saw.",
     "Description of the scene: was standing.",
@@ -91,14 +91,13 @@ D.extend("pst-vs-pcont", [
     "A sudden completed action: bent.",
     "The next completed action in the sequence: pulled.",
     "While + an activity in progress: was drying.",
-    "A completed action that happened during that activity: ran.",
-    "This happened before the rest of the story, so the past perfect is best (dropped is accepted in informal narrative with ‘an hour earlier’)."
+    "A completed action that happened during that activity: ran."
   ], "Read Ben's story."],
   ["p", 3, "The day the power went off", [
     "It ___ (happen) on a Tuesday in July. I ___ (work) on an important report and my colleagues ___ (prepare) for a meeting. Suddenly the screens ___ (go) black and the air conditioning ___ (stop).",
     "At first nobody ___ (understand) what was going on. Some people ___ (laugh), others ___ (complain) loudly. Our manager ___ (try) to phone the technicians when the fire alarm ___ (start) too.",
-    "We all ___ (leave) the building. Outside, it ___ (rain) heavily, and we ___ (stand) under the trees for almost an hour. When we finally ___ (go) back in, I discovered that I ___ (not / save) my report."
-  ], [["happened"], ["was working"], ["were preparing"], ["went"], ["stopped"], ["understood"], ["laughed", "were laughing"], ["complained", "were complaining"], ["was trying"], ["started"], ["left"], ["was raining"], ["stood"], ["went"], ["had not saved"]], [
+    "We all ___ (leave) the building. Outside, it ___ (rain) heavily, and we ___ (stand) under the trees for almost an hour. When we finally ___ (go) back in, I discovered that I hadn't saved my report."
+  ], [["happened"], ["was working"], ["were preparing"], ["went"], ["stopped"], ["understood"], ["laughed", "were laughing"], ["complained", "were complaining"], ["was trying"], ["started"], ["left"], ["was raining"], ["stood"], ["went"]]], [
     "A completed event: happened.",
     "Background activity in progress: was working.",
     "Another background activity at the same time: were preparing.",
@@ -112,8 +111,7 @@ D.extend("pst-vs-pcont", [
     "A completed action in the sequence: left.",
     "The background weather: was raining.",
     "A completed action with a duration (for almost an hour): stood. The past simple is used for a finished period.",
-    "A completed action: went.",
-    "An earlier past action (before discovering): hadn't saved."
+    "A completed action: went."
   ], "Read Marta's story about her office."],
 ]);
 

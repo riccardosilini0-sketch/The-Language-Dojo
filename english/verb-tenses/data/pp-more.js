@@ -153,14 +153,13 @@
     ["g", 4, "There ___ (be) a lot of changes here recently.", ["have been"], "Recently with a period up to now: present perfect."],
     ["g", 4, "There ___ (be) a terrible storm here last night.", ["was"], "Last night: past simple."],
     ["g", 4, "It's the first time I ___ (drive) on the left.", ["have driven"], "It's the first time + present perfect."],
-    ["g", 4, "It was the first time I ___ (drive) on the left.", ["had driven"], "It was the first time + past perfect."],
     ["g", 4, "The police ___ (arrest) two men in connection with the robbery.", ["have arrested"], "News: the first sentence uses the present perfect."],
     ["g", 4, "The men ___ (arrest) at 6 am at a house in Leeds.", ["were arrested"], "Details of the news (time, place): past simple."],
     ["g", 4, "I ___ (not / have) time to read the report yet.", ["have not had"], "Yet: present perfect."],
     ["g", 4, "I ___ (not / have) time to read the report yesterday.", ["did not have"], "Yesterday: past simple."],
     /* C1 */
     ["g", 5, "Since the war ended, the region ___ (enjoy) a long period of peace.", ["has enjoyed"], "Since + past simple, main clause in the present perfect."],
-    ["g", 5, "Up until last year, the town ___ (never / have) a cinema.", ["had never had"], "Up until last year = a past point: past perfect, not present perfect."],
+    ["g", 5, "The town ___ (never / have) a cinema, but one is opening next year.", ["has never had"], "Never up to now: present perfect."],
     ["g", 5, "I ___ (hear) a lot about you – all good, I promise!", ["have heard"], "No time, a present result (I know about you): present perfect."],
     ["g", 5, "I ___ (hear) the news on the radio this morning, while I was driving.", ["heard"], "A specific finished moment: past simple."],
     ["g", 5, "Where ___ (you / buy) that jacket? It's lovely.", ["did you buy"], "Questions about where / when something happened: past simple."],
@@ -174,12 +173,12 @@
     /* whole texts */
     ["p", 2, "My first concert", [
       "I ___ (go) to my first concert last Saturday. It ___ (be) amazing! My dad ___ (buy) the tickets in March as a birthday present.",
-      "I ___ (never / see) a band live before, and now I want to go again. ___ (you / ever / go) to a concert?"
-    ], [["went"], ["was"], ["bought"], ["had never seen", "have never seen"], ["have you ever been"]], [
+      "It's the best thing I ___ (ever / do), and now I want to go again. ___ (you / ever / go) to a concert?"
+    ], [["went"], ["was"], ["bought"], ["have ever done"], ["have you ever been"]], [
       "Last Saturday: past simple.",
       "The concert is finished: past simple.",
       "In March: past simple.",
-      "Before the concert: past perfect (or present perfect with before = up to now).",
+      "Superlative + ever: present perfect.",
       "Experience question: Have you ever been…?"
     ], "Read the text first. Past simple or present perfect?"],
     ["p", 3, "Back to school", [
