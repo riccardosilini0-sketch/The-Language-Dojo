@@ -97,7 +97,7 @@ D.extend("pst-vs-pcont", [
     "It ___ (happen) on a Tuesday in July. I ___ (work) on an important report and my colleagues ___ (prepare) for a meeting. Suddenly the screens ___ (go) black and the air conditioning ___ (stop).",
     "At first nobody ___ (understand) what was going on. Some people ___ (laugh), others ___ (complain) loudly. Our manager ___ (try) to phone the technicians when the fire alarm ___ (start) too.",
     "We all ___ (leave) the building. Outside, it ___ (rain) heavily, and we ___ (stand) under the trees for almost an hour. When we finally ___ (go) back in, I discovered that I hadn't saved my report."
-  ], [["happened"], ["was working"], ["were preparing"], ["went"], ["stopped"], ["understood"], ["laughed", "were laughing"], ["complained", "were complaining"], ["was trying"], ["started"], ["left"], ["was raining"], ["stood"], ["went"]]], [
+  ], [["happened"], ["was working"], ["were preparing"], ["went"], ["stopped"], ["understood"], ["laughed", "were laughing"], ["complained", "were complaining"], ["was trying"], ["started"], ["left"], ["was raining"], ["stood"], ["went"]], [
     "A completed event: happened.",
     "Background activity in progress: was working.",
     "Another background activity at the same time: were preparing.",
