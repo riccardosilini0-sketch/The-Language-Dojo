@@ -110,13 +110,13 @@ P({ id: "ts-check", lesson: "tenses", type: "mc", belt: 3, title: "Tense changes
 
 /* ---------- reported questions ---------- */
 P({ id: "rq-rewrite", lesson: "questions", type: "rewrite", belt: 4, instr: "Report the questions. Start as shown.", items: [
-  ["‘Where do you live?’ she asked me.", ["She asked me where I lived.", "She asked me where I live."], "Statement order, no do.", "She asked me"],
+  ["‘Where do you live?’ she asked me.", ["She asked me where I lived.", "She asked me where I live.", "She asked where I lived."], "Statement order, no do.", "She asked me"],
   ["‘Are you ready?’ he asked.", ["He asked if I was ready.", "He asked whether I was ready.", "He asked me if I was ready.", "He asked me whether I was ready."], "Yes / no question: if / whether.", "He asked"],
-  ["‘What are you doing?’ Mum asked me.", ["Mum asked me what I was doing."], "Statement order: I was doing.", "Mum asked me"],
+  ["‘What are you doing?’ Mum asked me.", ["Mum asked me what I was doing.", "Mum asked what I was doing."], "Statement order: I was doing.", "Mum asked me"],
   ["‘Have you seen my keys?’ Dad asked me.", ["Dad asked me if I had seen his keys.", "Dad asked me whether I had seen his keys."], "if + past perfect; my → his.", "Dad asked me"],
   ["‘Why did you leave?’ she asked him.", ["She asked him why he had left.", "She asked him why he left."], "No did: why he had left.", "She asked him"],
   ["‘Can you swim?’ the instructor asked me.", ["The instructor asked me if I could swim.", "The instructor asked me whether I could swim."], "can → could.", "The instructor asked me"],
-  ["‘How old is your sister?’ he asked me.", ["He asked me how old my sister was."], "Statement order: my sister was.", "He asked me"],
+  ["‘How old is your sister?’ he asked me.", ["He asked me how old my sister was.", "He asked how old my sister was."], "Statement order: my sister was.", "He asked me"],
   ["‘Will you come to the party?’ they asked us.", ["They asked us if we would come to the party.", "They asked us whether we would come to the party."], "will → would.", "They asked us"]
 ] });
 P({ id: "rq-order", lesson: "questions", type: "order", belt: 4, instr: "Put the words in the correct order to make reported or indirect questions.", items: [
@@ -157,7 +157,7 @@ P({ id: "ov-rewrite", lesson: "orders-verbs", type: "rewrite", belt: 4, instr: "
   ["‘Sit down!’ the teacher told us.", ["The teacher told us to sit down."], "Order: tell + person + to.", "The teacher told us"],
   ["‘Please close the window,’ she asked me.", ["She asked me to close the window."], "Request: ask + person + to.", "She asked me"],
   ["‘Don't be late!’ Mum told me.", ["Mum told me not to be late."], "Negative: not to.", "Mum told me"],
-  ["‘Could you help me?’ he asked her.", ["He asked her to help him."], "Request: ask + person + to; me → him.", "He asked her"],
+  ["‘Could you help me?’ he asked her.", ["He asked her to help him.", "He asked her if she could help him.", "He asked her whether she could help him."], "Request: ask + person + to; me → him.", "He asked her"],
   ["‘Don't touch it!’ the guide told the children.", ["The guide told the children not to touch it."], "Negative order: not to.", "The guide told the children"],
   ["‘Turn off your phones,’ the coach told the players.", ["The coach told the players to turn off their phones."], "your → their.", "The coach told the players"],
   ["‘Please don't tell anyone,’ she asked me.", ["She asked me not to tell anyone."], "Negative request: not to.", "She asked me"],
@@ -193,7 +193,7 @@ P({ id: "ov-errors", lesson: "orders-verbs", type: "correct", belt: 4, items: [
   ["She told me don't be late.", ["She told me not to be late."], "[not to]."],
   ["He suggested to go by train.", ["He suggested going by train.", "He suggested that we go by train.", "He suggested that we went by train.", "He suggested that we should go by train."], "suggest + [-ing]."],
   ["She apologised to be late.", ["She apologised for being late."], "apologise [for] + -ing."],
-  ["He promised me calling.", ["He promised to call me.", "He promised me that he would call."], "promise + [to]."],
+  ["He promised me calling.", ["He promised to call me.", "He promised me that he would call.", "He promised he would call me.", "He promised that he would call me.", "He promised to call."], "promise + [to]."],
   ["The doctor advised to me to rest.", ["The doctor advised me to rest."], "advise + person, without to."],
   ["He denied to take the money.", ["He denied taking the money.", "He denied having taken the money."], "deny + [-ing]."]
 ] });

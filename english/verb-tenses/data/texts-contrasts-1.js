@@ -81,7 +81,7 @@ D.extend("pst-vs-pcont", [
   ["p", 2, "A strange afternoon", [
     "Last Sunday I ___ (walk) in the park with my dog when I ___ (see) something strange. A man ___ (stand) in the middle of the lake! The water ___ (come) up to his knees and he ___ (hold) a fishing net.",
     "I ___ (stop) and watched him. Suddenly he ___ (bend) down and ___ (pull) a phone out of the water. While he ___ (dry) it with his shirt, a little girl ___ (run) towards him, shouting “That's mine!” She had dropped it from the bridge an hour earlier."
-  ], [["was walking"], ["saw"], ["was standing"], ["was coming"], ["was holding"], ["stopped"], ["bent"], ["pulled"], ["was drying"], ["ran"]], [
+  ], [["was walking"], ["saw"], ["was standing"], ["was coming", "came"], ["was holding", "held"], ["stopped"], ["bent"], ["pulled"], ["was drying"], ["ran"]], [
     "The longer background activity that was interrupted: was walking.",
     "A short completed action that interrupts the background: saw.",
     "Description of the scene: was standing.",

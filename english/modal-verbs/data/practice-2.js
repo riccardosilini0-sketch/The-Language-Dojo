@@ -52,7 +52,7 @@ P({ id: "will-would-mc", lesson: "will-would", type: "mc", belt: 3, items: [
   ["When we were kids, we ___ spend hours on the beach.", ["would", "will", "were"], 0, "Repeated action in the past: [would] (or used to)."],
   ["The car ___ start. Can you give me a lift?", ["won't", "wouldn't to", "doesn't will"], 0, "Refusal, also of things: [won't start]."],
   ["I asked him to help, but he ___ listen.", ["wouldn't", "won't", "didn't would"], 0, "Refusal in the past: [wouldn't]."],
-  ["She promised she ___ call me back.", ["would", "will", "shall"], 0, "Reported promise after a past verb: [would]."],
+  ["She promised she ___ call me back.", ["would", "would to", "shall"], 0, "Reported promise after a past verb: [would]."],
   ["___ you mind opening the window?", ["Would", "Will", "Do"], 0, "Polite request: [Would you mind + -ing?]"],
   ["I ___ do that if I were you.", ["wouldn't", "won't", "don't"], 0, "Advice through hypothesis: [I wouldn't … if I were you]."],
   ["When I was little, we ___ a dog called Max.", ["had", "would have", "would"], 0, "A state in the past: past simple [had] (or used to have), not would."],

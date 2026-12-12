@@ -173,7 +173,7 @@ D.add({ id: "future-simple", area: "tenses", group: "future", title: "Future Sim
   form: "will / won't + base form",
   uses: [["Predictions (opinion)", "I think it'll be a great party."], ["Decisions at the moment of speaking", "It's cold. I'll close the window."], ["Offers and promises", "I'll help you with that bag. · I won't tell anyone."], ["Future facts", "The sun will set at 6.15 tonight."]],
   q: [
-    ["g", 1, "I think it ___ (be) sunny tomorrow.", ["will be"], "After I think we often use will for a prediction based on personal opinion."],
+    ["g", 1, "I think it ___ (be) sunny tomorrow.", ["will be", "is going to be"], "After I think we often use will for a prediction based on personal opinion."],
     ["m", 1, "The phone's ringing. — OK, I ___ it.", ["will answer", "am answering", "answer", "answered"], "This is a decision made at the moment of speaking, so we use will."],
     ["g", 1, "Don't worry, I ___ (not / tell) anyone your secret.", ["will not tell"], "A promise is expressed with will; the negative is won't (will not)."],
     ["m", 2, "Those bags look heavy. I ___ you with them.", ["will help", "am helping", "help", "helped"], "An offer made at the moment of speaking is expressed with will."],
@@ -181,7 +181,7 @@ D.add({ id: "future-simple", area: "tenses", group: "future", title: "Future Sim
     ["m", 2, "I'm sure you ___ your exam. You've worked so hard.", ["will pass", "are passing", "pass", "passed"], "After I'm sure we use will for a confident prediction based on opinion."],
     ["g", 2, "I promise I ___ (call) you as soon as I land.", ["will call"], "We use will for promises."],
     ["m", 3, "'I've left my wallet at home!' 'Never mind, I ___ you some money.'", ["will lend", "am lending", "lend", "am going to lend"], "The speaker decides at this moment, so will is correct. Going to would suggest a decision made earlier."],
-    ["g", 3, "I'm not sure, but I ___ (probably / be) a bit late tonight.", ["will probably be"], "Probably goes after will in positive sentences: will probably be."],
+    ["g", 3, "I'm not sure, but I ___ (probably / be) a bit late tonight.", ["will probably be", "am probably going to be"], "Probably goes after will in positive sentences: will probably be."],
     ["m", 3, "Wait — I don't have any cash. — Don't worry, I ___ for the coffees.", ["will pay", "pay", "am paying", "paid"], "An instant decision and offer: will + base form."],
     ["m", 3, "Experts predict that by 2050 there ___ more than nine billion people on Earth.", ["will be", "are being", "is", "will have"], "A prediction about the future: there will be."],
     ["g", 4, "If you don't hurry, you ___ (miss) the bus.", ["will miss", "are going to miss"], "In the main clause of a first conditional we normally use will (going to is also possible)."]
@@ -230,7 +230,7 @@ D.add({ id: "present-simple-future", area: "tenses", group: "future", title: "Pr
   form: "present simple + future time (The train leaves at 7.45.)",
   uses: [["Transport timetables", "The train leaves at 7.45."], ["Scheduled events", "The concert starts at eight."], ["After when, as soon as, before, until", "I'll call you when I arrive."]],
   q: [
-    ["g", 1, "Hurry up! The train ___ (leave) in ten minutes.", ["leaves"], "Train departures follow a timetable, so we use the present simple for the future."],
+    ["g", 1, "Hurry up! The train ___ (leave) in ten minutes.", ["leaves", "is leaving"], "Train departures follow a timetable, so we use the present simple for the future."],
     ["m", 1, "The film ___ at 8.30, so let's meet at 8.15.", ["starts", "start", "starting", "is start"], "Cinema times are a schedule: present simple. The subject is singular, so starts."],
     ["g", 1, "What time ___ (the museum / open) tomorrow?", ["does the museum open"], "Opening times are a timetable, so we ask with does + subject + base form."],
     ["m", 2, "Our flight ___ at 6 a.m., so we need to get up very early.", ["departs", "has departed", "will departing", "departed"], "Flight times are scheduled, so we use the present simple."],
@@ -254,7 +254,7 @@ D.add({ id: "future-continuous", area: "tenses", group: "future", title: "Future
     ["m", 2, "Don't call me at seven — I ___ dinner then.", ["will be having", "have", "had", "have had"], "At seven o'clock the action will be in progress, so we use the future continuous."],
     ["g", 2, "When you arrive, we ___ (wait) for you at the station.", ["will be waiting"], "The waiting will already be in progress when you arrive."],
     ["m", 3, "___ the car this evening? If not, could I borrow it?", ["Will you be using", "Do you use", "Did you use", "Have you used"], "The future continuous is a polite way to ask about someone's plans."],
-    ["g", 3, "In ten years' time, I expect I ___ (work) abroad.", ["will be working"], "An activity that will be in progress at a time in the future."],
+    ["g", 3, "In ten years' time, I expect I ___ (work) abroad.", ["will be working", "will work"], "An activity that will be in progress at a time in the future."],
     ["m", 3, "Try not to phone between 2 and 4 — the baby ___ .", ["will be sleeping", "sleeps", "slept", "has slept"], "During that future period, the action will be in progress."],
     ["g", 3, "Don't worry about the plants — I ___ (pass) your house every day anyway, so I can water them.", ["will be passing", "pass"], "The future continuous describes something that will happen anyway, as part of the normal course of events."],
     ["m", 4, "By this time next week, we ___ across the Atlantic.", ["will be sailing", "sail", "sailed", "have sailed"], "At that moment next week the journey will be in progress."],

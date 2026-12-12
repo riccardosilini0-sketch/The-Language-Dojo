@@ -31,15 +31,15 @@
   D.extend("all-past", [
     ["g", 3, "I ___ (meet) my wife at university.", ["met"], "A completed event in the past."],
     ["g", 3, "When I arrived, she ___ (talk) on the phone.", ["was talking"], "In progress at that moment."],
-    ["g", 3, "We couldn't go in because the concert ___ (start).", ["had started"], "Earlier than the past moment."],
-    ["g", 3, "He ___ (work) all night, so he was exhausted.", ["had been working"], "A long activity that explains a past result."],
+    ["g", 3, "We couldn't go in because the concert ___ (start).", ["had started", "had already started"], "Earlier than the past moment."],
+    ["g", 3, "He ___ (work) all night, so he was exhausted.", ["had been working", "had worked", "worked"], "A long activity that explains a past result."],
     ["g", 3, "What ___ (you / do) at 9 p.m. yesterday?", ["were you doing"], "In progress at a past time."],
     ["g", 3, "They ___ (live) in Rome for ten years before they moved to Milan.", ["had lived", "had been living"], "Duration before another past event."],
     ["g", 3, "She ___ (not / go) to the party because she was ill.", ["did not go"], "A completed past event."],
     ["g", 4, "While I ___ (shop), someone stole my bag.", ["was shopping"], "While + the longer action."],
     ["g", 4, "By the time I found my keys, the bus ___ (leave).", ["had left"], "By the time + earlier action."],
     ["g", 4, "The phone ___ (ring) while we were having dinner.", ["rang"], "The short event during the longer one."],
-    ["g", 4, "It ___ (snow) for days and the village was cut off.", ["had been snowing"], "Duration before a past situation."],
+    ["g", 4, "It ___ (snow) for days and the village was cut off.", ["had been snowing", "had snowed"], "Duration before a past situation."],
     ["g", 4, "I ___ (not / recognise) her: she had changed so much.", ["did not recognise", "did not recognize"], "The main past event."],
     ["g", 4, "Where ___ (you / go) when I saw you this morning?", ["were you going"], "In progress when I saw you."],
     ["g", 5, "Hardly ___ (we / leave) the house when it started to rain.", ["had we left"], "Hardly + inverted past perfect."],
@@ -54,19 +54,19 @@
   ]);
 
   D.extend("all-future", [
-    ["g", 3, "I ___ (see) the dentist tomorrow at four.", ["am seeing"], "An appointment: present continuous."],
-    ["g", 3, "I think you ___ (love) this book.", ["will love"], "A prediction with I think."],
+    ["g", 3, "I ___ (see) the dentist tomorrow at four.", ["am seeing", "am going to see"], "An appointment: present continuous."],
+    ["g", 3, "I think you ___ (love) this book.", ["will love", "are going to love"], "A prediction with I think."],
     ["g", 3, "Look at that ladder! It ___ (fall).", ["is going to fall"], "Evidence now."],
     ["g", 3, "The train ___ (depart) at 6.40.", ["departs"], "A timetable."],
     ["g", 3, "This time tomorrow I ___ (fly) to Tokyo.", ["will be flying"], "In progress at a future time."],
     ["g", 3, "By Friday I ___ (finish) the project.", ["will have finished"], "Completed by a future time."],
     ["g", 3, "I'll ring you when I ___ (arrive).", ["arrive"], "Time clause: present simple."],
     ["g", 4, "We ___ (buy) a new car; we've already chosen it.", ["are going to buy", "are buying"], "A plan or arrangement."],
-    ["g", 4, "Don't worry, I ___ (pay) for the tickets.", ["will pay"], "An offer."],
+    ["g", 4, "Don't worry, I ___ (pay) for the tickets.", ["will pay", "am going to pay"], "An offer."],
     ["g", 4, "By next year she ___ (work) here for a decade.", ["will have been working", "will have worked"], "Duration up to a future point."],
     ["g", 4, "At 10 a.m. tomorrow the students ___ (take) their final exam.", ["will be taking", "are taking"], "In progress at a future time / a scheduled arrangement."],
-    ["g", 4, "I'm sure they ___ (not / mind) if we're a bit late.", ["will not mind"], "I'm sure + will."],
-    ["g", 4, "What ___ (you / do) after you graduate? Have you decided?", ["are you going to do"], "Asking about intentions."],
+    ["g", 4, "I'm sure they ___ (not / mind) if we're a bit late.", ["will not mind", "are not going to mind"], "I'm sure + will."],
+    ["g", 4, "What ___ (you / do) after you graduate? Have you decided?", ["are you going to do", "are you doing", "will you do"], "Asking about intentions."],
     ["g", 5, "By the time we get there, the party ___ (finish).", ["will have finished"], "Completed before we arrive."],
     ["g", 5, "Once you ___ (sign) the contract, you can start work.", ["sign", "have signed"], "Once + present simple or present perfect."],
     ["g", 5, "The ceremony ___ (take) place on 15 May.", ["takes", "will take"], "An official programme."],
@@ -112,7 +112,7 @@
     ["g", 3, "The film ___ (already / start) when we got to the cinema.", ["had already started"], "Before a past moment."],
     ["g", 3, "Look! The children ___ (build) a snowman.", ["are building"], "Happening now."],
     ["g", 3, "I'm sure you ___ (do) well in the interview.", ["will do"], "A prediction with I'm sure."],
-    ["g", 3, "We ___ (go) to the mountains next weekend; we've booked a chalet.", ["are going"], "An arrangement."],
+    ["g", 3, "We ___ (go) to the mountains next weekend; we've booked a chalet.", ["are going", "are going to go"], "An arrangement."],
     ["g", 4, "He ___ (lose) his phone, so he can't call you.", ["has lost"], "A result now."],
     ["g", 4, "My grandparents ___ (meet) at a dance in 1960.", ["met"], "A date: past simple."],
     ["g", 4, "I ___ (learn) Spanish for two years, but I still can't speak it well.", ["have been learning"], "Duration of an activity up to now."],
@@ -133,7 +133,7 @@
     ["g", 4, "I ___ (mean) to email you for weeks, but I've been so busy.", ["have been meaning"], "Have been meaning to: an intention up to now."],
     ["g", 4, "This time next month I ___ (lie) on a beach in Thailand.", ["will be lying"], "In progress at a future time."],
     ["g", 4, "She ___ (be) a vegetarian since she was fifteen.", ["has been"], "A state up to now."],
-    ["g", 4, "He apologised for the mistakes he ___ (make).", ["had made"], "Earlier than the apology."],
+    ["g", 4, "He apologised for the mistakes he ___ (make).", ["had made", "made"], "Earlier than the apology."],
     ["g", 4, "The number of tourists ___ (increase) steadily at the moment.", ["is increasing"], "A trend in progress."],
     ["g", 4, "I'll lend you the book once I ___ (finish) it.", ["have finished", "finish"], "Once + present perfect or present simple."],
     ["g", 4, "When I was a student, I ___ (stay) up all night before exams.", ["used to stay", "would stay", "stayed"], "A past habit."],
@@ -142,7 +142,7 @@
     ["g", 5, "I ___ (not / sleep) well lately: I keep waking up at 4 a.m.", ["have not been sleeping"], "Lately + an ongoing situation."],
     ["g", 5, "It's high time you ___ (start) taking your studies seriously.", ["started"], "It's high time + past simple."],
     ["g", 5, "The project ___ (go) well until the funding was cut.", ["had been going", "was going"], "In progress up to a past event."],
-    ["g", 5, "Our guests ___ (arrive) any minute now.", ["will be arriving", "are arriving"], "A future event expected soon."],
+    ["g", 5, "Our guests ___ (arrive) any minute now.", ["will be arriving", "are arriving", "will arrive"], "A future event expected soon."],
     ["g", 5, "She ___ (write) three books and is working on a fourth.", ["has written"], "A number of completed works up to now."],
     ["g", 5, "If only I ___ (listen) to your advice!", ["had listened"], "Regret about the past."],
     ["p", 5, "A career change", [
@@ -182,7 +182,7 @@
     ["p", 3, "My first concert", [
       "I ___ (never / forget) my first concert. It ___ (be) in 2019, when I was fourteen. My dad ___ (buy) the tickets months before, and I ___ (count) the days ever since.",
       "When we ___ (arrive) at the stadium, thousands of people ___ (already / queue). While we ___ (wait), it started to rain, but nobody cared. Since then I ___ (be) to more than twenty concerts, and next month I ___ (see) the same band again — I ___ (buy) the tickets yesterday!"
-    ], [["will never forget"], ["was"], ["had bought"], ["had been counting"], ["arrived"], ["were already queuing", "were already queueing", "had already been queuing", "had already been queueing"], ["were waiting"], ["have been"], ["am seeing", "am going to see"], ["bought"]], [
+    ], [["will never forget", "have never forgotten"], ["was"], ["had bought"], ["had been counting"], ["arrived"], ["were already queuing", "were already queueing", "had already been queuing", "had already been queueing"], ["were waiting"], ["have been"], ["am seeing", "am going to see"], ["bought"]], [
       "A promise about the future.", "A date: past simple.", "Earlier than the concert.", "Duration up to the concert.", "A completed event.", "In progress when we arrived.", "In progress: while.", "Since then: up to now.", "An arrangement.", "Yesterday: finished time."
     ], "Read Alice's story."],
     ["p", 5, "The startup", [

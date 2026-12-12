@@ -22,10 +22,10 @@ P({ id: "tn-text", lesson: "tenses", type: "text", belt: 3, title: "An interview
     [["worked", "works"], "present simple → [worked]."],
     [["loved", "loves"], "[loved]."],
     [["had started", "started"], "past simple → [had started] (optional)."],
-    [["was"], "present continuous → [was working]."],
-    [["had just opened"], "present perfect → [had just opened]."],
-    [["would open"], "will → [would]."],
-    [["could"], "can → [could]."],
+    [["was", "is"], "present continuous → [was working]."],
+    [["had just opened", "has just opened"], "present perfect → [had just opened]."],
+    [["would open", "'d open"], "will → [would]."],
+    [["could", "can"], "can → [could]."],
     [["had to", "must"], "must → [had to]."],
     [["didn't come", "doesn't come", "did not come", "does not come"], "General truth: backshift optional."]
   ] });
@@ -73,7 +73,7 @@ P({ id: "ov-text", lesson: "orders-verbs", type: "text", belt: 4, title: "A diff
 /* ---------- no change ---------- */
 P({ id: "nc-mc", lesson: "no-change", type: "mc", belt: 4, items: [
   ["‘I'm hungry.’ → My brother says he ___ hungry.", ["is", "was", "had been"], 0, "Reporting verb in the present: [is]."],
-  ["‘I might be late.’ → She said she ___ be late.", ["might", "may", "might have"], 0, "might doesn't change."],
+  ["‘I might be late.’ → She said she ___ be late.", ["might", "mights", "might have"], 0, "might doesn't change."],
   ["‘Water freezes at 0°C.’ → The teacher said that water ___ at 0°C.", ["freezes", "had frozen", "froze up"], 0, "General truth: [freezes] (froze is also possible)."],
   ["‘I would love to come.’ → He said he ___ love to come.", ["would", "would have", "will"], 0, "would doesn't change."],
   ["‘You should rest.’ → The doctor said I ___ rest.", ["should", "should have", "shall"], 0, "should doesn't change."],
@@ -103,11 +103,11 @@ P({ id: "vc-gap", lesson: "verbs-c1", type: "gap", belt: 5, instr: "Complete the
   ["I object ___ being treated like a child!", [["to"]], "[object to] + -ing."]
 ] });
 P({ id: "vc-rewrite", lesson: "verbs-c1", type: "rewrite", belt: 5, instr: "Report each sentence using the verb in capitals.", items: [
-  ["‘It was me. I ate the last biscuit.’ (ADMIT)", ["He admitted eating the last biscuit.", "He admitted that he had eaten the last biscuit.", "She admitted eating the last biscuit.", "She admitted that she had eaten the last biscuit.", "He admitted having eaten the last biscuit."], "[admit] + -ing / that."],
+  ["‘It was me. I ate the last biscuit.’ (ADMIT)", ["He admitted eating the last biscuit.", "He admitted that he had eaten the last biscuit.", "She admitted eating the last biscuit.", "She admitted that she had eaten the last biscuit.", "He admitted having eaten the last biscuit.", "He admitted that he ate the last biscuit.", "She admitted that she ate the last biscuit.", "She admitted having eaten the last biscuit."], "[admit] + -ing / that."],
   ["‘You broke my phone!’ she said to Tom. (ACCUSE)", ["She accused Tom of breaking her phone.", "She accused Tom of having broken her phone."], "[accuse sb of] + -ing."],
   ["‘Don't swim after lunch,’ my grandma told me. (WARN)", ["My grandma warned me not to swim after lunch.", "My grandma warned me against swimming after lunch."], "[warn sb not to] / [against]."],
   ["‘Well done, you passed your exam!’ (CONGRATULATE)", ["She congratulated me on passing my exam.", "He congratulated me on passing my exam.", "They congratulated me on passing my exam."], "[congratulate sb on]."],
-  ["‘Why don't we take the train?’ said Anna. (SUGGEST)", ["Anna suggested taking the train.", "Anna suggested that we take the train.", "Anna suggested that we should take the train.", "Anna suggested that they take the train."], "[suggest] + -ing / that."],
+  ["‘Why don't we take the train?’ said Anna. (SUGGEST)", ["Anna suggested taking the train.", "Anna suggested that we take the train.", "Anna suggested that we should take the train.", "Anna suggested that they take the train.", "Anna suggested we take the train.", "Anna suggested we should take the train.", "Anna suggested that we took the train."], "[suggest] + -ing / that."],
   ["‘The room is dirty and too small,’ said the guest. (COMPLAIN)", ["The guest complained that the room was dirty and too small."], "[complain that]."],
   ["‘I'll pay, and I won't take no for an answer!’ said Marco. (INSIST)", ["Marco insisted on paying.", "Marco insisted that he would pay.", "Marco insisted that he pay."], "[insist on] + -ing."],
   ["‘Please, please don't leave!’ she said to him. (BEG)", ["She begged him not to leave."], "[beg sb not to]."]

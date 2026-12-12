@@ -134,7 +134,7 @@ P({ id: "as-errors", lesson: "review", type: "correct", belt: 3, items: [
   ["More you study, more you learn.", ["The more you study, the more you learn."], "[The more …, the more …]."],
   ["Your shoes are similar of mine.", ["Your shoes are similar to mine."], "[similar to]."],
   ["This test isn't as easy like the last one.", ["This test isn't as easy as the last one."], "As … [as]."],
-  ["Today is a bit more cold.", ["Today is a bit colder.", "It's a bit colder today."], "One syllable: [colder]."],
+  ["Today is a bit more cold.", ["Today is a bit colder.", "It's a bit colder today.", "Today is a little colder.", "It's a little colder today."], "One syllable: [colder]."],
   ["This phone is less cheaper than that one.", ["This phone is less expensive than that one.", "This phone is cheaper than that one."], "Less + base adjective, or just the comparative."],
   ["Bigger it is, better it is.", ["The bigger it is, the better it is.", "The bigger, the better."], "[The …-er, the …-er]."]
 ] });

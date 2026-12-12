@@ -16,7 +16,7 @@
     ["g", 5, "The more I ___ (read) about the case, the less I understand it.", ["read"], "A general truth about now: present simple."],
     ["g", 5, "Lately, I ___ (find) it hard to concentrate.", ["have been finding", "have found"], "Lately + a recent, ongoing situation."],
     ["g", 5, "Hardly anyone ___ (realise) how much water a single burger requires.", ["realises", "realizes"], "A general fact: present simple."],
-    ["g", 5, "We ___ (look) into the matter and will get back to you shortly.", ["are looking"], "An activity in progress around now: present continuous."],
+    ["g", 5, "We ___ (look) into the matter and will get back to you shortly.", ["are looking", "have looked"], "An activity in progress around now: present continuous."],
     ["g", 5, "This is the third complaint we ___ (receive) this week.", ["have received"], "It's the third … + present perfect."],
     ["g", 5, "She ___ (constantly / question) my decisions, which I find exhausting.", ["is constantly questioning"], "Constantly + present continuous: an irritating habit."],
     ["g", 5, "I ___ (mean) to ask you – how did the interview go?", ["have been meaning"], "Have been meaning to: an intention for some time."],
@@ -58,7 +58,7 @@
     ["g", 3, "How long ago ___ (you / move) to this town?", ["did you move"], "Ago = finished time: past simple."],
     ["g", 5, "It's high time we ___ (do) something about the traffic.", ["did"], "It's high time + past simple (unreal present)."],
     ["g", 5, "The company ___ (grow) steadily ever since it was founded.", ["has grown", "has been growing"], "Ever since + up to now: present perfect."],
-    ["g", 5, "When I last saw him, he ___ (look) much thinner.", ["looked"], "A past state at a finished time: past simple."],
+    ["g", 5, "When I last saw him, he ___ (look) much thinner.", ["looked", "was looking"], "A past state at a finished time: past simple."],
     ["g", 5, "I'd rather you ___ (not / mention) this to anyone.", ["did not mention"], "I'd rather + past simple for the present."],
     ["g", 5, "She ___ (have) her hair cut, hasn't she? It looks great.", ["has had"], "Present result of a recent action: present perfect."],
     ["g", 5, "We ___ (sit) in the garden when it suddenly started to hail.", ["were sitting"], "In progress when interrupted: past continuous."]

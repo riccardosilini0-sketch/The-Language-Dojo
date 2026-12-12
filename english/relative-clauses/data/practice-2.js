@@ -72,7 +72,7 @@ P({ id: "pt-mc", lesson: "participle", type: "mc", belt: 5, items: [
   ["She was the last ___ the building.", ["to leave", "leaving", "left"], 0, "the last + [to leave]."],
   ["The novel, ___ in 1813, is still popular.", ["published", "publishing", "to publish"], 0, "Passive: [published]."],
   ["Anyone ___ information should call this number.", ["needing", "needed", "to need"], 0, "Active: [needing]."],
-  ["The next train ___ is the 10.15 to Verona.", ["to leave", "leaving", "left"], 0, "next + [to leave]."],
+  ["The next train ___ is the 10.15 to Verona.", ["to leave", "leave", "left"], 0, "next + [to leave]."],
   ["The money ___ will go to charity.", ["raised", "raising", "to raise"], 0, "Passive: [raised]."],
   ["The boy ___ me yesterday was Luca.", ["who called", "calling", "called"], 0, "A single past action: full clause [who called]."]
 ] });

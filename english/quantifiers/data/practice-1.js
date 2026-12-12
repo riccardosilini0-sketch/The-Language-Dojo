@@ -31,7 +31,7 @@ P({ id: "cu-errors", lesson: "countable", type: "correct", belt: 2, items: [
   ["We've got a lot of homeworks.", ["We've got a lot of homework.", "We have got a lot of homework."], "Homework: no plural."],
   ["How many money do you need?", ["How much money do you need?"], "Uncountable: [how much]."],
   ["I need a new furniture for my room.", ["I need some new furniture for my room.", "I need new furniture for my room.", "I need a new piece of furniture for my room."], "Furniture: no a."],
-  ["There isn't some bread.", ["There isn't any bread."], "Negative: [any]."],
+  ["There isn't some bread.", ["There isn't any bread.", "There's no bread.", "There is no bread."], "Negative: [any]."],
   ["My luggages are very heavy.", ["My luggage is very heavy."], "Luggage: no plural, singular verb."],
   ["I've got a lot of works this week.", ["I've got a lot of work this week."], "Work (lavoro): no plural."],
   ["Can I have a bread, please?", ["Can I have some bread, please?", "Can I have a piece of bread, please?", "Can I have a slice of bread, please?"], "Bread: some bread, a slice of bread."],
@@ -65,15 +65,15 @@ P({ id: "qf-mc", lesson: "quantifiers", type: "mc", belt: 2, items: [
 ] });
 P({ id: "qf-gap", lesson: "quantifiers", type: "gap", belt: 2, instr: "Complete the sentences with much, many, a few, a little, too or enough.", items: [
   ["How ___ brothers have you got?", [["many"]], "Countable: [many]."],
-  ["There isn't ___ milk left. Can you buy some?", [["much"]], "Uncountable, negative: [much]."],
-  ["I've got ___ friends in Rome, so I'm not alone there.", [["a few"]], "Countable plural, positive: [a few]."],
+  ["There isn't ___ milk left. Can you buy some?", [["much", "enough"]], "Uncountable, negative: [much]."],
+  ["I've got ___ friends in Rome, so I'm not alone there.", [["a few", "many"]], "Countable plural, positive: [a few]."],
   ["Could I have ___ more coffee, please?", [["a little"]], "Uncountable, small amount: [a little]."],
   ["It's ___ cold to go to the beach.", [["too"]], "More than acceptable: [too] + adjective."],
   ["Is the room big ___ for twenty people?", [["enough"]], "Adjective + [enough]."],
   ["How ___ does this cost?", [["much"]], "Price: [How much]."],
   ["I've got ___ homework: I can't come out tonight.", [["too much"]], "Uncountable, more than right: [too much]."],
   ["There are ___ people here. Let's go somewhere quieter.", [["too many"]], "Countable plural, more than right: [too many]."],
-  ["We haven't got ___ time to visit the museum.", [["enough"]], "[enough] + noun."]
+  ["We haven't got ___ time to visit the museum.", [["enough", "much"]], "[enough] + noun."]
 ] });
 P({ id: "qf-errors", lesson: "quantifiers", type: "correct", belt: 2, items: [
   ["There are much people here.", ["There are a lot of people here.", "There are many people here.", "There are lots of people here."], "Countable: [a lot of] / many."],
@@ -227,7 +227,7 @@ P({ id: "zr-gap", lesson: "zero", type: "gap", belt: 3, instr: "Complete with th
   ["___ chocolate you bought was delicious.", [["The"]], "Specific: [The]."],
   ["She plays ___ violin in an orchestra.", [["the"]], "Instrument: [the]."],
   ["We play ___ basketball on Thursdays.", [["-", "–", "—"]], "Sport: no article."],
-  ["My grandma is in ___ hospital with a broken leg.", [["-", "–", "—"]], "As a patient: no article."],
+  ["My grandma is in ___ hospital with a broken leg.", [["-", "–", "—", "the"]], "As a patient: no article."],
   ["Have you ever been to ___ United Kingdom?", [["the"]], "[the] United Kingdom."],
   ["We went skiing in ___ Alps.", [["the"]], "Mountain range: [the]."],
   ["Rome is the capital of ___ Italy.", [["-", "–", "—"]], "Country: no article."],
@@ -252,7 +252,7 @@ P({ id: "zr-errors", lesson: "zero", type: "correct", belt: 3, items: [
   ["We had the breakfast at eight.", ["We had breakfast at eight."], "Meal: no article."],
   ["My brother goes to the university in Milan.", ["My brother goes to university in Milan.", "My brother is at university in Milan."], "Institution: no article."],
   ["I'd like to visit United States.", ["I'd like to visit the United States.", "I would like to visit the United States."], "[the] United States."],
-  ["She plays guitar and the volleyball.", ["She plays the guitar and volleyball."], "Instrument [the]; sport no article."],
+  ["She plays guitar and the volleyball.", ["She plays the guitar and volleyball.", "She plays guitar and volleyball."], "Instrument [the]; sport no article."],
   ["The children need love.", ["Children need love."], "In general: no article."],
   ["I'll see you the next Monday.", ["I'll see you next Monday."], "No article with next + day."]
 ] });
@@ -264,7 +264,7 @@ P({ id: "zr-text", lesson: "zero", type: "text", belt: 3, title: "A year in Edin
     ["", "At weekends she travelled around {11} Highlands and even swam in {12} North Sea. What {13} experience!"]
   ],
   gaps: [
-    [["a"], "[a] year."], [["-", "–", "—"], "Country: no article."], [["-", "–", "—"], "Institution: go to university."], [["-", "–", "—"], "Subject: no article."],
+    [["a"], "[a] year."], [["-", "–", "—"], "Country: no article."], [["-", "–", "—", "the"], "Institution: go to university."], [["-", "–", "—"], "Subject: no article."],
     [["a"], "First mention: [a]."], [["the"], "Only one: [the] castle."], [["the"], "Specific: [the] people in Edinburgh."], [["the"], "Specific: [the] weather there."],
     [["-", "–", "—"], "go to work."], [["-", "–", "—"], "by bike."], [["the"], "Mountain region: [the] Highlands."], [["the"], "Sea: [the] North Sea."], [["an"], "[What an] experience!"]
   ] });

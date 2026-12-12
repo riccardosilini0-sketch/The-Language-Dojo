@@ -43,7 +43,7 @@ P({ id: "review-errors", lesson: "review", type: "correct", belt: 2, title: "Mix
   ["Do you have got a bike?", ["Have you got a bike?", "Do you have a bike?"], "[Have you got]…? or [Do you have]…?"],
   ["She cans speak German.", ["She can speak German."], "No -s with can."],
   ["Where you are from?", ["Where are you from?"], "Question word + be + subject."],
-  ["My birthday is in 4th July.", ["My birthday is on 4th July.", "My birthday is on 4 July.", "My birthday is on July 4th."], "Dates: [on]."]
+  ["My birthday is in 4th July.", ["My birthday is on 4th July.", "My birthday is on 4 July.", "My birthday is on July 4th.", "My birthday is on the 4th of July.", "My birthday is on July 4."], "Dates: [on]."]
 ] });
 
 P({ id: "final-test", lesson: "review", type: "mc", belt: 2, test: true, title: "Basics – Final test",

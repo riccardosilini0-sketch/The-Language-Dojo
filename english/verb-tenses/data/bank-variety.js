@@ -102,7 +102,7 @@
     ["q", 3, "Write a question.", "what / you / do / after university?", ["What are you going to do after university?"], "Asking about plans → going to."],
     ["o", 2, "We are going to visit our grandparents.", [], "Subject + be + going to + base form."],
     ["j", 3, "I promise I’m going to call you tonight.", false, ["I promise I'll call you tonight.", "I promise I will call you tonight."], "Promises → will."],
-    ["d", 3, "In a café.", [["Waiter", "Are you ready to order?"], ["Nina", "Yes, I ___ (have) the soup, please."], ["Waiter", "And your friend?"], ["Nina", "She’s not hungry. She ___ (have) lunch with her parents later – they planned it last week."]], [["will have", "'ll have"], ["is going to have", "'s going to have"]], "Decision now → will; arrangement/plan → going to."],
+    ["d", 3, "In a café.", [["Waiter", "Are you ready to order?"], ["Nina", "Yes, I ___ (have) the soup, please."], ["Waiter", "And your friend?"], ["Nina", "She’s not hungry. She ___ (have) lunch with her parents later – they planned it last week."]], [["will have", "'ll have"], ["is going to have", "'s going to have", "is having"]], "Decision now → will; arrangement/plan → going to."],
     ["h", 3, "Match the beginnings and endings.", [["I’m cold.", "– I’ll close the window."], ["We’re going to move house:", "we’ve already found a buyer."], ["Watch out!", "You’re going to fall!"], ["Don’t worry about the exam,", "I’m sure you’ll pass."]], "Will: decisions now, opinions; going to: plans, evidence."]
   ]);
 
@@ -160,7 +160,7 @@
     ["k", 3, "Shakespeare ___ 37 plays.", ["Past simple (wrote)", "Present perfect (has written)", "Past perfect (had written)"], "Shakespeare is dead: his life is a finished period."],
     ["o", 3, "Have you finished your homework yet?", [], "Yet goes at the end of questions in the present perfect."],
     ["h", 3, "Match the beginnings and endings.", [["I’ve lost my wallet –", "can you lend me some money?"], ["I lost my wallet last year,", "but someone found it."], ["She has worked here", "since 2015."], ["She worked there", "for two years, then left."]], "Present result/unfinished period → present perfect; finished time → past simple."],
-    ["d", 3, "Catching up.", [["Ivy", "___ (you / see) the new Batman film?"], ["Dan", "Yes, I ___ (see) it on Saturday. It was brilliant!"]], [["Have you seen"], ["saw"]], "No time → present perfect; on Saturday → past simple."]
+    ["d", 3, "Catching up.", [["Ivy", "___ (you / see) the new Batman film?"], ["Dan", "Yes, I ___ (see) it on Saturday. It was brilliant!"]], [["Have you seen", "Did you see"], ["saw"]], "No time → present perfect; on Saturday → past simple."]
   ]);
 
   D.extend("will-vs-ps-timetable", [
@@ -282,7 +282,7 @@
     ["q", 6, "Write the sentence.", "rarely / I / see / such dedication", ["Rarely have I seen such dedication."], "Rarely + inversion with the present perfect."],
     ["j", 6, "Had I known about the strike, I would have taken the car.", true, [], "Inverted third conditional: had I known = if I had known."],
     ["j", 6, "Hardly the speech had ended when the protests began.", false, ["Hardly had the speech ended when the protests began."], "Hardly requires inversion: hardly had…"],
-    ["d", 6, "A review.", [["Critic", "Seldom ___ (I / see) a debut so assured. By the time the final chapter ___ (begin), the author ___ (build) a world so convincing that readers ___ (still / think) about it for weeks to come."]], [["have I seen"], ["begins"], ["has built"], ["will still be thinking"]], "Inversion, narrative present, completed result, future in progress."],
+    ["d", 6, "A review.", [["Critic", "Seldom ___ (I / see) a debut so assured. By the time the final chapter ___ (begin), the author ___ (build) a world so convincing that readers ___ (still / think) about it for weeks to come."]], [["have I seen"], ["begins"], ["has built", "will have built"], ["will still be thinking", "will still think"]], "Inversion, narrative present, completed result, future in progress."],
     ["h", 6, "Match the beginnings and endings.", [["Were the government to raise taxes,", "there would be protests."], ["Under no circumstances", "should you open this door."], ["Had they left earlier,", "they wouldn’t have missed the flight."], ["Only later did I understand", "what she had meant."]], "Formal inversion structures."],
     ["c", 6, "I’d rather you ___ (not / tell / anyone) about this yet.", ["did not tell anyone", "didn't tell anyone"], "I’d rather + subject + past simple for a present/future preference."]
   ]);

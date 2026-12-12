@@ -4,7 +4,7 @@
   "use strict";
 
   D.extend("future-simple", [
-    ["g", 1, "I think it ___ (rain) tomorrow.", ["will rain"], "A prediction based on opinion (“I think”): will + base form."],
+    ["g", 1, "I think it ___ (rain) tomorrow.", ["will rain", "is going to rain"], "A prediction based on opinion (“I think”): will + base form."],
     ["m", 1, "That bag looks heavy. — Don't worry, I ___ you.", ["will help", "help", "am helping", "helped"], "An offer made at the moment of speaking: will."],
     ["e", 1, "[She] [will comes] [later].", 1, ["will come"], "After will, use the base form without -s."],
     ["i", 1, "Ti chiamo domani.", "I ___ you tomorrow.", ["will call", "will phone", "will ring"], "A promise or spontaneous decision about the future: will."],
@@ -14,7 +14,7 @@
     ["g", 3, "I promise I ___ (not / forget) your birthday.", ["will not forget"], "Promises take will."],
     ["m", 3, "In fifty years, people ___ on Mars, maybe.", ["will live", "are living", "live", "lived"], "A general prediction about the distant future: will."],
     ["e", 3, "[If] [it] [will rain], [we'll stay] [at home].", 2, ["rains"], "After “if” in a future condition, use the present simple."],
-    ["i", 3, "Penso che vincerà la nostra squadra.", "I think our team ___ .", ["will win"], "Prediction with “I think”: will."],
+    ["i", 3, "Penso che vincerà la nostra squadra.", "I think our team ___ .", ["will win", "is going to win"], "Prediction with “I think”: will."],
     ["x", 4, "Your friend has left her wallet at home.", "Don't worry, I ___ (pay) for you.", ["will pay"], "A spontaneous offer: will."],
     ["t", 4, "Rewrite as an offer with “Shall”.", "Do you want me to carry your bag?", "___ your bag?", ["Shall I carry"], "Shall I…? makes an offer."],
     ["e", 4, "[I'll see] [you] [when] [I will get] [back].", 3, ["I get"], "After “when” referring to the future, use the present simple."],
@@ -23,7 +23,7 @@
     ["i", 5, "Non preoccuparti, non lo dirò a nessuno.", "Don't worry, I ___ anyone.", ["will not tell"], "A promise in the negative: won't."],
     ["x", 5, "The doctor looks at your X-ray.", "Your arm ___ (heal) in about six weeks.", ["will heal"], "A prediction based on expertise: will."],
     ["e", 5, "[Look at those clouds —] [it] [will rain] [soon].", 2, ["is going to rain"], "A prediction based on present evidence: be going to."],
-    ["t", 6, "Rewrite with “will” and “probably”.", "Prices are likely to go up next year.", "Prices ___ up next year.", ["will probably go"], "Probably goes after will in affirmative sentences."],
+    ["t", 6, "Rewrite with “will” and “probably”.", "Prices are likely to go up next year.", "Prices ___ up next year.", ["will probably go", "are probably going to go", "are likely to go"], "Probably goes after will in affirmative sentences."],
     ["g", 6, "Someone's at the door. That ___ (be) the postman — I'm expecting a parcel.", ["will be"], "Will can express a confident assumption about the present."],
     ["e", 6, "[By the time] [you will arrive], [we] [will have eaten].", 1, ["you arrive"], "Time clauses (by the time, when, as soon as) take a present tense."]
   ]);
@@ -40,7 +40,7 @@
     ["m", 3, "I've decided — I ___ apply for the job.", ["am going to", "will", "would", "am going"], "A decision already made: be going to."],
     ["e", 3, "[He] [is going to] [studies] [medicine].", 2, ["study"], "After going to, use the base form."],
     ["i", 3, "Guarda quel bicchiere: sta per cadere!", "Look at that glass: it ___ fall!", ["is going to", "is about to"], "Imminent event with evidence."],
-    ["x", 4, "The score is 4–0 with five minutes left.", "Our team ___ (win) the match.", ["is going to win"], "A prediction based on the present situation."],
+    ["x", 4, "The score is 4–0 with five minutes left.", "Our team ___ (win) the match.", ["is going to win", "will win"], "A prediction based on the present situation."],
     ["t", 4, "Use “going to” for an intention.", "My plan is to save money for a car.", "I ___ money for a car.", ["am going to save"], "Plans and intentions: be going to."],
     ["e", 4, "[She] [has already decided]: [she] [will study] [law].", 3, ["is going to study"], "A decision made earlier takes be going to, not will."],
     ["g", 5, "I ___ (be going) to call you yesterday, but I forgot.", ["was going"], "Was/were going to = an intention in the past that did not happen."],
@@ -104,7 +104,7 @@
     ["i", 4, "Alle otto starò ancora lavorando.", "At eight I ___ .", ["will still be working"], "Still in progress at a future time."],
     ["e", 4, "[When you get here], [we] [will be eat] [dinner].", 2, ["will be eating"], "Future continuous: will be + -ing."],
     ["x", 5, "The match starts at 3 and lasts 90 minutes.", "At 4 o'clock the players ___ (still / play).", ["will still be playing"], "In progress at 4."],
-    ["c", 5, "By this time next year, she ___ (live) in Tokyo.", ["will be living"], "A situation in progress at a future point."],
+    ["c", 5, "By this time next year, she ___ (live) in Tokyo.", ["will be living", "will live"], "A situation in progress at a future point."],
     ["t", 6, "Rewrite to sound less direct.", "Will you stay for dinner?", "___ for dinner?", ["Will you be staying"], "The future continuous avoids sounding like a request."],
     ["m", 6, "Ladies and gentlemen, we ___ shortly at Heathrow.", ["will be landing", "will have landed", "land", "are land"], "Announcements of an event in the normal course of things."],
     ["g", 6, "Stop by around five — I ___ (wait) for you at the café.", ["will be waiting"], "In progress at a future time."]

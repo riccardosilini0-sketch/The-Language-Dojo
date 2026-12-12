@@ -83,13 +83,13 @@
 
   /* ---------- FUTURE SIMPLE (WILL) (A2–B2) ---------- */
   D.extend("future-simple", [
-    ["g", 3, "Don't worry – I'm sure everything ___ (be) fine.", ["will be"], "Confident prediction: will."],
+    ["g", 3, "Don't worry – I'm sure everything ___ (be) fine.", ["will be", "is going to be"], "Confident prediction: will."],
     ["m", 3, "I've forgotten my pen. – Don't worry, I ___ you one.", ["'ll lend", "am lending", "lend", "am going to lend"], "Instant offer."],
     ["i", 3, "Ti prometto che non arriverò in ritardo.", "I promise I ___ late.", ["will not be", "won't be"], "Promise: won't."],
-    ["x", 3, "A fortune teller looks at your hand.", "You ___ (meet) someone special soon.", ["will meet"], "Prediction about the future."],
+    ["x", 3, "A fortune teller looks at your hand.", "You ___ (meet) someone special soon.", ["will meet", "are going to meet"], "Prediction about the future."],
     ["g", 4, "That ___ (be) Tom at the door – he said he'd come at six.", ["will be"], "Will for a confident assumption about the present."],
     ["m", 4, "The car ___ start! I think the battery is flat.", ["won't", "doesn't going to", "isn't", "not will"], "Won't for refusal or something that doesn't work."],
-    ["t", 4, "Rewrite with “will” to express certainty.", "I'm sure she knows the answer.", "She ___ the answer.", ["will know"], "Will for deduction about the present."],
+    ["t", 4, "Rewrite with “will” to express certainty.", "I'm sure she knows the answer.", "She ___ the answer.", ["will know", "must know"], "Will for deduction about the present."],
     ["e", 4, "[I] [won't] [to forget] [your birthday this year].", 2, ["forget"], "will/won't + base form without to."],
     ["d", 4, "A difficult client.", [["Lia", "He says he ___ (not / pay) until we fix the problem."], ["Ted", "OK, I ___ (call) him right now and explain."]], [["will not pay", "won't pay"], ["will call", "'ll call"]], "Refusal (won't) and an instant decision (will)."],
     ["j", 4, "Shall we go for a pizza tonight?", true, [], "Shall we…? for suggestions."]
@@ -111,7 +111,7 @@
     ["e", 5, "[Don't worry about the plants –] [I'll water] [them while you] [will be travelling].", 3, ["are travelling", "travel"], "Time clause (while): present tense for the future."],
     ["d", 5, "A busy week.", [["Boss", "Can you come to the meeting on Friday?"], ["Amy", "I'm afraid I ___ (fly) back from Tokyo then, so I ___ (not / attend) until Monday."]], [["will be flying"], ["will not be attending", "won't be attending", "will not be able to attend", "won't be able to attend"]], "Future continuous for a future in progress and for neutral future facts."],
     ["i", 5, "Passerai dal supermercato più tardi? Mi serve il latte.", "___ past the supermarket later? I need some milk.", ["Will you be going"], "Polite question about plans: future continuous."],
-    ["x", 5, "Predicting the future of work.", "In twenty years, many of us ___ (work) alongside robots.", ["will be working"], "Situation in progress at a future time."],
+    ["x", 5, "Predicting the future of work.", "In twenty years, many of us ___ (work) alongside robots.", ["will be working", "will work"], "Situation in progress at a future time."],
     ["j", 5, "Next week at this time, I'll be lie on a beach.", false, ["Next week at this time, I'll be lying on a beach."], "will be + -ing."],
     ["q", 5, "Write a sentence in the future continuous.", "this time tomorrow / we / fly / over the Alps", ["This time tomorrow we will be flying over the Alps."], "In progress at a future moment."],
     ["h", 5, "Match the beginnings and endings.", [["Don't call me at nine –", "I'll be putting the children to bed."], ["Will you be using the car", "this evening? I'd like to borrow it."], ["In ten years' time,", "people will be travelling in driverless cars."], ["I can post your letter –", "I'll be going past the post office anyway."]], "Future continuous: in progress at a future time, polite enquiries, and actions in the normal course of events."],

@@ -103,7 +103,7 @@ P({ id: "an-mc", lesson: "adj-noun", type: "mc", belt: 4, items: [
   ["It's a ___ illness, but he'll recover.", ["serious", "heavy", "grave of"], 0, "[serious] illness."],
   ["The motorway was closed because of ___ fog.", ["thick", "fat", "strong"], 0, "[thick] fog."],
   ["Christmas lunch is always a ___ meal.", ["heavy", "strong", "hard"], 0, "[heavy] meal = pasto pesante."],
-  ["After the trip I fell into a ___ sleep.", ["deep", "heavy", "low"], 0, "[deep] sleep."]
+  ["After the trip I fell into a ___ sleep.", ["deep", "strong", "low"], 0, "[deep] sleep."]
 ] });
 P({ id: "an-halves", lesson: "adj-noun", type: "halves", belt: 4, instr: "Match each adjective with the noun it collocates with.",
   left: ["strong", "heavy", "thick", "high", "close", "stale", "serious", "deep", "bright", "light"],
@@ -193,7 +193,7 @@ P({ id: "ff2-mc", lesson: "false-2", type: "mc", belt: 4, items: [
   ["This pillow is lovely and ___.", ["soft", "morbid", "smooth of"], 0, "Morbido = [soft]."],
   ["I can't sleep with all this ___ outside.", ["noise", "rumour", "rumor"], 0, "Rumore = [noise]."],
   ["I need a ___ for this postcard.", ["stamp", "press", "print"], 0, "Francobollo = [stamp]."],
-  ["‘Pride and Prejudice’ is a ___ by Jane Austen.", ["novel", "romance", "short story"], 0, "Romanzo = [novel]."],
+  ["‘Pride and Prejudice’ is a ___ by Jane Austen.", ["novel", "roman", "short story"], 0, "Romanzo = [novel]."],
   ["Our new classmate is really ___: everyone likes her.", ["nice", "sympathetic", "simpatic"], 0, "Simpatica = [nice]."]
 ] });
 P({ id: "ff2-errors", lesson: "false-2", type: "correct", belt: 4, items: [
@@ -259,11 +259,11 @@ P({ id: "rev-text", lesson: "review", type: "text", belt: 4, title: "My first we
     ["", "The hours were long and I often had to {10} the midnight oil, but at the end of the summer I was over the {11}: I had saved enough money for a trip, and I had learnt more English than in three years of school. I still {12} in touch with my Polish friend."]
   ],
   gaps: [
-    [["got", "found"], "[get] a job."],
+    [["got", "found", "had"], "[get] a job."],
     [["stomach", "tummy"], "[butterflies in my stomach]."],
     [["made"], "[make] mistakes."],
     [["mistake"], "[by mistake]."],
-    [["understanding", "sympathetic", "kind"], "Comprensiva = [understanding]."],
+    [["understanding", "sympathetic", "kind", "nice", "patient", "friendly", "supportive", "helpful", "good"], "Comprensiva = [understanding]."],
     [["do"], "[do] my best."],
     [["ropes"], "[learn the ropes]."],
     [["made"], "[make] friends."],

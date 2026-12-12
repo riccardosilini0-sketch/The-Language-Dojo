@@ -78,7 +78,7 @@
     ["g", 3, "It's the first time she ___ (fly).", ["has flown"], "It's the first time + present perfect."],
     ["g", 3, "Prices ___ (go) up a lot this year.", ["have gone"], "This year is not finished: present perfect."],
     ["g", 3, "___ (it / stop) raining yet?", ["has it stopped"], "Yet in questions: present perfect."],
-    ["g", 3, "Sorry, I ___ (forget) your name.", ["have forgotten"], "The result is now: I can't remember it."],
+    ["g", 3, "Sorry, I ___ (forget) your name.", ["have forgotten", "forgot"], "The result is now: I can't remember it."],
     ["g", 4, "The company ___ (open) three new shops since January.", ["has opened"], "Since + a number of completed actions: present perfect simple."],
     ["g", 4, "I ___ (not / see) him since last summer.", ["have not seen"], "Negative + since: present perfect."],
     ["g", 4, "Scientists ___ (discover) a new species of frog.", ["have discovered"], "News: present perfect for a recent event with no time given."],

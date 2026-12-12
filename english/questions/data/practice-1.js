@@ -66,7 +66,7 @@ P({ id: "wh-gap", lesson: "wh", type: "gap", belt: 2, instr: "Complete the quest
 P({ id: "wh-errors", lesson: "wh", type: "correct", belt: 3, items: [
   ["Where you live?", ["Where do you live?"], "[do you]."],
   ["What did she said?", ["What did she say?"], "[say]."],
-  ["Since how long do you study English?", ["How long have you studied English?", "How long have you been studying English?"], "[How long] + present perfect."],
+  ["Since how long do you study English?", ["How long have you studied English?", "How long have you been studying English?", "How long have you been learning English?", "How long have you learnt English?", "How long have you learned English?"], "[How long] + present perfect."],
   ["Why you are sad?", ["Why are you sad?"], "[are you]."],
   ["How much people came?", ["How many people came?"], "Countable: [How many]."],
   ["How is your brother old?", ["How old is your brother?"], "[How old is]…?"],

@@ -104,7 +104,7 @@ D.add({ id: "ppf-vs-ppfc", area: "contrasts", group: "past", title: "Past Perfec
     ["g", 4, "She ___ (know) him for years before they started working together.", ["had known"], "Know is a state verb, so we use the past perfect simple even with duration."],
     ["m", 4, "The children's faces were muddy — they ___ in the garden.", ["had been playing", "had played", "have played", "play"], "The muddy faces are the side effect of an activity: past perfect continuous."],
     ["g", 4, "How many countries ___ (you / visit) before you turned eighteen?", ["had you visited"], "How many asks about completed experiences: past perfect simple."],
-    ["m", 5, "Her eyes were red and puffy; it was obvious she ___ .", ["had been crying", "had cried", "cried", "has cried"], "Visible evidence of a recent activity in a past context: past perfect continuous."],
+    ["m", 5, "Her eyes were red and puffy; it was obvious she ___ .", ["had been crying", "is crying", "cried", "has cried"], "Visible evidence of a recent activity in a past context: past perfect continuous."],
     ["g", 5, "By the end of the tour, the band ___ (perform) in over forty cities.", ["had performed"], "A completed total (over forty cities): past perfect simple."],
     ["m", 5, "The kitchen was a mess: flour everywhere, dirty bowls in the sink. Clearly, someone ___ .", ["had been baking", "has been baking", "bakes", "is baking"], "We deduce the activity from its effects in the past: past perfect continuous."]
   ] });
@@ -202,7 +202,7 @@ D.add({ id: "pp-vs-ps", area: "contrasts", group: "other", title: "Present Perfe
     ["g", 2, "We ___ (move) to this town in 2018.", ["moved"], "‘In 2018’ is a finished time: past simple."],
     ["g", 2, "We ___ (live) in this town since 2018.", ["have lived", "have been living"], "‘Since 2018’ describes a situation continuing up to now: present perfect."],
     ["m", 2, "When ___ your phone?", ["did you lose", "have you lost", "had you lost", "do you lose"], "Questions with when ask about a finished past time: past simple."],
-    ["m", 2, "I ___ my homework, so now I can relax.", ["have finished", "finished", "finish", "had finished"], "The past action has a present result (now I can relax). In British English we use the present perfect."],
+    ["m", 2, "I ___ my homework, so now I can relax.", ["have finished", "am finishing", "finish", "had finished"], "The past action has a present result (now I can relax). In British English we use the present perfect."],
     ["g", 3, "She ___ (work) at the bank for ten years, but she retired in 2020.", ["worked"], "The period is finished (she retired): past simple."],
     ["g", 3, "She ___ (work) at the bank for ten years and she still loves it.", ["has worked", "has been working"], "She still works there: present perfect."],
     ["m", 3, "Shakespeare ___ 37 plays.", ["wrote", "has written", "writes", "had written"], "Shakespeare's life is a finished period: past simple."],
