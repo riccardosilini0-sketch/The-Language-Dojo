@@ -117,7 +117,7 @@
     <a class="btn soft sm" id="trLink" href="${esc(v.transcript)}" target="_blank" rel="noopener" hidden>Official transcript ↗</a></div>`; };
 
   /* ---------------- router ---------------- */
-  $("#tabs").innerHTML = [["home", "Overview"], ...SKILLS.map(s => [s[0], s[1]]), ["exams", "Cambridge Exams"]].map(([k, l]) => `<a class="tab" href="#${k}" data-tab="${k}">${l}</a>`).join("");
+  $("#tabs").innerHTML = [["home", "Overview"], ["exams", "Cambridge Exams"], ...SKILLS.map(s => [s[0], s[1]])].map(([k, l]) => `<a class="tab" href="#${k}" data-tab="${k}">${l}</a>`).join("");
   const view = () => $("#view");
   function route() {
     const h = location.hash.replace(/^#\/?/, "") || "home";
@@ -138,11 +138,11 @@
   function renderHome() {
     view().innerHTML = `
       <div class="vhead"><p>Practise the four skills tested in international English exams at levels B1, B2 and C1. Every text and task is original, and every answer comes with an explanation.</p></div>
-      ${window.Dojo.list(SKILLS.map(([k, name, desc]) => {
+      ${window.Dojo.list([window.Dojo.row({ href: "#exams", badge: ICON.exam, title: "Cambridge Exams", sub: "B1 Preliminary and B2 First, part by part: the same task types as in the real exams.",
+        meta: EXAMS.map(x => `<i class="bdot" style="background:${B.get(x.level).color}"></i>${CEFR[x.level]} ${TASKS.filter(t => t.exam === x.id).length}`).join(" ") })].concat(SKILLS.map(([k, name, desc]) => {
         const ts = TASKS.filter(t => t.skill === k);
         return window.Dojo.row({ href: `#${k}`, badge: ICON[k], title: name, sub: desc, meta: LEVELS.map(l => `<i class="bdot" style="background:${B.get(l).color}"></i>${CEFR[l]} ${ts.filter(t => t.level === l).length}`).join(" ") });
-      }).concat(window.Dojo.row({ href: "#exams", badge: ICON.exam, title: "Cambridge Exams", sub: "B1 Preliminary and B2 First, part by part: the same task types as in the real exams.",
-        meta: EXAMS.map(x => `<i class="bdot" style="background:${B.get(x.level).color}"></i>${CEFR[x.level]} ${TASKS.filter(t => t.exam === x.id).length}`).join(" ") })))}
+      })))}
       <div class="card sk-note"><h3>How it works</h3><ul>
         <li>Choose a skill and a level, then a task.</li>
         <li>Do the task, then press “Check answers” to see what is right and why.</li>
