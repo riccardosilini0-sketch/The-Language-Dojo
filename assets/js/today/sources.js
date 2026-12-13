@@ -68,7 +68,7 @@
     R.LESSONS.forEach(l => {
       const b = R.BANDS.find(x => x.id === l.band) || {}, group = `${l.band} · ${b.name || ""}`;
       [["dialogue", "Dialogue"], ["listening", "Listening comprehension"], ["practice", "Language practice"], ["roleplay", "Role play"]]
-        .forEach(([st, label]) => out.push({ r: `l-${l.id}/${st}`, label, title: `${l.title} – ${label}`, group, topic: l.title, belt: l.level }));
+        .forEach(([st, label]) => out.push({ r: `l-${l.id}:${st}`, label, title: `${l.title} – ${label}`, group, topic: l.title, belt: l.level }));
     });
     return out;
   }

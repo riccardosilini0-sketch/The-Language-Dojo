@@ -142,7 +142,7 @@ The type names and the default instructions are defined once, in `assets/js/exer
 
 ## Real-Life English & Dialogues
 
-`english/real-life/` teaches English for real communication, from A2 to B2, in five bands: A2 and A2+ (Basic Communication), B1 and B1+ (Independent Communication), B2 (Effective and Flexible Communication). Every lesson starts from one original recorded conversation and has seven steps, each with its own address (`#l-<lesson>/<step>`):
+`english/real-life/` teaches English for real communication, from A2 to B2, in five bands: A2 and A2+ (Basic Communication), B1 and B1+ (Independent Communication), B2 (Effective and Flexible Communication). Every lesson starts from one original recorded conversation and has seven steps, each with its own address (`#l-<lesson>:<step>`; not a slash, which Today's activities reads as a folder):
 
 | Step | Content |
 |---|---|

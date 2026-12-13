@@ -185,7 +185,8 @@
   function route() {
     stopAll(); P.l = null; P.playing = false;
     const h = decodeURIComponent(location.hash.replace(/^#\/?/, "")) || "home";
-    const m = /^l-([a-z0-9-]+?)(?:\/([a-z]+))?$/.exec(h);
+    // #l-<lesson>:<step> (a slash is also accepted, but Today's activities reads a slash as a folder)
+    const m = /^l-([a-z0-9-]+?)(?:[:\/]([a-z]+))?$/.exec(h);
     const lesson = m && byId[m[1]];
     const tab = lesson ? tabOfBand(lesson.band) : ["home", "roleplays", ...TABLV.map(t => t[0])].includes(h) ? h : "home";
     $$(".tab").forEach(a => { const on = a.dataset.tab === tab; a.classList.toggle("active", on); on ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"); });
@@ -227,7 +228,7 @@
   function renderRoleIndex() {
     view().innerHTML = `<div class="vhead"><h2>Role plays</h2><p>Every role play of the path, for speaking in pairs or small groups. Open one to see the role cards; each student can show only their own card.</p></div>`
       + BANDS.filter(b => LESSONS.some(l => l.band === b.id)).map(b => `<div class="lv-head">${bandChip(b.id)} <span class="band-n">${esc(b.name)}</span></div>`
-        + window.Dojo.list(LESSONS.filter(l => l.band === b.id).flatMap(l => l.roleplays.map((r, i) => window.Dojo.row({ href: `#l-${l.id}/roleplay`, badge: ICON.speak, color: B.get(b.level).color, title: esc(r.title), notr: true,
+        + window.Dojo.list(LESSONS.filter(l => l.band === b.id).flatMap(l => l.roleplays.map((r, i) => window.Dojo.row({ href: `#l-${l.id}:roleplay`, badge: ICON.speak, color: B.get(b.level).color, title: esc(r.title), notr: true,
           sub: `<span translate="no">${esc(l.title)}</span> · ${r.roles.length} students`, meta: "" }))))).join("");
   }
 
@@ -238,11 +239,11 @@
     const prevL = LESSONS[i - 1], nextL = LESSONS[i + 1];
     const tabK = tabOfBand(l.band);
     const [, L, name] = STEPS[k];
-    const nav = `<nav class="stepper" aria-label="Steps of the lesson">${STEPS.map(([s, SL, , short], j) => `<a href="#l-${l.id}/${s}" class="${j === k ? "on" : j < k ? "done" : ""}"${j === k ? ' aria-current="step"' : ""}><span class="sl">${SL}</span><span class="st">${short}</span></a>`).join("")}</nav>`;
+    const nav = `<nav class="stepper" aria-label="Steps of the lesson">${STEPS.map(([s, SL, , short], j) => `<a href="#l-${l.id}:${s}" class="${j === k ? "on" : j < k ? "done" : ""}"${j === k ? ' aria-current="step"' : ""}><span class="sl">${SL}</span><span class="st">${short}</span></a>`).join("")}</nav>`;
     const nextStep = STEPS[k + 1], prevStep = STEPS[k - 1];
     const foot = `<div class="step-foot">
-      ${prevStep ? `<a class="btn soft" href="#l-${l.id}/${prevStep[0]}">${ICON.back}<span><span class="sl">${prevStep[1]}</span> ${prevStep[3]}</span></a>` : prevL ? `<a class="btn soft" href="#l-${prevL.id}">${ICON.back}<span>Previous lesson</span></a>` : "<span></span>"}
-      ${nextStep ? `<a class="btn ink" href="#l-${l.id}/${nextStep[0]}"><span>Next: <span class="sl">${nextStep[1]}</span> ${nextStep[3]}</span>${ICON.arrow}</a>`
+      ${prevStep ? `<a class="btn soft" href="#l-${l.id}:${prevStep[0]}">${ICON.back}<span><span class="sl">${prevStep[1]}</span> ${prevStep[3]}</span></a>` : prevL ? `<a class="btn soft" href="#l-${prevL.id}">${ICON.back}<span>Previous lesson</span></a>` : "<span></span>"}
+      ${nextStep ? `<a class="btn ink" href="#l-${l.id}:${nextStep[0]}"><span>Next: <span class="sl">${nextStep[1]}</span> ${nextStep[3]}</span>${ICON.arrow}</a>`
         : nextL ? `<a class="btn ink" href="#l-${nextL.id}"><span>Next lesson: <span translate="no">${esc(nextL.title)}</span></span>${ICON.arrow}</a>` : ""}</div>`;
     view().innerHTML = `<a class="back" href="#${tabK}">${ICON.back} Level ${esc(TABLV.find(t => t[0] === tabK)[1])}</a>
       <div class="les-head">

@@ -341,7 +341,7 @@
     const norm = u => { const x = new URL(u, location.href); x.searchParams.delete("lang"); return x.pathname.replace(/index\.html$/, "") + x.search + x.hash; };
     // an exercise must be checked (or a practice session finished) before moving on; flashcards, recording,
     // writing tasks and the dialogues and role plays of Real-Life English have no score, so they can be left at any time
-    const needsCheck = i => { const a = S.items[i] || {}; return !/#(cards|record)$/.test(a.href || "") && !/\/(dialogue|roleplay)$/.test(a.href || "") && !/^Writing/i.test(a.label || ""); };
+    const needsCheck = i => { const a = S.items[i] || {}; return !/#(cards|record)$/.test(a.href || "") && !/[:\/](dialogue|roleplay)$/.test(a.href || "") && !/^Writing/i.test(a.label || ""); };
     const checked = i => !!(S.scores && S.scores[i]);
     const bar = document.createElement("div");
     bar.className = "today-bar"; bar.setAttribute("role", "region"); bar.setAttribute("aria-label", "Today's activities");

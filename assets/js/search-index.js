@@ -32,7 +32,7 @@ window.DojoSearch = (function () {
       .concat(w.__depprep.BATS.map(b => ({ t: b.title, k: w.DojoEx.TYPE[b.typeKey] || "Practice", h: "b-" + b.id }))) },
     skills: { ready: w => w.__skills, list: w => w.__skills.TASKS.map(t => ({ t: t.title, k: w.__skills.typeLabel(t), h: "t-" + t.id })) },
     reallife: { ready: w => w.__reallife, list: w => w.__reallife.LESSONS.flatMap(l => [{ t: `${l.title} (${l.theme})`, k: "Dialogue", h: "l-" + l.id }]
-      .concat(l.roleplays.map(r => ({ t: r.title, k: "Role play", h: `l-${l.id}/roleplay` })))) },
+      .concat(l.roleplays.map(r => ({ t: r.title, k: "Role play", h: `l-${l.id}:roleplay` })))) },
     phonetics: { ready: w => w.__phon, list: w => {
       const P = w.__phon;
       return P.LESSONS.map(l => ({ t: l.title, k: "Lesson", h: l.id }))
