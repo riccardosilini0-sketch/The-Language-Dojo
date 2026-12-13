@@ -32,7 +32,7 @@ RL.add({
   ],
 
   listening: [
-    { type: "order", title: "The story", instr: "Put the events of Holly's morning in order: tap them one after the other.", items: [
+    { type: "order", kind: "listeningOrder", title: "The story", instr: "Put the events of Holly's morning in order: tap them one after the other.", items: [
       ["", "Her alarm didn't go off."],
       ["", "It started to rain while she was running to the bus stop."],
       ["", "Her phone fell into a puddle."],

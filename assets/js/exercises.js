@@ -46,6 +46,7 @@ window.DojoEx = (function () {
     listeningSentences: "Listening – sentence completion",
     listeningGaps: "Listening – gap fill",
     listeningIntent: "Listening – speakers’ intentions",
+    listeningOrder: "Listening – order of events",
     bestResponse: "Best response",
     naturalEnglish: "Natural English",
     rebuild: "Conversation building",

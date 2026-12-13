@@ -31,7 +31,7 @@ RL.add({
   ],
 
   listening: [
-    { type: "order", title: "The steps", instr: "Put Luca's jobs in the order Pam explains them: tap them one after the other.", items: [
+    { type: "order", kind: "listeningOrder", title: "The steps", instr: "Put Luca's jobs in the order Pam explains them: tap them one after the other.", items: [
       ["", "Open the bags and sort everything into boxes."],
       ["", "Put broken or dirty things in the recycling bin."],
       ["", "Check the pockets of the clothes."],

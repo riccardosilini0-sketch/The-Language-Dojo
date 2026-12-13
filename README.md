@@ -157,17 +157,19 @@ The type names and the default instructions are defined once, in `assets/js/exer
 - **Content**: one file per lesson in `data/`, format at the top of `data/core.js`. Mark key expressions in the dialogue with `{braces}`. Add the file to `index.html` at its place in the path.
 - **Audio**: the Audio workflow records every line with the speaker's Azure voice (set `reallife` in `tools/audio`), plus every word and expression of steps C–E with the main British voice. If a voice is not available in the Azure region, Sonia or Ryan are used. Until the recordings exist, the browser voice reads the text.
 - **Class use**: the dialogue, listening, practice and role play of every lesson are in Today's activities (code `rl`); scored activities send their results like every other section. The Role plays tab lists every role play of the path.
-- **Reference material**: the 24 textbook dialogues supplied by the author (A2–B1+) were used only as a model of length, density and progression; every dialogue is original. Length grows from about 210–240 words (A2) to 430–460 (B2), with two speakers up to B1 and three in some B1+ and B2 meetings.
+- **Reference material**: the 24 textbook dialogues supplied by the author (A2–B1+) were used only as a model of length, density and progression; every dialogue is original. Length grows from about 210–250 words (A2) to 350–460 (B2), with two speakers in most lessons and three in group situations (a project, meetings, a debate, a mediation).
 
-### The path (30 lessons; ✓ = published)
+### The path (30 lessons, all published)
+
+The order of the scripts in `english/real-life/index.html` is the order of the path.
 
 | Band | Lessons |
 |---|---|
-| A2 | ✓ The new neighbour (meeting, offering help) · ✓ Which line do I take? (public transport, checking understanding) · Can I change this? (returning something to a shop) · Are you free on Saturday? (making and changing plans) · At the chemist's (explaining how you feel) · House rules at the host family (asking permission) |
-| A2+ | ✓ I left my bag on the bus (lost property, describing objects) · ✓ Who's doing what? (group project, suggestions) · Booking a weekend away (phone enquiry) · First day as a volunteer (instructions, checking) · What a day! (telling a story about a bad day) · Joining the gym (conditions and prices) |
-| B1 | ✓ Have you got a minute? (house share, raising a problem) · ✓ Your flight has been cancelled (options, insisting politely) · Should I take a gap year? (advice, weighing options) · We didn't like the same film (opinions, reviewing) · Calling a language school (enquiries, misunderstandings on the phone) · At the doctor's (explaining a problem in detail) |
-| B1+ | ✓ How are we going to raise the money? (meeting, proposals, compromise) · ✓ Tell me a bit about yourself (internship interview) · Making up with a friend (apologising, feelings) · It still doesn't work (escalating a complaint) · Planning a trip on different budgets (persuading) · The noisy neighbours (tactful confrontation) |
-| B2 | ✓ About the deposit… (negotiation with evidence) · ✓ We're behind schedule (team meeting, mediating) · Can I have an extension? (negotiating with a tutor) · Phones in schools: the debate (arguing, conceding, counter-arguing) · Turning down an offer (softening bad news) · Caught in the middle (mediating between friends) |
+| A2 | The new neighbour (meeting, offering help) · Which line do I take? (public transport, checking understanding) · They don't work properly (returning something to a shop) · Are you free on Saturday? (inviting, making plans) · I don't feel very well (at the chemist's) · Is it OK if I…? (host family, asking permission) |
+| A2+ | I left my bag on the bus (lost property, describing objects) · Who's doing what? (group project, suggestions) · Have you got any beds? (booking a hostel on the phone) · What do I do if…? (first day as a volunteer, instructions) · You won't believe my day! (telling a story, reacting) · How much is it for students? (joining a gym, conditions) |
+| B1 | Have you got a minute? (house share, raising a problem) · Your flight has been cancelled (options, insisting politely) · Should I take a gap year? (advice, second conditional) · What did you think of it? (opinions on a film) · Sorry, did you say fifteen or fifty? (phone enquiry, misunderstandings) · It's been hurting for a week (at the doctor's) |
+| B1+ | How are we going to raise the money? (meeting, compromise) · Tell me a bit about yourself (internship interview) · I owe you an apology (making up with a friend) · It still doesn't work (escalating a complaint) · We can't all afford that (persuading, budgets) · Sorry to bother you, but… (tactful confrontation with a neighbour) |
+| B2 | About the deposit… (negotiation with evidence) · We're behind schedule (team meeting, mediating) · I was wondering if I could have an extension (negotiating with a tutor) · Phones in schools: the debate (arguing, conceding, counter-arguing) · This hasn't been an easy decision (turning down an offer) · Caught in the middle (mediating between friends) |
 
 ## Today's activities
 
