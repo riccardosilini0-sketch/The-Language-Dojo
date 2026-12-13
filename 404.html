@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page not found · Language Dojo</title>
+<script>
+/* Old links to Real-Life English lessons (made by Today's activities before December 2026) pointed to
+   english/real-life/l-<lesson>/index.html#<step>: send them to english/real-life/index.html#l-<lesson>:<step>. */
+(function () {
+  var m = location.pathname.match(/^(.*\/english\/real-life\/)l-([a-z0-9-]+)\/(?:index\.html)?$/);
+  if (m) location.replace(m[1] + "index.html" + location.search + "#l-" + m[2] + (location.hash ? ":" + location.hash.slice(1) : ""));
+})();
+</script>
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f6f1e7;color:#1d1b18;font:17px/1.6 system-ui,sans-serif;text-align:center}a{color:#c8372d}</style>
+</head>
+<body><main><h1 style="font-family:Georgia,serif">Page not found</h1><p>This page doesn't exist. <a id="home" href="/The-Language-Dojo/">Go to Language Dojo</a></p></main></body>
+</html>
