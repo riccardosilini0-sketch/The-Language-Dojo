@@ -5,7 +5,9 @@
    set "verbs"     → english/irregular-verbs/audio + audio-data.js
    set "phrasal"   → english/phrasal-verbs/audio + audio-data.js (one recording per phrasal verb)
    set "pronlab"   → english/pronunciation-lab/audio + audio-data.js (words and sentences of the Pronunciation Lab)
-   set "skills"    → english/skills/audio + data/audio.js: {set, key, parts: [[voice, text]…], rate} = one track */
+   set "skills"    → english/skills/audio + data/audio.js: {set, key, parts: [[voice, text]…], rate} = one track
+   set "reallife"  → english/real-life/audio + data/audio.js: one track per line of each dialogue (key "lesson:line",
+                     the speaker's voice) and one per word or expression of the lesson (key "x:" + text in lower case) */
 const fs = require("fs"), path = require("path"), vm = require("vm");
 const ROOT = path.resolve(__dirname, "../..");
 const read = f => fs.readFileSync(path.join(ROOT, f), "utf8");
@@ -98,6 +100,28 @@ sctx.window.Skills.tasks.forEach(t => {
   if (parts) jobs.set("skills|" + t.id, { set: "skills", key: t.id, parts, rate: t.skill === "listening" ? (t.level <= 3 ? "-6%" : "0%") : "-4%" });
 });
 
+/* ---------- Real-Life English: every line of every dialogue, and the words and expressions of each lesson ---------- */
+const rctx = { window: {} }; vm.createContext(rctx);
+vm.runInContext("var window = this.window;", rctx);
+const rlFiles = [...read("english/real-life/index.html").matchAll(/src="data\/([a-z0-9-]+)\.js/g)].map(m => m[1]).filter(f => f !== "audio");
+for (const f of rlFiles) {
+  let src = read(`english/real-life/data/${f}.js`);
+  if (f === "core") src = src.replace("window.RL =", "window.RL = this.RL =");
+  vm.runInContext(src.replace(/^RL\./m, "window.RL."), rctx);
+}
+// same rules as english/real-life/app.js: the key is the text without {marks} in lower case;
+// what is read leaves out notes in brackets and "+ -ing", and reads "a / b" as two phrases
+const rlPlain = t => String(t).replace(/[{}]/g, "");
+const rlSpoken = t => rlPlain(t).replace(/\s*\([^)]*\)/g, "").replace(/\s*\+\s*-?[a-z-]+/gi, "").replace(/([.?!])\s+\/\s+/g, "$1 ").replace(/\s+\/\s+/g, ", ").replace(/\s+/g, " ").trim();
+const RL_RATE = { 2: "-6%", 3: "-2%", 4: "0%" };
+rctx.window.RL.lessons.forEach(l => {
+  l.lines.forEach(([sp, t], i) => jobs.set(`reallife|${l.id}:${i}`, { set: "reallife", key: `${l.id}:${i}`, parts: [[l.speakers[sp].voice, rlPlain(t)]], rate: RL_RATE[l.level] || "0%" }));
+  const phrase = t => { const key = "x:" + rlPlain(t).toLowerCase(); if (!jobs.has("reallife|" + key)) jobs.set("reallife|" + key, { set: "reallife", key, parts: [["en-GB-SoniaNeural", rlSpoken(t)]], rate: "-4%" }); };
+  l.vocab.forEach(v => phrase(v[0]));
+  l.expressions.forEach(f => f.items.forEach(x => phrase(x[0])));
+  l.natural.forEach(n => phrase(n[0]));
+});
+
 const list = [...jobs.values()];
 fs.writeFileSync(path.join(__dirname, "jobs.json"), JSON.stringify(list, null, 0));
-console.log(`jobs: ${list.length} (phonetics ${list.filter(j => j.set === "phonetics").length}, verbs ${list.filter(j => j.set === "verbs").length}, phrasal ${list.filter(j => j.set === "phrasal").length}, pronlab ${list.filter(j => j.set === "pronlab").length}, skills ${list.filter(j => j.set === "skills").length})`);
+console.log(`jobs: ${list.length} (phonetics ${list.filter(j => j.set === "phonetics").length}, verbs ${list.filter(j => j.set === "verbs").length}, phrasal ${list.filter(j => j.set === "phrasal").length}, pronlab ${list.filter(j => j.set === "pronlab").length}, skills ${list.filter(j => j.set === "skills").length}, reallife ${list.filter(j => j.set === "reallife").length})`);

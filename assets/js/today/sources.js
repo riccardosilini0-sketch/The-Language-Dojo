@@ -62,6 +62,17 @@
     return [...K.TASKS].sort((a, b) => rank(a) - rank(b)).map(t => { const e = ep(t); return { r: "t-" + t.id, label: K.typeLabel(t), title: t.title, group: e ? e.exam.name : SK[t.skill] || t.skill, topic: e ? `${e.exam.name} · ${e.part[1]}` : SK[t.skill] || t.skill, belt: t.level }; });
   }
 
+  /* ---- Real-Life English: for every lesson, the dialogue, the two scored steps and the role play ---- */
+  function realLife(w) {
+    const R = w.__reallife, out = [];
+    R.LESSONS.forEach(l => {
+      const b = R.BANDS.find(x => x.id === l.band) || {}, group = `${l.band} · ${b.name || ""}`;
+      [["dialogue", "Dialogue"], ["listening", "Listening comprehension"], ["practice", "Language practice"], ["roleplay", "Role play"]]
+        .forEach(([st, label]) => out.push({ r: `l-${l.id}/${st}`, label, title: `${l.title} – ${label}`, group, topic: l.title, belt: l.level }));
+    });
+    return out;
+  }
+
   /* ---- Sounds of English ---- */
   function phonetics(w) {
     const P = w.__phon, out = [], has = id => { try { return P.poolFor(id).length > 0; } catch (e) { return false; } };
@@ -114,7 +125,8 @@
     Object.assign(G("word-formation"), { code: "wf" }),
     { id: "phonetics", code: "ph", kind: "frame", ready: w => w.__phon, list: phonetics },
     { id: "pronunciation-lab", code: "pl", kind: "static", list: pronLab },
-    { id: "skills", code: "sk", kind: "frame", ready: w => w.__skills, list: skills }
+    { id: "skills", code: "sk", kind: "frame", ready: w => w.__skills, list: skills },
+    { id: "real-life", code: "rl", kind: "frame", ready: w => w.__reallife, list: realLife }
   ];
   window.DojoToday = { SOURCES, CEFR };
 })();

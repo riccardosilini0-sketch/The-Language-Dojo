@@ -31,13 +31,15 @@ window.DojoSearch = (function () {
     depprep: { ready: w => w.__depprep && w.DojoEx, list: w => [{ t: "Verbs, adjectives and nouns + prepositions", k: "Reference", h: "reference" }]
       .concat(w.__depprep.BATS.map(b => ({ t: b.title, k: w.DojoEx.TYPE[b.typeKey] || "Practice", h: "b-" + b.id }))) },
     skills: { ready: w => w.__skills, list: w => w.__skills.TASKS.map(t => ({ t: t.title, k: w.__skills.typeLabel(t), h: "t-" + t.id })) },
+    reallife: { ready: w => w.__reallife, list: w => w.__reallife.LESSONS.flatMap(l => [{ t: `${l.title} (${l.theme})`, k: "Dialogue", h: "l-" + l.id }]
+      .concat(l.roleplays.map(r => ({ t: r.title, k: "Role play", h: `l-${l.id}/roleplay` })))) },
     phonetics: { ready: w => w.__phon, list: w => {
       const P = w.__phon;
       return P.LESSONS.map(l => ({ t: l.title, k: "Lesson", h: l.id }))
         .concat(P.SOUNDS.map(s => ({ t: `/${s.ipa}/ as in “${s.keyword}”`, k: "Sound", h: s.id })));
     } }
   };
-  const KIND = { "verb-tenses": "tenses", "dependent-prepositions": "depprep", skills: "skills", phonetics: "phonetics" };
+  const KIND = { "verb-tenses": "tenses", "dependent-prepositions": "depprep", skills: "skills", phonetics: "phonetics", "real-life": "reallife" };
   // sections built on the grammar engine; the others (Irregular Verbs, Phrasal Verbs, Pronunciation Lab) are found by their name
   const GRAMMAR = ["english-basics", "modal-verbs", "comparison", "quantifiers", "questions", "passive-voice", "conditionals", "verb-patterns",
     "relative-clauses", "reported-speech", "linking-words", "vocabulary", "collocations", "word-formation"];

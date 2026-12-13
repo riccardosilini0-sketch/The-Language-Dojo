@@ -44,6 +44,12 @@ window.DojoEx = (function () {
     listeningMatch: "Listening – matching",
     listeningNotes: "Listening – note completion",
     listeningSentences: "Listening – sentence completion",
+    listeningGaps: "Listening – gap fill",
+    listeningIntent: "Listening – speakers’ intentions",
+    bestResponse: "Best response",
+    naturalEnglish: "Natural English",
+    rebuild: "Conversation building",
+    functions: "Communicative functions",
     writing: g => "Writing – " + String(g).toLowerCase()
   };
   // default instructions; a section may give a more specific one for its own exercises
