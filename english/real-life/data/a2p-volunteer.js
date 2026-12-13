@@ -32,11 +32,11 @@ RL.add({
 
   listening: [
     { type: "order", title: "The steps", instr: "Put Luca's jobs in the order Pam explains them: tap them one after the other.", items: [
-      ["1", "Open the bags and sort everything into boxes."],
-      ["2", "Put broken or dirty things in the recycling bin."],
-      ["3", "Check the pockets of the clothes."],
-      ["4", "Put a price on the clothes with the price gun."],
-      ["5", "Put the clothes on the rails, by size."]
+      ["", "Open the bags and sort everything into boxes."],
+      ["", "Put broken or dirty things in the recycling bin."],
+      ["", "Check the pockets of the clothes."],
+      ["", "Put a price on the clothes with the price gun."],
+      ["", "Put the clothes on the rails, by size."]
     ], why: "First sort, then recycle and check pockets, after that prices, finally the rails." },
     { type: "gaps", free: true, title: "The prices", instr: "Write the prices. Use numbers.", items: [
       ["T-shirts: £", ["2", "two"], "", "“T-shirts are two pounds…”", 8],
