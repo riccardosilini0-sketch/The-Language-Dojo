@@ -117,6 +117,7 @@
     Object.assign(G("relative-clauses"), { code: "rc" }),
     Object.assign(G("reported-speech"), { code: "rs" }),
     Object.assign(G("linking-words"), { code: "lw" }),
+    Object.assign(G("emphasis-style"), { code: "es" }),
     { id: "irregular-verbs", code: "iv", kind: "static", list: verbApp("All verbs") },
     { id: "phrasal-verbs", code: "pv", kind: "static", list: verbApp("All phrasal verbs") },
     { id: "dependent-prepositions", code: "dp", kind: "frame", ready: w => w.__depprep && w.DojoEx, list: depPrep },

@@ -42,7 +42,7 @@ window.DojoSearch = (function () {
   const KIND = { "verb-tenses": "tenses", "dependent-prepositions": "depprep", skills: "skills", phonetics: "phonetics", "real-life": "reallife" };
   // sections built on the grammar engine; the others (Irregular Verbs, Phrasal Verbs, Pronunciation Lab) are found by their name
   const GRAMMAR = ["english-basics", "modal-verbs", "comparison", "quantifiers", "questions", "passive-voice", "conditionals", "verb-patterns",
-    "relative-clauses", "reported-speech", "linking-words", "vocabulary", "collocations", "word-formation"];
+    "relative-clauses", "reported-speech", "linking-words", "emphasis-style", "vocabulary", "collocations", "word-formation"];
 
   function frame(page, ready, extract) {
     return new Promise((resolve, reject) => {

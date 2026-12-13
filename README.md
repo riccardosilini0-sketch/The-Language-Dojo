@@ -17,16 +17,17 @@ assets/img/                     Logo files: logo-horizontal.svg, logo-square.svg
 english/index.html              English language page
 english/verb-tenses/            Verb Tenses Dojo
 english/phonetics/              Sounds of English — phonetics & phonology (data/, img/, audio/)
-english/comparison/             Comparatives and Superlatives (A1–B1)  ┐
-english/quantifiers/            Articles and Quantifiers (A1–B1)        │
+english/comparison/             Adjectives and Adverbs (A1–B2)          ┐
+english/quantifiers/            Nouns, Articles and Quantifiers (A1–B2) │
 english/questions/              Questions and Question Tags (A1–B2)     │
-english/linking-words/          Linking Words (A2–B2)                   │
+english/linking-words/          Linking Words (A2–C1)                   │
 english/vocabulary/             Topic Vocabulary (A1–B2)                │
 english/collocations/           Collocations and Idioms (B1–C1)         │
-english/conditionals/           Conditionals (A2–C1)                    │ grammar engine sections:
+english/conditionals/           Conditionals and Wishes (A2–C1)         │ grammar engine sections:
 english/verb-patterns/          Verb Patterns (A2–B2)                   │ data/lessons.js + data/practice-1.js
 english/relative-clauses/       Relative Clauses (A2–C1)                │
-english/reported-speech/        Reported Speech (B1–C1)                 ┘
+english/reported-speech/        Reported Speech (B1–C1)                 │
+english/emphasis-style/         Emphasis and Style (C1–C2)              ┘
 english/basics/                 Basics — A1–A2 grammar foundations + a bridge to B1 (grammar engine: data/lessons.js, data/practice-*.js)
 english/dependent-prepositions/ Dependent Prepositions — reference and practice tests
   data/reference.js             Verbs, adjectives, nouns + prepositions (example + Italian translation, belt)
@@ -108,6 +109,19 @@ Further battery options of the grammar engine: `img: [path, description]` shows 
 Contents: 16 lessons in five groups (subject pronouns, be · articles, plurals, this/that, there is · object pronouns, possessives, 's · have got, can, question words, imperative · prepositions of place and time), each with a Check yourself battery, plus mixed review batteries and a 25-question final test. Data files: `data/lessons*.js` and `data/practice-1.js` … `practice-6.js`; the picture for prepositions of place is `img/room.svg`.
 
 The sentence checker rejects `amn't` and a contraction at the end of a clause (`Yes, I'm.`), so affirmative short answers must use the full form.
+
+## Grammar sections: how they are organised (December 2026)
+
+The grammar area follows one path, in the order of `assets/js/catalog.js`: Basics → Verb Tenses → Questions → Nouns, Articles and Quantifiers → Adjectives and Adverbs → Modal Verbs → Verb Patterns → Passive → Conditionals and Wishes → Relative Clauses → Reported Speech → Linking Words → Emphasis and Style.
+Folder names and ids never change when a section is renamed (`comparison` is Adjectives and Adverbs, `quantifiers` is Nouns, Articles and Quantifiers, `conditionals` is Conditionals and Wishes), so links, Today's activities codes and saved worksheets keep working.
+
+- **Adjectives and Adverbs** (`comparison/`): comparatives and superlatives (lessons.js), plus -ed / -ing adjectives, too / enough / so / such, like or as, adverbs of frequency and word order (lessons-2.js, practice-3.js).
+- **Nouns, Articles and Quantifiers** (`quantifiers/`): lessons-2.js adds other / another and compound nouns, group nouns, the + adjective.
+- **Verb Tenses**: `data/future-past-states.js` adds Future in the Past, Be about to / due to / bound to and State Verbs and Action Verbs.
+- **Verb Patterns**: lessons-2.js adds verbs of perception and it's no use / it's worth / can't help + -ing.
+- **Conditionals and Wishes**: lessons-3.js adds the unreal past (it's time, would rather, as if, suppose).
+- **Linking Words**: lessons-2.js adds whatever, however, no matter how, whether … or not.
+- **Emphasis and Style** (`emphasis-style/`, C1–C2): inversion, cleft sentences, other ways to add emphasis, participle clauses, ellipsis and substitution, the formal subjunctive, nominalisation and formal register.
 
 ## Exercise headers
 
