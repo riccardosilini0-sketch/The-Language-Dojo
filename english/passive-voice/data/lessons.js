@@ -2,7 +2,7 @@
 window.GL = { lessons: [], batteries: [] };
 GL.config = {
   intro: "In a passive sentence the focus moves from who does the action to what happens to someone or something (Leonardo painted the Mona Lisa → The Mona Lisa was painted by Leonardo). Start from the basic structure, learn the passive in every tense, then move on to modals, infinitives, reporting verbs and other advanced structures.",
-  lessonsLead: "The lessons are in order of difficulty: from the formation of the passive to its most advanced uses. Each one has form and structure, main uses with examples, common mistakes and comparisons.",
+  lessonsLead: "The lessons are in order of difficulty: from the formation of the passive to its most advanced uses.",
   groups: [["basics", "Forming the passive"], ["tenses", "The passive in every tense"], ["structures", "Passive structures"], ["advanced", "Advanced uses"]],
   levels: { 2: "Active and passive, present simple and past simple passive", 3: "Continuous and perfect tenses, future, modals, the by-agent", 4: "Infinitives and gerunds, two objects, have something done", 5: "Reporting verbs, get-passive, prepositional verbs and other advanced structures" },
   reviewTitle: "Mixed Passive Structures",

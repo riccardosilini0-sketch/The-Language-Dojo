@@ -2,8 +2,8 @@
    Lesson format: see english/basics/data/lessons.js. Reference variety: British English. */
 window.GL = { lessons: [], batteries: [] };
 GL.config = {
-  intro: "Conditional sentences talk about real and imaginary situations and their results: if it rains, we'll stay at home · if I won the lottery, I'd travel · if I had studied, I would have passed. Each lesson shows the forms, the uses with examples and Italian translations, the typical mistakes of Italian speakers, and practice of increasing difficulty.",
-  lessonsLead: "Each lesson covers one type of conditional or a group of related forms: form and structure, main uses, common mistakes and comparisons.",
+  intro: "Conditional sentences talk about real and imaginary situations and their results: if it rains, we'll stay at home · if I won the lottery, I'd travel · if I had studied, I would have passed. The lessons go from the zero and first conditional to mixed conditionals, unless and I wish.",
+  lessonsLead: "One type of conditional per lesson, or a few forms that belong together, like unless and in case. Each one is compared with the forms it is most often confused with.",
   groups: [["real", "Real situations"], ["unreal", "Imaginary situations"], ["beyond", "Beyond if"]],
   levels: { 2: "Zero and first conditional, if and when", 3: "Second conditional, if I were you", 4: "Third and mixed conditionals, unless, in case, I wish, if only" },
   reviewTitle: "Mixed Conditionals",

@@ -8,7 +8,7 @@
 window.GL = { lessons: [], batteries: [] };
 GL.config = {
   intro: "Modal verbs add meaning to the main verb: ability, permission, possibility, obligation, advice, deduction. Study them one at a time, compare the ones that look alike, then test yourself with batteries of increasing difficulty.",
-  lessonsLead: "Each lesson covers one modal verb or a small group of closely related forms: form and structure, main uses with examples, common mistakes and comparisons.",
+  lessonsLead: "One modal verb per lesson, or a pair that is easy to confuse, such as mustn't and don't have to.",
   groups: [["basics", "The basics"], ["ability", "Ability, permission and possibility"], ["obligation", "Obligation and necessity"], ["advice", "Advice, offers and the future"], ["deduction", "Deduction and the past"]],
   levels: { 1: "Form of modal verbs, can and could for ability and requests", 2: "Must, have to, should, shall, mustn't and don't have to", 3: "May and might, needn't, will and would, deduction in the present", 4: "Modal verbs in the past: must have, could have, should have", 5: "Fine distinctions: needn't have, was able to, be supposed to, formal uses" },
   reviewTitle: "Mixed Modal Verbs",

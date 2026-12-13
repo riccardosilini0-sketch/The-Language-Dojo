@@ -4,8 +4,8 @@
    These lessons were part of "Comparatives and Quantifiers" until November 2026; comparison now has its own section (english/comparison). */
 window.GL = { lessons: [], batteries: [] };
 GL.config = {
-  intro: "How to choose between a / an, the and no article, and how to talk about quantity in English: countable and uncountable nouns, some and any, much, many, a lot of, a few, a little, too and enough, all, both, either, neither, none and every, and the compounds somebody, anything, nowhere. Each lesson shows the forms, the uses with examples and Italian translations, the typical mistakes of Italian speakers, and practice of increasing difficulty.",
-  lessonsLead: "Each lesson covers one topic: form and structure, main uses with examples, common mistakes and comparisons.",
+  intro: "How to choose between a / an, the and no article, and how to talk about quantity in English: countable and uncountable nouns, some and any, much, many, a lot of, a few, a little, too and enough, all, both, either, neither, none and every, and the compounds somebody, anything, nowhere. Italian often uses an article where English has none, so the lessons point out those mistakes as they come up.",
+  lessonsLead: "One question per lesson, from “A / an or the?” to all, both, either and neither.",
   groups: [["articles", "Articles"], ["nouns", "Countable and uncountable"], ["quantity", "How much, how many"], ["groups", "All, both, none, every"]],
   levels: { 1: "Countable and uncountable nouns, some and any", 2: "A / an or the; much, many, a few, a little, too, enough; somebody, anything, nowhere", 3: "The or no article; all, both, either, neither, none, every" },
   reviewTitle: "Mixed articles and quantifiers",

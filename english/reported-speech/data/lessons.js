@@ -2,8 +2,8 @@
    Lesson format: see english/basics/data/lessons.js. Reference variety: British English. */
 window.GL = { lessons: [], batteries: [] };
 GL.config = {
-  intro: "Reported (indirect) speech tells what someone said without quoting the exact words: ‘I'm tired’ → She said (that) she was tired. Tenses, pronouns and time words often change, and questions and orders have their own patterns. Each lesson shows the forms, the uses with examples and Italian translations, the typical mistakes of Italian speakers, and practice of increasing difficulty.",
-  lessonsLead: "Each lesson covers one part of reported speech: form and structure, main uses, common mistakes and comparisons.",
+  intro: "Reported (indirect) speech tells what someone said without quoting the exact words: ‘I'm tired’ → She said (that) she was tired. Tenses, pronouns and time words often change, and questions and orders have their own patterns. The lessons start with say and tell and end with reporting verbs like promise and suggest.",
+  lessonsLead: "One step per lesson: say or tell, the tense changes, questions, then orders and reporting verbs.",
   groups: [["statements", "Reporting statements"], ["questions", "Questions, orders and reporting verbs"]],
   levels: { 3: "Say and tell, tense changes, pronouns and time words", 4: "Reported questions, orders and requests, reporting verbs" },
   reviewTitle: "Mixed Reported Speech",

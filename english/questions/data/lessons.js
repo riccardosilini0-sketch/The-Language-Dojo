@@ -4,8 +4,8 @@
    The basic question words (what, who, where…) with be, can and have got are in Basics. */
 window.GL = { lessons: [], batteries: [] };
 GL.config = {
-  intro: "How to ask questions in English: yes / no questions and short answers, wh- questions in every tense, subject and object questions, questions that end with a preposition, question tags, indirect questions and short replies like So do I. Each lesson shows the word order step by step, the uses with examples and Italian translations, the typical mistakes of Italian speakers, and practice.",
-  lessonsLead: "Each lesson covers one type of question: the word order in a table, the main uses with examples, common mistakes and comparisons.",
+  intro: "How to ask questions in English: yes / no questions and short answers, wh- questions in every tense, subject and object questions, questions that end with a preposition, question tags, indirect questions and short replies like So do I. Word order is what matters most, so every lesson builds it step by step.",
+  lessonsLead: "One type of question per lesson, with the word order set out in a table.",
   groups: [["direct", "Direct questions"], ["more", "Tags, replies and indirect questions"]],
   levels: { 1: "Yes / no questions and short answers", 2: "Wh- questions in every tense; how long, how often, which", 3: "Subject and object questions; prepositions at the end; question tags; So do I", 4: "Indirect questions; negative questions" },
   reviewTitle: "Mixed questions",

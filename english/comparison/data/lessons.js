@@ -5,8 +5,8 @@
    Quantifiers (much, many, a few, too, enough, all, none) have their own section: english/quantifiers. */
 window.GL = { lessons: [], batteries: [] };
 GL.config = {
-  intro: "How to compare people, things and actions in English, one structure at a time: equality (as … as), superiority (bigger, more expensive than), inferiority (less … than, not as … as), comparing adverbs, comparing with verbs and nouns, and the superlative. Each lesson starts with a summary table, then shows the uses with examples and Italian translations, the typical mistakes of Italian speakers, and practice of increasing difficulty.",
-  lessonsLead: "Each lesson covers one type of comparison: a summary table, the rules step by step, the main uses with examples, common mistakes and comparisons.",
+  intro: "How to compare people, things and actions in English, one structure at a time: equality (as … as), superiority (bigger, more expensive than), inferiority (less … than, not as … as), comparing adverbs, comparing with verbs and nouns, and the superlative. Every lesson opens with a summary table you can come back to.",
+  lessonsLead: "One structure per lesson, from as … as to the superlative, with the rules set out step by step.",
   groups: [["comparatives", "Comparatives"], ["superlatives", "Superlatives"], ["further", "Going further"]],
   levels: { 1: "Equality (as … as) and superiority (-er / more … than)", 2: "Inferiority (less, not as … as, fewer), adverbs, verbs and nouns, superlatives", 3: "Much / far + comparative, the more … the more, more and more, by far" },
   reviewTitle: "Mixed comparatives and superlatives",

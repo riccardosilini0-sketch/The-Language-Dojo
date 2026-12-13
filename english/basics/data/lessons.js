@@ -9,8 +9,8 @@
    Reference variety: British English. */
 window.GL = { lessons: [], batteries: [] };
 GL.config = {
-  intro: "The building blocks of English: pronouns, the verb be, articles and plurals, possessives, have got, can, question words and the most common prepositions. Each lesson shows the forms in a table, explains when to use them with examples and Italian translations, warns you about the mistakes Italian speakers often make, and ends with practice of increasing difficulty.",
-  lessonsLead: "Each lesson covers one basic topic: form and structure, main uses with examples, common mistakes and comparisons. Study the lessons in order: the exercises of each lesson use only the grammar of the lessons before it.",
+  intro: "The building blocks of English: pronouns, the verb be, articles and plurals, possessives, have got, can, question words and the most common prepositions. Each lesson starts from a table of forms, with examples translated into Italian, and ends with exercises that get harder step by step.",
+  lessonsLead: "Study the lessons in order: the exercises in each lesson use only the grammar you have already met.",
   groups: [["people", "Subject pronouns and the verb be"], ["things", "Nouns, articles, demonstratives, there is"], ["possession", "Object pronouns and possession"], ["verbs", "Have got, can, questions and imperatives"], ["prepositions", "Prepositions of place and time"]],
   levels: { 1: "First steps: the forms and the most frequent uses", 2: "Consolidation: mixed forms, typical mistakes, translation and texts" },
   reviewTitle: "Mixed Basics",
