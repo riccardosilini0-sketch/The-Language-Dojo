@@ -141,9 +141,14 @@
     header.className = "site-header";
     const item = n => {
       const active = n.k === ACTIVE ? ' active" aria-current="page' : "";
+      // the menu lists the sections (areas) of each language page, not every topic: each links to its section
       if (n.groups) return `<div class="nav-item has-menu"><a class="nl${active}" href="${url(n.href)}">${n.label}</a><button class="sub-toggle" type="button" aria-label="Show ${n.label} menu" aria-expanded="false">${caret}</button>
-        <div class="dropdown mega">${n.groups.map(({ l, items }) => `<div class="dd-group"><a class="dd-lang" href="${url(l.url)}"><b>${esc(l.name)}</b>${l.native && l.native !== l.name ? `<span lang="ja">${esc(l.native)}</span>` : ""}</a>
-          <div class="dd-topics">${items.map(r => `<a href="${url(r.url)}"><b>${esc(r.title)}</b>${r.topic ? `<span>${esc(r.topic)}</span>` : ""}</a>`).join("")}</div></div>`).join("")}</div></div>`;
+        <div class="dropdown mega${n.groups.length === 1 ? " single" : ""}">${n.groups.map(({ l, items }) => {
+          const areas = (C.areas || []).map(a => ({ a, k: items.filter(r => r.area === a.id).length })).filter(x => x.k);
+          return `<div class="dd-group"><a class="dd-lang" href="${url(l.url)}"><b>${esc(l.name)}</b>${l.native && l.native !== l.name ? `<span lang="ja">${esc(l.native)}</span>` : ""}</a>
+          <div class="dd-topics">${areas.map(({ a, k }) => `<a href="${url(l.url)}#area-${esc(a.id)}"><b>${esc(a.name)}</b><span>${k} ${k === 1 ? "topic" : "topics"}</span></a>`).join("")}
+          <a class="dd-all" href="${url(l.url)}"><b>All ${esc(l.name)} resources</b></a></div></div>`;
+        }).join("")}</div></div>`;
       if (!n.menu) return `<div class="nav-item"><a class="nl${active}" href="${url(n.href)}">${n.label}</a></div>`;
       return `<div class="nav-item has-menu"><a class="nl${active}" href="${url(n.href)}">${n.label}</a><button class="sub-toggle" type="button" aria-label="Show ${n.label} menu" aria-expanded="false">${caret}</button>
         <div class="dropdown">${n.menu.map(([t, sub, h]) => h ? `<a href="${url(h)}"><b>${esc(t)}</b>${sub ? `<span>${esc(sub)}</span>` : ""}</a>` : `<span class="dd-off"><b>${esc(t)}</b><span>${esc(sub)}</span></span>`).join("")}</div></div>`;

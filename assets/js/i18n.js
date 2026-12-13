@@ -72,7 +72,7 @@ window.DOJO_I18N = {
       "Verbs": "Verbi", "Grammar": "Grammatica", "Vocabulary": "Lessico", "Pronunciation": "Pronuncia",
       "Listening": "Ascolto", "Reading": "Lettura", "Writing": "Scrittura", "Speaking": "Produzione orale",
       "All {0} resources": "Tutte le risorse",
-      "All English resources": "Tutte le risorse di inglese", "All Japanese resources": "Tutte le risorse di giapponese",
+      "All English resources": "Tutte le risorse di inglese", "{0} topics": "{0} argomenti", "{0} topic": "{0} argomento", "All Japanese resources": "Tutte le risorse di giapponese",
 
       /* ---------- belts and levels (all resources) ---------- */
       "White belt": "Cintura bianca", "Yellow belt": "Cintura gialla", "Orange belt": "Cintura arancione",

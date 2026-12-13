@@ -193,6 +193,9 @@ h1,h2,h3,h4{margin:0;font-family:var(--serif);font-weight:700;letter-spacing:-.0
 .dd-topics{display:grid;gap:2px}
 .dd-topics a{border-left:2px solid transparent}
 .dd-topics a:hover{border-left-color:var(--shu)}
+.dropdown.mega.single{grid-template-columns:1fr;min-width:270px}
+.dd-topics a.dd-all{margin-top:4px;padding-top:12px;border-top:1px solid var(--line-2);border-radius:0 0 10px 10px}
+.dd-topics a.dd-all b{font-size:13.5px;color:var(--shu)}
 @media (max-width:820px){
   .dropdown.mega{grid-template-columns:1fr;min-width:0;gap:4px}
   .dd-group{padding:2px}

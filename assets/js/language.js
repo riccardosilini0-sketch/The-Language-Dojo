@@ -102,6 +102,9 @@
   };
   box.querySelector("#lq").addEventListener("input", e => { q = e.target.value; loadIndex(); apply(); });
   box.querySelector("#lq").addEventListener("focus", loadIndex);
+  // sections are built here, after the browser looked for #area-…: scroll to the one in the address (header menu links)
+  const goHash = () => { const t = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1))); if (t && t.classList.contains("area-block")) t.scrollIntoView({ block: "start" }); };
+  goHash(); window.addEventListener("load", goHash, { once: true });
   const lvBox = box.querySelector(".lang-lv");
   if (lvBox) lvBox.addEventListener("click", e => {
     const b = e.target.closest("[data-lv]"); if (!b) return;
