@@ -177,7 +177,7 @@
     const year = Math.max(2026, new Date().getFullYear());
     footer.innerHTML = `<div class="wrap">
       <div class="top">
-        <div>${lockup(url("index.html"))}<p>A training space for language learners. Short, focused practice that builds real skills over time.</p></div>
+        <div>${lockup(url("index.html"))}<p>A training space for language learners, with short, focused practice.</p></div>
         ${liveLangs.map(l => `<div><h4>${esc(l.name)}</h4><ul>${(C.areas || []).filter(a => C.resources.some(r => r.lang === l.id && r.area === a.id && r.status === "available")).map(a => `<li><a href="${url(l.url)}#area-${a.id}">${esc(a.name)}</a></li>`).join("")}</ul></div>`).join("")}
         <div><h4>Tools</h4><ul><li><a href="${url("today/index.html")}">Today's activities</a></li><li><a href="${url("worksheet/index.html")}">PDF Worksheet Builder</a></li></ul></div>
         <div><h4>Language Dojo</h4><ul><li><a href="${url("index.html#about")}">How it works</a></li><li><a href="${url("index.html#belts")}">The belt system</a></li><li><a href="${url("index.html#teachers")}">For teachers</a></li></ul></div>
