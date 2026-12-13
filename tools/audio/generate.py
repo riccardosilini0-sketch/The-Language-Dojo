@@ -44,9 +44,32 @@ SETS = {
 }
 # if a voice is not available in the Azure region, use the main British voices instead
 FALLBACK_FEMALE = "en-GB-SoniaNeural"; FALLBACK_MALE = "en-GB-RyanNeural"
-MALE_VOICES = ("Ryan", "Thomas", "Oliver", "Alfie", "Elliot", "Ethan", "Noah", "Connor", "William", "Andrew", "Guy")
+MALE_VOICES = ("Ryan", "Thomas", "Oliver", "Alfie", "Elliot", "Ethan", "Noah", "Connor", "William", "Andrew", "Guy", "Ollie")
+FALLBACKS = []  # voices the Azure region refused (printed at the end)
+
+
+def fallback_voice(v, level):
+    """Dragon HD voice refused → the multilingual British voices; any other voice refused → Sonia / Ryan."""
+    male = any(m in v for m in MALE_VOICES)
+    if level == 1 and ":DragonHD" in v:
+        return "en-GB-OllieMultilingualNeural" if male else "en-GB-AdaMultilingualNeural"
+    return v if v in (FALLBACK_MALE, FALLBACK_FEMALE) else (FALLBACK_MALE if male else FALLBACK_FEMALE)
 MIN_GAP = float(os.environ.get("MIN_GAP", "3.2"))  # free tier: about 20 requests per minute
 _last = [0.0]
+
+
+def ffmpeg_clean_hq(src, dst):
+    """Higher quality for the Real-Life dialogues: the silence at both ends is trimmed, the loudness is measured
+    first and then corrected with one linear gain (no pumping on short lines), 44.1 kHz, 64 kbit/s."""
+    trim = ("silenceremove=start_periods=1:start_threshold=-50dB:start_silence=0.05,"
+            "areverse,silenceremove=start_periods=1:start_threshold=-50dB:start_silence=0.12,areverse")
+    r = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", src, "-ac", "1", "-af", trim + ",loudnorm=I=-18:TP=-1.5:LRA=11:print_format=json",
+                        "-f", "null", "-"], capture_output=True, text=True, check=True)
+    m = json.loads(r.stderr[r.stderr.rindex("{"):r.stderr.rindex("}") + 1])
+    norm = (f"loudnorm=I=-18:TP=-1.5:LRA=11:linear=true:measured_I={m['input_i']}:measured_TP={m['input_tp']}:"
+            f"measured_LRA={m['input_lra']}:measured_thresh={m['input_thresh']}:offset={m['target_offset']}")
+    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", src, "-ac", "1", "-af", trim + "," + norm, "-ar", "44100",
+                    "-codec:a", "libmp3lame", "-b:a", "64k", dst], check=True)
 
 
 def ffmpeg_clean(src, dst):
@@ -65,10 +88,19 @@ def ssml(job):
             f"<voice name=\"{VOICE[job['accent']]}\"><prosody rate=\"{RATE}\">{inner}</prosody></voice></speak>").encode("utf-8")
 
 
+def voice_el(v, t, rate, last):
+    """One voice element. Dragon HD voices don't accept <prosody>: they set their own pace and intonation from the
+    text; temperature 0.8 keeps them a little more consistent than the default."""
+    brk = "" if last else "<break time=\"700ms\"/>"
+    if ":DragonHD" in v:
+        return f"<voice name={quoteattr(v)} parameters=\"temperature=0.8\">{escape(t)}{brk}</voice>"
+    return f"<voice name={quoteattr(v)}><prosody rate=\"{rate}\">{escape(t)}</prosody>{brk}</voice>"
+
+
 def ssml_track(job):
     """Several voices in one recording: each part is [voice name, text], with a pause between turns."""
-    body = "".join(f"<voice name={quoteattr(v)}><prosody rate=\"{job.get('rate', RATE)}\">{escape(t)}</prosody><break time=\"700ms\"/></voice>"
-                   for v, t in job["parts"])
+    n = len(job["parts"])
+    body = "".join(voice_el(v, t, job.get("rate", RATE), job.get("hq") and i == n - 1) for i, (v, t) in enumerate(job["parts"]))
     return f"<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xml:lang=\"en-GB\">{body}</speak>".encode("utf-8")
 
 
@@ -79,7 +111,7 @@ def synth(job, path):
         _last[0] = time.time()
         req = urllib.request.Request(f"https://{REGION}.tts.speech.microsoft.com/cognitiveservices/v1", data=(ssml_track(job) if job.get("parts") else ssml(job)), method="POST",
                                      headers={"Ocp-Apim-Subscription-Key": KEY, "Content-Type": "application/ssml+xml",
-                                              "X-Microsoft-OutputFormat": "audio-48khz-96kbitrate-mono-mp3", "User-Agent": "LanguageDojoAudio"})
+                                              "X-Microsoft-OutputFormat": "audio-48khz-192kbitrate-mono-mp3" if job.get("hq") else "audio-48khz-96kbitrate-mono-mp3", "User-Agent": "LanguageDojoAudio"})
         try:
             with urllib.request.urlopen(req, timeout=60) as r:
                 raw = r.read()
@@ -87,9 +119,12 @@ def synth(job, path):
         except urllib.error.HTTPError as e:
             if e.code == 429 or e.code >= 500:
                 time.sleep(10 * (attempt + 1)); continue
-            if e.code == 400 and job.get("parts") and not job.get("_fb"):  # a voice not available: use Sonia / Ryan
-                fb = [[(FALLBACK_MALE if any(m in v for m in MALE_VOICES) else FALLBACK_FEMALE) if v not in (FALLBACK_MALE, FALLBACK_FEMALE) else v, t] for v, t in job["parts"]]
-                print(f"  voice rejected for {job['key']}, using the main British voices"); job = dict(job, parts=fb, _fb=True); continue
+            if e.code == 400 and job.get("parts") and job.get("_fb", 0) < 2:  # a voice not available in this region
+                level = job.get("_fb", 0) + 1
+                fb = [[fallback_voice(v, level), t] for v, t in job["parts"]]
+                FALLBACKS.append(f"{job['key']}: {[v for v, t in job['parts']]} -> {[v for v, t in fb]}")
+                print(f"  WARNING voice rejected for {job['key']}: {e.read()[:200]!r}; trying {[v for v, t in fb]}", flush=True)
+                job = dict(job, parts=fb, _fb=level); continue
             if e.code == 400 and job.get("ipa"):  # IPA not accepted: fall back to plain text
                 print(f"  IPA rejected for {job['text']}, using plain text"); job = dict(job, ipa=None); continue
             raise SystemExit(f"Azure error {e.code} for '{job.get('text') or job['key']}': {e.read()[:300]!r}")
@@ -97,7 +132,7 @@ def synth(job, path):
         raise SystemExit(f"Azure kept refusing '{job.get('text') or job['key']}' (rate limit)")
     with tempfile.NamedTemporaryFile(suffix=".mp3", delete=False) as f:
         f.write(raw)
-    ffmpeg_clean(f.name, path); os.unlink(f.name)
+    (ffmpeg_clean_hq if job.get("hq") else ffmpeg_clean)(f.name, path); os.unlink(f.name)
 
 
 def main():
@@ -110,7 +145,7 @@ def main():
         out = os.path.join(ROOT, cfg["dir"]); os.makedirs(out, exist_ok=True)
         amap = {}
         for job in [j for j in JOBS if j["set"] == name]:
-            sig = (json.dumps([job.get("rate"), job["parts"]], ensure_ascii=False) if job.get("parts")
+            sig = (json.dumps([job.get("rate"), job["parts"]] + (["hq2"] if job.get("hq") else []), ensure_ascii=False) if job.get("parts")
                    else f"{VOICE[job['accent']]}|{RATE}|{job['text']}|{job.get('ipa') or ''}")
             fn = hashlib.sha1(sig.encode()).hexdigest()[:12] + ".mp3"
             path = os.path.join(out, fn)
@@ -126,6 +161,9 @@ def main():
             f.write(cfg["head"] + "\nwindow." + cfg["var"] + " = " + json.dumps(amap, ensure_ascii=False, separators=(",", ":")) + ";\n")
         print(f"{name}: {len(amap)} items")
     print(f"generated {made}, reused {reused}")
+    if FALLBACKS:
+        print(f"WARNING: {len(FALLBACKS)} recordings use a replacement voice (not available in region {REGION}):")
+        for x in FALLBACKS[:40]: print("  " + x)
 
 
 if __name__ == "__main__":

@@ -5,8 +5,8 @@ RL.add({
   situation: "Giulia is spending a term at a school in Edinburgh. Yesterday she left her backpack on a bus. This morning she goes to the bus company's lost property office.",
   skills: ["explain what happened", "describe an object in detail", "give personal details clearly", "react to good and bad news"],
   speakers: {
-    Clerk: { voice: "en-GB-OliverNeural", role: "works at the lost property office" },
-    Giulia: { voice: "en-GB-BellaNeural", role: "exchange student" }
+    Clerk: { voice: "en-GB-Ollie:DragonHDLatestNeural", role: "works at the lost property office" },
+    Giulia: { voice: "en-GB-Ada:DragonHDLatestNeural", role: "exchange student" }
   },
   lines: [
     ["Clerk", "Morning. {How can I help?}"],

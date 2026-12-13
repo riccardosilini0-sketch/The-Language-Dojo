@@ -5,8 +5,8 @@ RL.add({
   situation: "Hannah, a British student, shares a flat in Manchester with Matteo, an Italian student on an Erasmus year. A few things have started to annoy her, and she decides to talk to him about them.",
   skills: ["raise a problem without sounding aggressive", "apologise and explain", "make a complaint of your own", "negotiate a solution that is fair to both"],
   speakers: {
-    Hannah: { voice: "en-GB-SoniaNeural", role: "second-year student" },
-    Matteo: { voice: "en-GB-EthanNeural", role: "Erasmus student" }
+    Hannah: { voice: "en-GB-Sonia:DragonHDLatestNeural", role: "second-year student" },
+    Matteo: { voice: "en-GB-Ollie:DragonHDLatestNeural", role: "Erasmus student" }
   },
   lines: [
     ["Hannah", "Matteo, {have you got a minute}? There's something I'd like to talk about."],

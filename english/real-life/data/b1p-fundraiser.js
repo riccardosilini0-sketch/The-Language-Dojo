@@ -5,9 +5,9 @@ RL.add({
   situation: "The student council of a sixth-form college in Leeds wants to raise £1,500 so that every student in Year 12 can go on the class trip to Berlin, including those whose families can't afford it. Priya chairs the meeting; Tom and Fran have ideas of their own.",
   skills: ["lead a short meeting", "put forward a proposal and defend it", "object without blocking the discussion", "build on other people's ideas and reach a compromise"],
   speakers: {
-    Priya: { voice: "en-GB-SoniaNeural", role: "chair of the student council" },
-    Tom: { voice: "en-GB-RyanNeural", role: "council member, full of ideas" },
-    Fran: { voice: "en-GB-AbbiNeural", role: "council member, very practical" }
+    Priya: { voice: "en-GB-Ada:DragonHDLatestNeural", role: "chair of the student council" },
+    Tom: { voice: "en-GB-Ollie:DragonHDLatestNeural", role: "council member, full of ideas" },
+    Fran: { voice: "en-GB-Sonia:DragonHDLatestNeural", role: "council member, very practical" }
   },
   lines: [
     ["Priya", "OK, {let's get started}. We need fifteen hundred pounds by the end of March. {Has anyone come up with} anything?"],

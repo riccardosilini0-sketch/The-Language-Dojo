@@ -5,8 +5,8 @@ RL.add({
   situation: "Chiara is at Dublin Airport, waiting to fly home to Bologna. Her sister graduates tomorrow morning. Suddenly the screen shows CANCELLED next to her flight, and she goes to the airline's service desk.",
   skills: ["explain a problem and why it matters to you", "ask about the options and compare them", "insist politely when the first answer isn't good enough", "ask “what if…?” questions"],
   speakers: {
-    Agent: { voice: "en-IE-ConnorNeural", role: "works at the airline desk (Irish accent)" },
-    Chiara: { voice: "en-GB-OliviaNeural", role: "passenger" }
+    Agent: { voice: "en-GB-Ryan:DragonHDLatestNeural", role: "works at the airline desk" },
+    Chiara: { voice: "en-GB-Ada:DragonHDLatestNeural", role: "passenger" }
   },
   lines: [
     ["Agent", "Next, please. Hi there, how can I help?"],

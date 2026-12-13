@@ -7,7 +7,8 @@
    set "pronlab"   → english/pronunciation-lab/audio + audio-data.js (words and sentences of the Pronunciation Lab)
    set "skills"    → english/skills/audio + data/audio.js: {set, key, parts: [[voice, text]…], rate} = one track
    set "reallife"  → english/real-life/audio + data/audio.js: one track per line of each dialogue (key "lesson:line",
-                     the speaker's voice) and one per word or expression of the lesson (key "x:" + text in lower case) */
+                     the speaker's voice, British Dragon HD voices) and one per word or expression of the lesson
+                     (key "x:" + text in lower case). hq: higher-quality source and encoding (see generate.py) */
 const fs = require("fs"), path = require("path"), vm = require("vm");
 const ROOT = path.resolve(__dirname, "../..");
 const read = f => fs.readFileSync(path.join(ROOT, f), "utf8");
@@ -115,8 +116,8 @@ const rlPlain = t => String(t).replace(/[{}]/g, "");
 const rlSpoken = t => rlPlain(t).replace(/\s*\([^)]*\)/g, "").replace(/\s*\+\s*-?[a-z-]+/gi, "").replace(/([.?!])\s+\/\s+/g, "$1 ").replace(/\s+\/\s+/g, ", ").replace(/\s+/g, " ").trim();
 const RL_RATE = { 2: "-6%", 3: "-2%", 4: "0%" };
 rctx.window.RL.lessons.forEach(l => {
-  l.lines.forEach(([sp, t], i) => jobs.set(`reallife|${l.id}:${i}`, { set: "reallife", key: `${l.id}:${i}`, parts: [[l.speakers[sp].voice, rlPlain(t)]], rate: RL_RATE[l.level] || "0%" }));
-  const phrase = t => { const key = "x:" + rlPlain(t).toLowerCase(); if (!jobs.has("reallife|" + key)) jobs.set("reallife|" + key, { set: "reallife", key, parts: [["en-GB-SoniaNeural", rlSpoken(t)]], rate: "-4%" }); };
+  l.lines.forEach(([sp, t], i) => jobs.set(`reallife|${l.id}:${i}`, { set: "reallife", key: `${l.id}:${i}`, parts: [[l.speakers[sp].voice, rlPlain(t)]], rate: RL_RATE[l.level] || "0%", hq: true }));
+  const phrase = t => { const key = "x:" + rlPlain(t).toLowerCase(); if (!jobs.has("reallife|" + key)) jobs.set("reallife|" + key, { set: "reallife", key, parts: [["en-GB-AdaMultilingualNeural", rlSpoken(t)]], rate: "-4%", hq: true }); };
   l.vocab.forEach(v => phrase(v[0]));
   l.expressions.forEach(f => f.items.forEach(x => phrase(x[0])));
   l.natural.forEach(n => phrase(n[0]));

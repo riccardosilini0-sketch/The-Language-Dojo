@@ -5,8 +5,8 @@ RL.add({
   situation: "Marta, seventeen, has applied for a six-week summer internship with Northern Trails, a company in York that organises walking holidays for international groups. Helen, the office manager, interviews her on a video call.",
   skills: ["talk about yourself in an interview", "describe strengths and weaknesses with examples", "answer hypothetical questions (What would you do if…?)", "ask questions and close an interview"],
   speakers: {
-    Helen: { voice: "en-GB-SoniaNeural", role: "office manager, Northern Trails" },
-    Marta: { voice: "en-GB-HollieNeural", role: "candidate" }
+    Helen: { voice: "en-GB-Sonia:DragonHDLatestNeural", role: "office manager, Northern Trails" },
+    Marta: { voice: "en-GB-Ada:DragonHDLatestNeural", role: "candidate" }
   },
   lines: [
     ["Helen", "Hi Marta, can you hear me OK?"],

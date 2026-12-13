@@ -5,8 +5,8 @@ RL.add({
   situation: "Lucia is on a school trip to London. She has lost her group at King's Cross St Pancras Underground station and has to meet them at the Science Museum at eleven. She asks a station assistant for help.",
   skills: ["ask a stranger for help politely", "ask how to get somewhere by public transport", "check that you have understood", "thank someone for their help"],
   speakers: {
-    Lucia: { voice: "en-GB-LibbyNeural", role: "student on a school trip" },
-    Assistant: { voice: "en-GB-ThomasNeural", role: "works at the station" }
+    Lucia: { voice: "en-GB-Sonia:DragonHDLatestNeural", role: "student on a school trip" },
+    Assistant: { voice: "en-GB-Ryan:DragonHDLatestNeural", role: "works at the station" }
   },
   lines: [
     ["Lucia", "Excuse me, {sorry to bother you}. Can you help me?"],

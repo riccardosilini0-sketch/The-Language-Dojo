@@ -71,7 +71,7 @@
      Short phrases (vocabulary, expressions) are recorded with one voice: "x:" + text in lower case.
      ===================================================================== */
   const player = new Audio(); player.preload = "auto";
-  const FEMALE = /Sonia|Libby|Abbi|Bella|Hollie|Maisie|Olivia|Emily|Ava|Jenny|Natasha|Aria|Clara|Molly|Sonia/;
+  const FEMALE = /Sonia|Ada|Libby|Abbi|Bella|Hollie|Maisie|Olivia|Emily|Ava|Jenny|Natasha|Aria|Clara|Molly/;
   let voices = [];
   const loadVoices = () => { try { voices = speechSynthesis.getVoices().filter(v => /^en[-_]/i.test(v.lang)); } catch (e) {} };
   if (window.speechSynthesis) { loadVoices(); speechSynthesis.onvoiceschanged = loadVoices; }
@@ -108,7 +108,7 @@
   function sayPhrase(text, btn) {
     stopAll(); const t = plain(text);
     if (btn) btn.classList.add("playing");
-    playClip(AUDIO["x:" + t.toLowerCase()], spoken(t), "en-GB-SoniaNeural", 0, 1).then(() => btn && btn.classList.remove("playing"));
+    playClip(AUDIO["x:" + t.toLowerCase()], spoken(t), "en-GB-AdaMultilingualNeural", 0, 1).then(() => btn && btn.classList.remove("playing"));
   }
   const spk = (text, label = "Listen") => `<button type="button" class="spk" data-say="${esc(plain(text))}" aria-label="${label}: ${esc(plain(text))}" title="${label}">${ICON.sound}</button>`;
 

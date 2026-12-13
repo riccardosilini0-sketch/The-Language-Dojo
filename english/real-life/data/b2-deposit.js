@@ -5,8 +5,8 @@ RL.add({
   situation: "Sara has just moved out of the London flat she rented for three years. Her landlord, Graham Hughes, has emailed to say he wants to keep £450 of her £1,200 deposit. She phones him to discuss it.",
   skills: ["challenge a decision firmly but politely", "support your position with evidence", "concede a point to gain another", "negotiate a compromise and confirm it"],
   speakers: {
-    Graham: { voice: "en-GB-ThomasNeural", role: "landlord" },
-    Sara: { voice: "en-GB-LibbyNeural", role: "former tenant" }
+    Graham: { voice: "en-GB-Ryan:DragonHDLatestNeural", role: "landlord" },
+    Sara: { voice: "en-GB-Ada:DragonHDLatestNeural", role: "former tenant" }
   },
   lines: [
     ["Graham", "Hello, Graham Hughes."],

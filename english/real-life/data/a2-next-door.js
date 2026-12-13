@@ -5,8 +5,8 @@ RL.add({
   situation: "Sofia, sixteen, has just moved from Verona to Bristol with her family. She is carrying boxes from the car when Jack, who lives in the same street, stops to help.",
   skills: ["offer and accept help", "introduce yourself and keep a first conversation going", "ask about places nearby", "end a conversation politely"],
   speakers: {
-    Jack: { voice: "en-GB-RyanNeural", role: "lives at number 14" },
-    Sofia: { voice: "en-GB-SoniaNeural", role: "has just moved in" }
+    Jack: { voice: "en-GB-Ollie:DragonHDLatestNeural", role: "lives at number 14" },
+    Sofia: { voice: "en-GB-Ada:DragonHDLatestNeural", role: "has just moved in" }
   },
   lines: [
     ["Jack", "Hi there! {Do you need a hand} with those boxes?"],

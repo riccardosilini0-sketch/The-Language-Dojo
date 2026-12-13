@@ -5,9 +5,9 @@ RL.add({
   situation: "A small digital agency in Manchester is building a booking app for a chain of climbing gyms. The launch is in three weeks, but the project is late. Rachel, the project manager, calls an urgent meeting with Dev, the developer, and Nadia, the designer.",
   skills: ["interrupt and take the floor in a meeting", "react to criticism without becoming defensive", "propose and evaluate alternatives", "mediate, set rules and summarise decisions"],
   speakers: {
-    Rachel: { voice: "en-GB-SoniaNeural", role: "project manager" },
-    Dev: { voice: "en-GB-ElliotNeural", role: "app developer" },
-    Nadia: { voice: "en-IE-EmilyNeural", role: "designer (Irish)" }
+    Rachel: { voice: "en-GB-Sonia:DragonHDLatestNeural", role: "project manager" },
+    Dev: { voice: "en-GB-Ryan:DragonHDLatestNeural", role: "app developer" },
+    Nadia: { voice: "en-GB-Ada:DragonHDLatestNeural", role: "designer" }
   },
   lines: [
     ["Rachel", "Right, thanks for joining {at such short notice}. {I'll cut to the chase}: we're {behind schedule}. The client wants to launch on the first of June, and according to the board we're about two weeks behind."],

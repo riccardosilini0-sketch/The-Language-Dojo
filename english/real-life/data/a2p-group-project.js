@@ -5,9 +5,9 @@ RL.add({
   situation: "Chloe, Amir and Elena have to give a ten-minute presentation in their geography class next Friday. The topic is plastic in the sea. They meet in the school library to organise the work.",
   skills: ["make suggestions and react to them", "agree and disagree politely", "offer to do something", "organise tasks and deadlines"],
   speakers: {
-    Chloe: { voice: "en-GB-HollieNeural", role: "likes everything organised" },
-    Amir: { voice: "en-GB-AlfieNeural", role: "good with computers" },
-    Elena: { voice: "en-GB-AbbiNeural", role: "loves drawing" }
+    Chloe: { voice: "en-GB-Sonia:DragonHDLatestNeural", role: "likes everything organised" },
+    Amir: { voice: "en-GB-Ollie:DragonHDLatestNeural", role: "good with computers" },
+    Elena: { voice: "en-GB-Ada:DragonHDLatestNeural", role: "loves drawing" }
   },
   lines: [
     ["Chloe", "Right, we've only got a week, so {let's decide who's doing what}."],
