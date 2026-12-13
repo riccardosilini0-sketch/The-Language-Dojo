@@ -146,7 +146,7 @@
         <div class="dropdown mega${n.groups.length === 1 ? " single" : ""}">${n.groups.map(({ l, items }) => {
           const areas = (C.areas || []).map(a => ({ a, k: items.filter(r => r.area === a.id).length })).filter(x => x.k);
           return `<div class="dd-group"><a class="dd-lang" href="${url(l.url)}"><b>${esc(l.name)}</b>${l.native && l.native !== l.name ? `<span lang="ja">${esc(l.native)}</span>` : ""}</a>
-          <div class="dd-topics">${areas.map(({ a, k }) => `<a href="${url(l.url)}#area-${esc(a.id)}"><b>${esc(a.name)}</b><span>${k} ${k === 1 ? "topic" : "topics"}</span></a>`).join("")}
+          <div class="dd-topics">${areas.map(({ a, k }) => `<a href="${url(l.url)}#area-${esc(a.id)}"><b>${esc(a.name)}</b></a>`).join("")}
           <a class="dd-all" href="${url(l.url)}"><b>All ${esc(l.name)} resources</b></a></div></div>`;
         }).join("")}</div></div>`;
       if (!n.menu) return `<div class="nav-item"><a class="nl${active}" href="${url(n.href)}">${n.label}</a></div>`;
