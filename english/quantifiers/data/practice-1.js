@@ -45,8 +45,8 @@ P({ id: "cu-check", lesson: "countable", type: "mc", belt: 2, title: "Countable 
   ["There aren't ___ biscuits left.", ["any", "some", "a"], 0, "Negative: [any]."],
   ["Our ___ is in the car.", ["luggage", "luggages", "luggage are"], 0, "Uncountable: no -s."],
   ["She's looking for ___ job.", ["a new", "new", "some new"], 0, "Job is countable: [a]."],
-  ["I've got two ___ of homework today.", ["pieces", "pieces's", "homeworks"], 0, "[pieces of] homework."],
-  ["Would you like ___ cake?", ["some", "any", "many"], 0, "An offer: [some]."],
+  ["I've got two ___ of homework today.", ["pieces", "piece", "homeworks"], 0, "[pieces of] homework."],
+  ["Would you like ___ cake?", ["some", "a few", "many"], 0, "An offer: [some]."],
   ["How ___ students are there?", ["many", "much", "lot"], 0, "Countable: [many]."]
 ] });
 
@@ -92,7 +92,7 @@ P({ id: "qf-check", lesson: "quantifiers", type: "mc", belt: 3, title: "Quantifi
   ["I speak ___ German, enough to order a coffee.", ["a little", "little", "a few"], 0, "Small but positive: [a little]."],
   ["There's ___ hope now. The game is almost over.", ["little", "a little", "few"], 0, "Not much (negative): [little]."],
   ["I've got ___ good friends, and that's all I need.", ["a few", "few", "a little"], 0, "Some (positive): [a few]."],
-  ["Is your coffee sweet ___?", ["enough", "too", "much"], 0, "Adjective + [enough]."],
+  ["Is your coffee sweet ___?", ["enough", "very", "much"], 0, "Adjective + [enough]."],
   ["She's ___ young to watch that film.", ["too", "too much", "enough"], 0, "[too] + adjective."],
   ["We've got ___ of time. Don't worry.", ["lots", "much", "many"], 0, "[lots of] time."],
   ["How ___ languages do you speak?", ["many", "much", "lot"], 0, "Countable: [many]."],
