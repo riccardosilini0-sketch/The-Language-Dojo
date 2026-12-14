@@ -308,6 +308,7 @@
      the teacher's Google Sheet script), the score of every exercise the student checks is sent there, with the
      student's name and class. Nothing else is sent: not the pages opened, not the activities marked as done. */
   const TODAY = "dojo-today";
+  let leaving = false; // the bar is taking the student to the next activity
   const inFrame = window.top !== window || !!new URLSearchParams(location.search).get("ws");
   const todayGet = () => { if (inFrame) return null; try { const S = JSON.parse(sessionStorage.getItem(TODAY) || "null"); return S && S.items && S.items.length ? S : null; } catch (e) { return null; } };
   const todayPut = S => { try { sessionStorage.setItem(TODAY, JSON.stringify(S)); } catch (e) {} };
@@ -329,7 +330,8 @@
     if (k === lastResult.k && now - lastResult.t < 5000) return; // the same result drawn twice
     lastResult = { k, t: now };
     const i = S.cur >= 0 ? S.cur : 0;
-    S.scores = S.scores || []; S.scores[i] = `${r.score}/${r.total}`; todayPut(S);
+    // checking the answers is what completes an activity: it counts as done whichever way the student moves on
+    S.scores = S.scores || []; S.scores[i] = `${r.score}/${r.total}`; S.done[i] = true; todayPut(S);
     document.dispatchEvent(new Event("dojo-today")); // the bar shows the new score
     if (S.rec && S.student) { todaySend(S, "result", { title: r.title || "", type: r.type || "", score: r.score, total: r.total, pct: Math.round(r.score / r.total * 100), mark: r.mark || "" }); toast(t("Result sent to your teacher")); }
   }
@@ -369,9 +371,18 @@
       if (needsCheck(cur) && !checked(cur)) { toast(t("First finish the exercise and check your answers.")); return; }
       S.done[cur] = true;
       const next = S.items.findIndex((x, j) => j > cur && !S.done[j]);
-      if (next >= 0) { S.cur = next; save(); window.scrollTo(0, 0); location.href = S.items[next].href; }
-      else { save(); location.href = S.list; }
+      if (next >= 0) S.cur = next;
+      save(); window.scrollTo(0, 0);
+      go(next >= 0 ? S.items[next].href : S.list);
     });
+    // the next page is always loaded afresh, also when it is another battery of the same page (only the # changes):
+    // the exercise starts clean and its answers are kept under its own name
+    function go(href) {
+      leaving = true;
+      const u = new URL(href, location.href), same = u.pathname === location.pathname && u.search === location.search;
+      location.href = u.href;
+      if (same) location.reload();
+    }
     window.addEventListener("hashchange", draw);
     document.addEventListener("dojo-today", draw);
     draw(); body.appendChild(bar); body.classList.add("has-today-bar");
@@ -388,12 +399,16 @@
     if (PAGE === "today" && !/[?&]a=/.test(location.search)) return; // the teacher's planner
     const norm = u => { try { const x = new URL(u, location.href); x.searchParams.delete("lang"); return x.pathname.replace(/index\.html$/, "") + x.search + x.hash; } catch (e) { return ""; } };
     const OK = new Set(S.items.map(a => norm(a.href)).concat(norm(S.list)));
-    const ok = u => OK.has(norm(u));
-    body.classList.add("today-lock");
     // where to go back to: this address if it is on the list, otherwise the activity in progress
     const back = () => { const T = todayGet() || S, i = T.cur >= 0 ? T.cur : 0; return (T.items[i] || T.items[0]).href; };
-    let good = ok(location.href) ? location.href : null;
-    if (!good) { location.replace(back()); return; }
+    if (!OK.has(norm(location.href))) { location.replace(back()); return; }
+    // on the list page every activity can be opened; inside an activity only that activity and the list:
+    // the exercise's own "Next battery", "Choose another battery"… disappear, and the Done button of the bar
+    // is the one way forward (it marks the activity as done and opens the next one)
+    const HERE = PAGE === "today" ? OK : new Set([norm(location.href), norm(S.list)]);
+    const ok = u => HERE.has(norm(u));
+    body.classList.add("today-lock");
+    let good = location.href;
     const say = () => toast(t("Stay on today's activities: when you have finished, press “Done – next activity” at the bottom."));
     // links that leave the track disappear (also those drawn later by the exercises)
     const hide = () => document.querySelectorAll("a[href]").forEach(a => {
@@ -412,7 +427,7 @@
     }, true);
     // an exercise button or the browser's Back button that changes the address: back to the activity
     const guard = e => {
-      if (ok(location.href)) { good = location.href; return; }
+      if (leaving || ok(location.href)) { good = location.href; return; }
       e.stopImmediatePropagation();
       history.replaceState(history.state, "", good);
       if (e.type === "hashchange") window.dispatchEvent(new HashChangeEvent("hashchange"));
