@@ -89,7 +89,7 @@ P({ id: "qf-errors", lesson: "quantifiers", type: "correct", belt: 2, items: [
 ] });
 P({ id: "qf-check", lesson: "quantifiers", type: "mc", belt: 3, title: "Quantifiers – Check yourself", instr: "Choose the correct option. Then read the explanations of the answers you got wrong.", items: [
   ["___ people know about this beach – it's a secret!", ["Few", "A few", "Little"], 0, "Not many (negative): [Few]."],
-  ["I speak ___ German, enough to order a coffee.", ["a little", "little", "a few"], 0, "Small but positive: [a little]."],
+  ["Don't worry: I speak ___ German, so I can ask for directions at the station.", ["a little", "little", "a few"], 0, "Small but positive (it is enough to help): [a little]. Little without a means \"almost none\"."],
   ["There's ___ hope now. The game is almost over.", ["little", "a little", "few"], 0, "Not much (negative): [little]."],
   ["I've got ___ good friends, and that's all I need.", ["a few", "few", "a little"], 0, "Some (positive): [a few]."],
   ["Is your coffee sweet ___?", ["enough", "very", "much"], 0, "Adjective + [enough]."],
