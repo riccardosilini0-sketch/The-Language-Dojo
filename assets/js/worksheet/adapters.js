@@ -117,6 +117,8 @@
 
   /* ---------------- Skill Development ---------------- */
   const mmss = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+  // a cloze text may be a list of emails (A2 Key Part 5): one paragraph per line
+  const lines = text => [].concat(text).flatMap(p => p.split("\n"));
   function skills(w) {
     const K = w.__skills, B = w.DojoBelts;
     const SK = { reading: "Reading", use: "Use of English", writing: "Writing", listening: "Listening" };
@@ -140,16 +142,18 @@
           parts.push({ k: "grid", cols: 6, items: Array.from({ length: gaps }, (_, g) => { const i = t.sentences.findIndex(s => s[1] === g + 1); return { q: `Gap ${g + 1}`, key: `Gap ${g + 1}: ${letters[i]}` }; }) });
           break;
         }
-        case "match":
+        case "match": case "cross":
           if (t.intro) parts.push({ k: "p", text: t.intro, style: "instr" });
           t.sections.forEach(([l, name, text]) => { parts.push({ k: "p", text: `${l}   ${name}`, style: "bodyB" }); parts.push({ k: "passage", paras: Array.isArray(text) ? text : [text] }); });
           parts.push({ k: "q", items: t.statements.map(([s, l, why]) => ({ t: "gap", text: `${s}   ___`, ans: ["A"], key: l, why })) });
           break;
-        case "mcc": parts.push({ k: "passage", title: "", numbered: true, paras: [].concat(t.text) }); parts.push({ k: "q", items: t.gaps.map(([o, a, why], i) => Object.assign(mc(`(${i + 1})`, o, a, why, null), { text: `Gap ${i + 1}` })) }); break;
-        case "open": parts.push({ k: "passage", numbered: true, keyed: true, paras: [].concat(t.text), answers: t.gaps.map(g => g[0].join(" / ")), whys: t.gaps.map(g => g[1]) }); break;
+        case "mcc": parts.push({ k: "passage", title: "", numbered: true, paras: lines(t.text) }); parts.push({ k: "q", items: t.gaps.map(([o, a, why], i) => Object.assign(mc(`(${i + 1})`, o, a, why, null), { text: `Gap ${i + 1}` })) }); break;
+        case "open": parts.push({ k: "passage", numbered: true, keyed: true, paras: lines(t.text), answers: t.gaps.map(g => g[0].join(" / ")), whys: t.gaps.map(g => g[1]) }); break;
         case "wf": parts.push({ k: "passage", numbered: true, keyed: true, paras: [].concat(t.text).map(p => p.replace(/\{(\d+)\}/g, (m, n) => `{${n}} (${t.gaps[n - 1][0]})`)), answers: t.gaps.map(g => g[1].join(" / ")), whys: t.gaps.map(g => g[2]) }); break;
         case "kwt": parts.push({ k: "q", items: t.items.map(([f, kw, s, e, acc, why]) => ({ t: "transform", first: f, kw, start: s, end: e, ans: acc[0], key: `${s} ${acc[0]} ${e}`.replace(/\s+/g, " ").trim(), why })) }); break;
         case "write":
+          // the pictures of a picture story (A2 Key Part 7) cannot be printed: they are described in words
+          if (t.pictures) parts.push({ k: "p", text: t.pictures.map(([, alt], i) => `Picture ${i + 1}: ${alt}`).join("\n") });
           parts.push({ k: "writing", prompt: [].concat(t.prompt).concat(t.input ? [t.input.title + ":"].concat(t.input.lines) : []), points: t.notes || [], lines: t.level >= 5 ? 22 : t.level >= 4 ? 18 : 14, model: (t.model || []).map(m => m[0]) });
           if (t.checklist) parts.push({ k: "p", text: "Checklist: " + t.checklist.join(" · "), style: "instr" });
           break;

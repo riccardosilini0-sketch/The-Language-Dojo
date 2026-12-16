@@ -34,6 +34,7 @@ window.DojoEx = (function () {
     readingShort: "Reading – short texts",
     readingGapped: "Reading – gapped text",
     readingMatch: "Reading – multiple matching",
+    readingCross: "Reading – cross-text multiple matching",
     useMCC: "Use of English – multiple-choice cloze",
     useOpen: "Use of English – open cloze",
     useWF: "Use of English – word formation",

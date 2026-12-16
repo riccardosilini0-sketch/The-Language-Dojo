@@ -130,7 +130,7 @@ window.DOJO_CATALOG = {
       title: "Real-Life English", topic: "Dialogues and role plays", accent: "#a4492a", art: ["Hi there!", "I'm afraid…", "Deal."],
       url: "english/real-life/index.html",
       items: ["Recorded dialogues, A2 to B2", "Useful expressions by function", "Phrasal verbs and idioms", "Role plays for class"] },
-    { id: "skills", lang: "english", area: "skills", level: "B1–C1", skill: "reading", status: "available",
+    { id: "skills", lang: "english", area: "skills", level: "A2–C1", skill: "reading", status: "available",
       title: "Skill Development", topic: "Reading, use of English, writing and listening", accent: "#1f5f73", art: ["read", "write", "listen"],
       url: "english/skills/index.html",
       items: ["Reading", "Use of English", "Writing", "Listening"] },

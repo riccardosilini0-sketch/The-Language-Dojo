@@ -1,6 +1,6 @@
 /* =====================================================================
    Skill Development — interface
-   Reading, Use of English, Writing and Listening tasks for B1–C1 (data/*.js).
+   Reading, Use of English, Writing and Listening tasks for A2–C1 (data/*.js).
    Students check their own answers; nothing is saved or sent anywhere.
    ===================================================================== */
 (function () {
@@ -34,6 +34,15 @@
   const skillName = k => (SKILLS.find(s => s[0] === k) || [k, k])[1];
   /* Cambridge English exams, part by part: every task with exam + part belongs to one part (data/exams.js) */
   const EXAMS = [
+    { id: "a2", name: "A2 Key", level: 2, desc: "Cambridge English A2 Key (KET): Reading and Writing in seven parts.", parts: [
+      ["r1", "Reading and Writing Part 1", "Short texts", "Six short texts – signs, notices, messages, emails. For each one, choose what it says (3 options)."],
+      ["r2", "Reading and Writing Part 2", "Multiple matching", "Three short texts by or about three people, and seven questions: choose the text (A, B or C) that answers each one."],
+      ["r3", "Reading and Writing Part 3", "Multiple choice", "A longer text – an article or a story – with five questions (3 options)."],
+      ["r4", "Reading and Writing Part 4", "Multiple-choice cloze", "A factual text with six gaps: choose the word that fits each gap (3 options). Vocabulary: meaning, collocations, words that go together."],
+      ["r5", "Reading and Writing Part 5", "Open cloze", "One or two short emails with six gaps: write one word in each gap. Grammar words: prepositions, pronouns, auxiliaries, articles…"],
+      ["w6", "Reading and Writing Part 6", "Email or note", "Write a short email or note that covers three points. 25 words or more."],
+      ["w7", "Reading and Writing Part 7", "Picture story", "Look at three pictures and write the story they show. 35 words or more."]
+    ] },
     { id: "b1", name: "B1 Preliminary", level: 3, desc: "Cambridge English B1 Preliminary (PET): Reading in six parts and Writing in two.", parts: [
       ["r1", "Reading Part 1", "Short texts", "Five short texts – notices, labels, messages, emails. For each one, choose what it says (3 options)."],
       ["r2", "Reading Part 2", "Matching", "Five people want something: read eight short texts and choose the best one for each person."],
@@ -54,13 +63,25 @@
       ["u7", "Reading and Use of English Part 7", "Multiple matching", "One long text in sections or several short texts: match ten statements to the right section."],
       ["w1", "Writing Part 1", "Essay", "Write an essay giving your opinion on a question, using the two notes and an idea of your own. 140–190 words."],
       ["w2", "Writing Part 2", "Article, email, letter, review, report or story", "Choose one task from a choice of formats. 140–190 words."]
+    ] },
+    { id: "c1", name: "C1 Advanced", level: 5, desc: "Cambridge English C1 Advanced (CAE): Reading and Use of English in eight parts and Writing in two.", parts: [
+      ["u1", "Reading and Use of English Part 1", "Multiple-choice cloze", "A text with eight gaps: choose the word that fits each gap (4 options). Collocations, fixed phrases, idioms and fine differences of meaning."],
+      ["u2", "Reading and Use of English Part 2", "Open cloze", "A text with eight gaps: write one word in each gap. Grammar, fixed phrases, linking words and phrasal verbs."],
+      ["u3", "Reading and Use of English Part 3", "Word formation", "A text with eight gaps: change the word in capitals to make the word that fits. Often two changes: a prefix and a suffix, or a change inside the word."],
+      ["u4", "Reading and Use of English Part 4", "Key word transformation", "Six sentences: complete the second sentence so that it means the same as the first, using the word given (3–6 words)."],
+      ["u5", "Reading and Use of English Part 5", "Multiple choice", "A long text with six questions (4 options) on detail, opinion, attitude, implication, purpose and the organisation of the text."],
+      ["u6", "Reading and Use of English Part 6", "Cross-text multiple matching", "Four short texts by four writers on the same topic: four questions on where their opinions agree and where they differ."],
+      ["u7", "Reading and Use of English Part 7", "Gapped text", "Six paragraphs have been removed from a long text: choose the one that fits each gap. One paragraph is extra."],
+      ["u8", "Reading and Use of English Part 8", "Multiple matching", "One long text in sections or several short texts: match ten statements to the right section."],
+      ["w1", "Writing Part 1", "Essay", "Write an essay on two of the three points in the notes, saying which is more important and why. 220–260 words."],
+      ["w2", "Writing Part 2", "Letter, email, proposal, report or review", "Choose one task from a choice of formats. 220–260 words."]
     ] }
   ];
   const examById = Object.fromEntries(EXAMS.map(x => [x.id, x]));
   const partOf = t => { const x = examById[t.exam]; const p = x && x.parts.find(p => p[0] === t.part); return p ? { exam: x, part: p } : null; };
-  const CEFR = { 3: "B1", 4: "B2", 5: "C1" };
-  const LEVELS = [3, 4, 5];
-  const TYPES = { notices: "Short texts", rmc: "Multiple choice", gapped: "Gapped text", match: "Multiple matching", mcc: "Multiple-choice cloze", open: "Open cloze",
+  const CEFR = { 2: "A2", 3: "B1", 4: "B2", 5: "C1" };
+  const LEVELS = [2, 3, 4, 5];
+  const TYPES = { notices: "Short texts", rmc: "Multiple choice", gapped: "Gapped text", match: "Multiple matching", cross: "Cross-text multiple matching", mcc: "Multiple-choice cloze", open: "Open cloze",
     wf: "Word formation", kwt: "Key word transformation", lmc: "Multiple choice", complete: "Sentence completion",
     vmc: "Multiple choice", vtf: "True or false", vmatch: "Matching", vcomplete: "Note completion" };
   const INSTR = {
@@ -68,6 +89,7 @@
     rmc: ["Read the text and the questions. For each question, choose the correct answer."],
     gapped: ["Some sentences have been removed from the article. Choose the sentence that fits each gap.", "There is one extra sentence that you do not need."],
     match: ["Read the texts. For each question, choose the correct person.", "Each person may be chosen more than once."],
+    cross: ["Read the four texts. For each question, choose the correct writer.", "The writers may be chosen more than once."],
     mcc: ["Read the text and choose the word that best fits each gap."],
     open: ["Read the text and write one word in each gap."],
     wf: ["Use the word in capitals to form a word that fits in each gap."],
@@ -82,7 +104,7 @@
   const chip = l => B.chip(l, `${B.get(l).name} · ${CEFR[l]}`);
   /* Exercise headers (shared vocabulary in assets/js/exercises.js): TYPE · Title · Instruction */
   const EX = window.DojoEx;
-  const TYPE_KEY = { notices: "readingShort", rmc: "readingMC", gapped: "readingGapped", match: "readingMatch", mcc: "useMCC", open: "useOpen", wf: "useWF", kwt: "useKWT",
+  const TYPE_KEY = { notices: "readingShort", rmc: "readingMC", gapped: "readingGapped", match: "readingMatch", cross: "readingCross", mcc: "useMCC", open: "useOpen", wf: "useWF", kwt: "useKWT",
     lmc: "listeningMC", complete: "listeningSentences", vmc: "listeningMC", vtf: "listeningTF", vmatch: "listeningMatch", vcomplete: "listeningNotes" };
   const typeLabel = t => t.type === "write" ? EX.TYPE.writing(t.genre) : EX.TYPE[TYPE_KEY[t.type]];
   const instruction = t => t.type === "write" ? "Read the task and write your answer. Then check it with the checklist and compare it with the model answer."
@@ -122,7 +144,7 @@
   function route() {
     const h = location.hash.replace(/^#\/?/, "") || "home";
     const task = h.startsWith("t-") ? byId[h.slice(2)] : null;
-    const pm = /^p-(b1|b2)-([a-z]\d)$/.exec(h), part = pm && examById[pm[1]] && examById[pm[1]].parts.find(p => p[0] === pm[2]);
+    const pm = /^p-(a2|b1|b2|c1)-([a-z]\d)$/.exec(h), part = pm && examById[pm[1]] && examById[pm[1]].parts.find(p => p[0] === pm[2]);
     const tab = task ? (task.exam ? "exams" : task.skill) : part || h === "exams" ? "exams" : SKILLS.some(s => s[0] === h) ? h : "home";
     $$(".tab").forEach(a => { const on = a.dataset.tab === tab; a.classList.toggle("active", on); on ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"); });
     window.Dojo.toView();
@@ -137,8 +159,8 @@
   /* ---------------- OVERVIEW ---------------- */
   function renderHome() {
     view().innerHTML = `
-      <div class="vhead"><p>Practise the four skills tested in international English exams at levels B1, B2 and C1. Every text and task is original, and every answer comes with an explanation.</p></div>
-      ${window.Dojo.list([window.Dojo.row({ href: "#exams", badge: ICON.exam, title: "Cambridge Exams", sub: "B1 Preliminary and B2 First, part by part: the same task types as in the real exams.",
+      <div class="vhead"><p>Practise the four skills tested in international English exams at levels A2, B1, B2 and C1. Every text and task is original, and every answer comes with an explanation.</p></div>
+      ${window.Dojo.list([window.Dojo.row({ href: "#exams", badge: ICON.exam, title: "Cambridge Exams", sub: "A2 Key, B1 Preliminary, B2 First and C1 Advanced, part by part: the same task types as in the real exams.",
         meta: EXAMS.map(x => `<i class="bdot" style="background:${B.get(x.level).color}"></i>${CEFR[x.level]} ${TASKS.filter(t => t.exam === x.id).length}`).join(" ") })].concat(SKILLS.map(([k, name, desc]) => {
         const ts = TASKS.filter(t => t.skill === k);
         return window.Dojo.row({ href: `#${k}`, badge: ICON[k], title: name, sub: desc, meta: LEVELS.map(l => `<i class="bdot" style="background:${B.get(l).color}"></i>${CEFR[l]} ${ts.filter(t => t.level === l).length}`).join(" ") });
@@ -168,10 +190,10 @@
     $("#skLevels").addEventListener("click", e => { const b = e.target.closest("[data-level]"); if (b) { filter.level = b.dataset.level; draw(); } });
   }
 
-  /* ---------------- CAMBRIDGE EXAMS: the parts of B1 Preliminary and B2 First ---------------- */
+  /* ---------------- CAMBRIDGE EXAMS: the parts of A2 Key, B1 Preliminary, B2 First and C1 Advanced ---------------- */
   const inPart = (x, p) => TASKS.filter(t => t.exam === x.id && t.part === p[0]);
   function renderExams() {
-    view().innerHTML = `<div class="vhead"><h2>Cambridge Exams</h2><p>Practise every part of the Cambridge English exams B1 Preliminary and B2 First. All the texts and tasks are original, written in the format of the exam, and every answer comes with an explanation.</p></div>
+    view().innerHTML = `<div class="vhead"><h2>Cambridge Exams</h2><p>Practise every part of the Cambridge English exams A2 Key, B1 Preliminary, B2 First and C1 Advanced. All the texts and tasks are original, written in the format of the exam, and every answer comes with an explanation.</p></div>
       ${EXAMS.map(x => `<div class="lv-head">${chip(x.level)}</div>${window.Dojo.list(x.parts.map(p => {
         const n = inPart(x, p).length;
         return window.Dojo.row({ href: `#p-${x.id}-${p[0]}`, badge: p[0].toUpperCase().replace(/^([A-Z])/, (m, c) => c === "W" ? "W" : "P"), color: B.get(x.level).color, title: `${p[1]} · ${p[2]}`, sub: p[3], meta: `${n} ${n === 1 ? "task" : "tasks"}` });
@@ -194,7 +216,7 @@
       <h2>${esc(t.title)}</h2><p class="tk-intro">${instruction(t)}</p></div>
       ${t.intro ? `<p class="tk-context">${esc(t.intro)}</p>` : ""}`;
     const foot = `<div class="tk-foot" id="tkFoot"></div><div id="tkResult" aria-live="polite"></div>`;
-    const builders = { notices: buildNotices, rmc: buildChoice, lmc: buildChoice, gapped: buildGapped, match: buildMatch, mcc: buildCloze, open: buildCloze, wf: buildCloze, kwt: buildKwt, complete: buildComplete, write: buildWriting,
+    const builders = { notices: buildNotices, rmc: buildChoice, lmc: buildChoice, gapped: buildGapped, match: buildMatch, cross: buildMatch, mcc: buildCloze, open: buildCloze, wf: buildCloze, kwt: buildKwt, complete: buildComplete, write: buildWriting,
       vmc: buildChoice, vtf: buildTrueFalse, vmatch: buildVideoMatch, vcomplete: buildComplete };
     view().innerHTML = head + `<div id="tkBody"></div>` + (t.type === "write" ? "" : foot);
     builders[t.type](t, $("#tkBody"));
@@ -321,7 +343,12 @@
       const size = Math.max(7, Math.max(...ans.map(a => a.length)) + 2);
       return `<span class="cg" data-g="${n}"><span class="gn">${n}</span><input type="text" data-g="${n}" size="${size}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Gap ${n}">${t.type === "wf" ? `<span class="stem">${esc(g[0])}</span>` : ""}</span>`;
     };
-    box.innerHTML = `<article class="passage cloze" translate="no"><p>${esc(t.text).replace(/\{(\d+)\}/g, (m, n) => gapHtml(+n))}</p></article><div class="exp-list" id="cexp"></div>`;
+    // the text is one paragraph or a list; a part that starts with "From: …" is shown as an email (A2 Key Part 5), one line per row
+    const fill = s => esc(s).replace(/\{(\d+)\}/g, (m, n) => gapHtml(+n));
+    const block = s => /^From: /.test(s)
+      ? `<div class="cz-mail"><p class="cz-from">${esc(s.split("\n")[0])}</p>${s.split("\n").slice(1).map(l => `<p>${fill(l)}</p>`).join("")}</div>`
+      : `<p>${fill(s)}</p>`;
+    box.innerHTML = `<article class="passage cloze" translate="no">${[].concat(t.text).map(block).join("")}</article><div class="exp-list" id="cexp"></div>`;
     const val = n => $(`[data-g="${n}"]:is(select,input)`, box).value;
     const right = (g, n) => t.type === "mcc" ? val(n) === String(g[1]) : accepts(t.type === "wf" ? g[1] : g[0], val(n));
     cur.check = () => {
@@ -426,7 +453,8 @@
     box.innerHTML = `
       <div class="wr-task card"><div translate="no">${t.prompt.map(p => `<p>${esc(p)}</p>`).join("")}</div>
         ${t.input ? `<div class="wr-input" translate="no"><span class="wl">${esc(t.input.title)}</span>${t.input.lines.map(l => `<p>${esc(l)}</p>`).join("")}</div>` : ""}
-        ${t.notes ? `<div class="wr-notes"><b>Write about:</b><ol translate="no">${t.notes.map(n => `<li>${esc(n)}</li>`).join("")}</ol></div>` : ""}
+        ${t.notes ? `<div class="wr-notes"><b>${esc(t.notesLabel || "Write about:")}</b><ol translate="no">${t.notes.map(n => `<li>${esc(n)}</li>`).join("")}</ol></div>` : ""}
+        ${t.pictures ? `<div class="wr-pics">${t.pictures.map(([src, alt], i) => `<figure><img src="${esc(src)}" alt="${esc(alt)}" width="360" height="270" loading="lazy"><figcaption>${i + 1}</figcaption></figure>`).join("")}</div>` : ""}
         <p class="wr-words">${ICON.writing}<span translate="no">${esc(t.words)}</span></p></div>
       <div class="wr-grid">
         <div class="wr-main">

@@ -216,3 +216,14 @@
 .ntc-label{background:#f4f1ea;border-style:dashed}
 .ntc-ad{background:#fdf0ec;border-color:#efc9bd}
 @media (max-width:760px){ .ntc{grid-template-columns:auto minmax(0,1fr)} .ntc .ch,.ntc .exp{grid-column:1 / -1} }
+
+/* A2 Key Part 5: the open cloze is one or two emails */
+.cz-mail{border:1px solid var(--line);border-radius:12px;background:#fff;padding:12px 18px 14px;margin:0 0 16px}
+.cz-mail p{margin:0}
+.cz-mail .cz-from{font:600 13px/1.4 var(--sans);color:var(--stone);border-bottom:1px solid var(--line);padding-bottom:6px;margin-bottom:6px}
+/* A2 Key Part 7: the three pictures of the story */
+.wr-pics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0 4px}
+.wr-pics figure{margin:0;position:relative}
+.wr-pics img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:10px;background:#fff}
+.wr-pics figcaption{position:absolute;top:8px;left:8px;width:26px;height:26px;border-radius:50%;background:var(--sumi);color:#fff;font:700 13px/26px var(--sans);text-align:center}
+@media (max-width:640px){ .wr-pics{grid-template-columns:1fr} }
