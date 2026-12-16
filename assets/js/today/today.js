@@ -53,9 +53,10 @@
     const lk = lab && lab[0] === "!" ? lab.slice(1) : null;
     return { sec: sec.id, r, lk, label: lk ? (EX.TYPE[lk] || "") : (lab || ""), title: rest.join("-") };
   }
-  // rec: ask the students' names and send their results (only when the Google Sheet is set up); code: identifies this lesson in the sheet
-  function listURL(title, items, rec, code) {
-    const q = new URLSearchParams(); if (title) q.set("t", title); if (rec && ENDPOINT) { q.set("r", "1"); if (code) q.set("l", code); } items.forEach(a => q.append("a", encode(a)));
+  // rec: ask the students' names and send their results (only when the Google Sheet is set up); code: identifies this lesson in the sheet;
+  // once: one attempt only – every exercise can be done once and its first score is final
+  function listURL(title, items, rec, code, once) {
+    const q = new URLSearchParams(); if (title) q.set("t", title); if (rec && ENDPOINT) { q.set("r", "1"); if (code) q.set("l", code); } if (once) q.set("o", "1"); items.forEach(a => q.append("a", encode(a)));
     return new URL(ROOT + "today/?" + q.toString(), location.href).href;
   }
 
@@ -72,7 +73,7 @@
     const KEY = "dojo-today", sig = location.search;
     let S = null; try { S = JSON.parse(sessionStorage.getItem(KEY) || "null"); } catch (e) {}
     if (!S || S.sig !== sig) S = { sig, list: location.href, title: title || "Today's activities", items: items.map(a => ({ href: new URL(href(a), location.href).href, label: label(a), title: a.title, sec: secTitle(a.sec) })), done: items.map(() => false), cur: -1,
-      rec: params.get("r") === "1" ? ENDPOINT : "", code: params.get("l") || "", student: null, scores: [], opened: [] };
+      rec: params.get("r") === "1" ? ENDPOINT : "", code: params.get("l") || "", once: params.get("o") === "1", student: null, scores: [], opened: [] };
     const save = () => { try { sessionStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
     save();
     if (window.Dojo && Dojo.todayLock) Dojo.todayLock();
@@ -86,7 +87,7 @@
       $("#view").innerHTML = `
         <form class="card td-name" id="nameForm" autocomplete="off">
           <h2>Before you start</h2>
-          <p>Your teacher will see your name and the score of each exercise you check.</p>
+          <p>Your teacher will see your name, the score of each exercise you check and the texts you send.</p>
           <label class="fl"><span>Name and surname</span><input id="sn" type="text" required maxlength="60" value="${esc(old.name || "")}" autocomplete="name"></label>
           <label class="fl"><span>Class</span><input id="sk" type="text" maxlength="20" value="${esc(old.klass || "")}" placeholder="e.g. 2N"></label>
           <button type="submit" class="btn primary lg">Start ${ICON.arrow}</button>
@@ -133,6 +134,7 @@
             ${S.scores && S.scores[i] ? `<span class="td-score" title="Your last score">${esc(S.scores[i])}</span>` : ""}
             <a class="btn ${i === next ? "primary" : "soft"} sm td-go" href="${esc(a.href)}" data-open="${i}">${S.done[i] ? "Open again" : "Start"} ${ICON.arrow}</a>
           </li>`).join("")}</ol>
+        ${S.once ? `<p class="td-who td-once">${ICON.check}<span>Each exercise can be done only once: your first score is final.</span></p>` : ""}
         ${S.rec && S.student ? `<p class="td-who">${ICON.check}<span>Your results are sent to your teacher as <b translate="no">${esc(S.student.name)}</b>${S.student.klass ? ` <span translate="no">(${esc(S.student.klass)})</span>` : ""}.</span> <button type="button" class="td-link" data-name>Change</button></p>` : ""}
         <p class="td-teacher">Are you the teacher? <a href="${esc(location.pathname + location.search.replace(/^\?/, "?edit=1&"))}">${ICON.edit} Edit this list</a></p>`;
     };
@@ -154,11 +156,11 @@
   function planner() {
     const DRAFT = "dojo-today-draft";
     const newCode = () => { const c = "abcdefghjkmnpqrstuvwxyz23456789"; let x = ""; for (let i = 0; i < 5; i++) x += c[Math.floor(Math.random() * c.length)]; return x; };
-    const st = { sec: SECS[0].id, f: { q: "", topic: "all", belt: "all" }, cache: {}, loading: {}, items: [], title: "", rec: true, code: newCode() };
-    try { const d = JSON.parse(sessionStorage.getItem(DRAFT) || "null"); if (d) { st.items = d.items || []; st.title = d.title || ""; if (byId[d.sec]) st.sec = d.sec; if (d.rec === false) st.rec = false; if (d.code) st.code = d.code; } } catch (e) {}
-    if (fromLink.length) { st.items = fromLink; st.title = params.get("t") || ""; st.rec = params.get("r") === "1"; st.code = params.get("l") || newCode(); history.replaceState(null, "", location.pathname); }
+    const st = { sec: SECS[0].id, f: { q: "", topic: "all", belt: "all" }, cache: {}, loading: {}, items: [], title: "", rec: true, once: false, code: newCode() };
+    try { const d = JSON.parse(sessionStorage.getItem(DRAFT) || "null"); if (d) { st.items = d.items || []; st.title = d.title || ""; if (byId[d.sec]) st.sec = d.sec; if (d.rec === false) st.rec = false; st.once = !!d.once; if (d.code) st.code = d.code; } } catch (e) {}
+    if (fromLink.length) { st.items = fromLink; st.title = params.get("t") || ""; st.rec = params.get("r") === "1"; st.once = params.get("o") === "1"; st.code = params.get("l") || newCode(); history.replaceState(null, "", location.pathname); }
     st.items = st.items.filter(a => byId[a.sec]);
-    const save = () => { try { sessionStorage.setItem(DRAFT, JSON.stringify({ items: st.items, title: st.title, sec: st.sec, rec: st.rec, code: st.code })); } catch (e) {} };
+    const save = () => { try { sessionStorage.setItem(DRAFT, JSON.stringify({ items: st.items, title: st.title, sec: st.sec, rec: st.rec, once: st.once, code: st.code })); } catch (e) {} };
     save();
 
     /* ---- loading a section (hidden page, ?ws=1) ---- */
@@ -254,6 +256,7 @@
             <span class="ws-st"><span class="bt-type">${esc(label(a))}</span><b translate="no">${esc(a.title)}</b><small>${esc(secTitle(a.sec))}</small></span>
             <span class="ws-act"><button type="button" data-mv="-1" aria-label="Move up" ${i ? "" : "disabled"}>${ICON.up}</button><button type="button" data-mv="1" aria-label="Move down" ${i < n - 1 ? "" : "disabled"}>${ICON.down}</button><button type="button" data-rm aria-label="Remove">${ICON.x}</button></span></li>`).join("")}</ol>
           ${ENDPOINT ? `<label class="td-rec"><input type="checkbox" id="rec" ${st.rec ? "checked" : ""}><span><b>Ask the students' names and send their results to my Google Sheet</b><small>Lesson code in the sheet: <span translate="no">${esc(st.code)}</span></small></span></label>` : ""}
+          <label class="td-rec"><input type="checkbox" id="once" ${st.once ? "checked" : ""}><span><b>One attempt only</b><small>The students cannot do an exercise again: their first score is final.</small></span></label>
           <div class="td-share">
             <button type="button" class="btn primary" data-act="qr">${ICON.qr} Show the QR code</button>
             <div class="td-share-2"><button type="button" class="btn soft sm" data-act="copy">${ICON.link} Copy the link</button><a class="btn soft sm" data-act="open" href="#" target="_blank" rel="noopener">${ICON.eye} Open as a student</a></div>
@@ -262,6 +265,7 @@
         : `<p class="ws-empty">No activities yet. Tick the activities you want in the list: they will appear here, in order.</p>`}`;
       $("#tt").addEventListener("input", e => { st.title = e.target.value; save(); });
       if ($("#rec")) $("#rec").addEventListener("change", e => { st.rec = e.target.checked; save(); });
+      if ($("#once")) $("#once").addEventListener("change", e => { st.once = e.target.checked; save(); });
       const sel = $("#sel");
       if (sel) {
         let drag = null;
@@ -279,7 +283,7 @@
       }
       $("#side").onclick = e => {
         const a = e.target.closest("[data-act]"); if (!a) return;
-        const link = listURL(st.title.trim(), st.items, st.rec, st.code);
+        const link = listURL(st.title.trim(), st.items, st.rec, st.code, st.once);
         if (a.dataset.act === "open") { a.href = link; return; }
         if (a.dataset.act === "copy") copy(link);
         if (a.dataset.act === "qr") showQR(link);

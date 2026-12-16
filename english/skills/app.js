@@ -450,6 +450,9 @@
   /* ----- writing ----- */
   const countWords = s => (s.trim().match(/[A-Za-zÀ-ÿ0-9’'-]+/g) || []).length;
   function buildWriting(t, box) {
+    // in Today's activities, when the teacher collects the results, the text can be sent to the teacher's sheet;
+    // with one attempt only it is sent once, and the model answer appears after sending
+    const D = window.Dojo, rec = !!(D.todayRec && D.todayRec()), once = rec && !!(D.todayOnce && D.todayOnce());
     box.innerHTML = `
       <div class="wr-task card"><div translate="no">${t.prompt.map(p => `<p>${esc(p)}</p>`).join("")}</div>
         ${t.input ? `<div class="wr-input" translate="no"><span class="wl">${esc(t.input.title)}</span>${t.input.lines.map(l => `<p>${esc(l)}</p>`).join("")}</div>` : ""}
@@ -460,8 +463,8 @@
         <div class="wr-main">
           <label class="wl" for="wrText">Your text</label>
           <textarea id="wrText" rows="14" spellcheck="false" placeholder="Write your answer here…" translate="no"></textarea>
-          <div class="wr-bar"><span id="wrCount">0 words</span><button class="btn soft sm" type="button" data-act="copy">${ICON.copy} Copy text</button></div>
-          <p class="wr-warn">Your text is not saved: copy it before you leave the page.</p>
+          <div class="wr-bar"><span id="wrCount">0 words</span><span class="wr-btns"><button class="btn soft sm" type="button" data-act="copy">${ICON.copy} Copy text</button>${rec ? `<button class="btn primary sm" type="button" data-act="send" id="sendBtn">${ICON.check} <span>Send to my teacher</span></button>` : ""}</span></div>
+          <p class="wr-warn">${rec ? (once ? "When your text is ready, send it to your teacher: you can send it only once." : "When your text is ready, send it to your teacher. If you change it, you can send it again.") : "Your text is not saved: copy it before you leave the page."}</p>
         </div>
         <aside class="wr-side">
           <div class="card wr-check"><h3>Check your writing</h3><p class="wr-sub" id="ckCount"></p>
@@ -469,7 +472,7 @@
           <details class="card wr-lang"><summary>Useful language</summary><div translate="no">${t.language.map(([f, ps]) => `<h4>${esc(f)}</h4><ul>${ps.map(p => `<li>${esc(p)}</li>`).join("")}</ul>`).join("")}</div></details>
         </aside>
       </div>
-      <div class="wr-model-box"><button class="btn ink" type="button" data-act="model" id="modelBtn">Show model answer</button>
+      <div class="wr-model-box"${once ? " hidden" : ""} id="modelBox"><button class="btn ink" type="button" data-act="model" id="modelBtn">Show model answer</button>
         <div class="card wr-model" id="wrModel" hidden><h3>Model answer</h3><p class="wr-sub">Compare it with your text: the comments explain what each part does.</p>
           ${t.model.map(([p, c]) => `<div class="md-row"><div class="md-p" translate="no">${esc(p).replace(/\n/g, "<br>")}</div><div class="md-c" translate="no">${esc(c)}</div></div>`).join("")}</div></div>`;
     const ta = $("#wrText"), upd = () => { $("#wrCount").textContent = `${countWords(ta.value)} words`; };
@@ -490,6 +493,15 @@
     else if (a === "restart-video") { const f = $("#vid"); if (f) f.src = videoSrc(cur.t.video) + "&autoplay=1"; }
     else if (a === "transcript") { const tr = $("#tr"); tr.hidden = !tr.hidden; b.textContent = tr.hidden ? "Show transcript" : "Hide transcript"; }
     else if (a === "model") { const m = $("#wrModel"); m.hidden = !m.hidden; b.textContent = m.hidden ? "Show model answer" : "Hide model answer"; if (!m.hidden) m.scrollIntoView({ behavior: "smooth", block: "start" }); }
+    else if (a === "send") {
+      const v = $("#wrText").value;
+      if (!v.trim()) { toast("Write your text first."); return; }
+      const res = window.Dojo.todayText({ title: cur.t.title, type: typeLabel(cur.t), text: v, words: countWords(v) });
+      if (res === "off") return;
+      const once = window.Dojo.todayOnce && window.Dojo.todayOnce();
+      b.querySelector("span").textContent = once ? "Sent" : "Send again";
+      if (once) { b.disabled = true; $("#wrText").readOnly = true; $("#modelBox").hidden = false; }
+    }
     else if (a === "copy") { const v = $("#wrText").value; if (!v.trim()) { toast("There is nothing to copy yet."); return; } (navigator.clipboard ? navigator.clipboard.writeText(v) : Promise.reject()).then(() => toast("Text copied."), () => { $("#wrText").select(); document.execCommand("copy"); toast("Text copied."); }); }
   });
 

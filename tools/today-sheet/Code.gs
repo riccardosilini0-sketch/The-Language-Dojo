@@ -4,6 +4,10 @@
    activities" (only when the teacher asked for the results): one row in
    "Risultati" for every exercise a student checks. "Riepilogo" is rebuilt
    after every result: one row per student and lesson, with all the scores.
+   The texts of the writing tasks that the students send go to "Testi",
+   one row per text (a text sent again after a change is a new row).
+   Lessons with "One attempt only": only the first result of each exercise
+   and the first text of each writing task are recorded.
 
    Setup (once):
    1. Create a Google Sheet (school account), e.g. "Language Dojo – Risultati".
@@ -20,13 +24,16 @@
 
 // the teacher's sheet; leave empty when this script is opened from the sheet (Extensions → Apps Script)
 const SHEET_ID = "";
-const LOG = "Risultati", SUMMARY = "Riepilogo";
+const LOG = "Risultati", SUMMARY = "Riepilogo", TEXTS = "Testi";
 const HEAD = ["Data e ora", "Studente", "Classe", "Lezione", "Codice lezione", "N.", "Attività prevista", "Sezione",
   "Esercizio", "Tipo", "Punteggio", "Totale", "%", "Voto"];
+const HEAD_T = ["Data e ora", "Studente", "Classe", "Lezione", "Codice lezione", "N.", "Attività prevista", "Sezione",
+  "Esercizio", "Tipo", "Parole", "Testo"];
 
 // run once from the editor: creates the two sheets and asks for the authorisation
 function setup() {
   sheet(LOG, HEAD);
+  sheet(TEXTS, HEAD_T);
   summary();
 }
 
@@ -34,15 +41,19 @@ function doGet() {
   return ContentService.createTextOutput("Language Dojo: ready");
 }
 
-// only scores are recorded: one row per exercise checked
+// scores (one row per exercise checked) and the texts of writing tasks (one row per text sent)
 function doPost(e) {
   let d;
   try { d = JSON.parse(e.postData.contents); } catch (err) { return out("bad request"); }
-  if (!d || d.v !== 1 || d.ev !== "result" || !txt(d.student) || !(+d.total > 0)) return out("ignored");
+  if (!d || d.v !== 1 || !txt(d.student)) return out("ignored");
+  if (d.ev === "text") return addText(d);
+  if (d.ev !== "result" || !(+d.total > 0)) return out("ignored");
   const lock = LockService.getScriptLock();
   lock.waitLock(20000);
   try {
     const num = x => (x === "" || x === null || x === undefined || isNaN(+x)) ? "" : +x;
+    // one attempt only: a second result for the same exercise of the same student and lesson is not recorded
+    if (+d.once === 1 && already(sheet(LOG, HEAD), d)) return out("already recorded");
     sheet(LOG, HEAD).appendRow([new Date(), txt(d.student), txt(d.klass), txt(d.lesson), txt(d.code), num(d.n), txt(d.activity), txt(d.section),
       txt(d.title), txt(d.type), num(d.score), num(d.total), num(d.pct), txt(d.mark)]);
     summary();
@@ -50,6 +61,33 @@ function doPost(e) {
     lock.releaseLock();
   }
   return out("ok");
+}
+
+/* the text of a writing task: kept as written (line breaks included), up to 20,000 characters */
+function addText(d) {
+  const text = String(d.text || "").replace(/\r\n?/g, "\n").trim().slice(0, 20000);
+  if (!text) return out("ignored");
+  const lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try {
+    const sh = sheet(TEXTS, HEAD_T);
+    if (+d.once === 1 && already(sh, d)) return out("already recorded");
+    const num = x => (x === "" || x === null || x === undefined || isNaN(+x)) ? "" : +x;
+    sh.appendRow([new Date(), txt(d.student), txt(d.klass), txt(d.lesson), txt(d.code), num(d.n), txt(d.activity), txt(d.section),
+      txt(d.title), txt(d.type), num(d.words), /^[=+\-@]/.test(text) ? "'" + text : text]);
+    sh.getRange(sh.getLastRow(), HEAD_T.length).setWrap(true);
+  } finally {
+    lock.releaseLock();
+  }
+  return out("ok");
+}
+
+/* is there already a row for this lesson, student, activity and exercise? (columns as in HEAD and HEAD_T) */
+function already(sh, d) {
+  if (sh.getLastRow() < 2) return false;
+  const key = [txt(d.code) || txt(d.lesson), txt(d.student).toLowerCase(), txt(d.klass).toLowerCase(), String(d.n), txt(d.title)].join("\u0001");
+  return sh.getRange(2, 1, sh.getLastRow() - 1, 9).getValues()
+    .some(r => [String(r[4]) || String(r[3]), String(r[1]).toLowerCase(), String(r[2]).toLowerCase(), String(r[5]), String(r[8])].join("\u0001") === key);
 }
 
 /* one row per student and lesson: number of exercises, average score, every score in order */

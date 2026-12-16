@@ -227,3 +227,7 @@
 .wr-pics img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:10px;background:#fff}
 .wr-pics figcaption{position:absolute;top:8px;left:8px;width:26px;height:26px;border-radius:50%;background:var(--sumi);color:#fff;font:700 13px/26px var(--sans);text-align:center}
 @media (max-width:640px){ .wr-pics{grid-template-columns:1fr} }
+
+/* Today's activities: the text of a writing task is sent to the teacher */
+.wr-btns{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+#wrText[readonly]{background:var(--paper);color:var(--sumi-2)}

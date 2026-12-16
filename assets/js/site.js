@@ -311,7 +311,10 @@
      The list is opened from a link given by the teacher (today/?a=…); it is kept in this browser tab only
      (sessionStorage) and disappears when the tab is closed. When the teacher asked for it (S.rec = address of
      the teacher's Google Sheet script), the score of every exercise the student checks is sent there, with the
-     student's name and class. Nothing else is sent: not the pages opened, not the activities marked as done. */
+     student's name and class, and so is the text of a writing task when the student presses Send. Nothing else
+     is sent: not the pages opened, not the activities marked as done.
+     One attempt only (S.once, chosen by the teacher): the first score of each exercise is final. The buttons that
+     start an exercise again are hidden, a second check is not recorded, and the sheet keeps only the first row. */
   const TODAY = "dojo-today";
   let leaving = false; // the bar is taking the student to the next activity
   const inFrame = window.top !== window || !!new URLSearchParams(location.search).get("ws");
@@ -319,9 +322,9 @@
   const todayPut = S => { try { sessionStorage.setItem(TODAY, JSON.stringify(S)); } catch (e) {} };
   // one line in the teacher's sheet: one exercise checked, with its score
   function todaySend(S, ev, extra) {
-    if (!S || !S.rec || !S.student || ev !== "result") return;
+    if (!S || !S.rec || !S.student || (ev !== "result" && ev !== "text")) return;
     const i = S.cur >= 0 ? S.cur : -1, a = S.items[i] || {};
-    const data = Object.assign({ v: 1, ev, lesson: S.title, code: S.code || "", student: S.student.name, klass: S.student.klass || "",
+    const data = Object.assign({ v: 1, ev, once: S.once ? 1 : 0, lesson: S.title, code: S.code || "", student: S.student.name, klass: S.student.klass || "",
       n: i >= 0 ? i + 1 : "", of: S.items.length, activity: a.title || "", section: a.sec || "", page: location.pathname.replace(/^.*?\/(english|japanese|today)\//, "$1/") + location.hash, at: new Date().toISOString() }, extra || {});
     const body = JSON.stringify(data);
     try { fetch(S.rec, { method: "POST", mode: "no-cors", keepalive: true, body }).catch(() => { try { navigator.sendBeacon(S.rec, body); } catch (e) {} }); }
@@ -335,10 +338,33 @@
     if (k === lastResult.k && now - lastResult.t < 5000) return; // the same result drawn twice
     lastResult = { k, t: now };
     const i = S.cur >= 0 ? S.cur : 0;
+    // one attempt only: the first result of each exercise of this activity is the one that counts
+    if (S.once) {
+      const fk = i + "|" + (r.title || "");
+      S.final = S.final || {};
+      if (S.final[fk]) { toast(t("Only your first attempt counts: this score is not recorded.")); return; }
+      S.final[fk] = `${r.score}/${r.total}`;
+    }
     // checking the answers is what completes an activity: it counts as done whichever way the student moves on
     S.scores = S.scores || []; S.scores[i] = `${r.score}/${r.total}`; S.done[i] = true; todayPut(S);
     document.dispatchEvent(new Event("dojo-today")); // the bar shows the new score
     if (S.rec && S.student) { todaySend(S, "result", { title: r.title || "", type: r.type || "", score: r.score, total: r.total, pct: Math.round(r.score / r.total * 100), mark: r.mark || "" }); toast(t("Result sent to your teacher")); }
+  }
+  // the text of a writing task, sent to the teacher's sheet: { title, type, text, words }.
+  // Returns "sent", "again" (already sent, one attempt only), "replay" (the page is being restored) or "off" (no sheet).
+  const todayRec = () => { const S = todayGet(); return !!(S && S.rec && S.student); };
+  const todayOnce = () => { const S = todayGet(); return !!(S && S.once); };
+  function todayText(r) {
+    const S = todayGet(); if (!S || !S.rec || !S.student) return "off";
+    if (replaying) return "replay";
+    const i = S.cur >= 0 ? S.cur : 0;
+    S.sent = S.sent || {};
+    if (S.once && S.sent[i]) { toast(t("You have already sent this text.")); return "again"; }
+    S.sent[i] = true; S.done[i] = true; todayPut(S);
+    todaySend(S, "text", { title: r.title || "", type: r.type || "", words: r.words || 0, text: String(r.text || "").slice(0, 20000) });
+    toast(t("Your text has been sent to your teacher."));
+    document.dispatchEvent(new Event("dojo-today"));
+    return "sent";
   }
   (function todayBar() {
     if (inFrame || PAGE === "today") return;
@@ -349,7 +375,10 @@
     // an exercise must be checked (or a practice session finished) before moving on; flashcards, recording,
     // writing tasks and the dialogues and role plays of Real-Life English have no score, so they can be left at any time
     const needsCheck = i => { const a = S.items[i] || {}; return !/#(cards|record)$/.test(a.href || "") && !/[:\/](dialogue|roleplay)$/.test(a.href || "") && !/^Writing/i.test(a.label || ""); };
+    const isWriting = i => /^Writing/i.test((S.items[i] || {}).label || "");
     const checked = i => !!(S.scores && S.scores[i]);
+    // when the teacher collects the results, a writing task is finished when its text has been sent
+    const unsent = i => S.rec && S.student && isWriting(i) && !(S.sent && S.sent[i]);
     const bar = document.createElement("div");
     bar.className = "today-bar"; bar.setAttribute("role", "region"); bar.setAttribute("aria-label", "Today's activities");
     const draw = () => {
@@ -366,7 +395,7 @@
         <a class="tb-list" href="${esc(S.list)}">${icon("menu")}<span>Today's activities</span></a>
         <span class="tb-now"><b>Activity ${cur + 1} of ${n}</b><span translate="no">${esc(a.title)}</span></span>
         <span class="tb-score${pct == null ? "" : pct >= 75 ? " good" : pct >= 50 ? " mid" : " low"}" title="Score so far"><b>${pct == null ? "–" : pct + "%"}</b><span>${tot ? `Score so far · ${sc}/${tot}` : "Score so far"}</span></span>
-        <button type="button" class="btn primary sm tb-next${needsCheck(cur) && !checked(cur) ? " locked" : ""}">${icon("check")}<span>${next >= 0 ? "Done – next activity" : anyLeft ? "Done – back to the list" : "Done – finish"}</span></button>
+        <button type="button" class="btn primary sm tb-next${(needsCheck(cur) && !checked(cur)) || unsent(cur) ? " locked" : ""}">${icon("check")}<span>${next >= 0 ? "Done – next activity" : anyLeft ? "Done – back to the list" : "Done – finish"}</span></button>
 </div>`;
     };
     bar.addEventListener("click", e => {
@@ -374,6 +403,7 @@
       S = todayGet() || S;
       const cur = S.cur >= 0 ? S.cur : 0;
       if (needsCheck(cur) && !checked(cur)) { toast(t("First finish the exercise and check your answers.")); return; }
+      if (unsent(cur)) { toast(t("First send your text to your teacher.")); return; }
       S.done[cur] = true;
       const next = S.items.findIndex((x, j) => j > cur && !S.done[j]);
       if (next >= 0) S.cur = next;
@@ -415,17 +445,25 @@
     body.classList.add("today-lock");
     let good = location.href;
     const say = () => toast(t("Stay on today's activities: when you have finished, press “Done – next activity” at the bottom."));
-    // links that leave the track disappear (also those drawn later by the exercises)
-    const hide = () => document.querySelectorAll("a[href]").forEach(a => {
-      if (a.closest(".today-bar")) return;
-      if (a.closest(".site-header")) { a.removeAttribute("href"); return; }
-      if (!ok(a.href)) a.classList.add("tl-off");
-    });
+    // links that leave the track disappear (also those drawn later by the exercises); with one attempt only,
+    // so do the buttons that start an exercise again (Try again, Repeat, Retry my mistakes, New test…)
+    const RETRY = '[data-act="reset"],[data-act="retry"],[data-act="again"],[data-act="repeat"],[data-act="newcustom"],[data-q="again"],[data-q="mistakes"]';
+    const hide = () => {
+      document.querySelectorAll("a[href]").forEach(a => {
+        if (a.closest(".today-bar")) return;
+        if (a.closest(".site-header")) { a.removeAttribute("href"); return; }
+        if (!ok(a.href)) a.classList.add("tl-off");
+      });
+      if (S.once && PAGE !== "today") document.querySelectorAll("main " + RETRY.split(",").join(",main ")).forEach(b => b.classList.add("tl-off"));
+    };
     let queued = false;
     new MutationObserver(() => { if (queued) return; queued = true; requestAnimationFrame(() => { queued = false; hide(); }); }).observe(body, { childList: true, subtree: true });
     hide();
     // a click on anything that would still lead elsewhere is stopped
     document.addEventListener("click", e => {
+      if (S.once && PAGE !== "today" && e.target.closest && e.target.closest(RETRY) && !e.target.closest(".today-bar")) {
+        e.preventDefault(); e.stopImmediatePropagation(); toast(t("Only your first attempt counts: this exercise cannot be done again.")); return;
+      }
       const a = e.target.closest && e.target.closest("a[href]");
       if (!a || a.closest(".today-bar") || ok(a.href)) return;
       e.preventDefault(); e.stopImmediatePropagation(); say();
@@ -518,7 +556,7 @@
   }
   const list = (rows, title, id) => `${title ? `<h3 class="idx-h"${id ? ` id="${id}"` : ""}>${title}</h3>` : ""}<div class="idx-list">${rows.join("")}</div>`;
 
-  window.Dojo = { ROOT, url, esc, mark, icon, row, list, status, STATUS, catalog: C, toast, dialog, reveal, toView, lang: LANG, t, result, todaySend, todayLock, transForms, transOk };
+  window.Dojo = { ROOT, url, esc, mark, icon, row, list, status, STATUS, catalog: C, toast, dialog, reveal, toView, lang: LANG, t, result, todaySend, todayLock, todayText, todayRec, todayOnce, transForms, transOk };
   // translate the page now, and everything the apps draw later
   if (DICT) {
     translate(document.body); translate(document.querySelector("title"));
