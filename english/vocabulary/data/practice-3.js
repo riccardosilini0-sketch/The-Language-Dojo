@@ -59,7 +59,7 @@ P({ id: "crime-gap", lesson: "crime", type: "gap", belt: 4, instr: "Complete the
   ["A ___ broke into our house while we were on holiday.", [["burglar", "thief"]], "Breaks into a house: [burglar]."],
   ["The police ___ two men after the robbery.", [["arrested"]], "[arrest]."],
   ["She was ___ with fraud.", [["charged"]], "[charged with]."],
-  ["He was ___ to six years in prison.", [["sentenced"]], "[sentenced to]."],
+  ["She was ___ to 200 hours of community service.", [["sentenced"]], "[sentenced to]."],
   ["The jury found her not ___.", [["guilty"]], "[guilty]."],
   ["There wasn't enough ___ to prove he did it.", [["evidence", "proof"]], "[evidence] (uncountable)."],
   ["A ___ saw the car drive away.", [["witness"]], "[witness]."],

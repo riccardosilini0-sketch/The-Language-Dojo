@@ -166,7 +166,7 @@ P({ id: "have-to-mc", lesson: "have-to", type: "mc", belt: 2, items: [
 
 /* ---------- mustn't / don't have to ---------- */
 P({ id: "mustnt-mc", lesson: "mustnt-dont-have-to", type: "mc", belt: 2, items: [
-  ["You ___ smoke here. It's a hospital.", ["mustn't", "don't have to", "needn't"], 0, "Forbidden: [mustn't]."],
+  ["You ___ use your phone during the exam.", ["mustn't", "don't have to", "needn't"], 0, "Forbidden: [mustn't]."],
   ["You ___ come if you don't want to.", ["don't have to", "mustn't", "can't"], 0, "Optional, not necessary: [don't have to]."],
   ["The museum is free, so you ___ pay.", ["don't have to", "mustn't", "shouldn't to"], 0, "Not necessary: [don't have to]."],
   ["You ___ tell anyone about the surprise party!", ["mustn't", "don't have to", "needn't"], 0, "It's important not to do it: [mustn't]."],

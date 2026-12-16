@@ -86,7 +86,6 @@
     ["x", 5, "By the end of the day, Laura was proud.", "She ___ (answer) over a hundred emails.", ["had answered"], "A completed quantity → past perfect simple."],
     ["t", 5, T + " (FOR)", "We started waiting at six. The bus finally came at seven.", "When the bus finally came, we ___ an hour.", ["had been waiting for"], "Duration up to a past moment: past perfect continuous + for."],
     ["i", 5, "Quando l’ho incontrato, viveva a Londra da cinque anni.", "When I met him, he ___ in London for five years.", ["had been living", "had lived"], "Duration up to a past moment: past perfect (continuous)."],
-    ["k", 5, "The ground was wet. It ___ all night.", ["Past perfect continuous (had been raining)", "Past perfect simple (had rained)", "Past continuous (was raining)"], "A long activity explaining a past situation → continuous."],
     ["j", 5, "By the time I arrived, she had been writing three letters.", false, ["By the time I arrived, she had written three letters."], "A number of completed things → simple."],
     ["d", 5, "Explaining a bad mood.", [["Rob", "Why was Sara so angry yesterday?"], ["Kim", "She ___ (try) to fix her laptop for hours and she ___ (lose) all her photos."]], [["had been trying"], ["had lost"]], "Long activity → continuous; single result → simple."],
     ["h", 5, "Match the beginnings and endings.", [["Her eyes were red –", "she had been crying."], ["She had cried only once", "in her whole career."], ["We had been driving for hours", "when the car broke down."], ["We had driven 500 km", "by the time we stopped."]], "Continuous = duration and effects; simple = completed amount."]
@@ -122,7 +121,6 @@
     ["x", 4, "Tomorrow at this time Ben will be on the plane.", "He ___ (fly) over the Alps.", ["will be flying", "'ll be flying"], "In progress at a future moment."],
     ["t", 4, T + " (BE)", "At 10 a.m. tomorrow I’ll be in the middle of my exam.", "At 10 a.m. tomorrow I ___ my exam.", ["will be taking", "'ll be taking", "will be doing", "'ll be doing", "will be sitting", "'ll be sitting"], "Future continuous for an action in progress."],
     ["i", 4, "Domani a quest’ora starò prendendo il sole in spiaggia.", "This time tomorrow I ___ on the beach.", ["will be sunbathing", "'ll be sunbathing"], "Future continuous = starò + gerundio."],
-    ["k", 4, "___ the car tonight? I’d like to borrow it.", ["Future continuous (Will you be using)", "will (Will you use)", "Present simple (Do you use)"], "A polite question about plans → future continuous."],
     ["j", 4, "I’ll be thinking of you during your interview.", true, [], "Correct: an action in progress during a future event."],
     ["d", 4, "Arranging a call.", [["Max", "Can I phone you at eight?"], ["Zoe", "No, I ___ (drive) home then. Call me at nine – I ___ (answer) straight away."]], [["will be driving", "'ll be driving"], ["will answer", "'ll answer"]], "In progress at eight → continuous; single action → will."],
     ["h", 4, "Match the beginnings and endings.", [["This time next week", "I’ll be lying on a beach."], ["I’ll phone you", "as soon as I land."], ["When you arrive, we’ll be", "having dinner, so come hungry."], ["I’m sure she’ll", "love the present."]], "Future continuous for actions in progress; will for single actions and predictions."]
@@ -165,7 +163,6 @@
 
   D.extend("will-vs-ps-timetable", [
     ["e", 3, "[Hurry up!] [The train] [will leave] [at 8.15.]", 2, ["leaves"], "Timetables → present simple."],
-    ["x", 3, "You are reading the school calendar.", "The summer term ___ (end) on 10 June.", ["ends"], "Official schedules → present simple."],
     ["i", 3, "Il film inizia alle nove: sbrigati!", "The film ___ at nine: hurry up!", ["starts", "begins"], "Programmes and timetables → present simple."],
     ["k", 3, "I think it ___ a great film – the reviews are excellent.", ["will (will be)", "Present simple (is)", "Present continuous (is being)"], "An opinion/prediction → will."],
     ["q", 3, "Write a question.", "what time / the museum / open / tomorrow?", ["What time does the museum open tomorrow?"], "Opening times → present simple."],
@@ -284,6 +281,5 @@
     ["j", 6, "Hardly the speech had ended when the protests began.", false, ["Hardly had the speech ended when the protests began."], "Hardly requires inversion: hardly had…"],
     ["d", 6, "A review.", [["Critic", "Seldom ___ (I / see) a debut so assured. By the time the final chapter ___ (begin), the author ___ (build) a world so convincing that readers ___ (still / think) about it for weeks to come."]], [["have I seen"], ["begins"], ["has built", "will have built"], ["will still be thinking", "will still think"]], "Inversion, narrative present, completed result, future in progress."],
     ["h", 6, "Match the beginnings and endings.", [["Were the government to raise taxes,", "there would be protests."], ["Under no circumstances", "should you open this door."], ["Had they left earlier,", "they wouldn’t have missed the flight."], ["Only later did I understand", "what she had meant."]], "Formal inversion structures."],
-    ["c", 6, "I’d rather you ___ (not / tell / anyone) about this yet.", ["did not tell anyone", "didn't tell anyone"], "I’d rather + subject + past simple for a present/future preference."]
   ]);
 })(window.TenseDojo);

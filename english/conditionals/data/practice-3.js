@@ -49,7 +49,7 @@ P({ id: "up-check", lesson: "unreal-past", type: "mc", belt: 5, title: "The unre
   ["It's about time they ___ the road.", ["repaired", "repair", "would repair"], 0, "[It's about time] + past simple."],
   ["I'd sooner you ___ here.", ["didn't park", "don't park", "not park"], 0, "would sooner = would rather: past simple."],
   ["He ran as if his life ___ on it.", ["depended", "depends", "will depend"], 0, "Unreal comparison: past."],
-  ["I wish you ___ making that noise!", ["would stop", "stopped", "had stopped"], 0, "Annoyance: wish + would."],
+  ["I wish my neighbours ___ playing loud music at night!", ["would stop", "stopped", "had stopped"], 0, "Annoyance: wish + would."],
   ["Suppose he ___ the money. What then?", ["had taken", "takes", "would take"], 0, "Imaginary past: suppose + past perfect."],
   ["I'd rather ___ the truth now than later.", ["know", "knew", "to know"], 0, "Same subject: base form."]
 ] });

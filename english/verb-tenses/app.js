@@ -135,6 +135,48 @@
     rest.push(...items.slice(i));
     return { chunks, rest };
   }
+  /* The verbs an item practises: the ones in brackets, otherwise the last word of the answer
+     (lightly reduced, so "lives" / "lived" / "living" count as the same verb). */
+  const STEM = w => w.toLowerCase().replace(/[^a-z]/g, "").replace(/(ies|ied)$/, "y").replace(/(ing|ed|es|s)$/, "").replace(/(.)\1$/, "$1").replace(/e$/, "");
+  const verbsOf = q => {
+    if (q._verbs) return q._verbs;
+    const txt = q.type === "dialogue" ? (q.lines || []).map(l => l[1]).join(" ") : (q.text || q.raw || "");
+    const cues = [...txt.matchAll(/\(([^)]+)\)/g)].map(m => m[1].split("/").pop().trim().split(/\s+/).filter(w => !/^(not|never|just|already|still|ever|always|yet|really|probably|even|only)$/i.test(w))[0]).filter(Boolean);
+    const ans = q.answers && typeof q.answers[0] === "string" ? q.answers[0].replace(/\([^)]*\)/, "").trim().split(/\s+/).pop() : "";
+    // from the answer alone an auxiliary says nothing about the verb ("is", "had"): it is not counted
+    const list = cues.length ? cues.map(STEM) : ans && !/^(be|am|is|are|was|were|been|have|has|had|will|would)$/i.test(ans) ? [STEM(ans)] : [];
+    return (q._verbs = [...new Set(list.filter(Boolean))]);
+  };
+  /* Inside a topic, exchange items between batteries of the same kind (same level, same weight) so that
+     a verb does not come back in the same battery when another battery can take it. Deterministic. */
+  function spreadVerbs(bats) {
+    const reps = b => { const c = {}; b.items.forEach(q => verbsOf(q).forEach(v => (c[v] = (c[v] || 0) + 1))); return c; };
+    const cost = b => Object.values(reps(b)).reduce((s, n) => s + (n - 1), 0);
+    for (let round = 0; round < 6; round++) {
+      let changed = false;
+      bats.forEach(A => {
+        const ca = reps(A);
+        A.items.forEach((qa, ia) => {
+          if (!verbsOf(qa).some(v => ca[v] > 1)) return;
+          for (const B of bats) {
+            if (B === A || B.fam !== A.fam) continue;
+            const ib = B.items.findIndex(qb => qb.belt === qa.belt && weight(qb) === weight(qa) && qb.type !== "passage");
+            if (ib < 0) continue;
+            // try every candidate of the same level and weight in B, keep the first swap that lowers the total
+            for (let j = 0; j < B.items.length; j++) {
+              const qb = B.items[j];
+              if (qb.belt !== qa.belt || weight(qb) !== weight(qa)) continue;
+              const before = cost(A) + cost(B);
+              A.items[ia] = qb; B.items[j] = qa;
+              if (cost(A) + cost(B) < before) { changed = true; return; }
+              A.items[ia] = qa; B.items[j] = qb;
+            }
+          }
+        });
+      });
+      if (!changed) break;
+    }
+  }
   const BATS = [], BAT = {};
   const addBat = b => { b.typeKey = typeKey(b); b.points = wsum(b.items); b.belt = b.belt || median(b.items); b.lo = Math.min(...b.items.map(q => q.belt)); b.hi = Math.max(...b.items.map(q => q.belt)); BATS.push(b); BAT[b.id] = b; return b; };
   function buildTopicBatteries(t) {
@@ -172,6 +214,7 @@
         });
       }
     }
+    spreadVerbs(out);
     t.q.filter(q => q.type === "passage").sort(byBelt).forEach(q => out.push({ fam: "passage", items: [q], title: q.title }));
     const count = {};
     out.sort((a, b) => FAM_ORDER.indexOf(a.fam) - FAM_ORDER.indexOf(b.fam) || median(a.items) - median(b.items));
@@ -221,19 +264,30 @@
   $("#tabs").innerHTML = [["dojo", "Overview"], ...AREAS.map(a => [a.id, a.title])].map(([k, l]) => `<a class="tab" href="#${k}" data-tab="${k}">${l}</a>`).join("");
   let cur = null, custom = null;
   const view = () => $("#view");
+  /* A battery link saved before the exercises were reorganised (e.g. in a list of today's activities)
+     opens the closest battery that still exists: same topic and kind, the same number or the last one before it. */
+  function batteryFor(id) {
+    if (BAT[id]) return BAT[id];
+    const m = id.match(/^(.+)--([a-z]+)-(\d+)$/);
+    if (!m) return null;
+    const same = BATS.filter(b => b.topic === m[1] && b.fam === m[2]).sort((a, b) => +a.id.split("-").pop() - +b.id.split("-").pop());
+    const pick = same.filter(b => +b.id.split("-").pop() <= +m[3]).pop() || same[0] || BATS.find(b => b.topic === m[1] && b.fam !== "passage");
+    if (pick) BAT[id] = pick;
+    return pick || null;
+  }
   function route() {
     let h = location.hash.replace(/^#\/?/, "") || "dojo";
     if (h === "challenges") h = "mixed";
     cur = null;
     let tab = h;
     if (h.startsWith("t-")) tab = byId[h.slice(2)] ? areaKey(byId[h.slice(2)]) : "dojo";
-    else if (h.startsWith("b-")) { const b = BAT[h.slice(2)]; tab = !b ? "dojo" : b.test ? "exam" : areaKey(byId[b.topic]); }
+    else if (h.startsWith("b-")) { const b = batteryFor(h.slice(2)); tab = !b ? "dojo" : b.test ? "exam" : areaKey(byId[b.topic]); }
     else if (h === "custom") tab = "exam";
     if (!["dojo", "tenses", "contrasts", "mixed", "exam"].includes(tab)) tab = "dojo";
     $$(".tab").forEach(a => { const on = a.dataset.tab === tab; a.classList.toggle("active", on); on ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"); });
     window.Dojo.toView();
     if (h.startsWith("t-") && byId[h.slice(2)]) return renderTopic(byId[h.slice(2)]);
-    if (h.startsWith("b-") && BAT[h.slice(2)]) return renderBattery(BAT[h.slice(2)]);
+    if (h.startsWith("b-") && batteryFor(h.slice(2))) return renderBattery(batteryFor(h.slice(2)));
     if (h === "custom" && custom) return renderBattery(custom);
     if (tab === "exam") return renderExam();
     if (tab === "dojo") return renderDojo();

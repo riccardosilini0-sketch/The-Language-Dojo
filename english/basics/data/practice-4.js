@@ -154,7 +154,7 @@ P({ id: "q-order", lesson: "questions", type: "order", belt: 1, items: [
   ["this / whose / is / bag", ["Whose bag is this?", "Whose is this bag?"], "[Whose] + noun + is + this? or Whose is this + noun?"]
 ] });
 P({ id: "q-errors", lesson: "questions", type: "correct", belt: 2, items: [
-  ["Where you are from?", ["Where are you from?"], "Question word + be + subject."],
+  ["How old your sister is?", ["How old is your sister?"], "Question word + be + subject."],
   ["How many years has your brother?", ["How old is your brother?"], "Age: [How old] + be."],
   ["What time it is?", ["What time is it?"], "Be before the subject: [is it]."],
   ["How much books have you got?", ["How many books have you got?"], "Countable nouns: [how many]."],

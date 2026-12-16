@@ -233,10 +233,10 @@ P({ id: "review-text", lesson: "review", type: "text", belt: 4, title: "A phone 
 P({ id: "review-test", lesson: "review", type: "mc", belt: 4, test: true, title: "Reported Speech – Final test",
   instr: "20 questions, 5 points each: 100 points in all. The pass mark is 60 / 100 (6 / 10); the mark is the score divided by ten, rounded to the nearest half.", items: [
   ["She ___ me she was tired.", ["told", "said", "said to"], 0, "Tell + person."],
-  ["He ___ that he was hungry.", ["said", "told", "told to"], 0, "No person: said."],
+  ["She ___ that she was tired.", ["said", "told", "told to"], 0, "No person: said."],
   ["‘I'm busy.’ → She said she ___ busy.", ["was", "is", "has been"], 0, "Backshift."],
   ["‘I've finished.’ → He said he ___.", ["had finished", "has finished", "finished"], 0, "present perfect → past perfect."],
-  ["‘I'll help you.’ → She said she ___ me.", ["would help", "will help", "helped"], 0, "will → would."],
+  ["\u2018I'll phone you.\u2019 \u2192 He said he ___ me.", ["would phone", "will phone", "phoned"], 0, "will \u2192 would."],
   ["‘I can drive.’ → He said he ___ drive.", ["could", "can", "had"], 0, "can → could."],
   ["‘I saw her yesterday.’ → He said he had seen her ___.", ["the day before", "yesterday", "the next day"], 0, "yesterday → the day before."],
   ["‘I live here.’ → She said she lived ___.", ["there", "here", "then"], 0, "here → there."],

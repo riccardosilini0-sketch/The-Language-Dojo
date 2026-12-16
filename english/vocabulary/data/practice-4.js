@@ -55,9 +55,9 @@ P({ id: "sen-sort", lesson: "senses", type: "sort", belt: 3, instr: "Which sense
 P({ id: "sen-gap", lesson: "senses", type: "gap", belt: 3, instr: "Complete with a sense word.", items: [
   ["I can't see without my glasses: I'm short-___.", [["sighted"]], "[short-sighted] = miope."],
   ["Speak up! My grandad is a bit ___.", [["deaf"]], "[deaf] = sordo."],
-  ["This curry is very ___: my mouth is on fire!", [["spicy", "hot"]], "[spicy]."],
+  ["These chilli crisps are really ___: I need some water!", [["spicy", "hot"]], "[spicy]."],
   ["The soup is ___ – it needs more salt.", [["bland", "tasteless"]], "[bland] = insipido."],
-  ["Don't ___ at people – it's rude.", [["stare"]], "[stare] = fissare."],
+  ["Why are you ___ at me like that? Have I got something on my face?", [["staring"]], "[stare] = fissare."],
   ["The dog ___ the bag, looking for food.", [["sniffed", "smelled", "smelt"]], "[sniff] = annusare."],
   ["The table is ___ – someone spilt juice on it.", [["sticky", "wet"]], "[sticky] = appiccicoso."],
   ["I ___ them talking about the party, so it's not a surprise any more.", [["overheard", "heard"]], "[overhear] = sentire per caso."]

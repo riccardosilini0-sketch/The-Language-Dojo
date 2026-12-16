@@ -33,7 +33,6 @@
 
   /* ---------- PRESENT PERFECT CONTINUOUS (B1–C1) ---------- */
   D.extend("present-perfect-continuous", [
-    ["g", 4, "Your eyes are red. ___ (you / cry)?", ["Have you been crying"], "Visible result of a recent activity."],
     ["m", 4, "I ___ this report since nine, and I'm only half way through.", ["have been writing", "have written", "wrote", "am writing"], "Unfinished activity: present perfect continuous."],
     ["t", 4, "Rewrite with “for”.", "We started queuing two hours ago and we're still here.", "We ___ for two hours.", ["have been queuing", "have been queueing"], "Activity still going on."],
     ["e", 4, "[She] [has been learning] [three languages] [and speaks them all fluently].", 1, ["has learnt", "has learned"], "A completed achievement: present perfect simple."],
@@ -56,7 +55,7 @@
     ["m", 3, "What ___ when the fire alarm went off?", ["were you doing", "did you do", "are you doing", "have you done"], "Action in progress at a past moment."],
     ["t", 3, "Join with “while”.", "Sara was reading. Her brother was watching TV.", "Sara was reading while her brother ___ TV.", ["was watching"], "Two actions in progress at the same time."],
     ["i", 3, "Mentre attraversavo la strada, ho visto un incidente.", "While I ___ the road, I saw an accident.", ["was crossing"], "Background action: past continuous."],
-    ["g", 4, "I ___ (wonder) whether you could give me some advice.", ["was wondering"], "Polite, tentative request."],
+    ["g", 4, "I ___ (hope) you could give me some advice.", ["was hoping"], "Past continuous for a polite request: hope → hoping."],
     ["m", 4, "She ___ always ___ about her job, so we stopped asking.", ["was … complaining", "always … complained", "is … complaining", "has … complained"], "Always + past continuous: annoying past habit."],
     ["e", 4, "[When I arrived], [the guests] [danced] [and the music was very loud].", 2, ["were dancing"], "The scene in progress when I arrived."],
     ["j", 4, "I was meaning to call you, but I forgot.", true, [], "Was meaning to = intended to (but didn't)."]
@@ -83,11 +82,11 @@
 
   /* ---------- FUTURE SIMPLE (WILL) (A2–B2) ---------- */
   D.extend("future-simple", [
-    ["g", 3, "Don't worry – I'm sure everything ___ (be) fine.", ["will be", "is going to be"], "Confident prediction: will."],
+    ["g", 3, "Don't worry – I'm sure everything ___ (turn out) fine.", ["will turn out"], "A prediction with I'm sure: will."],
     ["m", 3, "I've forgotten my pen. – Don't worry, I ___ you one.", ["'ll lend", "am lending", "lend", "am going to lend"], "Instant offer."],
     ["i", 3, "Ti prometto che non arriverò in ritardo.", "I promise I ___ late.", ["will not be", "won't be"], "Promise: won't."],
     ["x", 3, "A fortune teller looks at your hand.", "You ___ (meet) someone special soon.", ["will meet", "are going to meet"], "Prediction about the future."],
-    ["g", 4, "That ___ (be) Tom at the door – he said he'd come at six.", ["will be"], "Will for a confident assumption about the present."],
+    ["g", 4, "That ___ (probably / be) the postman at the door.", ["will probably be"], "A guess about the present with will; probably goes after will."],
     ["m", 4, "The car ___ start! I think the battery is flat.", ["won't", "doesn't going to", "isn't", "not will"], "Won't for refusal or something that doesn't work."],
     ["t", 4, "Rewrite with “will” to express certainty.", "I'm sure she knows the answer.", "She ___ the answer.", ["will know", "must know"], "Will for deduction about the present."],
     ["e", 4, "[I] [won't] [to forget] [your birthday this year].", 2, ["forget"], "will/won't + base form without to."],

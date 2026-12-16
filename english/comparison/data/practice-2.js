@@ -7,7 +7,7 @@ P({ id: "eq-gap", lesson: "equality", type: "gap", belt: 1, instr: "Complete the
   ["Marco is 1.70 m and Luca is 1.70 m. Marco is ___ (tall) Luca.", [["as tall as"]], "Equal: [as tall as]."],
   ["My bag is ___ (heavy) yours: they're both 6 kg.", [["as heavy as"]], "[as heavy as]."],
   ["Is your sister ___ (old) you? – Yes, we're twins!", [["as old as"]], "[as old as]."],
-  ["This exercise is ___ (easy) the last one.", [["as easy as"]], "Adjective in -y: no change after as: [as easy as]."],
+  ["Today's test was ___ (easy) yesterday's.", [["as easy as"]], "Adjective in -y: no change after as: [as easy as]."],
   ["The new cinema is ___ (big) the old one.", [["as big as"]], "No double consonant after as: [as big as]."],
   ["Tea is ___ (good) coffee in the morning.", [["as good as"]], "Base form after as: [as good as]."],
   ["Come home ___ (soon) you can.", [["as soon as"]], "[as soon as] you can = appena puoi."],
@@ -16,8 +16,8 @@ P({ id: "eq-gap", lesson: "equality", type: "gap", belt: 1, instr: "Complete the
   ["I run ___ (fast) my dog!", [["as fast as"]], "Adverb: [as fast as]."]
 ] });
 P({ id: "eq-mc", lesson: "equality", type: "mc", belt: 1, items: [
-  ["My phone is the same ___ yours.", ["as", "of", "than"], 0, "[the same as]."],
-  ["Your jacket is similar ___ mine.", ["to", "as", "of"], 0, "[similar to]."],
+  ["Her dress is the same ___ mine!", ["as", "of", "than"], 0, "[the same as]."],
+  ["My handwriting is similar ___ my brother's.", ["to", "as", "of"], 0, "[similar to]."],
   ["She's ___ tall as her mum.", ["as", "so", "more"], 0, "[as] tall as."],
   ["I've got as ___ books as you.", ["many", "much", "more"], 0, "Plural noun: [as many]."],
   ["He drinks as ___ water as an athlete.", ["much", "many", "more"], 0, "Uncountable noun: [as much]."],
@@ -28,10 +28,10 @@ P({ id: "eq-mc", lesson: "equality", type: "mc", belt: 1, items: [
   ["Your idea is ___ mine. Great minds think alike!", ["the same as", "the same than", "same as"], 0, "[the same as], with the."]
 ] });
 P({ id: "eq-errors", lesson: "equality", type: "correct", belt: 2, items: [
-  ["She's tall as her mother.", ["She's as tall as her mother.", "She is as tall as her mother."], "Two [as]."],
-  ["He's as tall than me.", ["He's as tall as me.", "He is as tall as me.", "He's as tall as I am."], "As … [as]."],
-  ["My bike is the same of yours.", ["My bike is the same as yours."], "[the same as]."],
-  ["Your shoes are similar of mine.", ["Your shoes are similar to mine."], "[similar to]."],
+  ["He runs fast as his coach.", ["He runs as fast as his coach.", "He runs as fast as his coach does."], "Two [as]."],
+  ["My car is as old than yours.", ["My car is as old as yours."], "As … [as]."],
+  ["Our flat is the same of theirs.", ["Our flat is the same as theirs."], "[the same as]."],
+  ["His accent is similar of yours.", ["His accent is similar to yours."], "[similar to]."],
   ["I've got as much friends as you.", ["I've got as many friends as you.", "I have as many friends as you."], "Plural noun: [as many]."],
   ["She has as many money as her brother.", ["She has as much money as her brother.", "She's got as much money as her brother."], "Uncountable noun: [as much]."],
   ["Paul is same age as me.", ["Paul is the same age as me.", "Paul's the same age as me."], "[the same] + noun + as."],
@@ -40,8 +40,8 @@ P({ id: "eq-errors", lesson: "equality", type: "correct", belt: 2, items: [
   ["Come as soon as possibly.", ["Come as soon as possible."], "Fixed expression: [as soon as possible]."]
 ] });
 P({ id: "eq-translate", lesson: "equality", type: "translate", belt: 2, items: [
-  T("Sono alto come mio padre.", "", ["I'm as tall as my father.", "I'm as tall as my dad.", "I'm as tall as my father is.", "I'm as tall as my dad is."], "[as … as]."),
-  T("Il mio telefono è uguale al tuo.", "", ["My phone is the same as yours.", "My mobile is the same as yours."], "[the same as]."),
+  T("Mia sorella è alta come me.", "", ["My sister is as tall as me.", "My sister is as tall as I am.", "My sister is as tall as I."], "My sister is as tall as me.", "[as … as]."),
+  T("La mia bici è uguale alla tua.", "", ["My bike is the same as yours.", "My bicycle is the same as yours."], "My bike is the same as yours.", "[the same as]."),
   T("Abbiamo la stessa età.", "", ["We're the same age.", "We are the same age."], "[the same] + noun."),
   T("Il tuo zaino è simile al mio.", "zaino = backpack", ["Your backpack is similar to mine.", "Your rucksack is similar to mine.", "Your bag is similar to mine."], "[similar to]."),
   T("Ho tanti libri quanti te.", "", ["I've got as many books as you.", "I have as many books as you.", "I've got as many books as you have.", "I have as many books as you do."], "[as many] + plural noun + as."),
@@ -85,7 +85,7 @@ P({ id: "inf-mc", lesson: "inferiority", type: "mc", belt: 2, items: [
   ["This test was ___ than the last one.", ["less difficult", "less more difficult", "less difficulter"], 0, "[less] + base adjective."]
 ] });
 P({ id: "inf-errors", lesson: "inferiority", type: "correct", belt: 2, items: [
-  ["This phone is less cheaper than that one.", ["This phone is less expensive than that one.", "This phone is cheaper than that one."], "[less] + base adjective, never a comparative."],
+  ["This bag is less heavier than that one.", ["This bag is less heavy than that one.", "This bag is lighter than that one."], "[less] + base adjective, never a comparative."],
   ["There were less people than last year.", ["There were fewer people than last year."], "Plural noun: [fewer]."],
   ["I have fewer time than you.", ["I have less time than you.", "I've got less time than you."], "Uncountable: [less]."],
   ["The bus isn't as fast than the train.", ["The bus isn't as fast as the train.", "The bus is not as fast as the train."], "Not as … [as]."],
@@ -109,7 +109,7 @@ P({ id: "inf-rewrite", lesson: "inferiority", type: "rewrite", belt: 3, instr: "
 
 /* ---------- adverbs ---------- */
 P({ id: "adv-gap", lesson: "adverbs", type: "gap", belt: 2, instr: "Complete the sentences with the comparative form of the adverbs in brackets.", items: [
-  ["Can you speak ___ (slowly), please?", [["more slowly"]], "-ly adverb: [more slowly]."],
+  ["Can you drive ___ (slowly), please? I feel sick.", [["more slowly"]], "-ly adverb: [more slowly]."],
   ["My sister runs ___ (fast) than me.", [["faster"]], "[faster]."],
   ["You need to study ___ (hard) if you want to pass.", [["harder"]], "[harder]."],
   ["I sing ___ (badly) than my brother.", [["worse"]], "badly → [worse]."],
@@ -223,7 +223,7 @@ P({ id: "sup-least", lesson: "superlatives", type: "gap", belt: 3, instr: "Compl
   ["For me, geography is ___ (interesting) subject of all. (lowest degree)", [["the least interesting"]], "[the least interesting]."],
   ["She's ___ (good) players in the team. (one of)", [["one of the best"]], "[one of the best] + plural."],
   ["It was ___ (bad) day of my life.", [["the worst"]], "[the worst]."],
-  ["That's ___ (funny) film I've ever seen.", [["the funniest"]], "[the funniest] + I've ever seen."],
+  ["That's ___ (funny) joke I've ever heard.", [["the funniest"]], "[the funniest] + I've ever heard."],
   ["Walking is ___ (dangerous) way to travel. (lowest degree)", [["the least dangerous"]], "[the least dangerous]."],
   ["Venice is ___ (beautiful) cities in the world. (one of)", [["one of the most beautiful"]], "[one of the most] + adjective + plural noun."]
 ] });
@@ -242,11 +242,11 @@ P({ id: "mod-gap", lesson: "modifiers", type: "gap", belt: 3, instr: "Complete t
   ["It's ___ (slightly / cheap) online.", [["slightly cheaper"]], "[slightly] + comparative."]
 ] });
 P({ id: "mod-mc", lesson: "modifiers", type: "mc", belt: 3, items: [
-  ["It's ___ hotter today than yesterday.", ["much", "very", "too"], 0, "[much] + comparative."],
+  ["The test was ___ harder than I expected.", ["much", "very", "too"], 0, "[much] + comparative."],
   ["The more I sleep, ___ I feel.", ["the more tired", "more tired", "the most tired"], 0, "[the more …, the more …]."],
   ["Prices are getting ___.", ["higher and higher", "more and more high", "highest and highest"], 0, "Short adjective: [higher and higher]."],
   ["She's ___ the best student in the class.", ["by far", "much", "very"], 0, "[by far] + superlative."],
-  ["Can you speak ___ more slowly?", ["a bit", "very", "too"], 0, "Small difference: [a bit]."],
+  ["Could you walk ___ more slowly? I can't keep up.", ["a bit", "very", "too"], 0, "Small difference: [a bit]."],
   ["The film was good, but the book was ___ better.", ["even", "very", "more"], 0, "[even] better = ancora meglio."],
   ["The sooner you start, ___.", ["the better", "the best", "better"], 0, "[the better]."],
   ["English is ___ important for finding a job.", ["more and more", "most and most", "much and much"], 0, "[more and more] + long adjective."]

@@ -207,7 +207,7 @@ P({ id: "th-gap", lesson: "there-is", type: "gap", belt: 1, instr: "Complete the
 P({ id: "th-neg", lesson: "there-is", type: "gap", belt: 1, instr: "Complete the sentences with there isn't a, there isn't any or there aren't any.", items: [
   ["___ cinema in my village.", [["There isn't a", "There is not a", "There's no"]], "Singular countable: [there isn't a]."],
   ["___ shops near my house.", [["There aren't any", "There are not any", "There are no"]], "Plural: [there aren't any]."],
-  ["___ milk in the fridge.", [["There isn't any", "There is not any", "There's no"]], "Uncountable: [there isn't any]."],
+  ["___ bread in the cupboard.", [["There isn't any", "There is not any", "There's no"]], "Uncountable: [there isn't any]."],
   ["___ lift in this building.", [["There isn't a", "There is not a", "There's no"]], "Singular countable: [there isn't a]."],
   ["___ chairs in the classroom.", [["There aren't any", "There are not any", "There are no"]], "Plural: [there aren't any]."],
   ["___ bread on the table.", [["There isn't any", "There is not any", "There's no"]], "Uncountable: [there isn't any]."],

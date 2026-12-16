@@ -30,11 +30,10 @@
 
   D.extend("past-continuous", [
     ["g", 1, "At eight o'clock last night I ___ (watch) TV.", ["was watching"], "An action in progress at a specific past time: was/were + -ing."],
-    ["m", 1, "They ___ football when it started to rain.", ["were playing", "played", "are playing", "was playing"], "A longer action interrupted by a shorter one; “they” → were."],
     ["e", 1, "[We] [was waiting] [for the bus].", 1, ["were waiting"], "With we/you/they use were."],
     ["i", 1, "Stavo dormendo quando hai chiamato.", "I ___ when you called.", ["was sleeping"], "“Stavo + gerundio” = past continuous."],
     ["c", 2, "What ___ (you / do) at 10 p.m. yesterday?", ["were you doing"], "Question: were + subject + -ing."],
-    ["x", 2, "The phone rang during my shower.", "I ___ (have) a shower when the phone rang.", ["was having"], "The longer background action takes the past continuous."],
+    ["x", 2, "The phone rang during my shower.", "I ___ (shave) when the phone rang.", ["was shaving"], "Past continuous for the longer action: shave → shaving."],
     ["t", 2, "Make it a question.", "She was studying.", "___ ?", ["Was she studying"], "Invert was and the subject."],
     ["g", 3, "While she ___ (walk) home, she met an old friend.", ["was walking"], "Background action in progress + shorter event in the past simple."],
     ["m", 3, "I didn't hear the doorbell because I ___ to music.", ["was listening", "listened", "am listening", "have listened"], "An action in progress at the moment of another past event."],
@@ -44,7 +43,6 @@
     ["t", 4, "Join the sentences with “when”.", "I was crossing the road. I saw an accident.", "I ___ the road when I saw an accident.", ["was crossing"], "Longer action (past continuous) + shorter action (past simple)."],
     ["e", 4, "[When] [the teacher came in], [the students] [talked] [loudly].", 3, ["were talking"], "The students' action was already in progress: past continuous."],
     ["g", 5, "He ___ (constantly / complain) about his job, so in the end he quit.", ["was constantly complaining"], "Constantly + past continuous for an irritating repeated habit in the past."],
-    ["m", 5, "This time last year I ___ around Australia.", ["was travelling", "travelled", "have travelled", "travel"], "“This time last year” points to an activity in progress then."],
     ["i", 5, "Mentre lui leggeva, lei preparava la cena.", "While he was reading, she ___ dinner.", ["was making", "was cooking", "was preparing"], "Two actions in progress at the same time: past continuous."],
     ["x", 5, "The opening of a story.", "It was midnight. Rain ___ (fall) heavily on the empty streets.", ["was falling"], "The past continuous sets the scene in a narrative."],
     ["e", 5, "[Sorry,] [I] [didn't listen]. [Could you repeat that?]", 2, ["was not listening", "wasn't listening"], "You weren't paying attention at that moment: past continuous."],
@@ -54,11 +52,11 @@
   ]);
 
   D.extend("past-perfect-simple", [
-    ["c", 1, "When we arrived, the film ___ (already / start).", ["had already started"], "One past action before another: had + past participle."],
+    ["c", 1, "When we arrived, the band ___ (already / play) their best song.", ["had already played"], "The earlier action: past perfect."],
     ["m", 1, "She was hungry because she ___ breakfast.", ["had not eaten", "has not eaten", "did not eaten", "was not eat"], "The earlier past explains the later past situation."],
     ["e", 1, "[I] [had forget] [my keys].", 1, ["had forgotten"], "The past perfect uses the past participle: forget → forgotten."],
     ["i", 1, "Il treno era già partito.", "The train ___ .", ["had already left", "had already gone", "had left"], "Italian trapassato prossimo = English past perfect."],
-    ["c", 2, "___ (you / ever / see) snow before that trip?", ["Had you ever seen"], "Experience before a past moment: Had + subject + ever + past participle."],
+    ["c", 2, "___ (you / ever / ski) before that trip?", ["Had you ever skied"], "Past perfect question about experience before a past time: ski → skied."],
     ["x", 2, "Lisa got to the party at ten.", "Most of the guests ___ (go) home.", ["had gone", "had left"], "They left before she arrived: past perfect."],
     ["t", 2, "Join the sentences with “after”.", "She finished her homework. Then she went out.", "After she ___ her homework, she went out.", ["had finished", "finished"], "With “after”, the past perfect is common (the past simple is also possible)."],
     ["g", 3, "By the time the police arrived, the thief ___ (escape).", ["had escaped"], "By the time + past simple, main clause in the past perfect."],
@@ -68,7 +66,6 @@
     ["x", 4, "Mark failed his driving test yesterday.", "He was upset because he ___ (practise) a lot.", ["had practised", "had practiced", "had been practising", "had been practicing"], "The practice happened before the test."],
     ["t", 4, "Rewrite with “before”.", "First he lived in Rome. Then, in 2010, he moved to Paris.", "He ___ in Rome before he moved to Paris.", ["had lived", "lived"], "The earlier action can take the past perfect."],
     ["e", 4, "[He] [said] [he] [has finished] [the report].", 3, ["had finished"], "In reported speech after “said”, the present perfect shifts to the past perfect."],
-    ["c", 5, "No sooner ___ (we / sit down) than the phone rang.", ["had we sat down"], "No sooner + inverted past perfect + than + past simple."],
     ["m", 5, "If you ___ me, I would have helped.", ["had told", "told", "have told", "would tell"], "Third conditional: if + past perfect."],
     ["i", 5, "Quando mi sono svegliato, avevano già fatto colazione.", "When I woke up, they ___ breakfast.", ["had already had", "had already eaten"], "Breakfast happened before I woke up."],
     ["x", 5, "Emma finally saw the Eiffel Tower last year.", "She ___ (want) to visit Paris for years.", ["had wanted", "had been wanting"], "A state lasting up to a past moment: past perfect."],
@@ -83,8 +80,7 @@
     ["m", 1, "His eyes were red. He ___ .", ["had been crying", "has been crying", "cries", "had cry"], "Past evidence of an earlier activity."],
     ["e", 1, "[They] [had been wait] [for an hour].", 1, ["had been waiting"], "The past perfect continuous needs -ing."],
     ["i", 1, "Aspettavo da due ore quando è arrivato.", "I ___ for two hours when he arrived.", ["had been waiting"], "Italian imperfetto + “da” = past perfect continuous."],
-    ["c", 2, "How long ___ (you / live) there before you moved?", ["had you been living", "had you lived"], "Duration up to a past moment."],
-    ["x", 2, "The ground was wet when we went out.", "It ___ (rain) all night.", ["had been raining"], "An earlier activity explains a past situation."],
+    ["x", 2, "The ground was wet when we went out.", "The pitch was flooded: it ___ (pour) all night.", ["had been pouring"], "Past perfect continuous for an activity that explains a past situation."],
     ["t", 2, "Use “for” and the past perfect continuous.", "We started driving at 6. We stopped at 10.", "We ___ for four hours when we stopped.", ["had been driving"], "Duration of an activity up to a past point."],
     ["g", 3, "He ___ (study) English for five years before he moved to London.", ["had been studying", "had studied"], "An activity lasting up to a past point."],
     ["m", 3, "I was out of breath because I ___ .", ["had been running", "have been running", "ran", "was run"], "A recent activity before a past moment, with visible effects."],

@@ -40,7 +40,7 @@ P({ id: "el-gap", lesson: "ellipsis", type: "gap", belt: 5, instr: "Complete eac
   ["Will it be expensive? – I hope ___.", [["not"]], "[I hope not]."],
   ["Would you like to come to the cinema? – I'd love ___.", [["to"]], "[I'd love to]."],
   ["I don't like the green bag. I prefer the black ___.", [["one"]], "[the black one]."],
-  ["These shoes are too small. Have you got bigger ___?", [["ones"]], "[ones] (plural)."],
+  ["I don't like these sunglasses. Have you got any cheaper ___?", [["ones"]], "[ones] (plural)."],
   ["I didn't enjoy the party, but my sister ___.", [["did"]], "Past auxiliary: [did]."],
   ["She can't play chess, but her brother ___.", [["can"]], "[can]."],
   ["I've never been to Japan. – Neither ___ I.", [["have"]], "[Neither have I]."],

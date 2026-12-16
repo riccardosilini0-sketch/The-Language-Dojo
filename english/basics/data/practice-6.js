@@ -34,15 +34,15 @@ P({ id: "review-dialogue", lesson: "review", type: "text", belt: 2, title: "A ne
 P({ id: "review-errors", lesson: "review", type: "correct", belt: 2, title: "Mixed Basics – Error correction", items: [
   ["I have thirteen years.", ["I'm thirteen.", "I am thirteen."], "Age: [be]."],
   ["My mother is teacher.", ["My mother is a teacher.", "My mother's a teacher."], "Jobs: [a / an]."],
-  ["The peoples here are nice.", ["The people here are nice."], "People is already plural."],
+  ["The peoples in my town are friendly.", ["The people in my town are friendly."], "People is already plural."],
   ["This shoes are dirty.", ["These shoes are dirty."], "Plural: [these]."],
   ["There is three bedrooms in my flat.", ["There are three bedrooms in my flat."], "Plural: [there are]."],
-  ["Come with I!", ["Come with me!"], "After a preposition: [me]."],
+  ["Can you help I with this box?", ["Can you help me with this box?"], "Object of the verb: [me]."],
   ["Anna is with his brother.", ["Anna is with her brother."], "The owner is Anna: [her]."],
   ["The car of my dad is black.", ["My dad's car is black."], "People: [’s]."],
   ["Do you have got a bike?", ["Have you got a bike?", "Do you have a bike?"], "[Have you got]…? or [Do you have]…?"],
   ["She cans speak German.", ["She can speak German."], "No -s with can."],
-  ["Where you are from?", ["Where are you from?"], "Question word + be + subject."],
+  ["Where your parents are now?", ["Where are your parents now?"], "Question word + be + subject."],
   ["My birthday is in 4th July.", ["My birthday is on 4th July.", "My birthday is on 4 July.", "My birthday is on July 4th.", "My birthday is on the 4th of July.", "My birthday is on July 4."], "Dates: [on]."]
 ] });
 
@@ -51,7 +51,7 @@ P({ id: "final-test", lesson: "review", type: "mc", belt: 2, test: true, title: 
   ["My brother and I ___ in the same school.", ["are", "is", "am"], 0, "My brother and I = we: [are]."],
   ["___ is cold today. Wear a coat.", ["It", "He", "There"], 0, "Weather: [It]'s cold."],
   ["Mrs Galli is ___ architect.", ["an", "a", "the"], 0, "Jobs, vowel sound: [an]."],
-  ["The ___ are in the garden.", ["children", "childs", "childrens"], 0, "child → [children]."],
+  ["Those ___ are very friendly.", ["women", "womans", "womens"], 0, "woman → [women]."],
   ["___ jeans I'm wearing are too long for me.", ["These", "This", "That"], 0, "Plural, near: [these]."],
   ["___ a supermarket near here?", ["Is there", "Are there", "There is"], 0, "Singular question: [Is there]…?"],
   ["There aren't ___ eggs in the fridge.", ["any", "some", "a"], 0, "Negative, plural: [any]."],

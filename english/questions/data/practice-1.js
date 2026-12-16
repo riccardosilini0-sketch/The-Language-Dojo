@@ -55,8 +55,8 @@ P({ id: "wh-gap", lesson: "wh", type: "gap", belt: 2, instr: "Complete the quest
   ["___ do you go to the cinema? – About once a month.", [["How often"]], "Frequency: [How often]."],
   ["___ have you been learning English? – For six years.", [["How long"]], "Duration: [How long]."],
   ["___ is it from here to the beach? – About 2 km.", [["How far"]], "Distance: [How far]."],
-  ["___ sugar do you take in your coffee?", [["How much"]], "Uncountable: [How much]."],
-  ["___ brothers and sisters have you got?", [["How many"]], "Countable: [How many]."],
+  ["___ milk do you want in your tea?", [["How much"]], "Uncountable: [How much]."],
+  ["___ languages can you speak?", [["How many"]], "Countable: [How many]."],
   ["___ jacket is this? – It's Marta's.", [["Whose"]], "Possession: [Whose]."],
   ["___ one do you prefer, the red one or the blue one?", [["Which"]], "Limited choice: [Which]."],
   ["___ were you late? – I missed the bus.", [["Why"]], "Reason: [Why]."],
@@ -170,12 +170,12 @@ P({ id: "tag-errors", lesson: "tags", type: "correct", belt: 4, items: [
 P({ id: "rp-mc", lesson: "replies", type: "mc", belt: 3, items: [
   ["I love chocolate. – ___.", ["So do I", "So am I", "Neither do I"], 0, "Positive: [So do I]."],
   ["I'm really tired. – ___.", ["So am I", "So do I", "Me neither"], 0, "Be: [So am I]."],
-  ["I can't swim. – ___.", ["Neither can I", "So can I", "Neither I can"], 0, "Negative: [Neither can I]."],
+  ["I don't eat meat. – ___.", ["Neither do I", "So do I", "Neither I do"], 0, "Negative: [Neither do I]."],
   ["I didn't do the homework. – ___.", ["Neither did I", "So did I", "Me too"], 0, "[Neither did I]."],
   ["I've been to Paris. – ___.", ["So have I", "So did I", "So am I"], 0, "[So have I]."],
   ["I don't like horror films. – ___! I love them.", ["I do", "So do I", "Neither do I"], 0, "Disagree: [I do]."],
   ["Is it going to rain? – I hope ___.", ["not", "no", "don't"], 0, "[I hope not]."],
-  ["Is the museum open today? – I think ___.", ["so", "yes", "it"], 0, "[I think so]."],
+  ["Will the bus be on time? – I hope ___.", ["so", "yes", "it"], 0, "[I hope so]."],
   ["I've got a new puppy! – ___? What's its name?", ["Have you", "Do you", "Are you"], 0, "Echo: [Have you]?"],
   ["Did we fail the test? – I'm afraid ___.", ["so", "yes", "it"], 0, "[I'm afraid so]."]
 ] });

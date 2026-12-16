@@ -105,7 +105,7 @@ P({ id: "la-gap", lesson: "like-as", type: "gap", belt: 3, instr: "Complete the 
   ["What's the weather ___ in Scotland in May?", [["like"]], "[What's it like?]"],
   ["That sounds ___ a great plan.", [["like"]], "[sound like] + noun."],
   ["I used my scarf ___ a pillow on the train.", [["as"]], "Its function: [as] a pillow."],
-  ["Your bag is the same ___ mine.", [["as"]], "[the same as]."],
+  ["Your trainers are the same ___ mine.", [["as"]], "[the same as]."],
   ["She looks just ___ her mother.", [["like"]], "[look like] + person."],
   ["___ your doctor, I advise you to rest.", [["As"]], "In my role: [As] your doctor."],
   ["Do it exactly ___ I showed you.", [["as"]], "Before a clause: [as] I showed you."]

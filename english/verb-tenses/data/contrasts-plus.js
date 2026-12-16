@@ -10,13 +10,10 @@ D.add({ id: "past-narrative", area: "contrasts", group: "past", title: "Past Sim
   uses: [["Main events, one after another", "She opened the door and switched on the light."], ["Background / action in progress", "It was raining and people were hurrying home."], ["An interrupted action", "I was cooking when the phone rang."], ["An earlier past action", "When I arrived, the film had started."]],
   q: [
     ["m", 2, "I ___ a shower when the doorbell rang, so I didn't answer.", ["was having", "had", "had had"], "The shower was in progress when the doorbell interrupted it: past continuous."],
-    ["m", 3, "When we got to the station, the train ___, so we took a taxi.", ["had left", "was leaving", "left"], "The train left before we arrived (that's why we took a taxi): past perfect. ‘Was leaving’ would mean we could still see it going."],
     ["m", 3, "When we got to the station, the train ___, so we ran and just managed to jump on.", ["was leaving", "had left", "left"], "The train was in the process of leaving at that moment: past continuous."],
-    ["m", 3, "When the guests arrived, Tom ___ the table, so they all helped him finish.", ["was laying", "had laid", "laid"], "He hadn't finished (they helped him finish): an action in progress, past continuous."],
     ["m", 3, "When the guests arrived, Tom ___ the table, so they sat down straight away.", ["had laid", "was laying", "lays"], "The table was ready before they arrived: past perfect."],
     ["m", 3, "When the guests arrived, Tom ___ the door and took their coats.", ["opened", "had opened", "was opening"], "Two main events in sequence (arrived → opened): past simple."],
     ["m", 2, "It was a beautiful morning. The birds ___ and the sun was shining.", ["were singing", "sang", "had sung"], "Background description of the scene: past continuous."],
-    ["m", 4, "She didn't recognise him because he ___ a beard since their last meeting.", ["had grown", "was growing", "grew"], "The change happened before she saw him: past perfect."],
     ["m", 3, "I ___ my keys while I was running for the bus, and I only noticed at home.", ["dropped", "was dropping", "had been dropping"], "A short completed action during a longer one: past simple."],
     ["m", 4, "By the time the ambulance arrived, a nurse who ___ past had already helped the man.", ["was walking", "walked", "has walked"], "She was in the middle of walking past when the accident happened: past continuous."],
     ["m", 4, "He was exhausted because he ___ the night before.", ["hadn't slept", "wasn't sleeping", "didn't sleep"], "The lack of sleep came before the moment described and explains it: past perfect."],
@@ -25,7 +22,6 @@ D.add({ id: "past-narrative", area: "contrasts", group: "past", title: "Past Sim
     ["m", 2, "We ___ the film last Saturday and we loved it.", ["saw", "were seeing", "had seen"], "A completed event at a finished past time, no earlier reference point: past simple."],
     ["m", 4, "As I ___ the letter, I realised that someone had opened it before me.", ["was reading", "had read", "have read"], "‘As’ + an action in progress when the realisation came: past continuous."],
     ["g", 2, "The phone rang while I ___ (drive), so I didn't answer it.", ["was driving"], "While + a longer action in progress: past continuous."],
-    ["g", 3, "I couldn't get into the flat because I ___ (lose) my keys.", ["had lost", "lost"], "The loss happened before the moment I couldn't get in: past perfect."],
     ["g", 3, "She ___ (finish) her coffee, picked up her bag and left.", ["finished"], "A sequence of main events: past simple."],
     ["x", 4, "Olivia had a broken arm in all the photos from the holiday.", "She ___ (fall) off her bike a week before they left.", ["had fallen"], "The accident happened before the holiday: past perfect."],
     ["x", 3, "Nobody heard the burglar.", "We ___ (sleep) when he climbed in through the window.", ["were sleeping"], "An activity in progress interrupted by another action: past continuous."],
@@ -94,7 +90,6 @@ D.add({ id: "future-forms", area: "contrasts", group: "future", title: "Future f
   form: "will + verb · am / is / are going to + verb · am / is / are + -ing · present simple (timetables)",
   uses: [["Instant decisions, offers, promises, opinions", "I'll help you with those bags."], ["Intentions and evidence", "I'm going to learn Spanish. · Look out! You're going to fall!"], ["Arrangements with other people", "I'm meeting Sara at six."], ["Timetables and schedules", "The train leaves at 8:15."]],
   q: [
-    ["m", 2, "The phone's ringing. – Don't get up, I ___ it.", ["'ll answer", "'m answering", "answer"], "A decision made at the moment of speaking: will."],
     ["m", 3, "I can't come on Friday. I ___ my cousin at the airport – she lands at six.", ["'m meeting", "'ll meet", "meet"], "A personal arrangement with a fixed time: present continuous."],
     ["m", 3, "The flight to Rome ___ at 7:40, so we need to be at the airport by six.", ["leaves", "is going to leave", "will be leaving"], "An official timetable: present simple."],
     ["m", 2, "Look at that man on the ladder! He ___.", ["'s going to fall", "will fall", "falls"], "A prediction based on what we can see now: going to."],
@@ -105,7 +100,6 @@ D.add({ id: "future-forms", area: "contrasts", group: "future", title: "Future f
     ["m", 2, "That box looks heavy. – Yes, it is. – I ___ you carry it.", ["'ll help", "'m helping", "'m going to help"], "An offer made on the spot: will."],
     ["m", 4, "The film ___ at 8:00, so let's have dinner at 6:30.", ["starts", "will have started", "started"], "Cinema times are a schedule: present simple."],
     ["m", 4, "Careful! The cup is right on the edge of the table. It ___.", ["'s going to fall", "falls", "'ll be falling"], "Present evidence of what is about to happen: going to."],
-    ["m", 3, "I promise I ___ anyone your secret.", ["won't tell", "am not telling", "don't tell"], "A promise: will."],
     ["m", 4, "Sorry, I can't lend you the car next week. My brother ___ it to drive to Scotland.", ["is borrowing", "borrows", "borrowed"], "An arrangement already made: present continuous."],
     ["m", 4, "When ___ the next bus to the city centre? – In ten minutes.", ["does", "will", "is going to"], "Timetables use the present simple: When does the next bus leave?"],
     ["m", 4, "Now that she's saved enough money, Paula ___ a car. She's been looking at adverts all week.", ["is going to buy", "will buy", "buys"], "An intention based on a decision already taken: going to."],
@@ -117,7 +111,6 @@ D.add({ id: "future-forms", area: "contrasts", group: "future", title: "Future f
     ["x", 4, "Mia: Shall we go for a pizza on Thursday?", "Leo: I can't. I ___ (play) in a football match – the coach told us yesterday.", ["am playing", "am going to play"], "A fixed arrangement: present continuous."],
     ["x", 4, "The sky is black and you can hear thunder.", "It ___ (pour) with rain in a minute.", ["is going to pour"], "Evidence in the present: going to."],
     ["x", 4, "Sam: I've lost my phone charger.", "Ana: Don't worry, I ___ (lend) you mine.", ["will lend"], "An offer made at the moment: will."],
-    ["x", 4, "The school calendar for next year is out.", "Term ___ (start) on 9 September.", ["starts"], "An official calendar: present simple."],
     ["p", 3, "Weekend messages", [
       "Ella: Hi! What ___ (you / do) on Saturday? I've got no plans yet.",
       "Zoe: In the morning I ___ (help) my mum at her shop – I promised her last week. But the shop ___ (close) at one, so I'm free after that.",
@@ -198,7 +191,6 @@ D.extend("pps-vs-ppc", [
   ["m", 3, "How long ___ for the bus? – About twenty minutes.", ["have you been waiting", "have you waited", "do you wait"], "How long + an activity still in progress: present perfect continuous."],
   ["m", 4, "I'm exhausted. I ___ the garden all afternoon.", ["'ve been digging", "'ve dug", "dug"], "A long activity explaining how I feel now: present perfect continuous."],
   ["m", 4, "I ___ the whole book! It was brilliant.", ["'ve read", "'ve been reading", "am reading"], "Completed (the whole book): present perfect simple."],
-  ["m", 4, "I ___ this book for weeks and I'm only on page fifty.", ["'ve been reading", "'ve read", "read"], "An unfinished activity: present perfect continuous."],
   ["m", 5, "The company ___ its prices four times this year.", ["has raised", "has been raising", "raises"], "A number of times (four times): present perfect simple."],
   ["m", 5, "The roads are wet. It ___.", ["'s been raining", "rain", "rains"], "A present result of a recent, continuous activity: present perfect continuous."]
 ]);
@@ -265,10 +257,8 @@ D.extend("ppf-vs-ppfc", [
 
 D.extend("will-vs-going-to", [
   ["m", 2, "I've bought some paint. I ___ my bedroom this weekend.", ["'m going to paint", "'ll paint", "paint"], "A plan already made (the paint is bought): going to."],
-  ["m", 2, "Oh, we've run out of milk. – Really? I ___ some on my way home.", ["'ll get", "'m going to get", "get"], "A decision made at the moment of speaking: will."],
   ["m", 3, "Look at those clouds. It ___.", ["'s going to rain", "will rain", "rains"], "A prediction based on present evidence: going to."],
   ["m", 3, "I think the government ___ the election next year.", ["will lose", "is losing", "loses"], "A prediction based on opinion: will."],
-  ["m", 3, "Why are you putting on your running shoes? – I ___ for a run.", ["'m going to go", "'ll go", "go"], "An intention already decided, shown by the action: going to."],
   ["m", 3, "This bag is too heavy for me. – Give it to me, I ___ it.", ["'ll carry", "'m going to carry", "carry"], "An offer: will."],
   ["m", 3, "Don't worry, I ___ anyone.", ["won't tell", "don't tell", "haven't told"], "A promise: will."],
   ["m", 4, "She's gone very pale and she's holding her stomach. Quick, she ___ sick!", ["'s going to be", "will have been", "has been"], "Something about to happen, based on what we can see: going to."],
@@ -294,10 +284,7 @@ D.extend("will-vs-pcont-future", [
 ]);
 
 D.extend("will-vs-fcont", [
-  ["m", 3, "Don't phone at eight – we ___ dinner then.", ["'ll be having", "'ll have", "have"], "In progress at a future moment: future continuous."],
   ["m", 3, "I ___ you as soon as I get there.", ["'ll call", "'ll be calling", "call"], "A single future action / promise: will."],
-  ["m", 4, "This time next year I ___ in Tokyo.", ["'ll be working", "'ll work", "work"], "In progress around a future time: future continuous."],
-  ["m", 4, "___ the car this evening? If not, can I borrow it?", ["Will you be using", "Will you use", "Do you use"], "A polite question about plans: future continuous."],
   ["m", 4, "Wait here. I ___ back in five minutes.", ["'ll be", "'ll be being", "am"], "A simple future statement / promise: will be."],
   ["m", 4, "At midnight the whole city ___ the fireworks.", ["will be watching", "watched", "watches"], "In progress at a future moment: future continuous."],
   ["m", 4, "I think Italy ___ the match.", ["will win", "will be winning", "wins"], "A prediction of a result: will."],
@@ -318,7 +305,6 @@ D.extend("will-vs-fperf", [
   ["m", 4, "I think she ___ a great teacher.", ["'ll make", "'ll have made", "makes"], "A prediction: will."],
   ["m", 5, "By 2040 scientists ___ a cure for this disease, I hope.", ["will have found", "found", "find"], "Completed before a future date: future perfect."],
   ["m", 5, "The film ___ by the time we get to the cinema. Let's not bother.", ["will have started", "will start", "starts"], "Before our arrival: future perfect."],
-  ["m", 5, "The film ___ at nine, so let's leave at half past eight.", ["starts", "will have started", "has started"], "A schedule: present simple."],
   ["m", 5, "Next month I ___ here for exactly a year.", ["'ll have lived", "'ll live", "live"], "Duration up to a future point: future perfect."],
   ["m", 6, "By the end of this lesson you ___ the three main uses of the future perfect.", ["will have learnt", "will learn", "learn"], "Completed by a future time: future perfect."]
 ]);
@@ -329,7 +315,6 @@ D.extend("fperf-vs-fperfc", [
   ["m", 5, "By the time he retires, he ___ in the same office for forty years.", ["'ll have been working", "'ll be working", "works"], "Duration up to a future point: future perfect continuous."],
   ["m", 5, "By next year they ___ the new bridge.", ["'ll have built", "'ll have been building", "build"], "Completed result: future perfect simple."],
   ["m", 5, "In March we ___ each other for ten years.", ["'ll have known", "'ll have been knowing", "know"], "Know is a state verb: future perfect simple."],
-  ["m", 6, "When the marathon ends, the runners ___ for over four hours.", ["'ll have been running", "'ll have run", "run"], "Duration of the activity: future perfect continuous."],
   ["m", 5, "By the end of the course you ___ over two hundred new words.", ["'ll have learnt", "'ll have been learning", "learn"], "A completed number: future perfect simple."],
   ["m", 6, "She'll be exhausted when she arrives: she ___ all night.", ["'ll have been driving", "'ll have driven", "drives"], "The cause of a future state (tiredness) is a long activity: future perfect continuous."],
   ["m", 6, "By the time she arrives, she ___ 900 kilometres.", ["'ll have driven", "'ll have been driving", "drives"], "A completed distance: future perfect simple."],
@@ -343,9 +328,7 @@ D.extend("pp-vs-ps", [
   ["m", 2, "I ___ to Japan in 2019.", ["went", "have been", "have gone"], "A specific past time: past simple."],
   ["m", 3, "___ the new Bond film yet? – No, not yet.", ["Have you seen", "Did you see", "Do you see"], "Yet + up to now: present perfect."],
   ["m", 3, "___ the match last night? – Yes, it was great.", ["Did you watch", "Have you watched", "Do you watch"], "A finished time (last night): past simple."],
-  ["m", 3, "Shakespeare ___ about 39 plays.", ["wrote", "has written", "writes"], "He is dead, so his life is a finished period: past simple."],
   ["m", 3, "My favourite author ___ six novels so far, and she's working on a seventh.", ["has written", "wrote", "writes"], "An unfinished period (she's still alive and writing): present perfect."],
-  ["m", 3, "I can't find my glasses. ___ them?", ["Have you seen", "Had you seen", "Were you seeing"], "Present relevance (I need them now): present perfect."],
   ["m", 3, "Where ___ your glasses? – On the bus, I think.", ["did you lose", "have you lost", "are you losing"], "Asking about the circumstances (where) of a past event: past simple."],
   ["m", 4, "We ___ in this house since 2015.", ["'ve lived", "lived", "live"], "Since + a period continuing now: present perfect."],
   ["m", 4, "We ___ in that house from 2010 to 2015.", ["lived", "have lived", "have been living"], "A finished period: past simple."],

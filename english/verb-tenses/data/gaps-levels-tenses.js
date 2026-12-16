@@ -7,7 +7,6 @@
   D.extend("present-simple", [
     ["g", 3, "My brother ___ (not / usually / drink) coffee after lunch.", ["does not usually drink"], "Frequency adverb between doesn't and the base form."],
     ["g", 3, "How much ___ (a return ticket / cost)?", ["does a return ticket cost"], "Question with a singular subject: does + subject + base form."],
-    ["g", 3, "The Earth ___ (go) round the Sun once a year.", ["goes"], "A scientific fact: present simple."],
     ["g", 3, "I ___ (not / agree) with you about this film.", ["do not agree"], "Agree is a state verb: present simple, not continuous."],
     ["g", 3, "My parents ___ (own) a small restaurant by the sea.", ["own"], "Own is a state verb: present simple."],
     ["g", 4, "As soon as the bell ___ (ring), the students rush out of the classroom.", ["rings"], "A regular, repeated event in a time clause: present simple."],
@@ -17,11 +16,9 @@
 
   D.extend("present-continuous", [
     ["g", 2, "Look! The children ___ (build) a snowman in the garden.", ["are building"], "Look! = something happening now: present continuous."],
-    ["g", 3, "I ___ (read) a really good book about space at the moment.", ["am reading"], "A temporary activity around now, not exactly this second."],
-    ["g", 3, "My sister ___ (stay) with us until she finds a flat.", ["is staying"], "A temporary situation: present continuous."],
     ["g", 3, "Why ___ (you / laugh)? What's so funny?", ["are you laughing"], "A question about an action happening now."],
-    ["g", 4, "The climate ___ (get) warmer every year.", ["is getting"], "A gradual change in progress: present continuous."],
-    ["g", 4, "He ___ (always / leave) his dirty socks on the floor! It drives me mad.", ["is always leaving"], "Always + present continuous = an annoying habit."]
+    ["g", 4, "The climate ___ (change) faster than scientists expected.", ["is changing"], "A changing situation: present continuous; change → changing."],
+    ["g", 4, "He ___ (constantly / lose) his keys! It drives me mad.", ["is constantly losing"], "Present continuous with constantly for an annoying habit: lose → losing."]
   ]);
 
   D.extend("present-perfect-simple", [
@@ -41,18 +38,17 @@
 
   D.extend("present-perfect-continuous", [
     ["g", 5, "Rumours ___ (circulate) for weeks that the CEO is about to resign.", ["have been circulating"], "An activity that started in the past and is still going on: present perfect continuous."],
-    ["g", 5, "I ___ (mean) to call you all week, but I never found the time.", ["have been meaning"], "Have been meaning to = intended for some time (and still intend)."],
+    ["g", 5, "I ___ (intend) to call you all week, but I never found the time.", ["have been intending"], "A plan that has continued all week: present perfect continuous."],
     ["g", 5, "Her eyes are red. She ___ (cry), hasn't she?", ["has been crying"], "Visible present evidence of a recent activity."]
   ]);
 
   D.extend("past-continuous", [
-    ["g", 3, "The sun ___ (shine) and the birds were singing when we set off.", ["was shining"], "Background description of a past scene."],
     ["g", 3, "While I ___ (wait) for the bus, I met an old friend.", ["was waiting"], "While + an action in progress, interrupted by a shorter one."]
   ]);
 
   D.extend("past-perfect-simple", [
     ["g", 4, "She didn't recognise him because he ___ (grow) a beard.", ["had grown"], "An earlier past action that explains a later one."],
-    ["g", 5, "No sooner ___ (we / sit) down than the fire alarm went off.", ["had we sat"], "No sooner + inverted past perfect … than + past simple."],
+    ["g", 5, "No sooner ___ (we / switch) on the TV than the power went off.", ["had we switched"], "No sooner + inverted past perfect + than."],
     ["g", 5, "By the time the ambulance arrived, a passer-by ___ (already / give) him first aid.", ["had already given"], "Completed before another past moment: past perfect."]
   ]);
 
@@ -65,30 +61,28 @@
 
   D.extend("future-simple", [
     ["g", 3, "I'm sure you ___ (love) the new album – it's brilliant.", ["will love", "are going to love"], "A prediction based on opinion (I'm sure): will."],
-    ["g", 4, "Don't worry about the dishes – I ___ (do) them later.", ["will do"], "An offer made at the moment of speaking: will."]
+    ["g", 4, "Don't worry about the dishes – I ___ (wash) them later.", ["will wash"], "A spontaneous offer: will."]
   ]);
 
   D.extend("be-going-to", [
-    ["g", 2, "Look at those clouds! It ___ (rain).", ["is going to rain"], "A prediction based on present evidence: going to."]
   ]);
 
   D.extend("present-simple-future", [
     ["g", 3, "The conference ___ (start) at 9 a.m. on Monday.", ["starts"], "An official timetable: present simple."],
     ["g", 4, "Call me as soon as you ___ (arrive) at the station.", ["arrive"], "After as soon as (future time clause): present simple, not will."],
-    ["g", 4, "We won't leave until everyone ___ (finish) eating.", ["has finished", "finishes"], "Future time clause after until: present simple or present perfect, not will."]
+    ["g", 4, "We won't start until everyone ___ (sit) down.", ["has sat", "sits"], "After until: present perfect (or present simple) for the future."]
   ]);
 
   D.extend("future-continuous", [
     ["g", 4, "Don't phone at eight – we ___ (have) dinner then.", ["will be having"], "An action in progress at a future time."],
-    ["g", 4, "___ (you / use) the car tomorrow? I'd like to borrow it.", ["will you be using"], "Polite question about someone's plans: future continuous."],
-    ["g", 5, "In twenty years' time, most people ___ (work) from home.", ["will be working"], "A situation in progress at a future time."],
-    ["g", 5, "Passengers ___ (now / board) through gate 12.", ["will now be boarding"], "Formal announcement of a scheduled action in progress."]
+    ["g", 4, "___ (you / need) the car tomorrow? I'd like to borrow it.", ["Will you be needing"], "A polite question about plans: future continuous."],
+    ["g", 5, "In twenty years' time, most cars ___ (drive) themselves.", ["will be driving"], "Future continuous for a situation in progress in the future."],
+    ["g", 5, "Passengers ___ (now / embark) through gate 12.", ["will now be embarking"], "Future continuous for an official announcement."]
   ]);
 
   D.extend("future-perfect-simple", [
-    ["g", 5, "By the time you get this letter, I ___ (leave) the country.", ["will have left"], "An action completed before a future moment."],
     ["g", 6, "By 2050, the city ___ (double) in size, according to some forecasts.", ["will have doubled"], "Completed before a future date: future perfect."],
-    ["g", 6, "You ___ (no doubt / hear) the news by now.", ["will no doubt have heard"], "Future perfect for an assumption about the present."],
+    ["g", 6, "By now the parcel ___ (no doubt / arrive).", ["will no doubt have arrived"], "Future perfect for a confident guess about the present."],
     ["g", 6, "By the end of his term, the president ___ (sign) more treaties than any of his predecessors.", ["will have signed"], "Achievement measured up to a future point."]
   ]);
 })(window.TenseDojo);

@@ -8,14 +8,14 @@ P({ id: "ww-translate", lesson: "who-which", type: "translate", belt: 2, items: 
   T("Conosci l'uomo che parla con Anna?", "", ["Do you know the man who is talking to Anna?", "Do you know the man who's talking to Anna?", "Do you know the man that is talking to Anna?", "Do you know the man talking to Anna?"], "[who] + verb."),
   T("Il treno che va a Milano parte alle 8.", "", ["The train that goes to Milan leaves at 8.", "The train which goes to Milan leaves at 8.", "The train to Milan leaves at 8."], "[that / which].")
 ] });
-P({ id: "ww-gap", lesson: "who-which", type: "gap", belt: 2, instr: "Complete the sentences with who or which.", items: [
+P({ id: "ww-gap-2", lesson: "who-which", type: "gap", belt: 2, instr: "Complete the sentences with who or which.", items: [
   ["The woman ___ lives next door is a doctor.", [["who", "that"]], "People: [who]."],
   ["The bike ___ I bought last year is already broken.", [["which", "that"]], "Things: [which]."],
-  ["I've got a friend ___ speaks five languages.", [["who", "that"]], "[who]."],
-  ["Where's the cake ___ was on the table?", [["which", "that"]], "[which]."],
+  ["I've got a cousin ___ plays the cello.", [["who", "that"]], "[who]."],
+  ["Where's the umbrella ___ was by the door?", [["which", "that"]], "[which]."],
   ["The students ___ passed the test can go home early.", [["who", "that"]], "[who]."],
   ["This is the app ___ helps me learn vocabulary.", [["which", "that"]], "[which]."],
-  ["A vet is a person ___ looks after animals.", [["who", "that"]], "[who]."],
+  ["A dentist is a person ___ looks after your teeth.", [["who", "that"]], "[who]."],
   ["I can't find the keys ___ I left here.", [["which", "that"]], "[which]."]
 ] });
 

@@ -16,7 +16,7 @@
     ["g", 3, "How many cups of coffee ___ (you / drink) today?", ["have you drunk"], "How many + present perfect simple."],
     ["g", 4, "The Earth ___ (go) round the Sun.", ["goes"], "A scientific fact."],
     ["g", 4, "I ___ (think) of buying a new laptop.", ["am thinking"], "Think of = consider: an activity."],
-    ["g", 4, "He ___ (always / interrupt) me! It's so annoying.", ["is always interrupting"], "Always + continuous: an annoying habit."],
+    ["g", 4, "He ___ (always / text) during lessons! It's so annoying.", ["is always texting"], "Always + present continuous for an annoying habit."],
     ["g", 4, "This cake ___ (taste) wonderful.", ["tastes"], "Taste = have a flavour: state verb."],
     ["g", 5, "She ___ (work) here since 2018 and she still loves it.", ["has been working", "has worked"], "Since + up to now."],
     ["g", 5, "I ___ (have) problems with my laptop recently.", ["have been having", "have had"], "Recently: an ongoing situation up to now."],
@@ -29,13 +29,12 @@
   ]);
 
   D.extend("all-past", [
-    ["g", 3, "I ___ (meet) my wife at university.", ["met"], "A completed event in the past."],
+    ["g", 3, "I ___ (fall) in love with my wife at university.", ["fell"], "Past simple: fall → fell."],
     ["g", 3, "When I arrived, she ___ (talk) on the phone.", ["was talking"], "In progress at that moment."],
     ["g", 3, "We couldn't go in because the concert ___ (start).", ["had started", "had already started"], "Earlier than the past moment."],
     ["g", 3, "He ___ (work) all night, so he was exhausted.", ["had been working", "had worked", "worked"], "A long activity that explains a past result."],
     ["g", 3, "What ___ (you / do) at 9 p.m. yesterday?", ["were you doing"], "In progress at a past time."],
     ["g", 3, "They ___ (live) in Rome for ten years before they moved to Milan.", ["had lived", "had been living"], "Duration before another past event."],
-    ["g", 3, "She ___ (not / go) to the party because she was ill.", ["did not go"], "A completed past event."],
     ["g", 4, "While I ___ (shop), someone stole my bag.", ["was shopping"], "While + the longer action."],
     ["g", 4, "By the time I found my keys, the bus ___ (leave).", ["had left"], "By the time + earlier action."],
     ["g", 4, "The phone ___ (ring) while we were having dinner.", ["rang"], "The short event during the longer one."],
@@ -54,7 +53,7 @@
   ]);
 
   D.extend("all-future", [
-    ["g", 3, "I ___ (see) the dentist tomorrow at four.", ["am seeing", "am going to see"], "An appointment: present continuous."],
+    ["g", 3, "I ___ (have) my hair cut tomorrow at four.", ["am having"], "An appointment: present continuous."],
     ["g", 3, "I think you ___ (love) this book.", ["will love", "are going to love"], "A prediction with I think."],
     ["g", 3, "Look at that ladder! It ___ (fall).", ["is going to fall"], "Evidence now."],
     ["g", 3, "The train ___ (depart) at 6.40.", ["departs"], "A timetable."],
@@ -68,7 +67,6 @@
     ["g", 4, "I'm sure they ___ (not / mind) if we're a bit late.", ["will not mind", "are not going to mind"], "I'm sure + will."],
     ["g", 4, "What ___ (you / do) after you graduate? Have you decided?", ["are you going to do", "are you doing", "will you do"], "Asking about intentions."],
     ["g", 5, "By the time we get there, the party ___ (finish).", ["will have finished"], "Completed before we arrive."],
-    ["g", 5, "Once you ___ (sign) the contract, you can start work.", ["sign", "have signed"], "Once + present simple or present perfect."],
     ["g", 5, "The ceremony ___ (take) place on 15 May.", ["takes", "will take"], "An official programme."],
     ["p", 4, "A big week", [
       "Next week is a big week for my family. My sister ___ (graduate) on Tuesday — the ceremony ___ (start) at eleven. My parents ___ (drive) to Bologna for it; they've booked a hotel.",
@@ -80,7 +78,7 @@
 
   D.extend("present-past-mixed", [
     ["g", 3, "I ___ (live) here since I was a child.", ["have lived", "have been living"], "Since + still true now."],
-    ["g", 3, "I ___ (live) in Spain when I was a child.", ["lived"], "A finished period."],
+    ["g", 3, "I ___ (spend) my childhood in Spain.", ["spent"], "A finished period: past simple."],
     ["g", 3, "She ___ (just / finish) her exams and she's very happy.", ["has just finished"], "Just + present perfect."],
     ["g", 3, "When I got there, the shop ___ (already / close).", ["had already closed"], "Before a past moment."],
     ["g", 3, "Every morning I ___ (have) coffee with my neighbour.", ["have"], "A habit."],
@@ -89,9 +87,9 @@
     ["g", 4, "I ___ (try) to reach you all day! Where have you been?", ["have been trying"], "Duration up to now."],
     ["g", 4, "He ___ (work) in a bank before he became a teacher.", ["worked", "had worked"], "A finished past period (earlier than another)."],
     ["g", 4, "Right now we ___ (wait) for the results.", ["are waiting"], "Happening now."],
-    ["g", 4, "I ___ (never / see) such a beautiful sunset before that evening.", ["had never seen"], "Experience before a past moment."],
+    ["g", 4, "I ___ (never / witness) such a beautiful sunset before that evening.", ["had never witnessed"], "Before a past time: past perfect."],
     ["g", 4, "She ___ (not / speak) to me since our argument.", ["has not spoken"], "Since + up to now."],
-    ["g", 4, "When I was young, I ___ (go) skiing every winter.", ["used to go", "went"], "A past habit."],
+    ["g", 4, "When I was young, I ___ (ski) every winter.", ["used to ski", "skied"], "A past habit: used to (or past simple)."],
     ["g", 5, "The company ___ (grow) rapidly over the last five years.", ["has grown", "has been growing"], "Over the last five years: up to now."],
     ["g", 5, "By the time she was twenty, she ___ (already / publish) two novels.", ["had already published"], "Before a past moment."],
     ["g", 5, "Nowadays more and more people ___ (work) from home.", ["are working", "work"], "A current trend (present continuous) or a general fact."],
@@ -104,11 +102,11 @@
   ]);
 
   D.extend("challenge-intermediate", [
-    ["g", 3, "Sorry I'm late. ___ (you / wait) long?", ["have you been waiting"], "Duration up to now."],
+    ["g", 3, "Sorry I'm late. ___ (you / sit) here long?", ["Have you been sitting"], "Duration up to now: present perfect continuous; sit → sitting."],
     ["g", 3, "I ___ (call) you last night but you didn't answer.", ["called"], "Last night: finished time."],
     ["g", 3, "She ___ (live) in London since 2020.", ["has lived", "has been living"], "Since + up to now."],
     ["g", 3, "What ___ (you / do) when the fire alarm went off?", ["were you doing"], "In progress at that moment."],
-    ["g", 3, "I ___ (not / see) Tom for ages. How is he?", ["have not seen"], "For ages + up to now."],
+    ["g", 3, "I ___ (not / hear) from Tom for ages. How is he?", ["have not heard"], "For ages up to now: present perfect."],
     ["g", 3, "The film ___ (already / start) when we got to the cinema.", ["had already started"], "Before a past moment."],
     ["g", 3, "Look! The children ___ (build) a snowman.", ["are building"], "Happening now."],
     ["g", 3, "I'm sure you ___ (do) well in the interview.", ["will do"], "A prediction with I'm sure."],
@@ -117,7 +115,6 @@
     ["g", 4, "My grandparents ___ (meet) at a dance in 1960.", ["met"], "A date: past simple."],
     ["g", 4, "I ___ (learn) Spanish for two years, but I still can't speak it well.", ["have been learning"], "Duration of an activity up to now."],
     ["g", 4, "When I was younger, I ___ (not / like) coffee.", ["did not like", "did not use to like", "used not to like"], "A past state."],
-    ["g", 4, "Our flight ___ (leave) at 6 a.m., so we need to get up early.", ["leaves"], "A timetable."],
     ["g", 4, "Don't call him now: he ___ (have) dinner.", ["is having"], "Happening now."],
     ["g", 4, "By the end of the week I ___ (finish) all my essays.", ["will have finished"], "Completed by a future time."],
     ["p", 3, "An email from Sydney", [
@@ -154,7 +151,6 @@
   ]);
 
   D.extend("challenge-advanced", [
-    ["g", 5, "Little ___ (she / know) that her life was about to change forever.", ["did she know"], "Little + inversion with did."],
     ["g", 5, "Scarcely ___ (the meeting / begin) when the fire alarm sounded.", ["had the meeting begun"], "Scarcely + inverted past perfect + when."],
     ["g", 5, "Not until the results were published ___ (we / realise) how close it had been.", ["did we realise", "did we realize"], "Not until + inversion."],
     ["g", 5, "By the time the inquiry reports, the minister ___ (resign).", ["will have resigned"], "Completed before a future event."],

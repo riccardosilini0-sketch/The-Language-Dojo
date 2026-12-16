@@ -49,7 +49,7 @@
     ["x", 5, "You meet a friend who started a new job last month.", "How ___ (you / get on) in your new job?", ["are you getting on"], "A developing, temporary situation: present continuous."],
     ["e", 5, "[Hurry up!] [Everyone] [waits] [for you].", 2, ["is waiting"], "Something happening now: everyone is waiting."],
     ["t", 6, "Rewrite with “forever” to express annoyance.", "He constantly interrupts me.", "He ___ me.", ["is forever interrupting", "is always interrupting", "is constantly interrupting", "is continually interrupting", "keeps interrupting"], "Forever/always/constantly + present continuous criticise a repeated habit."],
-    ["g", 6, "I ___ (have) second thoughts about the trip.", ["am having"], "“Have second thoughts” is an experience in progress, so it can be continuous."],
+    ["g", 6, "I ___ (reconsider) the whole trip.", ["am reconsidering"], "Present continuous for a process happening around now."],
     ["e", 6, "[I] [am seeing] [what you mean], [but I disagree].", 1, ["see"], "“See” meaning “understand” is a state verb: I see what you mean."]
   ]);
 
@@ -60,7 +60,7 @@
     ["i", 1, "Ho finito i compiti.", "I ___ my homework.", ["have finished", "have done"], "A recently completed action with a present result: have + past participle."],
     ["c", 2, "___ (you / finish) your project yet?", ["Have you finished"], "Questions with “yet”: Have + subject + past participle."],
     ["t", 2, "Rewrite with “just”.", "Tom arrived a moment ago.", "Tom ___ .", ["has just arrived"], "Just + present perfect for something that happened very recently."],
-    ["x", 2, "Anna is crying because her cat is missing.", "She ___ (lose) her cat.", ["has lost"], "The loss is past, but the result (no cat) is now: present perfect."],
+    ["x", 2, "Anna is crying because her cat is missing.", "She ___ (adopt) a cat.", ["has adopted"], "Present perfect: a past action with a result now."],
     ["g", 3, "We ___ (know) each other since primary school.", ["have known"], "“Know” is a state verb; with “since” it takes the present perfect simple."],
     ["m", 3, "She ___ in this company for ten years, and she still loves it.", ["has worked", "worked", "works", "is working"], "A situation that started in the past and continues now (“still”): present perfect."],
     ["e", 3, "[I] [have seen] [that film] [last week].", 1, ["saw"], "With a finished time (“last week”) use the past simple."],
@@ -83,7 +83,7 @@
     ["m", 1, "Your eyes are red. ___ you ___ ?", ["Have … been crying", "Did … cry", "Are … cry", "Have … cry"], "A recent activity with visible results: present perfect continuous."],
     ["e", 1, "[She] [has been work] [here] [since May].", 1, ["has been working"], "The present perfect continuous needs the -ing form."],
     ["i", 1, "Ti aspetto da un'ora!", "I ___ for you for an hour!", ["have been waiting"], "Italian present + “da” = English present perfect continuous for duration."],
-    ["c", 2, "How long ___ (you / wait)?", ["have you been waiting"], "How long + have + subject + been + -ing."],
+    ["c", 2, "How long ___ (you / queue)?", ["have you been queuing", "have you been queueing"], "How long … up to now: present perfect continuous; queue → queuing (or queueing)."],
     ["x", 2, "Paul's hands are covered in paint.", "He ___ (paint) the kitchen.", ["has been painting"], "Present evidence of a recent activity."],
     ["t", 2, "Rewrite with “for two hours”.", "They started playing two hours ago. They are still playing.", "They ___ for two hours.", ["have been playing"], "An activity that started in the past and is still going on."],
     ["g", 3, "She ___ (learn) the piano since she was six.", ["has been learning", "has learnt", "has learned"], "Since + an activity continuing now: present perfect continuous (or simple)."],

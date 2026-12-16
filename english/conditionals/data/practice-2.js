@@ -67,7 +67,7 @@ P({ id: "mx-rewrite", lesson: "mixed", type: "rewrite", belt: 4, instr: "Write a
 
 /* ---------- unless, wish ---------- */
 P({ id: "uw-gap", lesson: "unless-wish", type: "gap", belt: 4, instr: "Complete the sentences with the correct form of the verbs in brackets.", items: [
-  ["I wish I ___ (have) more free time.", [["had"]], "Present wish: [had]."],
+  ["I wish I ___ (have) a bigger bedroom.", [["had"]], "Present wish: [had]."],
   ["I wish I ___ (not / eat) so much last night.", [["hadn't eaten", "had not eaten"]], "Past regret: [hadn't eaten]."],
   ["If only I ___ (be) taller!", [["were", "was"]], "Present wish: [were]."],
   ["I wish you ___ (stop) interrupting me!", [["would stop"]], "Annoyance: [would stop]."],
@@ -76,15 +76,15 @@ P({ id: "uw-gap", lesson: "unless-wish", type: "gap", belt: 4, instr: "Complete 
   ["Take some money in case you ___ (need) it.", [["need"]], "[in case] + present."],
   ["You can borrow my car as long as you ___ (drive) carefully.", [["drive"]], "[as long as] + present."],
   ["I wish I ___ (can) speak Japanese.", [["could"]], "can → [could]."],
-  ["I wish it ___ (stop) raining. I want to go out!", [["would stop"]], "[would stop]."]
+  ["I wish the baby ___ (stop) crying. I need to sleep!", [["would stop"]], "[would stop]."]
 ] });
 
 /* ---------- first or second ---------- */
 P({ id: "fs-mc", lesson: "first-second", type: "mc", belt: 3, items: [
-  ["If it ___ sunny tomorrow, we'll go to the beach.", ["is", "were", "will be"], 0, "Real possibility: [is]."],
+  ["If it ___ dry on Sunday, we'll have a barbecue.", ["is", "were", "will be"], 0, "Real possibility: [is]."],
   ["If I ___ a dragon, I'd fly to school.", ["had", "have", "would have"], 0, "Imaginary: [had]."],
   ["If I ___ you, I'd call her.", ["were", "am", "will be"], 0, "[If I were you]."],
-  ["If you ___ me, I'll help you.", ["call", "called", "would call"], 0, "First: [call]."],
+  ["If you ___ me your notes, I'll copy them tonight.", ["lend", "lent", "would lend"], 0, "First: present simple after if: [lend]."],
   ["I ___ more if I didn't have so much homework.", ["would read", "will read", "read"], 0, "Second: [would read]."],
   ["If she ___ in Rome, she'd visit the Colosseum every week. (She doesn't.)", ["lived", "lives", "would live"], 0, "Not true now: [lived]."],
   ["If we leave now, we ___ the train.", ["'ll catch", "'d catch", "caught"], 0, "First: [will catch]."],

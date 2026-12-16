@@ -10,7 +10,7 @@
     ["g", 1, "My cat ___ (sleep) on my bed every night.", ["sleeps"], "A habit; with it the verb takes -s."],
     ["g", 1, "We ___ (have) English on Mondays and Thursdays.", ["have"], "A timetable at school: present simple."],
     ["m", 1, "___ your parents speak English?", ["Do", "Does", "Are", "Is"], "Plural subject: Do + subject + base form."],
-    ["g", 1, "Lucia ___ (not / eat) meat.", ["does not eat"], "Negative with she: doesn't + base form."],
+    ["g", 1, "Lucia ___ (not / drink) coffee.", ["does not drink"], "Present simple negative, he / she / it: does not + base form."],
     ["o", 1, "I get up at seven every day.", ["Every day I get up at seven."], "A daily routine."],
     ["i", 1, "Mio fratello studia ingegneria.", "My brother ___ engineering.", ["studies"], "study → studies (consonant + y → ies)."],
     ["j", 1, "He watchs TV after dinner.", false, ["He watches TV after dinner."], "Verbs ending in -ch add -es: watches."],
@@ -26,7 +26,7 @@
     ["m", 4, "As the novel begins, the hero ___ in a small fishing village.", ["lives", "is living", "lived", "has lived"], "Summaries of stories are told in the present simple."],
     ["e", 4, "[By the time] [the match] [is finishing], [it will be dark].", 2, ["finishes"], "Time clauses about the future take the present simple."],
     ["j", 4, "I'm thinking you're right.", false, ["I think you're right."], "Think = believe is a state verb: present simple."],
-    ["x", 4, "A sports commentary.", "Bianchi passes to Russo, who ___ (shoot) and scores!", ["shoots"], "Live commentary uses the present simple for quick actions."]
+    ["x", 4, "A sports commentary.", "Bianchi passes to Russo, who ___ (fire) the ball into the net!", ["fires"], "Live commentary: present simple for quick, finished actions."]
   ]);
 
   /* ---------- PRESENT CONTINUOUS (A1–B2) ---------- */
@@ -41,11 +41,9 @@
     ["c", 1, "___ (it / rain) outside? I can hear something.", ["Is it raining"], "Question: Is + it + -ing."],
     ["g", 2, "You ___ (not / listen) to me! I asked you a question.", ["are not listening"], "Negative: aren't + -ing."],
     ["x", 2, "Max has a summer job this year.", "He ___ (work) in a café until September.", ["is working"], "A temporary situation."],
-    ["m", 2, "Why ___ that heavy coat? It's warm today!", ["are you wearing", "do you wear", "you are wearing", "are you wear"], "Question about now: are + subject + -ing."],
     ["e", 2, "[Be quiet!] [I] [try] [to concentrate].", 2, ["am trying"], "Happening now: am trying."],
     ["t", 2, "Make it a question.", "Your brother is studying.", "___ studying?", ["Is your brother"], "Invert is and the subject."],
     ["g", 3, "The price of petrol ___ (go) up again.", ["is going"], "A changing situation: present continuous."],
-    ["m", 3, "Sorry, I can't talk now – I ___ dinner.", ["am cooking", "cook", "cooked", "have cooked"], "An action in progress at the moment of speaking."],
     ["d", 3, "On the phone.", [["Kim", "Hi! Is this a bad time?"], ["Ray", "A bit – we ___ (have) dinner, and the baby ___ (cry). Can I call you back?"]], [["are having"], ["is crying"]], "Actions in progress at the moment of speaking."],
     ["i", 3, "In questo periodo sto imparando a suonare la chitarra.", "These days I ___ to play the guitar.", ["am learning"], "A temporary activity around now."],
     ["g", 4, "She ___ (be) very generous today – I wonder what she wants.", ["is being"], "Be + -ing for temporary behaviour."],
@@ -65,7 +63,7 @@
     ["i", 1, "Ieri sera sono andato a letto tardi.", "Last night I ___ to bed late.", ["went"], "Go → went."],
     ["o", 1, "She was very tired yesterday.", ["Yesterday she was very tired."], "Past of be: was."],
     ["j", 1, "We was at the beach.", false, ["We were at the beach."], "With we: were."],
-    ["c", 1, "___ (you / be) at school yesterday?", ["Were you"], "Question with be: Were + subject."],
+    ["c", 1, "___ (you / enjoy) the school trip yesterday?", ["Did you enjoy"], "Past simple question: did + subject + base form."],
     ["q", 1, "Write a negative sentence in the past simple.", "I / not / like / the film", ["I did not like the film."], "didn't + base form."],
     ["g", 2, "The shop ___ (close) at six, so we couldn't buy anything.", ["closed"], "A finished past event."],
     ["x", 2, "Paolo's birthday was on Saturday.", "His friends ___ (give) him a new bike.", ["gave"], "Give → gave."],
@@ -73,7 +71,6 @@
     ["e", 2, "[She] [buyed] [a new dress] [for the party].", 1, ["bought"], "Buy is irregular: bought."],
     ["t", 2, "Make it a question.", "He found his wallet.", "___ his wallet?", ["Did he find"], "Did + subject + base form."],
     ["d", 3, "", [["", "I ___ (lose) my phone on the bus, but someone ___ (hand) it in."]], [["lost"], ["handed"]], "A sequence of past events."],
-    ["m", 3, "When I was a teenager, I ___ to school every day.", ["cycled", "have cycled", "had cycled", "am cycling"], "A past habit: past simple (or used to)."],
     ["d", 3, "After the holidays.", [["Teacher", "Where ___ (you / go) in August?"], ["Elisa", "We ___ (drive) to Croatia and ___ (spend) two weeks on an island."]], [["did you go"], ["drove"], ["spent"]], "Finished events in a finished period."],
     ["i", 3, "Non ho capito la domanda, potrebbe ripeterla?", "I ___ the question – could you repeat it?", ["did not understand", "didn't understand", "didn't catch", "did not catch"], "Italian passato prossimo for a single finished event often = past simple."],
     ["g", 4, "I'd rather you ___ (not / smoke) in here.", ["did not smoke"], "I'd rather + subject + past simple (present meaning)."],
@@ -88,7 +85,7 @@
   /* ---------- BE GOING TO (A1–B1) ---------- */
   D.extend("be-going-to", [
     ["g", 1, "I ___ (visit) my grandparents on Sunday.", ["am going to visit", "am visiting"], "A plan: am going to + base form."],
-    ["g", 1, "My brother ___ (buy) a new bike next week.", ["is going to buy", "is buying"], "He/she: is going to."],
+    ["g", 1, "My brother ___ (sell) his old bike next week.", ["is going to sell"], "A plan: be going to."],
     ["m", 1, "We ___ watch a film tonight.", ["are going to", "is going to", "going to", "are go to"], "We are going to + base form."],
     ["i", 1, "Domani vado a fare una passeggiata (ho deciso).", "Tomorrow I ___ for a walk.", ["am going to go"], "Intention: going to go."],
     ["o", 1, "They are going to paint the kitchen.", [], "be going to + base form."],
@@ -96,7 +93,7 @@
     ["c", 1, "What ___ (you / cook) tonight?", ["are you going to cook", "are you cooking"], "Asking about plans."],
     ["q", 1, "Write a sentence with be going to.", "she / learn / to swim / this summer", ["She is going to learn to swim this summer."], "A plan for the future."],
     ["x", 1, "Tom has bought a guitar.", "He ___ (take) lessons.", ["is going to take"], "Evidence of a plan."],
-    ["g", 2, "Be careful! That glass ___ (fall) off the table.", ["is going to fall"], "Prediction from what we can see."],
+    ["g", 2, "Be careful! That vase ___ (tip) over.", ["is going to tip"], "A prediction from what we see: going to."],
     ["m", 2, "I'm sorry, I ___ come to your party. I have to work.", ["am not going to", "not going to", "don't going to", "am going not to"], "Negative: am not going to."],
     ["e", 2, "[Are] [you] [going] [study] [tonight]?", 3, ["to study"], "Going to + base form."],
     ["t", 2, "Rewrite with going to.", "My plan is to get fit this year.", "I ___ fit this year.", ["am going to get"], "Plans: going to."],
@@ -112,8 +109,8 @@
     ["m", 2, "We ___ go to the same school.", ["used to", "use to", "were used to", "used"], "used to + base form."],
     ["i", 2, "Da piccolo mangiavo sempre le caramelle.", "As a child I ___ sweets all the time.", ["used to eat", "ate"], "Italian imperfetto for habits = used to (or past simple)."],
     ["o", 2, "My dad used to work in a factory.", [], "used to + base form."],
-    ["c", 2, "___ (you / use to / live) in Milan?", ["Did you use to live"], "Did + subject + use to + base form."],
-    ["x", 2, "Look at this old photo of our street.", "There ___ (be) a park here, but now it's a car park.", ["used to be", "was"], "There used to be = there was (not now)."],
+    ["c", 2, "___ (you / use to / ride) a bike to school?", ["Did you use to ride"], "Question: did + subject + use to + base form."],
+    ["x", 2, "Look at this old photo of our street.", "There ___ (stand) an old oak tree here, but they cut it down.", ["used to stand"], "Used to for a past state that is no longer true."],
     ["e", 2, "[He] [use to] [walk] [to work].", 1, ["used to"], "Affirmative: used to."],
     ["j", 2, "We didn't use to have a car.", true, [], "Negative: didn't use to + base form."],
     ["t", 2, "Rewrite with used to.", "I was shy as a child, but I'm not now.", "I ___ shy as a child.", ["used to be"], "Past state no longer true."],
@@ -130,14 +127,13 @@
 
   /* ---------- PRESENT CONTINUOUS FOR THE FUTURE (A2–B1) ---------- */
   D.extend("present-continuous-future", [
-    ["g", 2, "We ___ (have) a party on Saturday – can you come?", ["are having"], "An arrangement."],
+    ["g", 2, "We ___ (celebrate) my birthday on Saturday – can you come?", ["are celebrating"], "An arrangement: present continuous; celebrate → celebrating."],
     ["q", 2, "Write a question about an arrangement.", "when / you / leave / for Spain?", ["When are you leaving for Spain?"], "Asking about arranged plans."],
     ["d", 2, "In the office.", [["Bea", "Can we meet tomorrow morning?"], ["Carl", "Sorry, I ___ (fly) to Paris at nine. I ___ (come) back on Thursday."]], [["am flying"], ["am coming"]], "Fixed travel arrangements."]
   ]);
 
   /* ---------- PRESENT SIMPLE FOR THE FUTURE (A2–B2) ---------- */
   D.extend("present-simple-future", [
-    ["g", 2, "The film ___ (begin) at 8.30 tonight.", ["begins", "starts"], "A scheduled event."],
     ["m", 2, "Our plane ___ at 6 a.m. tomorrow.", ["leaves", "is leave", "leaving", "left"], "Timetables: present simple."],
     ["i", 2, "Le lezioni iniziano il 15 settembre.", "Lessons ___ on 15 September.", ["start", "begin"], "Official calendar: present simple."],
     ["o", 2, "When does the next bus leave?", [], "Timetable question: present simple."],

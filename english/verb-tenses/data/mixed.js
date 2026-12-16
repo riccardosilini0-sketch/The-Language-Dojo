@@ -52,7 +52,6 @@ D.add({ id: "all-future", area: "mixed", group: "groups", title: "All Future For
     ["g", 4, "We ___ (have) a party on Saturday — would you like to come?", ["are having", "are going to have"], "An arrangement already made: present continuous."],
     ["m", 5, "I'll phone you as soon as I ___ the results.", ["get", "will get", "got", "will be getting"], "After as soon as we use the present simple with future meaning."],
     ["g", 5, "I ___ (be) on holiday when the results come out, so could you check them for me?", ["will be", "am going to be"], "A future state: will be. (When the results come out uses the present simple after when.)"],
-    ["m", 5, "Don't phone me between two and three — I ___ an important exam.", ["will be taking", "will take", "take", "took"], "During that period the exam will be in progress: future continuous."],
     ["g", 5, "I'm not sure, but I think I ___ (probably / stay) at home this weekend.", ["will probably stay", "am probably going to stay"], "An uncertain prediction or decision (I think, probably): will."]
   ] });
 
@@ -92,7 +91,6 @@ D.add({ id: "challenge-intermediate", area: "challenges", group: "challenges", t
     ["g", 4, "Look at those black clouds — it ___ (rain) any minute.", ["is going to rain"], "A prediction based on evidence: be going to."],
     ["m", 4, "I ___ tennis since I was six, and I still play three times a week.", ["have played", "played", "play", "am playing"], "Since + past, continuing now: present perfect."],
     ["g", 4, "The last bus ___ (leave) at 11.30, so we mustn't miss it.", ["leaves"], "A timetabled departure: present simple."],
-    ["m", 4, "She was exhausted because she ___ all night.", ["had been studying", "has been studying", "studies", "is studying"], "A long activity explaining a past state: past perfect continuous."],
     ["g", 4, "This time tomorrow we ___ (fly) over the Alps!", ["will be flying"], "In progress at a specific future moment: future continuous."]
   ] });
 
@@ -126,7 +124,6 @@ D.add({ id: "challenge-advanced", area: "challenges", group: "challenges", title
     ["m", 6, "By the time the inquiry reports its findings, the minister in question ___ office.", ["will have left", "will leave", "leaves", "has left"], "Completed before a future event: future perfect."],
     ["g", 6, "I ___ (look) forward to this concert for months, and it didn't disappoint.", ["had been looking"], "An emotion that lasted months up to the past event: past perfect continuous."],
     ["m", 5, "The defendant claimed that he ___ the victim before the night of the attack.", ["had never met", "has never met", "is never meeting", "would never meet"], "Reported from a past perspective about an earlier time: past perfect."],
-    ["g", 6, "Scarcely ___ (we / sit) down when the fire alarm went off.", ["had we sat"], "Scarcely… when takes inversion with the past perfect."],
     ["m", 6, "This time next year, she ___ her PhD and, with any luck, she'll be working at a university.", ["will have completed", "will be completing", "completes", "has completed"], "‘She'll be working at a university’ implies the PhD will be finished: future perfect."],
     ["g", 5, "The project is behind schedule because the suppliers ___ (not / deliver) the materials we ordered in March yet.", ["have not delivered"], "Yet with a situation continuing up to now: present perfect."],
     ["m", 5, "I wish I ___ harder when I was at school.", ["had worked", "worked", "have worked", "would work"], "A regret about the past after wish takes the past perfect."],

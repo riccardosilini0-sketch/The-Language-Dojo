@@ -146,7 +146,7 @@ P({ id: "deg-mc", lesson: "degree", type: "mc", belt: 5, items: [
   ["I think he ___ to the criticism: it wasn't so serious.", ["overreacted", "underreacted", "outreacted"], 0, "Reacted too strongly: [over-]."],
   ["The benefits of the plan ___ the risks.", ["outweigh", "overweigh", "underweigh"], 0, "Are greater than: [outweigh]."],
   ["She's doing a ___ course in engineering.", ["postgraduate", "pregraduate", "subgraduate"], 0, "After a first degree: [post-]."],
-  ["The meeting has been ___ until next week.", ["postponed", "overponed", "reponed"], 0, "Moved to a later time: [postpone]."],
+  ["The match was ___ because of the storm.", ["postponed", "overponed", "reponed"], 0, "Moved to a later time: [postpone]."],
   ["Many animals and plants ___ in this forest.", ["coexist", "outexist", "subexist"], 0, "Live together: [co-]."],
   ["The library books are ___: you have to pay a fine.", ["overdue", "underdue", "postdue"], 0, "Late (after the date): [overdue]."],
   ["The village children go to a ___ before primary school.", ["preschool", "postschool", "subschool"], 0, "Before school: [pre-]."],

@@ -168,7 +168,7 @@ P({ id: "nd-check", lesson: "non-defining", type: "mc", belt: 4, title: "Non-def
 
 /* ---------- prepositions and what ---------- */
 P({ id: "pw-gap", lesson: "prep-what", type: "gap", belt: 4, instr: "Complete the sentences with what, which, whom, or a preposition (about, for, from, with…).", items: [
-  ["___ I need is a long holiday.", [["What"]], "‘Quello che’ = [what]."],
+  ["___ she said really surprised me.", [["What"]], "\u2018Quello che\u2019 = [what]."],
   ["Is this the key you were looking ___?", [["for"]], "look for: the preposition goes at the end."],
   ["The house in ___ I grew up has been sold.", [["which"]], "After a preposition: [which]."],
   ["I don't understand ___ you mean.", [["what"]], "‘Quello che’ = [what]."],

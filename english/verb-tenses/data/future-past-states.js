@@ -26,7 +26,7 @@ D.add({ id: "future-in-past", area: "tenses", group: "future", title: "Future in
     ["g", 3, "He ___ (buy) a new car, but then he lost his job.", ["was going to buy"], "Intention in the past: was going to."],
     ["g", 3, "The film ___ (start), so we turned off our phones.", ["was about to start"], "Very near future, seen from the past: was about to."],
     ["g", 3, "I was sure that you ___ (not / forget) my birthday.", ["would not forget"], "A past belief about the future: wouldn't."],
-    ["g", 3, "We hurried because the train ___ (leave) at 6.15.", ["was leaving", "left"], "A timetable or arrangement seen from the past: was leaving (or the past simple)."],
+    ["g", 3, "We hurried because the train ___ (depart) at 6.15.", ["was departing", "departed", "was due to depart"], "A scheduled future seen from the past."],
     ["m", 3, "I ___ tell you, but I didn't want to spoil the surprise.", ["was going to", "will", "am going to", "would have"], "An intention in the past that didn't happen: was going to."],
     ["m", 3, "She promised she ___ be late again.", ["wouldn't", "won't", "isn't going", "didn't"], "Reported promise: will not → wouldn't."],
     ["m", 3, "I ___ to go out when Marco arrived.", ["was about", "would", "am about", "was going"], "Was about to = on the point of doing it."],

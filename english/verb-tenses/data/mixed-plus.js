@@ -17,8 +17,8 @@ D.extend("all-present", [
   ["m", 5, "He ___ to get hold of you all afternoon. Where have you been?", ["'s been trying", "tries", "is tried"], "A repeated activity continuing up to now: present perfect continuous."],
   ["m", 4, "I ___ you're right. Let's take the earlier train.", ["think", "'m thinking", "'ve been thinking"], "Think = have an opinion: a state, present simple."],
   ["g", 2, "My brother ___ (not / like) coffee, so he always drinks tea.", ["does not like"], "Like is a state verb: present simple."],
-  ["g", 3, "Turn the radio down, please. I ___ (try) to concentrate.", ["am trying"], "An action happening now: present continuous."],
-  ["g", 3, "I ___ (never / be) to Ireland, but I'd love to go.", ["have never been"], "Life experience up to now: present perfect."],
+  ["g", 3, "Turn the radio down, please. I ___ (concentrate).", ["am concentrating"], "Now: present continuous; concentrate → concentrating."],
+  ["g", 3, "I ___ (never / visit) Ireland, but I'd love to go.", ["have never visited"], "Life experience: present perfect."],
   ["g", 4, "Sorry I'm late! ___ (you / wait) long?", ["Have you been waiting"], "Duration of an activity up to now: present perfect continuous."],
   ["g", 3, "The shops in my town ___ (close) at seven on weekdays.", ["close"], "A regular timetable: present simple."],
   ["g", 4, "She ___ (write) four books so far, and the fifth is coming out next year.", ["has written"], "A number of completed things in a period continuing now: present perfect simple."],
@@ -59,8 +59,7 @@ D.extend("all-past", [
   ["g", 2, "Yesterday I ___ (meet) my old teacher in the street.", ["met"], "A single completed past event: past simple."],
   ["g", 3, "At eight o'clock last night we ___ (have) dinner, so we didn't hear the phone.", ["were having"], "In progress at a past moment: past continuous."],
   ["g", 3, "I couldn't pay because I ___ (leave) my wallet at home.", ["had left"], "An earlier past action that explains the situation: past perfect."],
-  ["g", 4, "Her eyes were red. She ___ (cry).", ["had been crying"], "A visible result of a recent activity in the past: past perfect continuous."],
-  ["g", 3, "My grandparents ___ (not / have) a TV when they were young.", ["did not have", "did not use to have", "used not to have", "never had"], "A past state: didn't have (didn't use to have)."],
+  ["g", 3, "My grandparents ___ (not / own) a TV when they were young.", ["did not own"], "Past simple negative."],
   ["g", 4, "As soon as she ___ (finish) the exam, she ran out of the room.", ["had finished", "finished"], "One action after another: past perfect or past simple with as soon as."],
   ["g", 4, "The thieves ___ (escape) through the window while the guards were watching the football.", ["escaped", "had escaped"], "A completed action during a background activity: past simple."],
   ["g", 5, "When I finally got through to customer service, I ___ (hold) for forty minutes.", ["had been holding"], "Duration up to a past moment: past perfect continuous."],
@@ -96,14 +95,12 @@ D.extend("all-future", [
   ["m", 5, "By next June she ___ here for ten years.", ["'ll have been working", "'ll work", "'s working"], "Duration up to a future point: future perfect continuous."],
   ["m", 4, "I'm not sure – perhaps I ___ the green one.", ["'ll take", "'m taking", "take"], "An uncertain decision made now: will."],
   ["m", 5, "The ceremony ___ at the town hall; the invitations were sent last week.", ["is being held", "will hold", "holds"], "An arrangement, here in the passive: is being held."],
-  ["g", 2, "I'm cold. – Wait, I ___ (close) the window.", ["will close"], "An offer made now: will."],
   ["g", 3, "Look at the time! We ___ (miss) the bus.", ["are going to miss", "will miss"], "A prediction based on present evidence: going to."],
   ["g", 3, "The museum ___ (open) at ten tomorrow, so we can have a late breakfast.", ["opens", "will open"], "A timetable: present simple."],
   ["g", 4, "When I ___ (finish) university, I'm going to travel.", ["finish"], "Time clause with when: present simple for the future."],
   ["g", 4, "I ___ (meet) Sara at six – we arranged it yesterday.", ["am meeting", "am going to meet"], "An arrangement: present continuous."],
   ["g", 4, "At ten o'clock tonight I ___ (watch) the final with my friends.", ["will be watching"], "In progress at a future moment: future continuous."],
   ["g", 5, "By the end of the month, I ___ (save) enough for the deposit.", ["will have saved"], "Completed before a future point: future perfect."],
-  ["g", 5, "Next month we ___ (live) here for exactly a year.", ["will have lived", "will have been living"], "Duration up to a future point: future perfect."],
   ["p", 4, "Graduation day", [
     "Dear Grandma, my graduation ceremony ___ (take) place on 20 July at 11 a.m. in the main hall – the programme came today. Mum and Dad ___ (drive) up the night before, and they ___ (pick) you up on the way if you'd like to come.",
     "By then I ___ (finish) all my exams, so I'll be able to relax. After the ceremony, my friends and I ___ (have) lunch at a restaurant by the river – we booked it months ago.",
@@ -137,7 +134,6 @@ D.extend("present-past-mixed", [
   ["m", 5, "Nobody ___ the problem until it was too late.", ["noticed", "has noticed", "notices"], "A finished past situation (until it was too late): past simple."],
   ["d", 3, "", [["", "I ___ (lose) my phone yesterday, and I ___ (not / find) it yet."]], [["lost"], ["have not found"]], "Past simple for yesterday; present perfect with yet."],
   ["d", 3, "", [["", "My sister ___ (live) in London. She ___ (move) there in 2018."]], [["lives"], ["moved"]], "A present situation: present simple; a specific past time: past simple."],
-  ["g", 4, "Can you be quiet? The baby ___ (sleep).", ["is sleeping"], "Happening now: present continuous."],
   ["g", 4, "I ___ (just / have) lunch, so I'm not hungry.", ["have just had"], "Just + present perfect: a very recent action with a present result."],
   ["g", 4, "While we ___ (walk) home, we saw a fox.", ["were walking"], "While + an activity in progress in the past: past continuous."],
   ["d", 4, "", [["", "He ___ (work) here since 2019, but he ___ (start) as an intern."]], [["has worked", "has been working"], ["started", "started"]], "Since + present perfect; a finished past event: past simple."],
@@ -166,12 +162,9 @@ D.extend("present-past-mixed", [
 D.extend("challenge-intermediate", [
   ["m", 3, "I ___ for this company for five years, and I still enjoy it.", ["'ve worked", "worked", "work", "are going to do"], "A situation continuing up to now: present perfect."],
   ["m", 3, "Can you turn the music down? I ___ to sleep.", ["'m trying", "try", "'ve tried"], "Happening now: present continuous."],
-  ["m", 4, "When we got to the cinema, the film ___, so we missed the beginning.", ["had started", "started", "was starting"], "Before we arrived: past perfect."],
   ["m", 3, "What ___ this evening? – Nothing special.", ["are you doing", "do you do", "will you do"], "Asking about plans / arrangements: present continuous."],
   ["m", 4, "I ___ my homework when my friend called.", ["was doing", "did", "have done"], "An activity in progress, interrupted: past continuous."],
-  ["m", 3, "It's cold in here. I ___ the heating on.", ["'ll put", "put", "'m putting"], "A decision made now: will."],
   ["m", 4, "She ___ to the dentist since she was twelve!", ["hasn't been", "didn't go", "wasn't"], "Since + present perfect."],
-  ["m", 4, "Look at those dark clouds. It ___.", ["'s going to rain", "rains", "will have rained"], "Present evidence: going to."],
   ["m", 4, "My parents ___ in Rome when they were students.", ["met", "have met", "were meeting"], "A finished time (when they were students): past simple."],
   ["m", 4, "The bus ___ at 7:45 every morning.", ["leaves", "is leaving", "will leave"], "A regular timetable: present simple."],
   ["m", 4, "I ___ a lot of new words since I started reading in English.", ["'ve learnt", "learnt", "learn"], "Since + present perfect."],
@@ -195,7 +188,6 @@ D.extend("challenge-intermediate", [
 ]);
 
 D.extend("challenge-upper", [
-  ["m", 4, "By the time the firefighters arrived, the fire ___ most of the building.", ["had destroyed", "destroyed", "was destroying"], "Completed before a past moment: past perfect."],
   ["m", 4, "I ___ the documents you asked for. They're on your desk.", ["'ve printed", "printed", "'d printed"], "A recent action with a present result: present perfect."],
   ["m", 4, "Hardly anyone ___ to the meeting. It was a waste of time.", ["came", "has come", "had come"], "A finished event: past simple."],
   ["m", 5, "She ___ there for long before she realised it was the wrong address.", ["hadn't been waiting", "didn't wait", "hasn't waited"], "Duration up to a past moment (before she realised): past perfect continuous."],
@@ -227,7 +219,6 @@ D.extend("challenge-upper", [
 ]);
 
 D.extend("challenge-advanced", [
-  ["m", 5, "Not until I got home ___ that I had left my bag on the train.", ["did I realise", "I realised", "had I realised"], "Not until + inversion with the past simple."],
   ["m", 5, "By the time the report is published, the minister ___.", ["will have resigned", "resigns", "will resign"], "Completed before a future point: future perfect."],
   ["m", 6, "Little ___ that the decision would change her life.", ["did she know", "she knew", "she had known"], "Little + inversion: did she know."],
   ["m", 5, "I ___ to London many times, but this trip felt different.", ["had been", "have gone", "was going"], "Experience up to a past moment (this trip, now in the past): past perfect."],
@@ -235,7 +226,6 @@ D.extend("challenge-advanced", [
   ["m", 5, "She looked as though she ___ a ghost.", ["had seen", "saw", "has seen"], "As though + past perfect for an earlier unreal situation."],
   ["m", 6, "The negotiations ___ for months by the time an agreement was finally reached.", ["had been dragging on", "dragged on", "have been dragging on"], "Duration up to a past point: past perfect continuous."],
   ["m", 5, "It's high time we ___ a decision.", ["made", "make", "have made"], "It's high time + past simple (with present meaning)."],
-  ["m", 6, "Had I known about the strike, I ___ the train.", ["wouldn't have taken", "didn't take", "won't take"], "Third conditional with inversion: would have + past participle."],
   ["m", 5, "This is the first time the company ___ a loss.", ["has reported", "reported", "reports"], "‘This is the first time’ + present perfect."],
   ["m", 6, "Hardly a day ___ without some new revelation about the scandal.", ["goes by", "is going by", "has gone by"], "A general, repeated situation: present simple (hardly a day goes by)."],
   ["m", 6, "By the time the vaccine is approved, researchers ___ on it for over a decade.", ["will have been working", "will be working", "work"], "Duration up to a future point: future perfect continuous."],

@@ -14,7 +14,7 @@ P({ id: "cu-sort", lesson: "countable", type: "sort", belt: 1, instr: "Are these
 P({ id: "cu-gap", lesson: "countable", type: "gap", belt: 1, instr: "Complete the sentences with a / an, some, any, how much or how many.", items: [
   ["Would you like ___ tea?", [["some"]], "An offer: [some]."],
   ["There isn't ___ milk in the fridge.", [["any"]], "Negative: [any]."],
-  ["___ brothers have you got?", [["How many"]], "Countable plural: [How many]."],
+  ["___ cousins have you got?", [["How many"]], "Countable plural: [How many]."],
   ["___ money have you got?", [["How much"]], "Uncountable: [How much]."],
   ["I need ___ new phone.", [["a"]], "Singular countable: [a]."],
   ["Have you got ___ questions?", [["any"]], "Question: [any]."],
@@ -27,7 +27,7 @@ P({ id: "cu-gap", lesson: "countable", type: "gap", belt: 1, instr: "Complete th
 ] });
 P({ id: "cu-errors", lesson: "countable", type: "correct", belt: 2, items: [
   ["Can you give me an advice?", ["Can you give me some advice?", "Can you give me a piece of advice?"], "Advice is uncountable."],
-  ["The informations are on the website.", ["The information is on the website."], "Information: no plural."],
+  ["Can you give me some advices?", ["Can you give me some advice?", "Can you give me some advice, please?"], "Advice: uncountable, no plural."],
   ["We've got a lot of homeworks.", ["We've got a lot of homework.", "We have got a lot of homework."], "Homework: no plural."],
   ["How many money do you need?", ["How much money do you need?"], "Uncountable: [how much]."],
   ["I need a new furniture for my room.", ["I need some new furniture for my room.", "I need new furniture for my room.", "I need a new piece of furniture for my room."], "Furniture: no a."],
@@ -192,7 +192,7 @@ P({ id: "at-gap", lesson: "a-the", type: "gap", belt: 2, instr: "Complete the se
   ["I bought ___ new jacket yesterday. ___ jacket is blue.", [["a"], ["The"]], "First mention [a]; second mention [the]."],
   ["My aunt is ___ engineer.", [["an"]], "Job: [an] (vowel sound)."],
   ["Can you open ___ window, please? It's hot.", [["the"]], "A specific window: [the]."],
-  ["She's ___ best player in the team.", [["the"]], "Superlative: [the]."],
+  ["He's ___ tallest boy in our class.", [["the"]], "Superlative: [the]."],
   ["I go to the gym three times ___ week.", [["a"]], "Per: [a]."],
   ["What ___ amazing view!", [["an"]], "Exclamation, singular: [What an]."],
   ["___ sun rises in the east.", [["The"]], "Only one: [The] sun."],
@@ -223,7 +223,7 @@ P({ id: "at-errors", lesson: "a-the", type: "correct", belt: 3, items: [
 P({ id: "zr-gap", lesson: "zero", type: "gap", belt: 3, instr: "Complete with the or – (no article). Write a dash (-) where no article is needed.", items: [
   ["___ life is too short to be sad.", [["-", "–", "—"]], "In general: no article."],
   ["___ life of Mozart was short.", [["The"]], "Specific: [The] life of…"],
-  ["I love ___ chocolate.", [["-", "–", "—"]], "In general: no article."],
+  ["My little brother loves ___ ice cream.", [["-", "–", "—"]], "In general: no article."],
   ["___ chocolate you bought was delicious.", [["The"]], "Specific: [The]."],
   ["She plays ___ violin in an orchestra.", [["the"]], "Instrument: [the]."],
   ["We play ___ basketball on Thursdays.", [["-", "–", "—"]], "Sport: no article."],
@@ -241,13 +241,13 @@ P({ id: "zr-mc", lesson: "zero", type: "mc", belt: 3, items: [
   ["___ Thames flows through Oxford and London.", ["The", "—", "A"], 0, "River: [The]."],
   ["We spent a week at ___ Lake Garda.", ["—", "the", "a"], 0, "Lake + name: no article."],
   ["___ people in this town are very friendly.", ["The", "—", "A"], 0, "Specific: [The] people in this town."],
-  ["My favourite subject is ___ history.", ["—", "the", "a"], 0, "School subject: no article."],
+  ["I'm really good at ___ maths.", ["—", "the", "a"], 0, "School subject: no article."],
   ["They live in ___ Netherlands.", ["the", "—", "a"], 0, "[the] Netherlands."],
   ["He's in ___ prison for robbery.", ["—", "the", "a"], 0, "As a prisoner: no article."],
   ["See you ___ next week!", ["—", "the", "on the"], 0, "next week: no article."]
 ] });
 P({ id: "zr-errors", lesson: "zero", type: "correct", belt: 3, items: [
-  ["The life is beautiful.", ["Life is beautiful."], "No article."],
+  ["The nature is wonderful here.", ["Nature is wonderful here."], "Nature in general: no article."],
   ["I don't like the football.", ["I don't like football."], "Sport: no article."],
   ["We had the breakfast at eight.", ["We had breakfast at eight."], "Meal: no article."],
   ["My brother goes to the university in Milan.", ["My brother goes to university in Milan.", "My brother is at university in Milan."], "Institution: no article."],
@@ -310,7 +310,7 @@ P({ id: "review-test", lesson: "review", type: "mc", belt: 3, test: true, title:
   ["I didn't buy ___ at the market.", ["anything", "nothing", "something"], 0, "Negative verb: [anything]."],
   ["Everybody ___ ready.", ["is", "are", "be"], 0, "Singular verb."],
   ["___ of the two answers is correct. Both are wrong.", ["Neither", "None", "Either"], 0, "Two, zero: [Neither]."],
-  ["You can take ___ bus: both go to the centre.", ["either", "neither", "all"], 0, "One of two, it doesn't matter which: [either]."],
+  ["You can use ___ door: both lead to the garden.", ["either", "neither", "all"], 0, "One of two, it doesn't matter which: [either]."],
   ["I've got ___ friends in Milan, so I often go there.", ["a few", "a little", "few"], 0, "Some (positive): [a few]."],
   ["She's old ___ to drive.", ["enough", "too", "much"], 0, "Adjective + [enough]."]
 ] });

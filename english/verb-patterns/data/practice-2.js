@@ -44,7 +44,7 @@ P({ id: "ie-gap", lesson: "ing-expressions", type: "gap", belt: 4, instr: "Compl
   ["Sorry, I can't talk now. I'm busy ___ (cook) dinner.", [["cooking"]], "[be busy] + -ing."],
   ["Don't waste your time ___ (argue) with him.", [["arguing"]], "[waste time] + -ing."],
   ["Is it worth ___ (repair) this old bike?", [["repairing"]], "[worth] + -ing."],
-  ["I can't stand ___ (wait) for buses in the rain.", [["waiting"]], "[can't stand] + -ing."]
+  ["I can't stand ___ (queue) at the post office.", [["queuing", "queueing"]], "[can't stand] + -ing."]
 ] });
 P({ id: "ie-transform", lesson: "ing-expressions", type: "transform", belt: 4, items: [
   ["You shouldn't bother calling him; he won't answer.", "POINT", "There's", "him; he won't answer.", ["no point in calling", "no point calling"], "[There's no point (in) calling]."],

@@ -302,7 +302,7 @@ P({ id: "fe-gap", lesson: "feelings", type: "gap", belt: 3, instr: "Complete the
   ["My parents were very ___ of me when I won the prize.", [["proud"]], "[proud of]."]
 ] });
 P({ id: "fe-mc", lesson: "feelings", type: "mc", belt: 3, items: [
-  ["The film was so ___ that I fell asleep.", ["boring", "bored", "bore"], 0, "What causes it: [boring]."],
+  ["The lecture was so ___ that half the class fell asleep.", ["boring", "bored", "bore"], 0, "What causes it: [boring]."],
   ["I'm ___ in science.", ["interested", "interesting", "interest"], 0, "How I feel: [interested]."],
   ["She's very ___: she always says hello to everyone.", ["friendly", "sympathetic", "simpatic"], 0, "Simpatica = [friendly / nice]."],
   ["I'm worried ___ the exam.", ["about", "for", "of"], 0, "[worried about]."],
@@ -401,9 +401,9 @@ P({ id: "rev-falsefriends", lesson: "review", type: "mc", belt: 3, title: "False
   ["The doctor wrote me a ___.", ["prescription", "recipe", "receipt"], 0, "Ricetta medica = [prescription]."],
   ["I'm ___ my driving test tomorrow.", ["taking", "passing", "giving"], 0, "Sostenere = [take]."],
   ["She's very ___: she always thinks before she acts.", ["sensible", "sensitive", "sensational"], 0, "Giudiziosa = [sensible]."],
-  ["We ___ the train and had to wait an hour.", ["missed", "lost", "left"], 0, "Perdere un mezzo = [miss]."],
+  ["I ___ the bus, so I was late for school.", ["missed", "lost", "left"], 0, "Perdere un mezzo = [miss]."],
   ["I'd like to ___ more money.", ["earn", "win", "gain of"], 0, "Guadagnare = [earn]."],
-  ["We must protect the ___.", ["environment", "ambient", "ambience"], 0, "Ambiente = [environment]."],
+  ["Pollution is bad for the ___.", ["environment", "ambient", "ambience"], 0, "Ambiente = [environment]."],
   ["I read it in the ___.", ["newspaper", "journal", "periodic"], 0, "Giornale = [newspaper]."],
   ["Keep the ___: you'll need it to get a refund.", ["receipt", "recipe", "ticket of"], 0, "Scontrino = [receipt]."],
   ["My new neighbour is really ___.", ["nice", "sympathetic", "simpatic"], 0, "Simpatico = [nice]."],
@@ -432,7 +432,7 @@ P({ id: "rev-text", lesson: "review", type: "text", belt: 3, title: "A week to f
   ] });
 P({ id: "rev-test", lesson: "review", type: "mc", belt: 3, test: true, title: "Topic Vocabulary – Final test",
   instr: "20 questions, 5 points each: 100 points in all. The pass mark is 60 / 100 (6 / 10); the mark is the score divided by ten, rounded to the nearest half.", items: [
-  ["My sister's son is my ___.", ["nephew", "grandson", "cousin"], 0, "[nephew]."],
+  ["My mum's sister is my ___.", ["aunt", "niece", "cousin"], 0, "[aunt]."],
   ["I ___ well with my brother.", ["get on", "get up", "get off"], 0, "[get on well with]."],
   ["Put your clothes in the ___.", ["wardrobe", "cupboard", "cooker"], 0, "[wardrobe]."],
   ["Who's going to do the washing-___?", ["up", "out", "off"], 0, "[do the washing-up]."],
@@ -442,8 +442,8 @@ P({ id: "rev-test", lesson: "review", type: "mc", belt: 3, test: true, title: "T
   ["Let's ___ and watch a film tonight.", ["stay in", "go out", "get off"], 0, "[stay in]."],
   ["I'm ___ the exam on Friday. Wish me luck!", ["taking", "passing", "making"], 0, "[take] an exam."],
   ["You must ___ in your homework by Monday.", ["hand", "give", "put"], 0, "[hand in]."],
-  ["These shoes don't ___ me: they're too small.", ["fit", "suit", "match"], 0, "Size: [fit]."],
-  ["I need a new pair of ___.", ["jeans", "jumper", "shirt"], 0, "[a pair of] jeans."],
+  ["This jacket doesn't ___ me: it's too big.", ["fit", "suit", "match"], 0, "Size: [fit]."],
+  ["I bought a new pair of ___ for the gym.", ["trainers", "jumper", "shirt"], 0, "[a pair of] trainers."],
   ["Hurry up or we'll ___ the plane!", ["miss", "lose", "leave"], 0, "[miss]."],
   ["A ___ ticket, please. I'm coming back tomorrow.", ["return", "single", "double"], 0, "[return]."],
   ["I've got a ___ throat.", ["sore", "pain", "hurt"], 0, "[sore throat]."],

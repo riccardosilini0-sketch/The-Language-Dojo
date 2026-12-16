@@ -91,6 +91,34 @@ window.TenseDojo = {
   extend(topicId, rows) {
     const t = this.topics.find(x => x.id === topicId);
     if (!t) throw new Error("Unknown topic " + topicId);
-    rows.forEach(r => t.q.push(this.parse(topicId, r, t.q.length + 1)));
+    rows.forEach(r => { if (!this.repeated(r)) t.q.push(this.parse(topicId, r, t.q.length + 1)); });
+  },
+  /* The same sentence is used only once in the whole section: a row whose sentence already appeared
+     (in any topic, in any single-sentence format) is left out, so students never meet it twice. */
+  seen: new Set(),
+  sentenceKeys(r) {
+    const k = s => String(s).toLowerCase().replace(/\([^)]*\)/g, " ").replace(/[\[\]]/g, " ").replace(/[’‘]/g, "'").replace(/[^a-z']+/g, " ").trim();
+    const kc = s => String(s).toLowerCase().replace(/[’‘]/g, "'").replace(/[^a-z'()/]+/g, " ").trim();   // keeps the verb in brackets
+    // the answer in full: contractions expanded, "Past simple (wrote)" → "wrote"
+    const ans = a => { a = String(a).toLowerCase().replace(/[’‘]/g, "'"); const m = a.match(/\(([^)]+)\)/); if (m) a = m[1];
+      return k(a.replace(/won't/g, "will not").replace(/n't/g, " not").replace(/'ll/g, " will").replace(/'ve/g, " have").replace(/'d/g, " had").replace(/'re/g, " are").replace(/'m/g, " am")); };
+    switch (r[0]) {
+      // the same sentence with the same verb in brackets, or the same sentence with the same answer
+      // (so a gap and a multiple choice built on one sentence count as the same exercise)
+      case "g": case "c": return [kc(r[2]), k(r[2]) + "=" + ans(r[3][0])];
+      case "m": case "k": return [k(r[2]) + "=" + ans(r[3][0])];
+      case "x": return [kc(r[3]), k(r[3]) + "=" + ans(r[4][0])];
+      case "e": case "j": return ["err:" + k(r[2])];
+      case "i": return ["it:" + k(r[2]), k(r[3]) + "=" + ans(r[4][0])];
+      case "t": return ["tr:" + k(r[3]) + "|" + k(r[4]), k(r[4]) + "=" + ans(r[5][0])];
+      case "q": return ["q:" + k(r[3])];
+      case "o": return ["o:" + k(r[2])];
+    }
+    return []; // texts, dialogues and matching exercises are never dropped
+  },
+  repeated(r) {
+    const keys = this.sentenceKeys(r);
+    if (keys.some(x => this.seen.has(x))) return true;
+    keys.forEach(x => this.seen.add(x)); return false;
   }
 };

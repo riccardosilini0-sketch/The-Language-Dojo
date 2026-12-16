@@ -116,7 +116,7 @@ P({ id: "at-gap", lesson: "all-tenses", type: "gap", belt: 3, instr: "Complete t
   ["In the future, society ___ (assure) that artificial intelligence is not a threat.", [["will have to be assured", "will be assured"]], "Future passive: [will be assured] (will have to be assured is also possible)."],
   ["Last year my bike ___ (steal) twice.", [["was stolen"]], "Past simple passive."],
   ["Sometimes players ___ (ask) to play a position which isn't their first choice.", [["are asked"]], "A general fact: [are asked]."],
-  ["The flowers are all dead. They ___ (not / water) for weeks.", [["have not been watered", "haven't been watered"]], "Present perfect passive."],
+  ["The car is filthy. It ___ (not / wash) for months.", [["has not been washed", "hasn't been washed"]], "Present perfect passive."],
   ["Mary ___ (bite) by a dangerous insect if she hadn't used a strong insecticide.", [["would have been bitten"]], "Third conditional: [would have been bitten]."]
 ] });
 P({ id: "at-rewrite", lesson: "all-tenses", type: "rewrite", belt: 4, items: [

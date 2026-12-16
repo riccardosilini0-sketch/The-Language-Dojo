@@ -35,7 +35,6 @@
 
   /* ---------- FUTURE PERFECT SIMPLE (B2–C2) ---------- */
   D.extend("future-perfect-simple", [
-    ["g", 5, "By the time you get this letter, I ___ (leave) the country.", ["will have left"], "Completed before a future moment."],
     ["m", 5, "Don't phone before ten – the meeting ___ by then.", ["won't have finished", "won't finish", "hasn't finished", "didn't finish"], "Not completed before a future time."],
     ["t", 5, "Rewrite with the future perfect.", "The builders will finish the roof before the end of May.", "The builders ___ the roof by the end of May.", ["will have finished"], "by + deadline."],
     ["e", 5, "[By 2030], [scientists] [will find] [a cure for the disease].", 2, ["will have found"], "By + future time: future perfect."],

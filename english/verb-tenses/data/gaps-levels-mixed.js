@@ -16,7 +16,7 @@
     ["g", 5, "The more I ___ (read) about the case, the less I understand it.", ["read"], "A general truth about now: present simple."],
     ["g", 5, "Lately, I ___ (find) it hard to concentrate.", ["have been finding", "have found"], "Lately + a recent, ongoing situation."],
     ["g", 5, "Hardly anyone ___ (realise) how much water a single burger requires.", ["realises", "realizes"], "A general fact: present simple."],
-    ["g", 5, "We ___ (look) into the matter and will get back to you shortly.", ["are looking", "have looked"], "An activity in progress around now: present continuous."],
+    ["g", 5, "We ___ (investigate) the matter and will get back to you shortly.", ["are investigating"], "An action in progress around now."],
     ["g", 5, "This is the third complaint we ___ (receive) this week.", ["have received"], "It's the third … + present perfect."],
     ["g", 5, "She ___ (constantly / question) my decisions, which I find exhausting.", ["is constantly questioning"], "Constantly + present continuous: an irritating habit."],
     ["g", 5, "I ___ (mean) to ask you – how did the interview go?", ["have been meaning"], "Have been meaning to: an intention for some time."],
@@ -34,7 +34,7 @@
 
   D.extend("all-future", [
     ["g", 5, "By the time the guests arrive, the caterers ___ (set) up everything.", ["will have set"], "Completed before a future moment: future perfect."],
-    ["g", 5, "This time next month, I ___ (start) my new job.", ["will be starting", "will have started"], "Around a future moment: future continuous (or perfect)."],
+    ["g", 5, "This time next month, I ___ (settle) into my new job.", ["will be settling"], "In progress at a future time: future continuous."],
     ["g", 5, "The board ___ (meet) on Tuesday to discuss the proposal.", ["is meeting", "meets", "will meet"], "A scheduled arrangement."],
     ["g", 5, "Given the polls, the opposition ___ (win) by a landslide.", ["is going to win", "will win"], "A prediction based on evidence: going to (or will)."],
     ["g", 5, "We'll start the meeting as soon as everyone ___ (arrive).", ["arrives", "has arrived"], "Future time clause: present simple / perfect, not will."]
@@ -42,17 +42,16 @@
 
   D.extend("present-past-mixed", [
     ["g", 2, "I ___ (visit) Rome last summer.", ["visited"], "Last summer = finished time: past simple."],
-    ["g", 2, "My sister ___ (live) in Milan now.", ["lives"], "A present situation: present simple."],
     ["g", 2, "What ___ (you / do) at the moment?", ["are you doing"], "At the moment: present continuous."],
-    ["g", 2, "We ___ (not / go) out last night because it was raining.", ["did not go"], "Last night: past simple."],
+    ["g", 2, "We ___ (not / leave) the house last night because it was pouring.", ["did not leave"], "Last night: past simple."],
     ["g", 2, "I ___ (just / finish) my homework.", ["have just finished"], "Just: present perfect."],
     ["g", 2, "When I was a child, I ___ (have) a dog called Rex.", ["had"], "A finished period in the past: past simple."],
     ["g", 2, "He ___ (read) a book when I called him.", ["was reading"], "In progress when interrupted: past continuous."],
-    ["g", 2, "They ___ (usually / have) lunch at one.", ["usually have"], "A routine: present simple."],
+    ["g", 2, "They ___ (usually / eat) lunch at one.", ["usually eat"], "A routine: present simple."],
     ["g", 2, "I ___ (lose) my keys! Can you help me look for them?", ["have lost"], "A past action with a result now: present perfect."],
-    ["g", 2, "Where ___ (you / go) on holiday last year?", ["did you go"], "Last year: past simple question."],
-    ["g", 2, "Listen! The birds ___ (sing).", ["are singing"], "Listen! = now: present continuous."],
-    ["g", 2, "She ___ (never / see) the sea.", ["has never seen"], "Experience up to now: present perfect."],
+    ["g", 2, "Where ___ (you / spend) your holiday last year?", ["did you spend"], "Last year: past simple."],
+    ["g", 2, "Listen! The birds ___ (chirp).", ["are chirping"], "Now: present continuous."],
+    ["g", 2, "She ___ (never / fly) in a plane.", ["has never flown"], "Life experience: present perfect; fly → flown."],
     ["g", 3, "I ___ (work) here since 2020, and I still enjoy it.", ["have worked", "have been working"], "Since + still now: present perfect."],
     ["g", 3, "While we ___ (have) dinner, the power went off.", ["were having"], "In progress when interrupted: past continuous."],
     ["g", 3, "How long ago ___ (you / move) to this town?", ["did you move"], "Ago = finished time: past simple."],
@@ -61,7 +60,6 @@
     ["g", 5, "When I last saw him, he ___ (look) much thinner.", ["looked", "was looking"], "A past state at a finished time: past simple."],
     ["g", 5, "I'd rather you ___ (not / mention) this to anyone.", ["did not mention"], "I'd rather + past simple for the present."],
     ["g", 5, "She ___ (have) her hair cut, hasn't she? It looks great.", ["has had"], "Present result of a recent action: present perfect."],
-    ["g", 5, "We ___ (sit) in the garden when it suddenly started to hail.", ["were sitting"], "In progress when interrupted: past continuous."]
   ]);
 
   D.extend("challenge-advanced", [

@@ -40,7 +40,7 @@ P({ id: "sq-errors", lesson: "sequence", type: "correct", belt: 3, items: [
   ["I'll tell you when I will know.", ["I'll tell you when I know."], "Future after when: [present]."],
   ["After, we went to the cinema.", ["After that, we went to the cinema.", "Afterwards, we went to the cinema.", "Then we went to the cinema."], "[After that]."],
   ["Wait until the light doesn't turn green.", ["Wait until the light turns green."], "[until] without a negative."],
-  ["Before to leave, turn off the lights.", ["Before leaving, turn off the lights.", "Before you leave, turn off the lights."], "[before] + -ing."],
+  ["After to eat, we went for a walk.", ["After eating, we went for a walk.", "After we ate, we went for a walk.", "After we had eaten, we went for a walk."], "[after] + -ing."],
   ["As soon as she will arrive, we'll start.", ["As soon as she arrives, we'll start."], "[as soon as] + present."],
   ["While I watched TV, the lights went off.", ["While I was watching TV, the lights went off."], "Longer action: past continuous."]
 ] });
@@ -203,8 +203,8 @@ P({ id: "rev-test", lesson: "review", type: "mc", belt: 3, test: true, title: "L
   ["I was hungry, ___ I made a sandwich.", ["so", "because", "but"], 0, "[so]."],
   ["I made a sandwich ___ I was hungry.", ["because", "so", "or"], 0, "[because]."],
   ["I don't like tea ___ coffee.", ["or", "and", "but"], 0, "Negative: [or]."],
-  ["I'll call you when I ___ home.", ["get", "will get", "got"], 0, "Present after when."],
-  ["Wait here ___ I come back.", ["until", "while", "since"], 0, "[until]."],
+  ["I'll text you as soon as I ___ at the station.", ["arrive", "will arrive", "arrived"], 0, "Present after as soon as."],
+  ["Keep stirring the sauce ___ it gets thick.", ["until", "while", "since"], 0, "[until]."],
   ["We ate. ___, we went for a walk.", ["After that", "After", "Before"], 0, "[After that]."],
   ["___ it was cold, we swam.", ["Although", "Despite", "However"], 0, "[Although] + clause."],
   ["___ the cold, we swam.", ["Despite", "Although", "Even though"], 0, "[Despite] + noun."],

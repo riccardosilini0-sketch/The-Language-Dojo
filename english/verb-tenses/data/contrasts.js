@@ -69,7 +69,6 @@ D.add({ id: "pst-vs-ppf", area: "contrasts", group: "past", title: "Past Simple 
     ["m", 3, "It was the first time I ___ snow.", ["had seen", "saw", "have seen", "see"], "After ‘It was the first time…’ we use the past perfect."],
     ["g", 3, "By the time the ambulance arrived, the man ___ (regain) consciousness.", ["had regained"], "‘By the time’ + past event: the other action was completed before it."],
     ["m", 3, "When we arrived, the party was over and everyone ___ home.", ["had gone", "has gone", "goes", "is going"], "Everyone left before we arrived (the party was over): past perfect."],
-    ["g", 3, "I didn't recognise him at first because he ___ (grow) a beard.", ["had grown"], "Growing the beard happened before the moment I saw him: past perfect."],
     ["m", 4, "She ___ the door, turned on the light and sat down.", ["opened", "had opened", "has opened", "was opening"], "A simple sequence of actions in the order they happened: past simple."],
     ["g", 4, "When I opened the fridge, I found that someone ___ (eat) my yoghurt.", ["had eaten"], "The eating happened before I opened the fridge: past perfect."],
     ["m", 5, "Hardly ___ the room when the lights went out.", ["had she entered", "she had entered", "did she enter", "has she entered"], "Hardly… when is followed by inversion with the past perfect: Hardly had she entered… when…"]
@@ -80,7 +79,7 @@ D.add({ id: "pcont-vs-ppf", area: "contrasts", group: "past", title: "Past Conti
   uses: [["Past continuous: still in progress", "When I got home, Mum was cooking dinner."], ["Past perfect: already completed", "When I got home, Mum had cooked dinner."]],
   q: [
     ["g", 2, "When I got home, my mum ___ (cook) dinner, so I helped her chop the vegetables.", ["was cooking"], "The cooking was still in progress, so I could help: past continuous."],
-    ["g", 2, "When I got home, my mum ___ (cook) dinner, so we sat down and ate straight away.", ["had cooked", "had already cooked"], "Dinner was ready when I arrived: the cooking was already completed, so we use the past perfect."],
+    ["g", 2, "When I got home, my mum ___ (prepare) dinner, so we sat down and ate straight away.", ["had prepared"], "Completed before I got home: past perfect."],
     ["m", 2, "When we arrived at the cinema, the film ___ , so we missed the beginning.", ["had started", "was starting", "starts", "has started"], "We missed the beginning, so the film started before we arrived: past perfect."],
     ["m", 3, "We found our seats just as the lights went down: the film ___ .", ["was just starting", "had just started", "just starts", "has just started"], "The film was beginning at that very moment, so we use the past continuous."],
     ["g", 3, "I couldn't answer the phone because I ___ (drive).", ["was driving"], "The driving was in progress when the phone rang: past continuous."],
@@ -167,9 +166,7 @@ D.add({ id: "will-vs-fperf", area: "contrasts", group: "future", title: "Future 
     ["m", 2, "By the time you arrive, I ___ dinner, so we can eat straight away.", ["will have cooked", "will cook", "cook", "cooked"], "Dinner will be ready before you arrive: future perfect."],
     ["m", 2, "When you arrive, I ___ dinner — I'll start as soon as you get here.", ["will cook", "will have cooked", "cooked", "have cooked"], "The cooking will start after you arrive, not before: will + base form."],
     ["g", 3, "By the time you get this message, I ___ (leave) for the airport.", ["will have left"], "Leaving will happen before you read the message: future perfect."],
-    ["m", 3, "I ___ you as soon as I land.", ["will call", "will have called", "called", "have called"], "A promise about a future action: will + base form."],
     ["g", 3, "By the time I'm thirty, I hope I ___ (visit) at least twenty countries.", ["will have visited"], "‘By the time I'm thirty’ + a completed total: future perfect."],
-    ["m", 4, "Hurry up! The show ___ by the time we get there.", ["will have started", "will start", "starts", "started"], "The show will begin before we arrive: future perfect."],
     ["m", 4, "Don't worry — the show ___ at eight, so we've got plenty of time.", ["will start", "will have started", "has started", "had started"], "We describe when the show will begin, not something completed before: will + base form."],
     ["g", 4, "I'm sure she ___ (enjoy) the party tomorrow.", ["will enjoy", "is going to enjoy"], "A prediction about a future event: will + base form."],
     ["m", 5, "By 2040, electric cars ___ petrol cars in most European countries.", ["will have replaced", "have replaced", "replace", "had replaced"], "By + a future year: the change will be complete by then."],
@@ -207,7 +204,7 @@ D.add({ id: "pp-vs-ps", area: "contrasts", group: "other", title: "Present Perfe
     ["g", 3, "She ___ (work) at the bank for ten years and she still loves it.", ["has worked", "has been working"], "She still works there: present perfect."],
     ["m", 3, "Shakespeare ___ 37 plays.", ["wrote", "has written", "writes", "had written"], "Shakespeare's life is a finished period: past simple."],
     ["m", 4, "This is the third time this week the lift ___ down.", ["has broken", "broke", "breaks", "had broken"], "After ‘This is the third time…’ we use the present perfect."],
-    ["g", 4, "I ___ (not / see) Tom since he left school.", ["have not seen"], "Since + past event: a situation continuing up to now, so we use the present perfect."],
+    ["g", 4, "I ___ (not / speak) to Tom since he left school.", ["have not spoken"], "Since: present perfect."],
     ["m", 4, "I ___ Tom when I was in town yesterday.", ["saw", "have seen", "had seen", "see"], "‘Yesterday’ is finished time: past simple."]
   ] });
 
@@ -216,7 +213,6 @@ D.add({ id: "will-vs-ps-timetable", area: "contrasts", group: "other", title: "W
   uses: [["Will: predictions, promises, decisions", "I think it will rain tomorrow."], ["Present simple: timetables", "Our flight departs at 6.15."], ["Present simple after when, as soon as, until", "I'll call you when I arrive."]],
   q: [
     ["m", 2, "I'll call you when I ___ at the hotel.", ["arrive", "will arrive", "arrived", "am arrive"], "After when (a time conjunction) we use the present simple, not will."],
-    ["m", 2, "I think it ___ tomorrow.", ["will rain", "rains", "rained", "raining"], "An opinion-based prediction: will."],
     ["g", 2, "What time ___ (the next bus / leave)?", ["does the next bus leave"], "Bus times follow a timetable: present simple."],
     ["m", 3, "As soon as the film ___ , we'll get something to eat.", ["finishes", "will finish", "finished", "finishing"], "After as soon as we use the present simple with future meaning."],
     ["g", 3, "I ___ (help) you with your project after dinner, I promise.", ["will help"], "A promise about a future action: will + base form."],
