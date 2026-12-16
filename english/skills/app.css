@@ -231,3 +231,7 @@
 /* Today's activities: the text of a writing task is sent to the teacher */
 .wr-btns{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
 #wrText[readonly]{background:var(--paper);color:var(--sumi-2)}
+
+/* skill pages: tasks that are also in Cambridge Exams */
+.sk-exam{font:600 11.5px/1.2 var(--sans);color:var(--sumi-2);background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:3px 9px;margin-right:10px;white-space:nowrap}
+@media (max-width:640px){ .sk-exam{display:none} }

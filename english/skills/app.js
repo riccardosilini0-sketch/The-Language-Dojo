@@ -173,6 +173,8 @@
   }
 
   /* ---------------- SKILL page ---------------- */
+  // a task that is also in Cambridge Exams says so: the exam and the part (A2 Key · Part 3, B1 Preliminary · Writing Part 1…)
+  const examTag = t => { const ep = partOf(t); return ep ? `<span class="sk-exam" translate="no">${esc(ep.exam.name)} · ${esc(ep.part[1].replace(/^Reading and (Use of English|Writing) /, ""))}</span>` : ""; };
   const filter = { level: "all" };
   function renderSkill(k) {
     const desc = (SKILLS.find(s => s[0] === k) || [])[2] || "";
@@ -181,7 +183,7 @@
       $("#skLevels").innerHTML = [["all", "All levels"], ...LEVELS.map(l => [String(l), CEFR[l]])].map(([v, l]) => `<button type="button" data-level="${v}" class="${filter.level === v ? "on" : ""}">${v !== "all" ? `<i class="bdot" style="background:${B.get(+v).color}"></i>` : ""}${l}</button>`).join("");
       $("#skList").innerHTML = LEVELS.filter(l => ts.some(t => t.level === l)).map(l => `
         <div class="lv-head">${chip(l)}</div>
-        ${window.Dojo.list(ts.filter(t => t.level === l).map(t => window.Dojo.row({ href: `#t-${t.id}`, title: esc(t.title), notr: true, sub: `${esc(typeLabel(t))} · ${esc(t.topic)}`, meta: `${ICON.clock}${t.time} min` })))}`).join("")
+        ${window.Dojo.list(ts.filter(t => t.level === l).map(t => window.Dojo.row({ href: `#t-${t.id}`, title: esc(t.title), notr: true, sub: `${esc(typeLabel(t))} · ${esc(t.topic)}`, meta: `${examTag(t)}${ICON.clock}${t.time} min` })))}`).join("")
         || `<div class="card empty"><h3>No tasks at this level yet</h3>New tasks are added regularly.</div>`;
     };
     view().innerHTML = `<div class="vhead"><h2>${skillName(k)}</h2><p>${desc}</p></div>
