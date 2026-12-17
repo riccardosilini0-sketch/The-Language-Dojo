@@ -202,7 +202,7 @@
   /* ---------------- lesson rows ---------------- */
   const num = l => LESSONS.indexOf(l) + 1;
   const lessonRow = l => window.Dojo.row({ href: `#l-${l.id}`, badge: `<span translate="no">${num(l)}</span>`, color: B.get(bandOf(l).level).color, title: esc(l.title), notr: true,
-    sub: `<span translate="no">${l.skills.map(esc).join(" · ")}</span>`, meta: `${bandChip(l.band)}<span class="rl-th">${esc(l.theme)}</span>` });
+    sub: `<span translate="no">${esc(l.situation)}</span>`, meta: `${bandChip(l.band)}<span class="rl-th">${esc(l.theme)}</span>` });
 
   /* ---------------- THE PATH (overview) ---------------- */
   function renderHome() {
@@ -220,8 +220,7 @@
       ${LESSONS.filter(l => l.band === b.id).map(l => `<a class="card card-link les-card" href="#l-${esc(l.id)}">
         <span class="lc-n" style="background:${B.get(b.level).color}" translate="no">${num(l)}</span>
         <span class="lc-b"><span class="lc-top"><span class="rl-th">${esc(l.theme)}</span><span class="tk-time">${ICON.clock}${l.time} min</span></span>
-          <b translate="no">${esc(l.title)}</b><span class="lc-sit" translate="no">${esc(l.situation)}</span>
-          <span class="lc-sk"><span class="lc-skl">You will learn to</span> <span translate="no">${l.skills.map(esc).join(" · ")}</span></span></span></a>`).join("")}</section>`).join("");
+          <b translate="no">${esc(l.title)}</b><span class="lc-sit" translate="no">${esc(l.situation)}</span></span></a>`).join("")}</section>`).join("");
   }
 
   /* ---------------- ROLE PLAYS (all of them, for the class) ---------------- */
@@ -262,8 +261,7 @@
   const transcript = (l, opts = {}) => `<div class="dlg${opts.cls ? " " + opts.cls : ""}" id="dlgText" translate="no">${l.lines.map(([sp, t], i) => `
       <div class="ln s${spIndex(l, sp) % 3}" data-i="${i}"><button type="button" class="ln-play" data-pl="line" data-i="${i}" aria-label="Listen to line ${i + 1}" title="Listen to this line">${ICON.sound}</button><span class="ln-sp">${esc(sp)}</span><span class="ln-t">${marked(t)}</span></div>`).join("")}</div>`;
   function stepDialogue(l, box) {
-    box.innerHTML = `<div class="sit card"><p class="sit-t" translate="no">${esc(l.situation)}</p>${people(l)}
-        <p class="sit-sk"><b>You will learn to</b> <span translate="no">${l.skills.map(esc).join(" · ")}</span></p></div>
+    box.innerHTML = `<div class="sit card"><p class="sit-t" translate="no">${esc(l.situation)}</p>${people(l)}</div>
       <div class="dlg-wrap">
         <div class="dlg-steps">
           <p><span class="n">1</span><span>Listen to the whole conversation without reading. Who are the people? What do they want?</span></p>

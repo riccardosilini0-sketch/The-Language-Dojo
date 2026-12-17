@@ -27,8 +27,6 @@
 .lc-top{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
 .lc-b > b{font:700 21px/1.25 var(--serif)}
 .lc-sit{color:var(--sumi-2);font-size:15.5px;line-height:1.5}
-.lc-sk{font-size:14px;color:var(--stone)}
-.lc-skl{font-weight:600;color:var(--app)}
 .tk-time{display:inline-flex;align-items:center;gap:5px;font-size:13.5px;color:var(--stone)}
 .tk-time svg{width:14px;height:14px}
 .tk-chips{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
@@ -54,8 +52,6 @@
 /* A · situation and people */
 .sit{padding:20px 24px;margin-bottom:18px}
 .sit-t{margin:0 0 14px;font:400 18px/1.6 var(--serif);color:var(--sumi)}
-.sit-sk{margin:14px 0 0;font-size:14.5px;color:var(--stone)}
-.sit-sk b{color:var(--app)}
 .cast{display:flex;flex-wrap:wrap;gap:10px 22px}
 .who{display:flex;align-items:center;gap:10px}
 .who > span:last-child{display:flex;flex-direction:column;line-height:1.3}
