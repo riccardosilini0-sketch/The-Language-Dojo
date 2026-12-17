@@ -98,7 +98,7 @@ sctx.window.Skills.tasks.forEach(t => {
     if (t.sections) parts = t.sections.flatMap(([l, name, text]) => [[t.voice, `${l}. ${name}.`], [t.voice, text]]);
     if (t.type === "notices") parts = t.items.map(([kind, text], i) => [t.voice, `${i + 1}. ${text.replace(/\n/g, ". ").replace(/\.\s*\./g, ".")}`]);
   }
-  if (parts) jobs.set("skills|" + t.id, { set: "skills", key: t.id, parts, rate: t.skill === "listening" ? (t.level <= 3 ? "-6%" : "0%") : "-4%" });
+  if (parts) jobs.set("skills|" + t.id, Object.assign({ set: "skills", key: t.id, parts, rate: t.skill === "listening" ? (t.level <= 3 ? "-6%" : "0%") : "-4%" }, t.skill === "listening" ? { level: t.level } : {}));
 });
 
 /* ---------- Real-Life English: every line of every dialogue, and the words and expressions of each lesson ---------- */

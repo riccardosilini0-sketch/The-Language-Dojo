@@ -73,7 +73,7 @@ def ffmpeg_clean_hq(src, dst):
 
 
 def ffmpeg_clean(src, dst, tempo=1.0):
-    af = (f"atempo={tempo:.3f}," if tempo != 1.0 else "") + ("silenceremove=start_periods=1:start_threshold=-50dB:start_silence=0.05,"
+    af = (f"rubberband=tempo={tempo:.3f}:pitchq=quality:window=standard," if tempo != 1.0 else "") + ("silenceremove=start_periods=1:start_threshold=-50dB:start_silence=0.05,"
           "areverse,silenceremove=start_periods=1:start_threshold=-50dB:start_silence=0.15,areverse,"
           "loudnorm=I=-18:TP=-2:LRA=7")
     subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", src, "-ac", "1", "-ar", "24000", "-af", af,
@@ -97,19 +97,22 @@ def pauses(t):
     return re.sub(r"\s*\[pause (\d+(?:\.\d+)?)\]\s*", brk, escape(t))
 
 
-def voice_el(v, t, rate, last):
+def voice_el(v, t, rate, last, gap=0):
     """One voice element. Dragon HD voices don't accept <prosody>: they set their own pace and intonation from the
     text; temperature 0.8 keeps them a little more consistent than the default."""
     brk = "" if last else "<break time=\"700ms\"/>"
     if ":DragonHD" in v:
-        return f"<voice name={quoteattr(v)} parameters=\"temperature=0.8\">{pauses(t)}{brk}</voice>"
+        txt = pauses(t)
+        if gap: txt = re.sub(r"([.?!])(\s+)(?=[A-Z\"'‘“])", rf'\1<break time="{gap}ms"/>\2', txt)
+        return f"<voice name={quoteattr(v)} parameters=\"temperature=0.8\">{txt}{brk}</voice>"
     return f"<voice name={quoteattr(v)}><prosody rate=\"{rate}\">{pauses(t)}</prosody>{brk}</voice>"
 
 
 def ssml_track(job):
     """Several voices in one recording: each part is [voice name, text], with a pause between turns."""
     n = len(job["parts"])
-    body = "".join(voice_el(v, t, job.get("rate", RATE), job.get("hq") and i == n - 1) for i, (v, t) in enumerate(job["parts"]))
+    gap = hd_pace(job)[1]
+    body = "".join(voice_el(v, t, job.get("rate", RATE), job.get("hq") and i == n - 1, gap) for i, (v, t) in enumerate(job["parts"]))
     return f"<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xml:lang=\"en-GB\">{body}</speak>".encode("utf-8")
 
 
@@ -146,12 +149,20 @@ def synth(job, path):
     os.unlink(f.name)
 
 
+# Exam pace of the listening recordings made only of Dragon HD voices. HD voices ignore <prosody rate> and speak
+# at about 210-230 words a minute, much faster than the exams; so the recording is slowed with a high-quality
+# time stretch (ffmpeg rubberband, pitch unchanged) and a short pause is added after each sentence.
+# Level: (tempo, pause after a sentence in ms). Aim: about 140-150 wpm (A2), 160 (B1), 180 (B2), 190 (C1).
+HD_PACE = {2: (0.78, 450), 3: (0.84, 300), 4: (0.90, 150), 5: (0.97, 0)}
+
+
+def hd_pace(job):
+    if not job.get("parts") or not job.get("level") or not all(":DragonHD" in v for v, t in job["parts"]): return (1.0, 0)
+    return HD_PACE.get(job["level"], (1.0, 0))
+
+
 def hd_tempo(job):
-    """Dragon HD voices ignore <prosody rate>: a recording made only of Dragon HD voices that should be slower
-    (A2 and B1 listening, "-6%") is slowed down afterwards, keeping the pitch (ffmpeg atempo)."""
-    rate = job.get("rate") or ""
-    if not job.get("parts") or not rate.endswith("%") or not all(":DragonHD" in v for v, t in job["parts"]): return 1.0
-    return max(0.5, 1 + float(rate[:-1]) / 100) if float(rate[:-1]) < 0 else 1.0
+    return hd_pace(job)[0]
 
 
 def main():
@@ -164,7 +175,7 @@ def main():
         out = os.path.join(ROOT, cfg["dir"]); os.makedirs(out, exist_ok=True)
         amap = {}
         for job in [j for j in JOBS if j["set"] == name]:
-            sig = (json.dumps([job.get("rate"), job["parts"]] + (["hq2"] if job.get("hq") else []) + (["tempo"] if hd_tempo(job) != 1.0 else []), ensure_ascii=False) if job.get("parts")
+            sig = (json.dumps([job.get("rate"), job["parts"]] + (["hq2"] if job.get("hq") else []) + ([f"pace{hd_pace(job)}"] if hd_pace(job) != (1.0, 0) else []), ensure_ascii=False) if job.get("parts")
                    else f"{VOICE[job['accent']]}|{RATE}|{job['text']}|{job.get('ipa') or ''}")
             fn = hashlib.sha1(sig.encode()).hexdigest()[:12] + ".mp3"
             path = os.path.join(out, fn)
