@@ -9,9 +9,9 @@
     m1: "en-GB-Ollie:DragonHDLatestNeural", m2: "en-US-Andrew:DragonHDLatestNeural", m3: "en-US-Brian:DragonHDLatestNeural", m4: "en-US-Davis:DragonHDLatestNeural", m5: "en-US-Steffan:DragonHDLatestNeural", m6: "en-US-Adam:DragonHDLatestNeural"
   };
   const P1 = "Part One. You will hear three different extracts. For each question, choose the answer, A, B or C, which fits best according to what you hear. There are two questions for each extract. [pause 4]";
-  const P2 = s => `Part Two. You will hear ${s}. For each question, complete the sentence with a word or short phrase. You now have some time to look at Part Two. [pause 5]`;
-  const P3 = s => `Part Three. You will hear ${s}. For each question, choose the answer, A, B, C or D, which fits best according to what you hear. You now have some time to look at Part Three. [pause 5]`;
-  const P4 = s => `Part Four. You will hear five short extracts in which people talk about ${s}. While you listen, you must complete both tasks. You now have some time to look at Part Four. [pause 5]`;
+  const P2 = s => `Part Two. You will hear ${s}. For each question, complete the sentence with a word or short phrase. You now have forty-five seconds to look at Part Two. [pause 45]`;
+  const P3 = s => `Part Three. You will hear ${s}. For each question, choose the answer, A, B, C or D, which fits best according to what you hear. You now have one minute to look at Part Three. [pause 60]`;
+  const P4 = s => `Part Four. You will hear five short extracts in which people talk about ${s}. While you listen, you must complete both tasks. You now have forty-five seconds to look at Part Four. [pause 45]`;
   const spk = ["Speaker 1", "Speaker 2", "Speaker 3", "Speaker 4", "Speaker 5"];
 
   Skills.add(
@@ -224,7 +224,7 @@
       speakers: { Narrator: V.narr, David: V.m2 },
       script: [
         ["Narrator", P2("a radio presenter called David Lowe talking about the history of the pencil")],
-        ["David", "Pick up a pencil and you're holding one of the most successful designs in history – and one of the most misleadingly named. There has never been any lead in a 'lead' pencil. The confusion goes back to the sixteenth century, when a large deposit of a strange black mineral was found at Borrowdale, in the north of England. It left a dark mark like lead, so people called it 'black lead'. We now know it as graphite."],
+        ["David", "Pick up a pencil and you're holding one of the most successful designs in history – and one of the most misleadingly named. There has never been any {lead|led} in a '{lead|led}' pencil. The confusion goes back to the sixteenth century, when a large deposit of a strange black mineral was found at Borrowdale, in the north of England. It left a dark mark like {lead|led}, so people called it 'black {lead|led}'. We now know it as graphite."],
         ["David", "Borrowdale graphite was so pure that it could be cut into sticks and used straight from the ground. At first people wrapped the sticks in string or sheepskin to keep their fingers clean. It was also so valuable that the mine was guarded, and at times it was opened for only a few weeks a year to stop prices falling."],
         ["David", "For a long time, English pencil makers enjoyed something close to a monopoly. Their pencils were the best in Europe, and their customers included carpenters, surveyors and, of course, writers. Other countries tried to copy them, but without pure graphite the results were crumbly and scratchy."],
         ["David", "The breakthrough came in France in the 1790s. France was at war with Britain and could no longer import English graphite, so the government asked an engineer, Nicolas-Jacques Conté, to find an alternative. He ground poorer-quality graphite into powder, mixed it with clay and baked it in a kiln. The genius of the method was that by changing the amount of clay, you could make the pencil harder or softer. That's the origin of the grading system we still use, from hard H pencils to soft B ones."],

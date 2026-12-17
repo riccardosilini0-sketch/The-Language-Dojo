@@ -94,6 +94,7 @@ def pauses(t):
     def brk(m):
         ms = int(float(m.group(1)) * 1000)
         return "".join(f"<break time=\"{min(5000, ms - i)}ms\"/>" for i in range(0, ms, 5000))
+    t = re.sub(r"\{[^|}]+\|([^}]+)\}", r"\1", t)  # {written|said}: the voice reads the second form
     return re.sub(r"\s*\[pause (\d+(?:\.\d+)?)\]\s*", brk, escape(t))
 
 

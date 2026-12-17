@@ -11,9 +11,9 @@
     b1: "en-US-Steffan:DragonHDLatestNeural", b2: "en-US-Adam:DragonHDLatestNeural", b3: "en-US-Davis:DragonHDLatestNeural"
   };
   const P1 = "Part One. You will hear people talking in eight different situations. For each question, choose the best answer, A, B or C. [pause 4]";
-  const P2 = s => `Part Two. You will hear ${s}. For each question, complete the sentence with a word or short phrase. You now have some time to look at Part Two. [pause 5]`;
-  const P3 = s => `Part Three. You will hear five short extracts in which ${s}. For each speaker, choose from the list, A to H, what each speaker says. Use the letters only once. There are three extra letters. You now have some time to look at Part Three. [pause 5]`;
-  const P4 = s => `Part Four. You will hear ${s}. For each question, choose the best answer, A, B or C. You now have some time to look at Part Four. [pause 5]`;
+  const P2 = s => `Part Two. You will hear ${s}. For each question, complete the sentence with a word or short phrase. You now have forty-five seconds to look at Part Two. [pause 45]`;
+  const P3 = s => `Part Three. You will hear five short extracts in which ${s}. For each speaker, choose from the list, A to H, what each speaker says. Use the letters only once. There are three extra letters. You now have thirty seconds to look at Part Three. [pause 30]`;
+  const P4 = s => `Part Four. You will hear ${s}. For each question, choose the best answer, A, B or C. You now have one minute to look at Part Four. [pause 60]`;
   const N = ["One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight"];
   /* Part 1: the context of each extract is read by the narrator and shown above its question */
   const ctx = (list) => Object.fromEntries(list.map((c, i) => [i, `${N[i]} · ${c}`]));

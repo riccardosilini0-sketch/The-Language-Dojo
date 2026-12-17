@@ -183,7 +183,7 @@
       notesTitle: "School trip to the Science Museum",
       speakers: { Narrator: V.narr, Teacher: V.woman },
       script: [
-        ["Narrator", "Part Two. For each question, write the correct answer in the gap. Write one word or a number or a date or a time. You will hear a teacher talking to her class about a school trip. [pause 5]"],
+        ["Narrator", "Part Two. For each question, write the correct answer in the gap. Write one word or a number or a date or a time. You will hear a teacher talking to her class about a school trip. You now have ten seconds to look at Part Two. [pause 10]"],
         ["Teacher", "Right, everyone, listen carefully, because I've got some information about our trip to the Science Museum. We're going on Thursday the twelfth of March. Last year the trip was on a Friday, but the museum is very busy then, so this year we've chosen a Thursday."],
         ["Teacher", "The Science Museum is one of the biggest museums in London, and you won't see everything in one day, so we've planned the visit carefully. I think you'll really enjoy it. Some of the older students went in the autumn and they said it was the best trip of the year."],
         ["Teacher", "The coach will leave from the school car park at half past eight, so please be there by twenty past. The trip costs eighteen pounds. That includes the coach and the ticket for the museum, but not lunch, so bring your own sandwiches or some money for the café."],
@@ -205,7 +205,7 @@
       notesTitle: "Climbing classes for teenagers",
       speakers: { Narrator: V.narr, Man: V.man },
       script: [
-        ["Narrator", "Part Two. For each question, write the correct answer in the gap. Write one word or a number or a date or a time. You will hear a recorded message about a climbing centre. [pause 5]"],
+        ["Narrator", "Part Two. For each question, write the correct answer in the gap. Write one word or a number or a date or a time. You will hear a recorded message about a climbing centre. You now have ten seconds to look at Part Two. [pause 10]"],
         ["Man", "Thank you for calling the Redwall Climbing Centre. That's Redwall – R-E-D-W-A-L-L. We're in Mill Street, just behind the train station."],
         ["Man", "We opened last year, and we now have more than forty different climbing walls, for beginners and for experienced climbers. There's also a small café where parents can wait and watch."],
         ["Man", "Our beginners' classes for teenagers are on Tuesdays and Fridays. They used to be on Mondays as well, but not any more. Each class lasts ninety minutes and costs nine pounds fifty."],
@@ -227,7 +227,7 @@
       notesTitle: "Summer art course at the Riverside Arts Centre",
       speakers: { Narrator: V.narr, Woman: V.woman2 },
       script: [
-        ["Narrator", "Part Two. For each question, write the correct answer in the gap. Write one word or a number or a date or a time. You will hear a woman talking about a summer art course. [pause 5]"],
+        ["Narrator", "Part Two. For each question, write the correct answer in the gap. Write one word or a number or a date or a time. You will hear a woman talking about a summer art course. You now have ten seconds to look at Part Two. [pause 10]"],
         ["Woman", "The summer art course at the Riverside Arts Centre starts on the twenty-first of July and lasts two weeks. Classes are in the mornings, from ten until one, Monday to Friday."],
         ["Woman", "The centre is next to the river, of course, and we have a lovely big room upstairs with lots of light – perfect for painting. On sunny days, we sometimes take the class outside to draw in the park."],
         ["Woman", "This year the teacher is a local artist called Daniel Frith – that's F-R-I-T-H. In the first week you'll learn to draw people, and in the second week you'll make your own comic book."],
@@ -248,7 +248,7 @@
       title: "A holiday in Wales", topic: "Travel and holidays",
       speakers: { Narrator: V.narr, Sophie: V.woman3, Jack: V.boy3 },
       script: [
-        ["Narrator", "Part Three. For each question, choose the correct answer. You will hear Jack talking to his friend Sophie about his holiday. [pause 5]"],
+        ["Narrator", "Part Three. For each question, choose the correct answer. You will hear Jack talking to his friend Sophie about his holiday. You now have twenty seconds to look at Part Three. [pause 20]"],
         ["Sophie", "Hi, Jack! How was your holiday in Wales?"],
         ["Jack", "Hi, Sophie. It was great, thanks, but the journey there was awful. We went by car, and it took seven hours instead of four because of the traffic."],
         ["Sophie", "Oh no! Where did you stay?"],
@@ -277,7 +277,7 @@
       title: "A new band", topic: "Entertainment and music",
       speakers: { Narrator: V.narr, Leo: V.boy, Mia: V.girl },
       script: [
-        ["Narrator", "Part Three. For each question, choose the correct answer. You will hear Mia talking to her friend Leo about her new band. [pause 5]"],
+        ["Narrator", "Part Three. For each question, choose the correct answer. You will hear Mia talking to her friend Leo about her new band. You now have twenty seconds to look at Part Three. [pause 20]"],
         ["Leo", "Mia, I heard you've started a band!"],
         ["Mia", "Yes! There are four of us – me, my brother and two girls from my class. I sing, and I play the keyboard a bit too."],
         ["Leo", "Cool. What kind of music do you play?"],
@@ -306,7 +306,7 @@
       title: "Helping at an animal centre", topic: "Work and animals",
       speakers: { Narrator: V.narr, Aunt: V.woman, Ben: V.boy2 },
       script: [
-        ["Narrator", "Part Three. For each question, choose the correct answer. You will hear Ben talking to his aunt about his weekend job at an animal centre. [pause 5]"],
+        ["Narrator", "Part Three. For each question, choose the correct answer. You will hear Ben talking to his aunt about his weekend job at an animal centre. You now have twenty seconds to look at Part Three. [pause 20]"],
         ["Aunt", "Ben, your mum says you've got a weekend job!"],
         ["Ben", "Well, it's not really a job – I don't get any money. I help at the animal centre on Saturdays."],
         ["Aunt", "How did you find it?"],
@@ -437,7 +437,7 @@
       title: "Birthday presents", topic: "Shopping and celebrations",
       speakers: { Narrator: V.narr, Mum: V.woman, Alex: V.boy },
       script: [
-        ["Narrator", "Part Five. For each question, choose the correct answer. You will hear Alex talking to his mum about his birthday party. What present did each friend give him? [pause 8]"],
+        ["Narrator", "Part Five. For each question, choose the correct answer. You will hear Alex talking to his mum about his birthday party. What present did each friend give him? You now have fifteen seconds to look at Part Five. [pause 15]"],
         ["Mum", "So, Alex, you got lots of presents at your party! What did Sam give you?"],
         ["Alex", "A computer game. I wanted a football shirt from him – he knows I love City – but the game's great."],
         ["Mum", "And Lucy?"],
@@ -463,7 +463,7 @@
       title: "A week at summer camp", topic: "Sport and free time",
       speakers: { Narrator: V.narr, Dad: V.man, Katie: V.girl3 },
       script: [
-        ["Narrator", "Part Five. For each question, choose the correct answer. You will hear Katie talking to her dad about a summer camp. Which activity will she do on each day? [pause 8]"],
+        ["Narrator", "Part Five. For each question, choose the correct answer. You will hear Katie talking to her dad about a summer camp. Which activity will she do on each day? You now have fifteen seconds to look at Part Five. [pause 15]"],
         ["Dad", "So, Katie, what's happening at the summer camp next week?"],
         ["Katie", "On Monday we're going sailing on the lake. I was hoping to go swimming, but they say the water's too cold."],
         ["Dad", "And Tuesday?"],
@@ -489,7 +489,7 @@
       title: "Where did they go?", topic: "Travel and holidays",
       speakers: { Narrator: V.narr, Girl: V.girl, Daniel: V.boy3 },
       script: [
-        ["Narrator", "Part Five. For each question, choose the correct answer. You will hear Daniel talking to a friend about his family's summer holidays. Where did each person go? [pause 8]"],
+        ["Narrator", "Part Five. For each question, choose the correct answer. You will hear Daniel talking to a friend about his family's summer holidays. Where did each person go? You now have fifteen seconds to look at Part Five. [pause 15]"],
         ["Girl", "Did your family all go away this summer, Daniel?"],
         ["Daniel", "Yes, but not together! My parents went to Greece. They wanted to go to Spain, like last year, but the flights were too expensive."],
         ["Girl", "And your sister?"],

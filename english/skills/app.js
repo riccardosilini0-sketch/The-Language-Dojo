@@ -269,7 +269,7 @@
   /* ----- recorded listening (exam format): the recording can be played twice before the answers are checked;
      the transcript (speaker labels without "#2", no [pause] marks) opens after checking ----- */
   const spName = sp => sp.replace(/#\d+$/, "");
-  const spoken = l => l.replace(/\s*\[pause [\d.]+\]\s*/g, " ").trim();
+  const spoken = l => l.replace(/\s*\[pause [\d.]+\]\s*/g, " ").replace(/\{([^|}]+)\|[^}]+\}/g, "$1").trim();  // {written|said}: the transcript shows the written form
   const lisPane = t => `${AUDIO[t.id]
       ? `<div class="audio-box lis-audio"><span class="al">${ICON.listening}Recording</span><audio controls preload="none" id="lisAudio" src="audio/${esc(AUDIO[t.id])}"></audio><span class="plays" id="lisPlays">You can listen twice.</span></div>`
       : `<div class="audio-box lis-audio"><span class="al">${ICON.listening}Recording</span><span class="plays">The recording is being prepared: it will be ready in a few minutes.</span></div>`}

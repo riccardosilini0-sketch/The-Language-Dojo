@@ -32,7 +32,8 @@
      video: {provider: "ted", slug, end, …} plays TED's own player (whole video); provider "youtube" plays a segment
    Listening (recorded with several Azure voices, in the format of the Cambridge exams)
      speakers: {name: voice}; script: [[speaker, line]]. "Woman#2" is a second woman (shown as "Woman");
-     "[pause 3]" in a line is a silence of 3 seconds (not shown in the transcript). The recording can be played
+     "[pause 3]" in a line is a silence of 3 seconds (not shown in the transcript). "{lead|led}": the transcript shows "lead",
+     the voice says "led" (for words the voice would read wrongly). The recording can be played
      twice before checking; then the transcript opens. The last field of every answer is a quote: the words of the
      script that give the answer, shown in the explanation.
      lmc      questions: [[question, [options], answer index, why, quote]], heads?: {index: "Extract One: …"}

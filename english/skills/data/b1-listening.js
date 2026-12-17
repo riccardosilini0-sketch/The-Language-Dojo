@@ -29,8 +29,8 @@
   const pics = (...k) => k.map(n => [`img/listen/${n}.svg`, ALT[n]]);
   const P1 = "Part One. There are seven questions in this part. For each question, choose the correct answer. Look at question one. [pause 4]";
   const P2 = "Part Two. For each question, choose the correct answer. [pause 4]";
-  const P3 = s => `Part Three. You will hear ${s}. For each question, write the correct answer in the gap. Write one or two words or a number or a date or a time. You now have some time to look at Part Three. [pause 5]`;
-  const P4 = s => `Part Four. You will hear ${s}. For each question, choose the correct answer. You now have some time to look at Part Four. [pause 5]`;
+  const P3 = s => `Part Three. You will hear ${s}. For each question, write the correct answer in the gap. Write one or two words or a number or a date or a time. You now have twenty seconds to look at Part Three. [pause 20]`;
+  const P4 = s => `Part Four. You will hear ${s}. For each question, choose the correct answer. You now have forty-five seconds to look at Part Four. [pause 45]`;
   const N = ["One", "Two", "Three", "Four", "Five", "Six", "Seven"];
   const q1 = (i, q) => ["Narrator", `${N[i]}. ${q} [pause 4]`];
   /* Part 2: the context of each conversation is read by the narrator and shown above its question */
