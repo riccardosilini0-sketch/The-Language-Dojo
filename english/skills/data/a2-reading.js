@@ -262,7 +262,7 @@ Skills.add(
       [["on"], "On + days of the week: on Tuesdays."],
       [["a"], "A lot = very much: I like it a lot."],
       [["Have"], "Present perfect question with ‘yet’: Have you made any new friends yet? ‘Made’ is the past participle, so ‘Did’ is not possible."],
-      [["in", "during", "over"], "In / during / over the holidays = at some time in the holidays."]
+      [["for", "in", "during", "over"], "For the holidays = for the whole holiday period; in / during / over the holidays = at some time in the holidays."]
     ] },
 
   { id: "a2-r5-party", skill: "use", level: 2, type: "open", time: 6, exam: "a2", part: "r5",
