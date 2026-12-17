@@ -5,7 +5,7 @@
 
    Common fields
      id      unique, used in the address (#t-<id>) and for audio files
-     skill   "reading" | "use" | "writing" | "listening"
+     skill   "reading" | "use" | "writing" | "listening" | "video"
      level   2 = A2 (Yellow belt) · 3 = B1 (Orange) · 4 = B2 (Green) · 5 = C1 (Blue)
      type    see below · title · topic · time (minutes)
 
@@ -27,6 +27,9 @@
      write    genre, words, prompt: [lines], input?: {title, lines}, notes?: [content points], notesLabel?,
               pictures?: [[image path, description]] (A2 Key Part 7 picture story),
               checklist: [..], language: [[function, [phrases]]], model: [[paragraph, comment]]
+   Video Comprehension (skill "video", data/video.js): the same video types as Listening (vtf, vmc), plus
+     vsentences  sentence completion with the exact words heard in the video: sentences as in "complete"
+     video: {provider: "ted", slug, end, …} plays TED's own player (whole video); provider "youtube" plays a segment
    Listening (recorded with several Azure voices)
      lmc      speakers: {name: voice}, script: [[speaker, line]], questions (as rmc)
      complete speakers, script, sentences: [[before, after, [accepted], why]]

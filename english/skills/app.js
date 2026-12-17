@@ -22,6 +22,7 @@
     use: I('<path d="M4 20 10 4h1l6 16M6.5 14h9"/><path d="M19 4v6"/>'),
     writing: I('<path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/><path d="M13.5 6.5l4 4"/>'),
     listening: I('<path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="7" rx="1.5"/><rect x="17" y="14" width="4" height="7" rx="1.5"/>'),
+    video: I('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3z"/>'),
     clock: I('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'), exam: I('<path d="M9 4h6l1 2h3v15H5V6h3z"/><path d="M9 12l2 2 4-4"/>'), copy: I('<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/>')
   };
 
@@ -29,7 +30,8 @@
     ["reading", "Reading", "Understand the main ideas, details, opinions and the structure of texts."],
     ["use", "Use of English", "Grammar and vocabulary in context: collocations, word formation and transformations."],
     ["writing", "Writing", "Exam-style writing tasks with self-assessment checklists and annotated model answers."],
-    ["listening", "Listening", "Authentic videos – talks, interviews and more – with questions at every level."]
+    ["listening", "Listening", "Authentic videos – talks, interviews and more – with questions at every level."],
+    ["video", "Video Comprehension", "Short educational videos, each with three tasks: true or false, multiple choice and sentence completion."]
   ];
   const skillName = k => (SKILLS.find(s => s[0] === k) || [k, k])[1];
   /* Cambridge English exams, part by part: every task with exam + part belongs to one part (data/exams.js) */
@@ -83,7 +85,7 @@
   const LEVELS = [2, 3, 4, 5];
   const TYPES = { notices: "Short texts", rmc: "Multiple choice", gapped: "Gapped text", match: "Multiple matching", cross: "Cross-text multiple matching", mcc: "Multiple-choice cloze", open: "Open cloze",
     wf: "Word formation", kwt: "Key word transformation", lmc: "Multiple choice", complete: "Sentence completion",
-    vmc: "Multiple choice", vtf: "True or false", vmatch: "Matching", vcomplete: "Note completion" };
+    vmc: "Multiple choice", vtf: "True or false", vmatch: "Matching", vcomplete: "Note completion", vsentences: "Sentence completion" };
   const INSTR = {
     notices: ["For each question, choose the correct answer."],
     rmc: ["Read the text and the questions. For each question, choose the correct answer."],
@@ -99,13 +101,14 @@
     vmc: ["Watch the video and choose the best answer for each question.", "You can watch it as many times as you need."],
     vtf: ["Watch the video and decide whether each statement is true or false.", "You can watch it as many times as you need."],
     vmatch: ["Watch the video and do the matching task.", "You can watch it as many times as you need."],
-    vcomplete: ["Watch the video and complete the notes with a word or a short phrase.", "You can watch it as many times as you need."]
+    vcomplete: ["Watch the video and complete the notes with a word or a short phrase.", "You can watch it as many times as you need."],
+    vsentences: ["Watch the video and complete the sentences with the words you hear (1–3 words or a number).", "You can watch it as many times as you need."]
   };
   const chip = l => B.chip(l, `${B.get(l).name} · ${CEFR[l]}`);
   /* Exercise headers (shared vocabulary in assets/js/exercises.js): TYPE · Title · Instruction */
   const EX = window.DojoEx;
   const TYPE_KEY = { notices: "readingShort", rmc: "readingMC", gapped: "readingGapped", match: "readingMatch", cross: "readingCross", mcc: "useMCC", open: "useOpen", wf: "useWF", kwt: "useKWT",
-    lmc: "listeningMC", complete: "listeningSentences", vmc: "listeningMC", vtf: "listeningTF", vmatch: "listeningMatch", vcomplete: "listeningNotes" };
+    lmc: "listeningMC", complete: "listeningSentences", vmc: "listeningMC", vtf: "listeningTF", vmatch: "listeningMatch", vcomplete: "listeningNotes", vsentences: "listeningSentences" };
   const typeLabel = t => t.type === "write" ? EX.TYPE.writing(t.genre) : EX.TYPE[TYPE_KEY[t.type]];
   const instruction = t => t.type === "write" ? "Read the task and write your answer. Then check it with the checklist and compare it with the model answer."
     : (t.instr || INSTR[t.type]).map(x => `<span>${x}</span>`).join(" ") + (t.type === "kwt" ? ` <span>Use between ${t.words.split("–")[0]} and ${t.words.split("–")[1]} words, including the word given.</span>` : "");
@@ -131,10 +134,14 @@
 
   /* ---------------- authentic video (official embedded player, privacy-enhanced mode) ---------------- */
   const mmss = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
-  const videoSrc = v => `https://www.youtube-nocookie.com/embed/${encodeURIComponent(v.id)}?start=${v.start || 0}${v.end ? `&end=${v.end}` : ""}&rel=0&modestbranding=1&playsinline=1`;
+  // provider "ted": TED's own player (embed.ted.com, whole talk, fewer ads); otherwise YouTube with the segment start and end
+  const videoSrc = v => v.provider === "ted"
+    ? `https://embed.ted.com/talks/lang/en/${encodeURIComponent(v.slug)}`
+    : `https://www.youtube-nocookie.com/embed/${encodeURIComponent(v.id)}?start=${v.start || 0}${v.end ? `&end=${v.end}` : ""}&rel=0&modestbranding=1&playsinline=1`;
   const videoPane = t => { const v = t.video; return `<div class="video-box">
-    <div class="vframe"><iframe id="vid" src="${videoSrc(v)}" title="${esc(v.speaker + ": " + v.title)}" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
-    <div class="vmeta"><span>${ICON.listening}<span>Segment</span> <b translate="no">${mmss(v.start || 0)} – ${mmss(v.end)}</b></span><button class="btn soft sm" type="button" data-act="restart-video">${ICON.restart} Restart the segment</button></div>
+    <div class="vframe"><iframe id="vid" src="${videoSrc(v)}" title="${esc(v.speaker + ": " + v.title)}" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+    <div class="vmeta">${v.provider === "ted" ? `<span>${ICON.listening}<span>Whole video</span> <b translate="no">${mmss(v.end)}</b></span><button class="btn soft sm" type="button" data-act="restart-video">${ICON.restart} Restart the video</button>`
+      : `<span>${ICON.listening}<span>Segment</span> <b translate="no">${mmss(v.start || 0)} – ${mmss(v.end)}</b></span><button class="btn soft sm" type="button" data-act="restart-video">${ICON.restart} Restart the segment</button>`}</div>
     <p class="vcredit"><span translate="no">${esc(v.speaker)}, “${esc(v.title)}”, <a href="${esc(v.page)}" target="_blank" rel="noopener">${esc(v.source)}</a>. ${esc(v.credit)}</span></p>
     <a class="btn soft sm" id="trLink" href="${esc(v.transcript)}" target="_blank" rel="noopener" hidden>Official transcript ↗</a></div>`; };
 
@@ -219,7 +226,7 @@
       ${t.intro ? `<p class="tk-context">${esc(t.intro)}</p>` : ""}`;
     const foot = `<div class="tk-foot" id="tkFoot"></div><div id="tkResult" aria-live="polite"></div>`;
     const builders = { notices: buildNotices, rmc: buildChoice, lmc: buildChoice, gapped: buildGapped, match: buildMatch, cross: buildMatch, mcc: buildCloze, open: buildCloze, wf: buildCloze, kwt: buildKwt, complete: buildComplete, write: buildWriting,
-      vmc: buildChoice, vtf: buildTrueFalse, vmatch: buildVideoMatch, vcomplete: buildComplete };
+      vmc: buildChoice, vtf: buildTrueFalse, vmatch: buildVideoMatch, vcomplete: buildComplete, vsentences: buildComplete };
     view().innerHTML = head + `<div id="tkBody"></div>` + (t.type === "write" ? "" : foot);
     builders[t.type](t, $("#tkBody"));
     if (t.type !== "write") drawFoot();
@@ -492,7 +499,7 @@
     if (a === "check") { if (cur.check()) { cur.checked = true; drawFoot(); } }
     else if (a === "reset") renderTask(cur.t);
     else if (a === "reveal") { cur.reveal(); toast("All the correct answers are shown."); $$("#tkBody .exp, #tkBody .exp-list").forEach(x => x.classList.add("open")); }
-    else if (a === "restart-video") { const f = $("#vid"); if (f) f.src = videoSrc(cur.t.video) + "&autoplay=1"; }
+    else if (a === "restart-video") { const f = $("#vid"), v = cur.t.video; if (f) f.src = videoSrc(v) + (v.provider === "ted" ? "" : "&autoplay=1"); }
     else if (a === "transcript") { const tr = $("#tr"); tr.hidden = !tr.hidden; b.textContent = tr.hidden ? "Show transcript" : "Hide transcript"; }
     else if (a === "model") { const m = $("#wrModel"); m.hidden = !m.hidden; b.textContent = m.hidden ? "Show model answer" : "Hide model answer"; if (!m.hidden) m.scrollIntoView({ behavior: "smooth", block: "start" }); }
     else if (a === "send") {
