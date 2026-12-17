@@ -7,6 +7,21 @@
    ===================================================================== */
 (function () {
   "use strict";
+  /* ---------- no selecting or copying ----------
+     Text, pictures and pages cannot be selected, copied, cut, dragged or opened with the right-click menu.
+     Fields where students write (inputs, text areas, editable areas) keep working normally, including copy and paste. */
+  (function noCopy() {
+    const FIELD = "input, textarea, select, [contenteditable]:not([contenteditable=false])";
+    const st = document.createElement("style");
+    st.textContent = `html, body, body *:not(input):not(textarea):not(select):not([contenteditable]) { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+      img, svg, video { -webkit-user-drag: none; }
+      input, textarea, select, [contenteditable] { -webkit-user-select: text; user-select: text; -webkit-touch-callout: default; }`;
+    document.head.appendChild(st);
+    const inField = e => { const t = e.target && e.target.nodeType === 3 ? e.target.parentElement : e.target; return t && t.closest && t.closest(FIELD); };
+    ["copy", "cut", "contextmenu", "dragstart", "selectstart"].forEach(ev =>
+      document.addEventListener(ev, e => { if (!inField(e)) e.preventDefault(); }, true));
+  })();
+
   const body = document.body;
   const ROOT = body.dataset.root || "";
   const PAGE = body.dataset.page || "home";
