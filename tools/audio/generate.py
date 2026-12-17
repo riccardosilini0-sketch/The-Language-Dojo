@@ -97,10 +97,10 @@ def pauses(t):
     return re.sub(r"\s*\[pause (\d+(?:\.\d+)?)\]\s*", brk, escape(t))
 
 
-def voice_el(v, t, rate, last, gap=0):
+def voice_el(v, t, rate, last, gap=0, turn=700):
     """One voice element. Dragon HD voices don't accept <prosody>: they set their own pace and intonation from the
     text; temperature 0.8 keeps them a little more consistent than the default."""
-    brk = "" if last else "<break time=\"700ms\"/>"
+    brk = "" if last else "".join(f"<break time=\"{min(5000, turn - i)}ms\"/>" for i in range(0, turn, 5000))
     if ":DragonHD" in v:
         txt = pauses(t)
         if gap: txt = re.sub(r"([.?!])(\s+)(?=[A-Z\"'‘“])", rf'\1<break time="{gap}ms"/>\2', txt)
@@ -111,8 +111,11 @@ def voice_el(v, t, rate, last, gap=0):
 def ssml_track(job):
     """Several voices in one recording: each part is [voice name, text], with a pause between turns."""
     n = len(job["parts"])
-    gap = hd_pace(job)[1]
-    body = "".join(voice_el(v, t, job.get("rate", RATE), job.get("hq") and i == n - 1, gap) for i, (v, t) in enumerate(job["parts"]))
+    tempo, gap, turn, before_narr = hd_pace(job)
+    parts = job["parts"]
+    body = "".join(voice_el(v, t, job.get("rate", RATE), job.get("hq") and i == n - 1, gap,
+                            turn + (before_narr if i + 1 < n and parts[i + 1][0] == NARRATOR and v != NARRATOR else 0))
+                   for i, (v, t) in enumerate(parts))
     return f"<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xml:lang=\"en-GB\">{body}</speak>".encode("utf-8")
 
 
@@ -150,14 +153,17 @@ def synth(job, path):
 
 
 # Pace of the listening recordings made only of Dragon HD voices. HD voices ignore <prosody rate>; slowing them
-# down afterwards (time stretch) sounded unnatural, so they keep their own speed; each level only gets a short pause
-# after each sentence, a little longer at the lower levels. Level: (tempo, pause after a sentence in ms); tempo 1.0 = no stretch.
-HD_PACE = {2: (1.0, 450), 3: (1.0, 350), 4: (1.0, 250), 5: (1.0, 200)}
+# down afterwards (time stretch) sounded unnatural, so they keep their own speed. Instead, the pauses grow at the
+# lower levels: after each sentence, between one speaker's turn and the next, and (longer) before the narrator speaks
+# again, i.e. at the end of an extract, so students have time to read the next question.
+# Level: (tempo, pause after a sentence, pause between turns, extra pause before the narrator) in ms; tempo 1.0 = no stretch.
+HD_PACE = {2: (1.0, 700, 1300, 2000), 3: (1.0, 550, 1100, 1500), 4: (1.0, 300, 900, 1000), 5: (1.0, 0, 750, 500)}
+NARRATOR = "en-GB-Ryan:DragonHDLatestNeural"
 
 
 def hd_pace(job):
-    if not job.get("parts") or not job.get("level") or not all(":DragonHD" in v for v, t in job["parts"]): return (1.0, 0)
-    return HD_PACE.get(job["level"], (1.0, 0))
+    if not job.get("parts") or not job.get("level") or not all(":DragonHD" in v for v, t in job["parts"]): return (1.0, 0, 700, 0)
+    return HD_PACE.get(job["level"], (1.0, 0, 700, 0))
 
 
 def hd_tempo(job):
@@ -174,7 +180,7 @@ def main():
         out = os.path.join(ROOT, cfg["dir"]); os.makedirs(out, exist_ok=True)
         amap = {}
         for job in [j for j in JOBS if j["set"] == name]:
-            sig = (json.dumps([job.get("rate"), job["parts"]] + (["hq2"] if job.get("hq") else []) + ([f"pace{hd_pace(job)}"] if hd_pace(job) != (1.0, 0) else []), ensure_ascii=False) if job.get("parts")
+            sig = (json.dumps([job.get("rate"), job["parts"]] + (["hq2"] if job.get("hq") else []) + ([f"pace{hd_pace(job)}"] if hd_pace(job) != (1.0, 0, 700, 0) else []), ensure_ascii=False) if job.get("parts")
                    else f"{VOICE[job['accent']]}|{RATE}|{job['text']}|{job.get('ipa') or ''}")
             fn = hashlib.sha1(sig.encode()).hexdigest()[:12] + ".mp3"
             path = os.path.join(out, fn)
