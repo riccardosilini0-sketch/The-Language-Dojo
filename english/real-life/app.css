@@ -125,8 +125,6 @@ mark.kx{background:none;color:inherit}
 /* B · listening layout: the player stays in view */
 .lis-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:22px;align-items:start}
 .lis-side{display:grid;gap:10px}
-.lis-side #trBtn{justify-self:start}
-.lis-side #trBox{max-height:60vh;overflow:auto;border-radius:var(--r-lg)}
 @media (min-width:981px){ .lis-side{position:sticky;top:16px} }
 .lis-main,.pr-acts{display:grid;gap:18px}
 

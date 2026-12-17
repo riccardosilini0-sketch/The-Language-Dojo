@@ -289,18 +289,13 @@
   const RLstate = { shown: {} };
 
   /* ----- B · listening comprehension ----- */
+  // no transcript in this step: the students answer by listening (the text is in step A only)
   function stepListening(l, box) {
-    box.innerHTML = `<p class="step-intro">Listen to the conversation as many times as you need, then do the activities. Check your answers after each one: the transcript opens when you have checked at least one activity.</p>
-      <div class="lis-grid"><div class="lis-side">${playerHtml(l, "compact")}
-        <button class="btn soft sm" type="button" data-act="transcript" id="trBtn" disabled>Show transcript</button>
-        <div id="trBox" hidden>${transcript(l, { cls: "small keys-off" })}</div></div>
+    box.innerHTML = `<p class="step-intro">Listen to the conversation as many times as you need, then do the activities. Check your answers after each one. The text is not shown here: answer by listening.</p>
+      <div class="lis-grid"><div class="lis-side">${playerHtml(l, "compact")}</div>
       <div class="lis-main">${l.listening.map((a, i) => activityHtml(l, a, "lis", i)).join("")}</div></div>`;
     bindPlayer(box, l);
-    bindActivities(box, l, l.listening, "lis", () => { $("#trBtn").disabled = false; });
-    box.addEventListener("click", e => {
-      const b = e.target.closest("[data-act=transcript]"); if (!b) return;
-      const tr = $("#trBox"); tr.hidden = !tr.hidden; b.textContent = tr.hidden ? "Show transcript" : "Hide transcript";
-    });
+    bindActivities(box, l, l.listening, "lis");
   }
 
   /* ----- C · vocabulary ----- */

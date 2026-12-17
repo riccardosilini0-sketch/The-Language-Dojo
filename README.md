@@ -164,7 +164,7 @@ The type names and the default instructions are defined once, in `assets/js/exer
 | Step | Content |
 |---|---|
 | A · The Dialogue | situation, speakers, audio player (line by line, slower speed, text hidden on the first listening, key expressions highlighted on request) |
-| B · Listening Comprehension | multiple choice, true/false/doesn't say, matching, speakers' intentions, gap fill with the line to replay |
+| B · Listening Comprehension | multiple choice, true/false/doesn't say, matching, speakers' intentions, gap fill with the line to replay; no transcript (the text is shown only in step A) |
 | C · Vocabulary in Context | English, Italian, meaning in the conversation, another example |
 | D · Useful Expressions & Communicative Functions | expressions grouped by function, with use and register |
 | E · Phrasal Verbs, Idioms & Natural English | meaning, the line of the dialogue, Italian equivalent, another example |
