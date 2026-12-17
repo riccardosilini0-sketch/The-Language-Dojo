@@ -60,7 +60,7 @@
       ["w1", "Writing Part 1", "Email", "Read an email and the notes on it, then write your answer using all the notes. About 100 words."],
       ["w2", "Writing Part 2", "Article or story", "Choose one task: an article or a story. About 100 words."]
     ] },
-    { id: "b2", name: "B2 First", level: 4, desc: "Cambridge English B2 First (FCE): Reading and Use of English in seven parts and Writing in two.", parts: [
+    { id: "b2", name: "B2 First", level: 4, desc: "Cambridge English B2 First (FCE): Reading and Use of English in seven parts, Writing in two and Listening in four.", parts: [
       ["u1", "Reading and Use of English Part 1", "Multiple-choice cloze", "A text with eight gaps: choose the word that fits each gap (4 options). Collocations, fixed phrases, phrasal verbs, linking words."],
       ["u2", "Reading and Use of English Part 2", "Open cloze", "A text with eight gaps: write one word in each gap. Grammar and fixed expressions."],
       ["u3", "Reading and Use of English Part 3", "Word formation", "A text with eight gaps: change the word in capitals to make the word that fits (prefixes, suffixes, plurals…)."],
@@ -69,7 +69,11 @@
       ["u6", "Reading and Use of English Part 6", "Gapped text", "Six sentences have been removed from a text: choose the one that fits each gap. One sentence is extra."],
       ["u7", "Reading and Use of English Part 7", "Multiple matching", "One long text in sections or several short texts: match ten statements to the right section."],
       ["w1", "Writing Part 1", "Essay", "Write an essay giving your opinion on a question, using the two notes and an idea of your own. 140–190 words."],
-      ["w2", "Writing Part 2", "Article, email, letter, review, report or story", "Choose one task from a choice of formats. 140–190 words."]
+      ["w2", "Writing Part 2", "Article, email, letter, review, report or story", "Choose one task from a choice of formats. 140–190 words."],
+      ["l1", "Listening Part 1", "Multiple choice", "Eight short extracts – monologues or conversations – with one question each (3 options): gist, opinion, attitude, purpose, agreement."],
+      ["l2", "Listening Part 2", "Sentence completion", "A talk by one speaker: complete ten sentences with a word or short phrase you hear."],
+      ["l3", "Listening Part 3", "Multiple matching", "Five short monologues on one theme: for each speaker, choose the right option from a list of eight (A–H)."],
+      ["l4", "Listening Part 4", "Multiple choice", "An interview or conversation with seven questions (3 options) on opinions, attitudes and details."]
     ] },
     { id: "c1", name: "C1 Advanced", level: 5, desc: "Cambridge English C1 Advanced (CAE): Reading and Use of English in eight parts, Writing in two and Listening in four.", parts: [
       ["u1", "Reading and Use of English Part 1", "Multiple-choice cloze", "A text with eight gaps: choose the word that fits each gap (4 options). Collocations, fixed phrases, idioms and fine differences of meaning."],
