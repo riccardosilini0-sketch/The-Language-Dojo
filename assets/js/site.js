@@ -319,7 +319,25 @@
   let leaving = false; // the bar is taking the student to the next activity
   const inFrame = window.top !== window || !!new URLSearchParams(location.search).get("ws");
   const todayGet = () => { if (inFrame) return null; try { const S = JSON.parse(sessionStorage.getItem(TODAY) || "null"); return S && S.items && S.items.length ? S : null; } catch (e) { return null; } };
-  const todayPut = S => { try { sessionStorage.setItem(TODAY, JSON.stringify(S)); } catch (e) {} };
+  const todayPut = S => { try { sessionStorage.setItem(TODAY, JSON.stringify(S)); } catch (e) {} todayKeep(S); };
+  /* Today's activities only: a copy of the work is kept on this device (localStorage), under the lesson and the
+     student's name and class (S.save, set by today.js), so that the student can close the page and finish later:
+     the list, the ticks, the scores and the answers written in every activity (the "dojo-today-log:" entries).
+     Copies older than 14 days are removed by today.js. Nothing else of the site is saved. */
+  let keepT = 0;
+  function todayKeep(S, now) {
+    if (!S || !S.save || inFrame) return;
+    clearTimeout(keepT);
+    const write = () => {
+      try {
+        const logs = {};
+        for (let k = 0; k < sessionStorage.length; k++) { const key = sessionStorage.key(k); if (key && key.indexOf("dojo-today-log:") === 0) logs[key.slice(15)] = JSON.parse(sessionStorage.getItem(key) || "[]"); }
+        localStorage.setItem(S.save, JSON.stringify({ v: 1, at: Date.now(), S, logs }));
+      } catch (e) {}
+    };
+    if (now) write(); else keepT = setTimeout(write, 300);
+  }
+  window.addEventListener("pagehide", () => { const S = todayGet(); if (S) todayKeep(S, true); });
   // one line in the teacher's sheet: one exercise checked, with its score
   function todaySend(S, ev, extra) {
     if (!S || !S.rec || !S.student || (ev !== "result" && ev !== "text")) return;
@@ -493,7 +511,7 @@
     let seed = 2166136261; for (const ch of page) seed = Math.imul(seed ^ ch.charCodeAt(0), 16777619) >>> 0;
     Math.random = function () { seed = (seed + 0x6D2B79F5) >>> 0; let x = seed; x = Math.imul(x ^ (x >>> 15), x | 1); x ^= x + Math.imul(x ^ (x >>> 7), x | 61); return ((x ^ (x >>> 14)) >>> 0) / 4294967296; };
     let log = []; try { log = JSON.parse(sessionStorage.getItem(KEY) || "[]"); } catch (e) {}
-    const save = () => { try { sessionStorage.setItem(KEY, JSON.stringify(log.slice(-800))); } catch (e) {} };
+    const save = () => { try { sessionStorage.setItem(KEY, JSON.stringify(log.slice(-800))); } catch (e) {} todayKeep(todayGet()); };
     // an element is found again by its place inside the page content (main) or inside the open dialog
     const roots = () => ({ m: document.querySelector("main") || body, d: [...document.querySelectorAll(".modal")].pop() });
     const where = el => { const r = roots(); for (const k of ["d", "m"]) if (r[k] && r[k].contains(el)) return [k, [...r[k].getElementsByTagName("*")].indexOf(el)]; return null; };
@@ -556,7 +574,7 @@
   }
   const list = (rows, title, id) => `${title ? `<h3 class="idx-h"${id ? ` id="${id}"` : ""}>${title}</h3>` : ""}<div class="idx-list">${rows.join("")}</div>`;
 
-  window.Dojo = { ROOT, url, esc, mark, icon, row, list, status, STATUS, catalog: C, toast, dialog, reveal, toView, lang: LANG, t, result, todaySend, todayLock, todayText, todayRec, todayOnce, transForms, transOk };
+  window.Dojo = { ROOT, url, esc, mark, icon, row, list, status, STATUS, catalog: C, toast, dialog, reveal, toView, lang: LANG, t, result, todaySend, todayKeep, todayLock, todayText, todayRec, todayOnce, transForms, transOk };
   // translate the page now, and everything the apps draw later
   if (DICT) {
     translate(document.body); translate(document.querySelector("title"));

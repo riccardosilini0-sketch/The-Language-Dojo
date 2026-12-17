@@ -104,3 +104,10 @@ body.td-noscroll{overflow:hidden}
 .td-end-s.top,.td-end-s.good{color:#2f7d4f}.td-end-s.mid{color:#b07a0c}.td-end-s.low{color:var(--shu)}
 @media (max-width:560px){ .td-end-main{flex-direction:column;align-items:flex-start;gap:14px} .td-ring{width:92px;height:92px} .td-ring b{width:70px;height:70px;font-size:22px} }
 body.today-lock .td-teacher{display:none}
+/* finishing later: the saved work found on this device */
+.td-name .td-resume-tip{color:var(--stone);font-size:14px;margin:14px 0 0}
+.td-resume .td-resume-n{margin:0 0 18px;font-size:16px}
+.td-resume .td-resume-n b{font-size:22px;margin-right:4px}
+.td-resume-b{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.td-resume-b .btn{margin-top:0}
+.td-resume .td-resume-who{color:var(--stone);font-size:14px;margin:16px 0 0}

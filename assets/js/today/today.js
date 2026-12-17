@@ -13,6 +13,7 @@
 (function () {
   "use strict";
   const { esc, toast, catalog: C } = window.Dojo;
+  const t = window.Dojo.t || (x => x);
   const ROOT = window.Dojo.ROOT || "../";
   const { SOURCES, CEFR } = window.DojoToday;
   const B = window.DojoBelts, EX = window.DojoEx;
@@ -71,10 +72,78 @@
      ================================================================= */
   function student(title, items) {
     const KEY = "dojo-today", sig = location.search;
+    /* finishing later (this lesson only, nothing else of the site): the work is kept on this device under
+       "dojo-today-save:<lesson>:<name|class>" (site.js, todayKeep) for 14 days. Opening the same link again and
+       typing the same name and class brings it back; with the teacher's sheet, the scores already recorded there
+       are brought back too, also on another device. */
+    const SAVE = "dojo-today-save:", DAYS = 14;
+    const fnv = str => { let h = 2166136261; for (const ch of str) h = Math.imul(h ^ ch.charCodeAt(0), 16777619) >>> 0; return h.toString(36); };
+    const lid = fnv([params.get("l") || "", params.get("t") || "", ...params.getAll("a")].join("\n"));
+    const norm = x => String(x || "").replace(/\s+/g, " ").trim().toLowerCase();
+    const saveKey = st => SAVE + lid + ":" + (st ? norm(st.name) + "|" + norm(st.klass) : "-");
+    const readSave = k => { try { const r = JSON.parse(localStorage.getItem(k) || "null"); return r && r.S && r.S.items && r.S.items.length === items.length ? r : null; } catch (e) { return null; } };
+    const dropSave = k => { try { localStorage.removeItem(k); } catch (e) {} };
+    try { // copies older than 14 days are removed
+      const old = Date.now() - DAYS * 864e5, gone = [];
+      for (let k = 0; k < localStorage.length; k++) { const key = localStorage.key(k); if (key && key.indexOf(SAVE) === 0) { let at = 0; try { at = JSON.parse(localStorage.getItem(key)).at || 0; } catch (e) {} if (at < old) gone.push(key); } }
+      gone.forEach(dropSave);
+    } catch (e) {}
+    const clearLogs = () => { try { const ks = []; for (let k = 0; k < sessionStorage.length; k++) { const key = sessionStorage.key(k); if (key && key.indexOf("dojo-today-log:") === 0) ks.push(key); } ks.forEach(k => sessionStorage.removeItem(k)); } catch (e) {} };
+    const fresh = () => ({ sig, list: location.href, title: title || "Today's activities", items: items.map(a => ({ href: new URL(href(a), location.href).href, label: label(a), title: a.title, sec: secTitle(a.sec) })), done: items.map(() => false), cur: -1,
+      rec: params.get("r") === "1" ? ENDPOINT : "", code: params.get("l") || "", once: params.get("o") === "1", student: null, scores: [], opened: [], started: Date.now() });
     let S = null; try { S = JSON.parse(sessionStorage.getItem(KEY) || "null"); } catch (e) {}
-    if (!S || S.sig !== sig) S = { sig, list: location.href, title: title || "Today's activities", items: items.map(a => ({ href: new URL(href(a), location.href).href, label: label(a), title: a.title, sec: secTitle(a.sec) })), done: items.map(() => false), cur: -1,
-      rec: params.get("r") === "1" ? ENDPOINT : "", code: params.get("l") || "", once: params.get("o") === "1", student: null, scores: [], opened: [] };
-    const save = () => { try { sessionStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+    if (!S || S.sig !== sig) { S = fresh(); clearLogs(); }
+    if (!S.rec && !S.save) S.save = saveKey(null); // no names asked: the work is kept under the link alone
+    // no names asked: a copy of this lesson on this device is offered when the link is opened in a new tab (read before anything is saved)
+    const r0 = !S.rec && !S.done.some(Boolean) && !(S.scores || []).some(Boolean) ? readSave(S.save) : null;
+    const save = () => { try { sessionStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} if (Dojo.todayKeep) Dojo.todayKeep(S); };
+    // the saved work comes back into this tab: the list, the scores and the answers inside every activity
+    const restore = r => {
+      clearLogs();
+      try { Object.keys(r.logs || {}).forEach(pg => sessionStorage.setItem("dojo-today-log:" + pg, JSON.stringify(r.logs[pg]))); } catch (e) {}
+      const keep = { sig, list: location.href, rec: S.rec, code: S.code, once: S.once };
+      S = Object.assign(r.S, keep); save();
+    };
+    const fmtDate = ms => { const d = new Date(ms || Date.now()); return `${d.getDate()}/${d.getMonth() + 1}/${d.getFullYear()}`; };
+    // the scores already in the teacher's sheet (another device, or this one after the copy was removed)
+    const fromSheet = () => new Promise(resolve => {
+      if (!S.rec || !S.student) return resolve(0);
+      const ctl = window.AbortController ? new AbortController() : null, tm = setTimeout(() => { if (ctl) ctl.abort(); resolve(0); }, 8000);
+      fetch(S.rec, { method: "POST", body: JSON.stringify({ v: 1, ev: "resume", lesson: S.title, code: S.code || "", student: S.student.name, klass: S.student.klass || "" }), signal: ctl ? ctl.signal : undefined })
+        .then(r => r.text()).then(txt => {
+          clearTimeout(tm);
+          let d = null; try { d = JSON.parse(txt); } catch (e) {} // an older script answers with plain text: nothing to bring back
+          if (!d || !Array.isArray(d.results)) return resolve(0);
+          let added = 0;
+          // the activity: its number in the list, checked against its title (the teacher may have changed the order)
+          const which = x => { const i = (+x.n || 0) - 1; if (S.items[i] && (!x.activity || S.items[i].title === x.activity)) return i; return S.items.findIndex(a => a.title === x.activity); };
+          S.scores = S.scores || []; S.final = S.final || {}; S.sent = S.sent || {};
+          d.results.forEach(x => {
+            const i = which(x); if (i < 0 || !(+x.total > 0)) return;
+            const sc = `${+x.score}/${+x.total}`;
+            if (S.once) { const fk = i + "|" + (x.title || ""); if (!S.final[fk]) S.final[fk] = sc; }
+            if (!S.done[i]) { S.done[i] = true; S.scores[i] = sc; added++; }
+          });
+          (d.texts || []).forEach(x => { const i = which(x); if (i < 0) return; S.sent[i] = true; if (!S.done[i]) { S.done[i] = true; added++; } });
+          save(); resolve(added);
+        }).catch(() => { clearTimeout(tm); resolve(0); });
+    });
+    // a saved copy was found: go on or start again
+    const askResume = (r, k, then) => {
+      const d = r.S.done.filter(Boolean).length;
+      $("#view").innerHTML = `
+        <div class="card td-name td-resume">
+          <h2>Welcome back!</h2>
+          <p>You started these activities on this device on <b translate="no">${fmtDate(r.S.started || r.at)}</b>.</p>
+          <p class="td-resume-n"><b translate="no">${d}/${r.S.items.length}</b> <span>activities done</span></p>
+          <div class="td-resume-b"><button type="button" class="btn primary lg" data-go>Continue where I left off ${ICON.arrow}</button>
+          <button type="button" class="btn soft" data-new>Start again</button></div>
+          ${r.S.student ? `<p class="td-resume-who"><span>Not you?</span> <button type="button" class="td-link" data-other>Use another name</button></p>` : ""}
+        </div>`;
+      $("[data-go]").onclick = () => { restore(r); then(true); };
+      $("[data-new]").onclick = () => { dropSave(k); clearLogs(); const st = S.student; S = fresh(); S.student = st; S.save = k; save(); then(false); };
+      const o = $("[data-other]"); if (o) o.onclick = () => { S.student = null; S.save = ""; askName(); };
+    };
     save();
     if (window.Dojo && Dojo.todayLock) Dojo.todayLock();
     document.body.classList.add("td-student");
@@ -91,14 +160,26 @@
           <label class="fl"><span>Name and surname</span><input id="sn" type="text" required maxlength="60" value="${esc(old.name || "")}" autocomplete="name"></label>
           <label class="fl"><span>Class</span><input id="sk" type="text" maxlength="20" value="${esc(old.klass || "")}" placeholder="e.g. 2N"></label>
           <button type="submit" class="btn primary lg">Start ${ICON.arrow}</button>
+          <p class="td-resume-tip">Did you start these activities before? Type the same name and class: you go on where you left off.</p>
         </form>`;
       $("#sn").focus();
-      $("#nameForm").addEventListener("submit", e => {
+      $("#nameForm").addEventListener("submit", async e => {
         e.preventDefault();
         const name = $("#sn").value.replace(/\s+/g, " ").trim(), klass = $("#sk").value.replace(/\s+/g, " ").trim();
         if (name.length < 2) { $("#sn").focus(); return; }
-        S.student = { name, klass }; save();
-        draw();
+        const st = { name, klass }, k = saveKey(st), same = S.save === k;
+        S.student = st; S.save = k;
+        const r = same ? null : readSave(k);
+        // the work done so far in this tab goes with the new name, unless that name has its own saved work
+        // "Start again" does not bring back the scores in the sheet, except with one attempt only (they are final)
+        const goOn = async cont => {
+          save();
+          $("#view").innerHTML = `<div class="ws-loading">Looking for your work…</div>`;
+          const n = cont === false && !S.once ? 0 : await fromSheet();
+          draw();
+          if (n) toast(n === 1 ? t("1 activity you had already done was found") : t(`${n} activities you had already done were found`));
+        };
+        if (r) askResume(r, k, goOn); else goOn();
       });
     };
     // the final page: the score of all the activities, in colour, with a message
@@ -139,15 +220,16 @@
         <p class="td-teacher">Are you the teacher? <a href="${esc(location.pathname + location.search.replace(/^\?/, "?edit=1&"))}">${ICON.edit} Edit this list</a></p>`;
     };
     $("#view").addEventListener("click", e => {
-      const t = e.target.closest("[data-tick]");
-      if (t) return; // activities are marked as done by the bar at the bottom, once the answers are checked
+      const tk = e.target.closest("[data-tick]");
+      if (tk) return; // activities are marked as done by the bar at the bottom, once the answers are checked
       if (e.target.closest("[data-name]")) { askName(); return; }
       const o = e.target.closest("[data-open]");
       if (o) { S.cur = +o.dataset.open; save(); }
     });
     // coming back with the browser's Back button: show the ticks set on the other pages
     window.addEventListener("pageshow", e => { if (!e.persisted) return; try { const s = JSON.parse(sessionStorage.getItem(KEY) || "null"); if (s && s.sig === sig) S = s; } catch (x) {} draw(); });
-    draw();
+    if (r0 && r0.S.done.some(Boolean)) askResume(r0, S.save, () => draw());
+    else draw();
   }
 
   /* =================================================================

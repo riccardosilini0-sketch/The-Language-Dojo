@@ -8,6 +8,9 @@
    one row per text (a text sent again after a change is a new row).
    Lessons with "One attempt only": only the first result of each exercise
    and the first text of each writing task are recorded.
+   Finishing later: when a student opens the lesson again (also on another
+   device) with the same name and class, the page asks this script which
+   exercises are already recorded ("resume") and ticks them.
 
    Setup (once):
    1. Create a Google Sheet (school account), e.g. "Language Dojo – Risultati".
@@ -46,6 +49,7 @@ function doPost(e) {
   let d;
   try { d = JSON.parse(e.postData.contents); } catch (err) { return out("bad request"); }
   if (!d || d.v !== 1 || !txt(d.student)) return out("ignored");
+  if (d.ev === "resume") return resume(d);
   if (d.ev === "text") return addText(d);
   if (d.ev !== "result" || !(+d.total > 0)) return out("ignored");
   const lock = LockService.getScriptLock();
@@ -80,6 +84,24 @@ function addText(d) {
     lock.releaseLock();
   }
   return out("ok");
+}
+
+/* finishing later: the scores and texts already recorded for this lesson, student and class, so that the
+   students' page can tick the activities done (also on another device). Only numbers and titles are returned,
+   never the texts written by the students. The last result of each exercise counts (the first with one attempt only). */
+function resume(d) {
+  const want = [txt(d.code) || txt(d.lesson), txt(d.student).toLowerCase(), txt(d.klass).toLowerCase()].join("\u0001");
+  const rows = (name, head) => { const sh = sheet(name, head); return sh.getLastRow() < 2 ? [] : sh.getRange(2, 1, sh.getLastRow() - 1, head.length).getValues(); };
+  const mine = r => [String(r[4]) || String(r[3]), String(r[1]).toLowerCase(), String(r[2]).toLowerCase()].join("\u0001") === want;
+  const by = {};
+  rows(LOG, HEAD).filter(mine).forEach(r => {
+    const k = r[5] + "\u0001" + r[8];
+    if (+d.once === 1 && by[k]) return;
+    by[k] = { n: r[5], activity: String(r[6]), title: String(r[8]), score: r[10], total: r[11] };
+  });
+  const texts = rows(TEXTS, HEAD_T).filter(mine).map(r => ({ n: r[5], activity: String(r[6]) }));
+  return ContentService.createTextOutput(JSON.stringify({ v: 1, results: Object.keys(by).map(k => by[k]), texts: texts }))
+    .setMimeType(ContentService.MimeType.JSON);
 }
 
 /* is there already a row for this lesson, student, activity and exercise? (columns as in HEAD and HEAD_T) */
