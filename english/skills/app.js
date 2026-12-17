@@ -50,7 +50,7 @@
       ["l4", "Listening Part 4", "Multiple choice", "Five short recordings – conversations and monologues – with one question each (3 options)."],
       ["l5", "Listening Part 5", "Matching", "A conversation: match five people or things to the right option from a list of eight (A–H)."]
     ] },
-    { id: "b1", name: "B1 Preliminary", level: 3, desc: "Cambridge English B1 Preliminary (PET): Reading in six parts and Writing in two.", parts: [
+    { id: "b1", name: "B1 Preliminary", level: 3, desc: "Cambridge English B1 Preliminary (PET): Reading in six parts, Writing in two and Listening in four.", parts: [
       ["r1", "Reading Part 1", "Short texts", "Five short texts – notices, labels, messages, emails. For each one, choose what it says (3 options)."],
       ["r2", "Reading Part 2", "Matching", "Five people want something: read eight short texts and choose the best one for each person."],
       ["r3", "Reading Part 3", "Multiple choice", "A longer text with five questions (4 options) on details, opinions, feelings and the writer’s purpose."],
@@ -58,7 +58,11 @@
       ["r5", "Reading Part 5", "Multiple-choice cloze", "A short text with six gaps: choose the word that fits each gap (4 options). Vocabulary: collocations, phrasal verbs, words that are easily confused."],
       ["r6", "Reading Part 6", "Open cloze", "A short text with six gaps: write one word in each gap. Grammar words: prepositions, pronouns, auxiliaries, articles…"],
       ["w1", "Writing Part 1", "Email", "Read an email and the notes on it, then write your answer using all the notes. About 100 words."],
-      ["w2", "Writing Part 2", "Article or story", "Choose one task: an article or a story. About 100 words."]
+      ["w2", "Writing Part 2", "Article or story", "Choose one task: an article or a story. About 100 words."],
+      ["l1", "Listening Part 1", "Multiple choice with pictures", "Seven short recordings: for each question, choose the correct picture (3 options)."],
+      ["l2", "Listening Part 2", "Multiple choice", "Six short conversations with one question each (3 options) on feelings, opinions and agreement."],
+      ["l3", "Listening Part 3", "Gap fill", "One speaker gives information: complete six notes with one or two words, a number, a date or a time."],
+      ["l4", "Listening Part 4", "Multiple choice", "An interview with six questions (3 options)."]
     ] },
     { id: "b2", name: "B2 First", level: 4, desc: "Cambridge English B2 First (FCE): Reading and Use of English in seven parts, Writing in two and Listening in four.", parts: [
       ["u1", "Reading and Use of English Part 1", "Multiple-choice cloze", "A text with eight gaps: choose the word that fits each gap (4 options). Collocations, fixed phrases, phrasal verbs, linking words."],
