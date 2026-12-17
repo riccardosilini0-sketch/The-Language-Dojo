@@ -504,6 +504,8 @@ window.DOJO_I18N = {
       "Video Comprehension": "Comprensione di video", "Short educational videos, each with three tasks: true or false, multiple choice and sentence completion.": "Brevi video didattici, ognuno con tre attività: vero o falso, scelta multipla e completamento di frasi.",
       "Watch the video and complete the sentences with the words you hear (1–3 words or a number).": "Guarda il video e completa le frasi con le parole che senti (da 1 a 3 parole o un numero).",
       "Whole video": "Video intero", "Restart the video": "Riavvia il video", "History of food and drink": "Storia del cibo e delle bevande", "Women in science": "Donne nella scienza",
+      "Animals": "Animali", "Food and science": "Cibo e scienza", "Environment": "Ambiente", "Language and the brain": "Lingue e cervello",
+      "Philosophy of science": "Filosofia della scienza", "Technology and ethics": "Tecnologia ed etica",
       "Segment": "Segmento", "Restart the segment": "Riavvia il segmento", "Official transcript ↗": "Trascrizione ufficiale ↗",
       "Authentic videos – talks, interviews and more – with questions at every level.": "Video autentici (conferenze, interviste e altro) con domande per ogni livello.",
       "Match each habit with the description Julian gives. There is one description you do not need.": "Abbina ogni abitudine alla descrizione che ne dà Julian. C'è una descrizione che non ti serve.",
