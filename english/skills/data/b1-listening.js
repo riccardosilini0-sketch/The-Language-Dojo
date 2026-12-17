@@ -4,11 +4,11 @@
    People and places in the recordings are invented. Pictures of Part 1: img/listen (tools/skills-pictures/icons.py). */
 (() => {
   const V = {
-    narr: "en-GB-ThomasNeural",
-    woman: "en-GB-Sonia:DragonHDLatestNeural", woman2: "en-GB-Ada:DragonHDLatestNeural", woman3: "en-GB-LibbyNeural", woman4: "en-GB-OliviaNeural",
-    man: "en-GB-Ryan:DragonHDLatestNeural", man2: "en-GB-Ollie:DragonHDLatestNeural", man3: "en-GB-OliverNeural", man4: "en-GB-NoahNeural",
-    girl: "en-GB-HollieNeural", girl2: "en-GB-MaisieNeural", girl3: "en-GB-BellaNeural", girl4: "en-GB-AbbiNeural",
-    boy: "en-GB-ElliotNeural", boy2: "en-GB-AlfieNeural", boy3: "en-GB-EthanNeural"
+    narr: "en-GB-Ryan:DragonHDLatestNeural",
+    woman: "en-GB-Sonia:DragonHDLatestNeural", woman2: "en-GB-Ada:DragonHDLatestNeural", woman3: "en-US-Ava:DragonHDLatestNeural", woman4: "en-US-Emma:DragonHDLatestNeural",
+    man: "en-US-Andrew:DragonHDLatestNeural", man2: "en-GB-Ollie:DragonHDLatestNeural", man3: "en-US-Brian:DragonHDLatestNeural", man4: "en-US-Davis:DragonHDLatestNeural",
+    girl: "en-US-Jenny:DragonHDLatestNeural", girl2: "en-US-Aria:DragonHDLatestNeural", girl3: "en-US-Nova:DragonHDLatestNeural", girl4: "en-US-Phoebe:DragonHDLatestNeural",
+    boy: "en-US-Steffan:DragonHDLatestNeural", boy2: "en-US-Adam:DragonHDLatestNeural", boy3: "en-US-Davis:DragonHDLatestNeural"
   };
   const ALT = {
     "clock-0630": "A clock showing half past six", "clock-0700": "A clock showing seven o'clock", "clock-0730": "A clock showing half past seven",

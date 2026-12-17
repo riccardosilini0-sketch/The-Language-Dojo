@@ -4,11 +4,11 @@
    Pictures of Part 1: img/listen (drawn by tools/skills-pictures/icons.py). */
 (() => {
   const V = {
-    narr: "en-GB-ThomasNeural",
-    woman: "en-GB-Sonia:DragonHDLatestNeural", woman2: "en-GB-Ada:DragonHDLatestNeural", woman3: "en-GB-LibbyNeural",
-    man: "en-GB-Ryan:DragonHDLatestNeural", man2: "en-GB-Ollie:DragonHDLatestNeural", man3: "en-GB-OliverNeural",
-    girl: "en-GB-HollieNeural", girl2: "en-GB-MaisieNeural", girl3: "en-GB-BellaNeural",
-    boy: "en-GB-ElliotNeural", boy2: "en-GB-AlfieNeural", boy3: "en-GB-EthanNeural"
+    narr: "en-GB-Ryan:DragonHDLatestNeural",
+    woman: "en-GB-Sonia:DragonHDLatestNeural", woman2: "en-GB-Ada:DragonHDLatestNeural", woman3: "en-US-Ava:DragonHDLatestNeural",
+    man: "en-US-Andrew:DragonHDLatestNeural", man2: "en-GB-Ollie:DragonHDLatestNeural", man3: "en-US-Brian:DragonHDLatestNeural",
+    girl: "en-US-Jenny:DragonHDLatestNeural", girl2: "en-US-Aria:DragonHDLatestNeural", girl3: "en-US-Nova:DragonHDLatestNeural",
+    boy: "en-US-Steffan:DragonHDLatestNeural", boy2: "en-US-Adam:DragonHDLatestNeural", boy3: "en-US-Davis:DragonHDLatestNeural"
   };
   const ALT = {
     "clock-0715": "A clock showing quarter past seven", "clock-0745": "A clock showing quarter to eight", "clock-0815": "A clock showing quarter past eight",

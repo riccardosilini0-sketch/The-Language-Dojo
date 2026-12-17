@@ -4,9 +4,9 @@
    People in the recordings are invented; facts about real things (graphite, Conté pencils, Galaxy Zoo…) are as reported in standard sources. */
 (() => {
   const V = {
-    narr: "en-GB-ThomasNeural",
-    w1: "en-GB-Ada:DragonHDLatestNeural", w2: "en-GB-Sonia:DragonHDLatestNeural", w3: "en-GB-LibbyNeural", w4: "en-GB-HollieNeural", w5: "en-GB-OliviaNeural", w6: "en-GB-AbbiNeural",
-    m1: "en-GB-Ollie:DragonHDLatestNeural", m2: "en-GB-Ryan:DragonHDLatestNeural", m3: "en-GB-ElliotNeural", m4: "en-GB-OliverNeural", m5: "en-GB-NoahNeural", m6: "en-GB-EthanNeural"
+    narr: "en-GB-Ryan:DragonHDLatestNeural",
+    w1: "en-GB-Ada:DragonHDLatestNeural", w2: "en-GB-Sonia:DragonHDLatestNeural", w3: "en-US-Ava:DragonHDLatestNeural", w4: "en-US-Emma:DragonHDLatestNeural", w5: "en-US-Jenny:DragonHDLatestNeural", w6: "en-US-Aria:DragonHDLatestNeural",
+    m1: "en-GB-Ollie:DragonHDLatestNeural", m2: "en-US-Andrew:DragonHDLatestNeural", m3: "en-US-Brian:DragonHDLatestNeural", m4: "en-US-Davis:DragonHDLatestNeural", m5: "en-US-Steffan:DragonHDLatestNeural", m6: "en-US-Adam:DragonHDLatestNeural"
   };
   const P1 = "Part One. You will hear three different extracts. For each question, choose the answer, A, B or C, which fits best according to what you hear. There are two questions for each extract. [pause 4]";
   const P2 = s => `Part Two. You will hear ${s}. For each question, complete the sentence with a word or short phrase. You now have some time to look at Part Two. [pause 5]`;

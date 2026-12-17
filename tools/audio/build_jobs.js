@@ -92,10 +92,7 @@ for (const f of skillFiles) {
 }
 sctx.window.Skills.tasks.forEach(t => {
   let parts = null;
-  /* A2 and B1 listening are read 6% slower; DragonHD voices ignore the rate, so at those levels they become their Neural versions */
-  const SLOW = { "en-GB-Sonia:DragonHDLatestNeural": "en-GB-SoniaNeural", "en-GB-Ryan:DragonHDLatestNeural": "en-GB-RyanNeural",
-    "en-GB-Ada:DragonHDLatestNeural": "en-GB-AdaMultilingualNeural", "en-GB-Ollie:DragonHDLatestNeural": "en-GB-OllieMultilingualNeural" };
-  if (t.skill === "listening" && t.script) parts = t.script.map(([sp, line]) => [t.level <= 3 ? SLOW[t.speakers[sp]] || t.speakers[sp] : t.speakers[sp], line]);
+  if (t.skill === "listening" && t.script) parts = t.script.map(([sp, line]) => [t.speakers[sp], line]);
   else if (t.skill === "reading" && t.voice) {
     if (t.text) parts = t.text.map(p => [t.voice, p.replace(/\s*\[\d+\]\s*/g, " ")]);
     if (t.sections) parts = t.sections.flatMap(([l, name, text]) => [[t.voice, `${l}. ${name}.`], [t.voice, text]]);

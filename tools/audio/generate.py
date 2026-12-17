@@ -44,7 +44,7 @@ SETS = {
 }
 # if a voice is not available in the Azure region, use the main British voices instead
 FALLBACK_FEMALE = "en-GB-SoniaNeural"; FALLBACK_MALE = "en-GB-RyanNeural"
-MALE_VOICES = ("Ryan", "Thomas", "Oliver", "Alfie", "Elliot", "Ethan", "Noah", "Connor", "William", "Andrew", "Guy", "Ollie")
+MALE_VOICES = ("Ryan", "Thomas", "Oliver", "Alfie", "Elliot", "Ethan", "Noah", "Connor", "William", "Andrew", "Guy", "Ollie", "Brian", "Davis", "Steffan", "Adam")
 FALLBACKS = []  # voices the Azure region refused (printed at the end)
 
 
@@ -72,8 +72,8 @@ def ffmpeg_clean_hq(src, dst):
                     "-codec:a", "libmp3lame", "-b:a", "64k", dst], check=True)
 
 
-def ffmpeg_clean(src, dst):
-    af = ("silenceremove=start_periods=1:start_threshold=-50dB:start_silence=0.05,"
+def ffmpeg_clean(src, dst, tempo=1.0):
+    af = (f"atempo={tempo:.3f}," if tempo != 1.0 else "") + ("silenceremove=start_periods=1:start_threshold=-50dB:start_silence=0.05,"
           "areverse,silenceremove=start_periods=1:start_threshold=-50dB:start_silence=0.15,areverse,"
           "loudnorm=I=-18:TP=-2:LRA=7")
     subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", src, "-ac", "1", "-ar", "24000", "-af", af,
@@ -141,7 +141,17 @@ def synth(job, path):
         raise SystemExit(f"Azure kept refusing '{job.get('text') or job['key']}' (rate limit)")
     with tempfile.NamedTemporaryFile(suffix=".mp3", delete=False) as f:
         f.write(raw)
-    (ffmpeg_clean_hq if job.get("hq") else ffmpeg_clean)(f.name, path); os.unlink(f.name)
+    if job.get("hq"): ffmpeg_clean_hq(f.name, path)
+    else: ffmpeg_clean(f.name, path, hd_tempo(job))
+    os.unlink(f.name)
+
+
+def hd_tempo(job):
+    """Dragon HD voices ignore <prosody rate>: a recording made only of Dragon HD voices that should be slower
+    (A2 and B1 listening, "-6%") is slowed down afterwards, keeping the pitch (ffmpeg atempo)."""
+    rate = job.get("rate") or ""
+    if not job.get("parts") or not rate.endswith("%") or not all(":DragonHD" in v for v, t in job["parts"]): return 1.0
+    return max(0.5, 1 + float(rate[:-1]) / 100) if float(rate[:-1]) < 0 else 1.0
 
 
 def main():
@@ -154,7 +164,7 @@ def main():
         out = os.path.join(ROOT, cfg["dir"]); os.makedirs(out, exist_ok=True)
         amap = {}
         for job in [j for j in JOBS if j["set"] == name]:
-            sig = (json.dumps([job.get("rate"), job["parts"]] + (["hq2"] if job.get("hq") else []), ensure_ascii=False) if job.get("parts")
+            sig = (json.dumps([job.get("rate"), job["parts"]] + (["hq2"] if job.get("hq") else []) + (["tempo"] if hd_tempo(job) != 1.0 else []), ensure_ascii=False) if job.get("parts")
                    else f"{VOICE[job['accent']]}|{RATE}|{job['text']}|{job.get('ipa') or ''}")
             fn = hashlib.sha1(sig.encode()).hexdigest()[:12] + ".mp3"
             path = os.path.join(out, fn)

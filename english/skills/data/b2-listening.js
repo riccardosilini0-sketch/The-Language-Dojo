@@ -4,11 +4,11 @@
    People, places and organisations in the recordings are invented. */
 (() => {
   const V = {
-    narr: "en-GB-ThomasNeural",
-    w1: "en-GB-Ada:DragonHDLatestNeural", w2: "en-GB-Sonia:DragonHDLatestNeural", w3: "en-GB-LibbyNeural", w4: "en-GB-OliviaNeural",
-    m1: "en-GB-Ollie:DragonHDLatestNeural", m2: "en-GB-Ryan:DragonHDLatestNeural", m3: "en-GB-OliverNeural", m4: "en-GB-NoahNeural",
-    g1: "en-GB-HollieNeural", g2: "en-GB-MaisieNeural", g3: "en-GB-BellaNeural", g4: "en-GB-AbbiNeural",
-    b1: "en-GB-ElliotNeural", b2: "en-GB-AlfieNeural", b3: "en-GB-EthanNeural"
+    narr: "en-GB-Ryan:DragonHDLatestNeural",
+    w1: "en-GB-Ada:DragonHDLatestNeural", w2: "en-GB-Sonia:DragonHDLatestNeural", w3: "en-US-Ava:DragonHDLatestNeural", w4: "en-US-Emma:DragonHDLatestNeural",
+    m1: "en-GB-Ollie:DragonHDLatestNeural", m2: "en-US-Andrew:DragonHDLatestNeural", m3: "en-US-Brian:DragonHDLatestNeural", m4: "en-US-Adam:DragonHDLatestNeural",
+    g1: "en-US-Jenny:DragonHDLatestNeural", g2: "en-US-Aria:DragonHDLatestNeural", g3: "en-US-Nova:DragonHDLatestNeural", g4: "en-US-Phoebe:DragonHDLatestNeural",
+    b1: "en-US-Steffan:DragonHDLatestNeural", b2: "en-US-Adam:DragonHDLatestNeural", b3: "en-US-Davis:DragonHDLatestNeural"
   };
   const P1 = "Part One. You will hear people talking in eight different situations. For each question, choose the best answer, A, B or C. [pause 4]";
   const P2 = s => `Part Two. You will hear ${s}. For each question, complete the sentence with a word or short phrase. You now have some time to look at Part Two. [pause 5]`;
