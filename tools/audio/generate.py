@@ -150,9 +150,9 @@ def synth(job, path):
 
 
 # Pace of the listening recordings made only of Dragon HD voices. HD voices ignore <prosody rate>; slowing them
-# down afterwards (time stretch) sounded unnatural, so they keep their own speed and the lower levels only get a
-# short pause after each sentence. Level: (tempo, pause after a sentence in ms); tempo 1.0 = no stretch.
-HD_PACE = {2: (1.0, 400), 3: (1.0, 250)}
+# down afterwards (time stretch) sounded unnatural, so they keep their own speed; each level only gets a short pause
+# after each sentence, a little longer at the lower levels. Level: (tempo, pause after a sentence in ms); tempo 1.0 = no stretch.
+HD_PACE = {2: (1.0, 450), 3: (1.0, 350), 4: (1.0, 250), 5: (1.0, 200)}
 
 
 def hd_pace(job):
