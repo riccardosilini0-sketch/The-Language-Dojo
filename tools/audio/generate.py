@@ -18,7 +18,7 @@ Outputs:
   english/real-life/audio/*.mp3        + english/real-life/data/audio.js (window.RL_AUDIO): one track per line
                                          of each dialogue (speaker's voice) and per word or expression
 """
-import hashlib, json, os, re, subprocess, sys, tempfile, time, urllib.request, urllib.error
+import shutil, hashlib, json, os, re, subprocess, sys, tempfile, time, urllib.request, urllib.error
 from xml.sax.saxutils import escape, quoteattr
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -120,12 +120,13 @@ def ssml_track(job):
     return f"<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xml:lang=\"en-GB\">{body}</speak>".encode("utf-8")
 
 
-def synth(job, path):
+def fetch(job, data=None):
+    """One request to Azure (with retries and replacement voices); returns the MP3 bytes and the job actually used."""
     for attempt in range(8):
         wait = MIN_GAP - (time.time() - _last[0])
         if wait > 0: time.sleep(wait)
         _last[0] = time.time()
-        req = urllib.request.Request(f"https://{REGION}.tts.speech.microsoft.com/cognitiveservices/v1", data=(ssml_track(job) if job.get("parts") else ssml(job)), method="POST",
+        req = urllib.request.Request(f"https://{REGION}.tts.speech.microsoft.com/cognitiveservices/v1", data=(data(job) if data else ssml_track(job) if job.get("parts") else ssml(job)), method="POST",
                                      headers={"Ocp-Apim-Subscription-Key": KEY, "Content-Type": "application/ssml+xml",
                                               "X-Microsoft-OutputFormat": "audio-48khz-192kbitrate-mono-mp3" if job.get("hq") else "audio-48khz-96kbitrate-mono-mp3", "User-Agent": "LanguageDojoAudio"})
         try:
@@ -146,6 +147,13 @@ def synth(job, path):
             raise SystemExit(f"Azure error {e.code} for '{job.get('text') or job['key']}': {e.read()[:300]!r}")
     else:
         raise SystemExit(f"Azure kept refusing '{job.get('text') or job['key']}' (rate limit)")
+    return raw, job
+
+
+def synth(job, path):
+    if job.get("parts") and job.get("level"):
+        return synth_listening(job, path)
+    raw, job = fetch(job)
     with tempfile.NamedTemporaryFile(suffix=".mp3", delete=False) as f:
         f.write(raw)
     if job.get("hq"): ffmpeg_clean_hq(f.name, path)
@@ -158,7 +166,7 @@ def synth(job, path):
 # lower levels: after each sentence, between one speaker's turn and the next, and (longer) before the narrator speaks
 # again, i.e. at the end of an extract, so students have time to read the next question.
 # Level: (tempo, pause after a sentence, pause between turns, extra pause before the narrator) in ms; tempo 1.0 = no stretch.
-HD_PACE = {2: (1.0, 700, 1300, 2000), 3: (1.0, 550, 1100, 1500), 4: (1.0, 300, 900, 1000), 5: (1.0, 0, 750, 500)}
+HD_PACE = {2: (1.0, 700, 1000, 2300), 3: (1.0, 550, 900, 1700), 4: (1.0, 300, 800, 1200), 5: (1.0, 0, 700, 600)}
 NARRATOR = "en-GB-Ryan:DragonHDLatestNeural"
 
 
@@ -171,6 +179,72 @@ def hd_tempo(job):
     return hd_pace(job)[0]
 
 
+# Dragon HD voices shorten any <break> longer than about one second, so the long silences of a listening track
+# ("[pause 45]", the end of an extract) are not sent to Azure: the track is synthesised in pieces cut at those
+# silences, and the pieces are joined with real silence of the exact length (ffmpeg).
+MAX_BREAK = 1000
+
+
+def listening_pieces(job):
+    """[("say", [(voice, text, break_after_ms), …]), ("sil", ms), …] for one listening track."""
+    tempo, gap, turn, before_narr = hd_pace(job)
+    parts, items = job["parts"], []
+    for i, (v, t) in enumerate(parts):
+        bits = re.split(r"\s*\[pause (\d+(?:\.\d+)?)\]\s*", t)
+        for k, b in enumerate(bits):
+            if k % 2: items.append(("sil", int(float(b) * 1000)))
+            elif b.strip(): items.append(("say", v, b.strip()))
+        if i + 1 < len(parts):
+            items.append(("sil", turn + (before_narr if parts[i + 1][0] == NARRATOR and v != NARRATOR else 0)))
+    # consecutive silences add up; a silence of up to MAX_BREAK between two speeches stays a <break>, a longer one is a cut
+    out, cur, pending = [], [], 0
+    for it in items:
+        if it[0] == "sil": pending += it[1]; continue
+        if cur and pending <= MAX_BREAK: cur[-1][2] = pending
+        else:
+            if cur: out.append(("say", cur)); cur = []
+            if pending: out.append(("sil", pending))
+        pending = 0
+        cur.append([it[1], it[2], 0])
+    if cur: out.append(("say", cur))
+    return out
+
+
+def piece_ssml(elems, gap):
+    body = ""
+    for n, (v, t, after) in enumerate(elems):
+        txt = pauses(t)
+        if gap: txt = re.sub(r"([.?!])(\s+)(?=[A-Z\"'‘“])", rf'\1<break time="{gap}ms"/>\2', txt)
+        brk = f"<break time=\"{min(after, MAX_BREAK)}ms\"/>" if after and n + 1 < len(elems) else ""
+        body += f"<voice name={quoteattr(v)} parameters=\"temperature=0.8\">{txt}{brk}</voice>"
+    return f"<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xml:lang=\"en-GB\">{body}</speak>".encode("utf-8")
+
+
+def synth_listening(job, path):
+    gap = hd_pace(job)[1]
+    tmp = tempfile.mkdtemp()
+    wavs = []
+    trim = ("silenceremove=start_periods=1:start_threshold=-50dB:start_silence=0.03,"
+            "areverse,silenceremove=start_periods=1:start_threshold=-50dB:start_silence=0.08,areverse")
+    pieces = listening_pieces(job)
+    for n, (kind, val) in enumerate(pieces):
+        w = os.path.join(tmp, f"{n:03d}.wav")
+        if kind == "sil":
+            subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-f", "lavfi", "-i", "anullsrc=r=24000:cl=mono", "-t", f"{val / 1000:.3f}", w], check=True)
+        else:
+            part_job = dict(job, parts=[[v, t] for v, t, a in val])
+            raw, used = fetch(part_job, data=lambda j, val=val: piece_ssml([[pv, pt, a] for (pv, pt), (_, _, a) in zip(j["parts"], val)], gap))
+            m = os.path.join(tmp, f"{n:03d}.mp3"); open(m, "wb").write(raw)
+            subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", m, "-ac", "1", "-ar", "24000", "-af", trim, w], check=True)
+        wavs.append(w)
+    lst = os.path.join(tmp, "list.txt")
+    open(lst, "w").write("".join(f"file '{w}'\n" for w in wavs))
+    joined = os.path.join(tmp, "all.wav")
+    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-f", "concat", "-safe", "0", "-i", lst, "-c", "copy", joined], check=True)
+    ffmpeg_clean(joined, path)
+    shutil.rmtree(tmp, ignore_errors=True)
+
+
 def main():
     if not KEY or not REGION:
         raise SystemExit("AZURE_SPEECH_KEY / AZURE_SPEECH_REGION are not set (repository secrets).")
@@ -181,7 +255,7 @@ def main():
         out = os.path.join(ROOT, cfg["dir"]); os.makedirs(out, exist_ok=True)
         amap = {}
         for job in [j for j in JOBS if j["set"] == name]:
-            sig = (json.dumps([job.get("rate"), job["parts"]] + (["hq2"] if job.get("hq") else []) + ([f"pace{hd_pace(job)}"] if hd_pace(job) != (1.0, 0, 700, 0) else []), ensure_ascii=False) if job.get("parts")
+            sig = (json.dumps([job.get("rate"), job["parts"]] + (["hq2"] if job.get("hq") else []) + ([f"pace{hd_pace(job)}", "pieces1"] if job.get("level") else []), ensure_ascii=False) if job.get("parts")
                    else f"{VOICE[job['accent']]}|{RATE}|{job['text']}|{job.get('ipa') or ''}")
             fn = hashlib.sha1(sig.encode()).hexdigest()[:12] + ".mp3"
             path = os.path.join(out, fn)
