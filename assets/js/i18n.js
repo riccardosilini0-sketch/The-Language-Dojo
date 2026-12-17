@@ -254,7 +254,7 @@ window.DOJO_I18N = {
       /* ---------- Real-Life English ---------- */
       "Real-Life English": "Real-Life English", "Real-Life English sections": "Sezioni di Real-Life English",
       "Dialogues, useful expressions and role plays, from A2 to B2": "Dialoghi, espressioni utili e role play, dall'A2 al B2",
-      "Speaking and interaction": "Produzione e interazione orale",
+      "Dialogues": "Dialoghi",
       "Real conversations to listen to, the expressions people actually use, and role plays to get ready to speak in class.": "Conversazioni reali da ascoltare, le espressioni che si usano davvero e role play per prepararsi a parlare in classe.",
       "Dialogues and role plays": "Dialoghi e role play", "Recorded dialogues, A2 to B2": "Dialoghi registrati, dall'A2 al B2",
       "Useful expressions by function": "Espressioni utili per funzione comunicativa", "Phrasal verbs and idioms": "Phrasal verbs ed espressioni idiomatiche", "Role plays for class": "Role play per la classe",

@@ -33,7 +33,7 @@ window.DOJO_CATALOG = {
     { id: "grammar", name: "Grammar", icon: "grammar", intro: "From the foundations to complex sentences: start with the topic you need to practise." },
     { id: "lexis", name: "Verbs and vocabulary", icon: "verbs", intro: "The words and combinations that grammar alone doesn't give you." },
     { id: "pronunciation", name: "Pronunciation", icon: "pronunciation", intro: "The sounds, stress and rhythm of English." },
-    { id: "communication", name: "Speaking and interaction", icon: "speaking", intro: "Real conversations to listen to, the expressions people actually use, and role plays to get ready to speak in class." },
+    { id: "communication", name: "Dialogues", icon: "speaking", intro: "Real conversations to listen to, the expressions people actually use, and role plays to get ready to speak in class." },
     { id: "skills", name: "Skills", icon: "reading", intro: "Reading, use of English, writing and listening tasks on real topics." },
     { id: "writing-system", name: "Writing system", icon: "writing", intro: "The scripts of the language, one character at a time." },
   ],
