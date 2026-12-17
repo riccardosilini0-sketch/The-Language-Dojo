@@ -149,11 +149,10 @@ def synth(job, path):
     os.unlink(f.name)
 
 
-# Exam pace of the listening recordings made only of Dragon HD voices. HD voices ignore <prosody rate> and speak
-# at about 210-230 words a minute, much faster than the exams; so the recording is slowed with a high-quality
-# time stretch (ffmpeg rubberband, pitch unchanged) and a short pause is added after each sentence.
-# Level: (tempo, pause after a sentence in ms). Aim: about 140-150 wpm (A2), 160 (B1), 180 (B2), 190 (C1).
-HD_PACE = {2: (0.78, 450), 3: (0.84, 300), 4: (0.90, 150), 5: (0.97, 0)}
+# Pace of the listening recordings made only of Dragon HD voices. HD voices ignore <prosody rate>; slowing them
+# down afterwards (time stretch) sounded unnatural, so they keep their own speed and the lower levels only get a
+# short pause after each sentence. Level: (tempo, pause after a sentence in ms); tempo 1.0 = no stretch.
+HD_PACE = {2: (1.0, 400), 3: (1.0, 250)}
 
 
 def hd_pace(job):
