@@ -158,6 +158,13 @@
           if (t.checklist) parts.push({ k: "p", text: "Checklist: " + t.checklist.join(" · "), style: "instr" });
           break;
         case "lmc": case "vmc": media(); parts.push({ k: "q", items: t.questions.map(([q, o, a, why]) => mc(q, o, a, why, null)) }); break;
+        // pictures cannot be printed: each option is described in words
+        case "lpic": media(); parts.push({ k: "q", items: t.questions.map(([q, o, a, why]) => mc(q, o.map(p => p[1]), a, why, null)) }); break;
+        case "lmatch": media(); t.tasks.forEach(k => {
+          parts.push({ k: "p", text: k.ask });
+          parts.push({ k: "p", text: k.options.map(([l, d]) => `${l}  ${d}`).join("\n") });
+          parts.push({ k: "q", items: k.items.map(([it, l, why]) => ({ t: "gap", text: `${it}   ___`, ans: ["A"], key: l, why })) });
+        }); break;
         case "vtf": media(); parts.push({ k: "q", items: t.statements.map(([s, v, why]) => ({ t: "tf", text: s, key: v ? "True" : "False", why })) }); break;
         case "vmatch": media(); parts.push({ k: "p", text: t.ask }); parts.push({ k: "p", text: t.options.map(([k, d]) => `${k}  ${d}`).join("\n") }); parts.push({ k: "q", items: t.items.map(([it, l, why]) => ({ t: "gap", text: `${it}   ___`, ans: ["A"], key: l, why })) }); break;
         case "complete": case "vcomplete": case "vsentences": media(); parts.push({ k: "q", items: t.sentences.map(([a, b, acc, why]) => ({ t: "gap", text: `${a} ___ ${b}`, ans: [acc[0]], key: acc.join(" / "), why })) }); break;

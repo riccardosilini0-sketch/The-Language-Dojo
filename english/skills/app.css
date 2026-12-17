@@ -235,3 +235,24 @@
 /* skill pages: tasks that are also in Cambridge Exams */
 .sk-exam{font:600 11.5px/1.2 var(--sans);color:var(--sumi-2);background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:3px 9px;margin-right:10px;white-space:nowrap}
 @media (max-width:640px){ .sk-exam{display:none} }
+
+/* recorded listening in the exam format */
+.lis-audio{flex-wrap:wrap}
+.lis-audio .plays{flex-basis:100%;font:500 12.5px/1.4 var(--sans);color:var(--stone)}
+.lis-audio audio.spent{display:none}
+.transcript .narr{color:var(--stone);font-style:italic}
+.qhead{font:700 13px/1.4 var(--sans);letter-spacing:.02em;color:var(--sumi-2);margin:18px 0 8px;padding-top:10px;border-top:1px solid var(--line)}
+.qhead:first-child{margin-top:0;padding-top:0;border-top:0}
+.notes-title{font-size:15px;border-top:0;padding-top:0}
+.why .evq{margin:8px 0 0;padding:8px 12px;border-left:3px solid var(--line);background:var(--paper);border-radius:0 8px 8px 0;font-size:14px}
+.why .evq span{display:block;font:600 11px/1.3 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--stone);margin-bottom:3px}
+.why .evq q{font-style:italic;quotes:"“" "”"}
+/* A2 Key Listening Part 1: three pictures for each question */
+.pics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:8px}
+.picb{position:relative;display:block;padding:6px;border:1.5px solid var(--line);border-radius:12px;background:#fff;cursor:pointer;text-align:left}
+.picb img{display:block;width:100%;height:auto;border-radius:8px}
+.picb .k{position:absolute;top:8px;left:8px;z-index:1}
+.picb.on{border-color:var(--sumi);box-shadow:0 0 0 2px var(--sumi) inset}
+.picb.right{border-color:var(--ok);box-shadow:0 0 0 2px var(--ok) inset}
+.picb.wrong{border-color:var(--shu);box-shadow:0 0 0 2px var(--shu) inset;opacity:.8}
+.picb:disabled{cursor:default}

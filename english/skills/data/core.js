@@ -30,9 +30,15 @@
    Video Comprehension (skill "video", data/video.js): the same video types as Listening (vtf, vmc), plus
      vsentences  sentence completion with the exact words heard in the video: sentences as in "complete"
      video: {provider: "ted", slug, end, …} plays TED's own player (whole video); provider "youtube" plays a segment
-   Listening (recorded with several Azure voices)
-     lmc      speakers: {name: voice}, script: [[speaker, line]], questions (as rmc)
-     complete speakers, script, sentences: [[before, after, [accepted], why]]
+   Listening (recorded with several Azure voices, in the format of the Cambridge exams)
+     speakers: {name: voice}; script: [[speaker, line]]. "Woman#2" is a second woman (shown as "Woman");
+     "[pause 3]" in a line is a silence of 3 seconds (not shown in the transcript). The recording can be played
+     twice before checking; then the transcript opens. The last field of every answer is a quote: the words of the
+     script that give the answer, shown in the explanation.
+     lmc      questions: [[question, [options], answer index, why, quote]], heads?: {index: "Extract One: …"}
+     lpic     questions: [[question, [[image, description] ×3], answer index, why, quote]] (A2 Key Part 1)
+     complete notesTitle?, sentences: [[before, after, [accepted], why, quote]]
+     lmatch   tasks: [{ ask, options: [[letter, text]], items: [[label, letter, why, quote]] }]
    ===================================================================== */
 window.Skills = {
   tasks: [],

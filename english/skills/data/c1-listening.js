@@ -1,0 +1,472 @@
+/* Skill Development — Cambridge C1 Advanced, Listening Parts 1–4.
+   Original scripts and tasks written for Language Dojo in the format of the exam, recorded with Azure voices
+   (several voices in one track). The last field of every answer quotes the words of the recording that give it.
+   People in the recordings are invented; facts about real things (graphite, Conté pencils, Galaxy Zoo…) are as reported in standard sources. */
+(() => {
+  const V = {
+    narr: "en-GB-ThomasNeural",
+    w1: "en-GB-Ada:DragonHDLatestNeural", w2: "en-GB-Sonia:DragonHDLatestNeural", w3: "en-GB-LibbyNeural", w4: "en-GB-HollieNeural", w5: "en-GB-OliviaNeural", w6: "en-GB-AbbiNeural",
+    m1: "en-GB-Ollie:DragonHDLatestNeural", m2: "en-GB-Ryan:DragonHDLatestNeural", m3: "en-GB-ElliotNeural", m4: "en-GB-OliverNeural", m5: "en-GB-NoahNeural", m6: "en-GB-EthanNeural"
+  };
+  const P1 = "Part One. You will hear three different extracts. For each question, choose the answer, A, B or C, which fits best according to what you hear. There are two questions for each extract. [pause 4]";
+  const P2 = s => `Part Two. You will hear ${s}. For each question, complete the sentence with a word or short phrase. You now have some time to look at Part Two. [pause 5]`;
+  const P3 = s => `Part Three. You will hear ${s}. For each question, choose the answer, A, B, C or D, which fits best according to what you hear. You now have some time to look at Part Three. [pause 5]`;
+  const P4 = s => `Part Four. You will hear five short extracts in which people talk about ${s}. While you listen, you must complete both tasks. You now have some time to look at Part Four. [pause 5]`;
+  const spk = ["Speaker 1", "Speaker 2", "Speaker 3", "Speaker 4", "Speaker 5"];
+
+  Skills.add(
+    /* ---------- Part 1 · three extracts, two questions each ---------- */
+    { id: "c1-l1-opinions", skill: "listening", level: 5, type: "lmc", time: 10, exam: "c1", part: "l1",
+      title: "Three conversations: a film, an office, a lecture", topic: "Arts, work and science",
+      speakers: { Narrator: V.narr, Woman: V.w1, Man: V.m1, "Man#2": V.m2, "Woman#2": V.w2, "Woman#3": V.w4, "Man#3": V.m3 },
+      heads: { 0: "Extract One · You hear two friends talking about a documentary they have both watched.", 2: "Extract Two · You hear two colleagues talking about a change in their office.", 4: "Extract Three · You hear two students discussing a lecture on memory." },
+      script: [
+        ["Narrator", P1],
+        ["Narrator", "Extract One. You hear two friends talking about a documentary they have both watched. [pause 6]"],
+        ["Woman", "Did you get round to watching that documentary about Helena Marsh, the novelist who stopped publishing?"],
+        ["Man", "I did, last night. I'd expected one of those reverent portraits where everyone queues up to praise the genius, but it was far more interesting than that."],
+        ["Woman", "That's what struck me too. The director clearly admires her, but she isn't afraid to let people say unflattering things. Her former editor was quite scathing about how difficult she was to work with."],
+        ["Man", "Yes, though I could have done without all the dramatised scenes – an actress playing her as a young woman, staring out of windows. It felt like padding."],
+        ["Woman", "Oh, I didn't mind those. What frustrated me was the ending. After an hour and a half of build-up, we never actually find out why she stopped writing. They just leave it hanging."],
+        ["Man", "Well, maybe that's the point. Nobody really knows, and the film's honest enough not to invent an answer."],
+        ["Woman", "I suppose so. I'd still have liked a theory or two. [pause 4]"],
+        ["Narrator", "Extract Two. You hear two colleagues talking about a change in their office. [pause 6]"],
+        ["Man#2", "Have you seen the email about the new office layout? No more desks of our own – we'll just grab whichever one's free each morning."],
+        ["Woman#2", "I have. To be honest, I'm not as horrified as most people seem to be. Half the desks are empty on any given day anyway, with everyone working from home on Mondays and Fridays."],
+        ["Man#2", "That's true, but it's not really about space, is it? It's about having somewhere that's yours. I keep all my reference books on my desk, and I'm not going to carry them around in a bag."],
+        ["Woman#2", "They're promising lockers."],
+        ["Man#2", "Lockers! As if that solves anything. What bothers me most is that nobody asked us. The decision was made months ago, and now we're being told it's an exciting opportunity."],
+        ["Woman#2", "Fair enough – the consultation was non-existent. Look, why don't we put together a list of what would make it workable – quiet areas, decent storage – and take it to the facilities manager? If enough of us sign it, they'll have to listen."],
+        ["Man#2", "I suppose it's better than just complaining. [pause 4]"],
+        ["Narrator", "Extract Three. You hear two students discussing a lecture on memory. [pause 6]"],
+        ["Woman#3", "What did you make of the lecture this morning? I thought the part about eyewitness testimony was fascinating."],
+        ["Man#3", "It was, but what really got me was the experiment where people were shown photos of themselves as children in a hot-air balloon – photos that had been faked – and a fair number of them later 'remembered' the trip in detail."],
+        ["Woman#3", "I know. It makes you wonder how many of your own memories are reconstructions."],
+        ["Man#3", "Exactly. I'd always assumed that a memory was like a recording – that it might fade, but it wouldn't change. Apparently every time you recall something, you rebuild it."],
+        ["Woman#3", "The lecturer made it sound a bit more alarming than it is, though. Most of what we remember is broadly accurate; it's the details that drift. I'm not about to start doubting everything I've ever experienced."],
+        ["Man#3", "Fair point. Still, I'll think twice before I argue with my sister about what happened on holiday."]
+      ],
+      questions: [
+        ["What does the woman appreciate about the documentary?", ["It includes criticism of the novelist.", "It uses dramatised scenes effectively.", "It explains why the novelist stopped writing."], 0,
+          "She likes the fact that the director lets people 'say unflattering things'. She only 'didn't mind' the dramatised scenes, and she complains that the film doesn't explain why the novelist stopped.",
+          "The director clearly admires her, but she isn't afraid to let people say unflattering things."],
+        ["How does the man feel about the ending of the documentary?", ["He thinks it was the right choice.", "He found it as frustrating as the woman did.", "He believes the director should have offered a theory."], 0,
+          "For him, not giving an answer is honest: nobody knows. It is the woman who wanted a theory.",
+          "Nobody really knows, and the film's honest enough not to invent an answer."],
+        ["What annoys the man most about the change?", ["Staff were not asked for their views.", "There will be nowhere to keep his books.", "There will be fewer desks."], 0,
+          "He mentions his books, but 'what bothers me most' is that nobody asked them.",
+          "What bothers me most is that nobody asked us."],
+        ["What does the woman suggest doing?", ["presenting practical proposals to someone in charge", "refusing to use the new system", "asking to keep their own desks"], 0,
+          "She suggests a list of what would make it workable, signed by many colleagues, for the facilities manager.",
+          "why don't we put together a list of what would make it workable – quiet areas, decent storage – and take it to the facilities manager?"],
+        ["What surprised the man most?", ["that remembering something can change the memory itself", "that eyewitnesses are often unreliable", "that childhood memories fade more quickly than others"], 0,
+          "He had thought a memory was like a recording that might fade but not change; he learned that we rebuild a memory every time we recall it. Eyewitness testimony is what interested the woman.",
+          "Apparently every time you recall something, you rebuild it."],
+        ["What is the woman's opinion of the lecture?", ["It exaggerated how unreliable memory is.", "It focused too much on eyewitness testimony.", "It did not explain the experiment clearly."], 0,
+          "She thinks the lecturer made it sound 'more alarming than it is': most memories are broadly accurate.",
+          "The lecturer made it sound a bit more alarming than it is, though."]
+      ] },
+
+    { id: "c1-l1-learning", skill: "listening", level: 5, type: "lmc", time: 10, exam: "c1", part: "l1",
+      title: "Three conversations: a language, a photographer, a book club", topic: "Learning, work and leisure",
+      speakers: { Narrator: V.narr, Man: V.m2, Woman: V.w1, Interviewer: V.w2, Photographer: V.m1, "Woman#2": V.w3, "Man#2": V.m4 },
+      heads: { 0: "Extract One · You hear two friends talking about learning a language.", 2: "Extract Two · You hear part of an interview with a wildlife photographer.", 4: "Extract Three · You hear two friends talking about a book club." },
+      script: [
+        ["Narrator", P1],
+        ["Narrator", "Extract One. You hear two friends talking about learning a language. [pause 6]"],
+        ["Man", "How are the Spanish classes going?"],
+        ["Woman", "Better than I expected, actually. I was dreading the speaking – I'm hopeless at that sort of thing – but the teacher has a way of making you forget you're being assessed. You just end up chatting."],
+        ["Man", "So what's the hard part?"],
+        ["Woman", "Honestly? Finding the time to do anything between classes. I keep telling myself I'll do twenty minutes a day with an app, and then it's eleven o'clock at night and I haven't even opened it."],
+        ["Man", "I had the same problem with German. What worked for me was attaching it to something I already did – listening to a podcast on the way to work instead of the news."],
+        ["Woman", "That's not a bad idea. I've got a forty-minute drive every morning."],
+        ["Man", "There you go. Though I'll admit my grammar never really improved – just my listening. [pause 4]"],
+        ["Narrator", "Extract Two. You hear part of an interview with a wildlife photographer. [pause 6]"],
+        ["Interviewer", "People often say your job must require enormous patience. Is that true?"],
+        ["Photographer", "It's true, but not in the way people imagine. They picture me sitting serenely in a hide for days, perfectly content. In reality I'm often bored, cold and convinced I've chosen the wrong spot. Patience isn't a feeling; it's a decision you keep making."],
+        ["Interviewer", "And what about the moment when the animal finally appears?"],
+        ["Photographer", "Oddly, that's when I'm calmest. All the preparation – knowing the light, knowing the animal's habits – means the shot itself is almost automatic. The real skill is in the weeks beforehand. What I find hardest now is the editing afterwards: choosing three images out of four thousand. I'd much rather be back in the hide. [pause 4]"],
+        ["Narrator", "Extract Three. You hear two friends talking about a book club. [pause 6]"],
+        ["Woman#2", "I'm thinking of leaving the book club, to be honest."],
+        ["Man#2", "Really? I thought you loved it."],
+        ["Woman#2", "I love the people. It's the books. We've read five novels in a row about unhappy families in big country houses. I'd like something different – a bit of science, or history."],
+        ["Man#2", "Why don't you suggest it? Nobody's ever said we can only read fiction."],
+        ["Woman#2", "I did, months ago. Everyone nodded and then chose another novel."],
+        ["Man#2", "Hmm. Well, I'd miss you. Maybe you could offer to choose the next one yourself. People find it much harder to say no to a specific book than to a general idea."],
+        ["Woman#2", "That's true. I'll give it one more try."]
+      ],
+      questions: [
+        ["What does the woman find most difficult about learning Spanish?", ["studying regularly outside lessons", "speaking in class", "using a language-learning app"], 0,
+          "She expected speaking to be hard, but the teacher makes it easy. The problem is finding time between classes; the app is something she never opens.",
+          "Finding the time to do anything between classes."],
+        ["What does the man say about his own experience?", ["His method improved some skills more than others.", "He gave up because he had no time.", "He found apps more useful than podcasts."], 0,
+          "The podcasts improved his listening, but not his grammar.",
+          "Though I'll admit my grammar never really improved – just my listening."],
+        ["According to the photographer, what is patience in his work?", ["something he has to choose to keep up", "a quality he has naturally", "a state of calm that he enjoys"], 0,
+          "He is often bored and cold: patience is 'a decision you keep making', not a feeling.",
+          "Patience isn't a feeling; it's a decision you keep making."],
+        ["Which part of his work does he find most challenging?", ["selecting the images to use", "waiting for animals to appear", "taking the photograph itself"], 0,
+          "When the animal appears he is calmest; the hardest part is choosing a few images out of thousands.",
+          "What I find hardest now is the editing afterwards: choosing three images out of four thousand."],
+        ["Why is the woman thinking of leaving the book club?", ["She is tired of the kind of books chosen.", "She dislikes some of the other members.", "She has no time to read the books."], 0,
+          "She loves the people, but they keep choosing the same kind of novel.",
+          "I love the people. It's the books."],
+        ["What does the man advise her to do?", ["propose a particular book", "suggest reading non-fiction in general", "start a club of her own"], 0,
+          "She has already made a general suggestion; he advises choosing one specific book, which is harder to refuse.",
+          "Maybe you could offer to choose the next one yourself."]
+      ] },
+
+    { id: "c1-l1-choices", skill: "listening", level: 5, type: "lmc", time: 10, exam: "c1", part: "l1",
+      title: "Three conversations: a festival, a course, a town centre", topic: "Leisure, work and current affairs",
+      speakers: { Narrator: V.narr, Man: V.m4, Woman: V.w2, "Woman#2": V.w1, "Man#2": V.m2, "Man#3": V.m1, "Woman#3": V.w5 },
+      heads: { 0: "Extract One · You hear two friends talking about a music festival.", 2: "Extract Two · You hear a woman telling a colleague about a training course.", 4: "Extract Three · You hear two people discussing a plan to close a town centre to cars." },
+      script: [
+        ["Narrator", P1],
+        ["Narrator", "Extract One. You hear two friends talking about a music festival. [pause 6]"],
+        ["Man", "So what was the highlight of the festival for you?"],
+        ["Woman", "Not what I expected. I went for the headliners, obviously, but the set I keep thinking about was a folk trio on the smallest stage, at eleven in the morning. There were maybe thirty people there."],
+        ["Man", "I know who you mean. I walked past them on my way to get coffee. They sounded good."],
+        ["Woman", "They were extraordinary. I've already bought their album. The headliners were fine, but the sound was terrible from where we were standing – you could hardly hear the vocals."],
+        ["Man", "That's the problem with those huge stages. Next year I'm going to spend less time queuing for the main acts and more time wandering around. [pause 4]"],
+        ["Narrator", "Extract Two. You hear a woman telling a colleague about a training course. [pause 6]"],
+        ["Woman#2", "The negotiation course was better than I'd feared. I assumed it would be all role-play – I can't stand role-play – but most of it was analysing real cases."],
+        ["Man#2", "Anything you'll actually use?"],
+        ["Woman#2", "One thing, really. The trainer argued that most negotiations fail not because people ask for too much but because they don't find out what the other side actually needs. I realised I go into meetings with a list of demands and almost no questions."],
+        ["Man#2", "Sounds familiar."],
+        ["Woman#2", "The only downside was the timing – three full days at our busiest point in the month. I spent every evening catching up on emails. [pause 4]"],
+        ["Narrator", "Extract Three. You hear two people discussing a plan to close a town centre to cars. [pause 6]"],
+        ["Man#3", "Did you see the council's going ahead with closing the old town to cars?"],
+        ["Woman#3", "About time. The air on the main square was unbearable in summer."],
+        ["Man#3", "I don't disagree, but I'm worried about the shops. Half of them depend on people driving in from the villages."],
+        ["Woman#3", "That's what they said in other towns, and the number of shoppers actually went up once people could walk around in peace. Admittedly, it took a couple of years."],
+        ["Man#3", "A couple of years is a long time if you're a small business with rent to pay."],
+        ["Woman#3", "True. They really should offer some kind of support during the transition – lower business rates, perhaps."],
+        ["Man#3", "Now that I'd agree with."]
+      ],
+      questions: [
+        ["What made the strongest impression on the woman?", ["a performance by a little-known band", "the size of the crowd at the main stage", "the quality of the sound"], 0,
+          "She went for the headliners, but she keeps thinking about a folk trio on the smallest stage. The sound at the main stage was terrible.",
+          "the set I keep thinking about was a folk trio on the smallest stage, at eleven in the morning."],
+        ["What does the man plan to do differently next year?", ["explore the smaller stages more", "arrive earlier for the main acts", "buy albums before the festival"], 0,
+          "He will spend less time queuing for the main acts and more time 'wandering around'.",
+          "Next year I'm going to spend less time queuing for the main acts and more time wandering around."],
+        ["What did the woman learn on the course?", ["the importance of asking questions in a negotiation", "how to make more ambitious demands", "how to use role-play to prepare"], 0,
+          "Negotiations fail when people don't find out what the other side needs; she realised she asks almost no questions.",
+          "I realised I go into meetings with a list of demands and almost no questions."],
+        ["What was the disadvantage of the course?", ["It took place at an inconvenient time.", "It included too much role-play.", "It focused on unrealistic situations."], 0,
+          "She feared role-play, but most of the course was real cases. The problem was the timing.",
+          "The only downside was the timing – three full days at our busiest point in the month."],
+        ["What is the man's main concern about the plan?", ["It may harm local businesses.", "It will make air pollution worse elsewhere.", "It was decided without consultation."], 0,
+          "He agrees about the air, but he is worried about shops that depend on people driving in.",
+          "I don't disagree, but I'm worried about the shops."],
+        ["What do the speakers agree about?", ["Businesses need help while the change takes effect.", "The plan should be delayed by two years.", "The number of shoppers will fall permanently."], 0,
+          "She says the council should offer support during the transition, and he agrees ('Now that I'd agree with').",
+          "They really should offer some kind of support during the transition – lower business rates, perhaps."]
+      ] },
+
+    /* ---------- Part 2 · a talk, eight sentences to complete ---------- */
+    { id: "c1-l2-conservator", skill: "listening", level: 5, type: "complete", time: 10, exam: "c1", part: "l2",
+      title: "A museum conservator", topic: "Work and the arts",
+      speakers: { Narrator: V.narr, Tom: V.m1 },
+      script: [
+        ["Narrator", P2("a man called Tom Hadley talking about his work as a museum conservator")],
+        ["Tom", "Hi, everyone. When people hear that I'm a conservator, they usually picture me in a white coat, restoring old masterpieces so they look brand new. In fact, the first rule of my profession is almost the opposite: do as little as possible. Every intervention is a risk, and anything I add should be reversible, so that a conservator in a hundred years' time can undo it."],
+        ["Tom", "I specialise in textiles – tapestries, costumes, flags – which surprises people, because they assume paintings are the glamorous end of the job. Actually, fabric is far more fragile than paint on canvas. The biggest enemy isn't time, it's light. A dress can lose its colour in a matter of months if it's displayed near a window, which is why textile galleries are always so dim."],
+        ["Tom", "Humidity matters too. Too dry and fibres become brittle; too damp and you get mould – and, worse, insects. The pest we dread most isn't the moth, as you might expect, but a tiny beetle whose larvae eat wool and silk. We put sticky traps around every gallery and check them every week."],
+        ["Tom", "One of the most satisfying projects I've worked on was a set of military flags from the nineteenth century. They'd been folded and kept in a cupboard for decades, and the creases had become so sharp that the silk was splitting along them. We couldn't simply iron them, of course. Instead we used gentle humidification, a few centimetres at a time, until the silk relaxed enough to lie flat. It took four months for a single flag."],
+        ["Tom", "People often ask whether I wish I could just make things look perfect. Honestly, no. A repair that's invisible is a kind of lie. Our approach is to make repairs visible close up but not from a normal viewing distance. If you stand a metre away, you see the object as a whole; if you put your nose to the glass, you can see exactly where we've been."],
+        ["Tom", "The part of the job that nobody warns you about is the paperwork. Every single treatment has to be documented in detail – photographs, materials, measurements – because the record is as important as the repair. I probably spend a third of my week writing reports."],
+        ["Tom", "If you're thinking of this career, my advice is to learn some chemistry. I came into it from an art history degree and had to go back and study chemistry at evening classes, which was hard work. Understanding how materials react is at the heart of everything we do."]
+      ],
+      sentences: [
+        ["Tom says that anything a conservator adds to an object should be", ".", ["reversible"], "Reversible, so that a future conservator can undo it.", "anything I add should be reversible"],
+        ["Tom works mainly with", ", which are more fragile than paintings.", ["textiles", "fabrics", "fabric"], "He specialises in textiles: tapestries, costumes and flags.", "I specialise in textiles – tapestries, costumes, flags"],
+        ["According to Tom, the greatest threat to fabric is", ".", ["light"], "Not time but light: that is why textile galleries are dim.", "The biggest enemy isn't time, it's light."],
+        ["The insect that conservators fear most is a type of", ".", ["beetle"], "Not the moth, but a tiny beetle.", "The pest we dread most isn't the moth, as you might expect, but a tiny beetle"],
+        ["The silk of the flags was splitting along the", "that had formed during storage.", ["creases"], "The flags had been folded for decades, and the silk split along the creases.", "the creases had become so sharp that the silk was splitting along them."],
+        ["Treating one flag took", ".", ["four months", "4 months"], "Four months for a single flag.", "It took four months for a single flag."],
+        ["Tom's repairs are designed to be visible only", ".", ["close up", "close-up", "up close", "from close up"], "Visible close up, not from a normal viewing distance.", "Our approach is to make repairs visible close up but not from a normal viewing distance."],
+        ["Tom spends about", "of his week writing reports.", ["a third", "one third", "1/3", "a third of"], "A third of his week goes on documentation.", "I probably spend a third of my week writing reports."]
+      ] },
+
+    { id: "c1-l2-norway", skill: "listening", level: 5, type: "complete", time: 10, exam: "c1", part: "l2",
+      title: "Cycling to the North Cape", topic: "Travel",
+      speakers: { Narrator: V.narr, Rachel: V.w1 },
+      script: [
+        ["Narrator", P2("a woman called Rachel Hunt talking about a long cycling journey in Norway")],
+        ["Rachel", "Thanks for having me. Three summers ago I cycled from Bergen, on the west coast of Norway, all the way to the North Cape – just over three thousand kilometres in nine weeks. I'm not an athlete. Before the trip, the longest ride I'd ever done was a weekend tour with friends."],
+        ["Rachel", "The idea came from a photograph in a dentist's waiting room, of all places – a tiny red house on an island, with mountains rising straight out of the sea behind it. I tore the page out, which I'm not proud of, and kept it on my fridge for two years."],
+        ["Rachel", "Planning took longer than I expected. The coast is so broken up by fjords that you're constantly catching ferries – I took sixty-three in total – and each one had to be fitted into my day. I learned to treat ferry timetables as seriously as the weather forecast."],
+        ["Rachel", "People assume the hardest part was the cold. It wasn't; I had good clothing. The real problem was the light. North of the Arctic Circle, in June, the sun simply doesn't set, and my body had no idea when to sleep. I ended up wearing an eye mask even in the tent, and setting an alarm to tell me to stop cycling, because otherwise I'd just keep going until midnight."],
+        ["Rachel", "Food was the other challenge. In the north, shops can be very far apart, and many close early on Saturdays and don't open at all on Sundays. More than once I arrived on a Saturday afternoon to find a locked door and had to make dinner out of porridge oats and a bar of chocolate."],
+        ["Rachel", "What I didn't expect was the kindness of strangers. Norwegians have a reputation for being reserved, and at first that seemed true. But a fisherman in the Lofoten Islands, who barely said a word to me on the quay, turned up an hour later with a bag of fresh cod and a frying pan."],
+        ["Rachel", "Physically, the trip changed me less than you'd imagine – I didn't lose much weight, because I ate constantly. What changed was my sense of distance. Before, a hundred kilometres felt like a long way; now it feels like a pleasant day."],
+        ["Rachel", "And the red house? I never found it. I think I cycled past dozens that looked almost the same. Oddly, that doesn't bother me at all."]
+      ],
+      sentences: [
+        ["Before the trip, Rachel's longest ride had been a", "with friends.", ["weekend tour"], "A weekend tour with friends: she is 'not an athlete'.", "the longest ride I'd ever done was a weekend tour with friends."],
+        ["Rachel first saw the photograph that inspired her in a", ".", ["dentist's waiting room", "dentists waiting room", "dentist's", "dentist waiting room"], "In a dentist's waiting room – she tore the page out.", "The idea came from a photograph in a dentist's waiting room"],
+        ["During the journey Rachel took", "ferries.", ["63", "sixty-three", "sixty three"], "Sixty-three ferries, because of the fjords.", "I took sixty-three in total"],
+        ["According to Rachel, the most difficult thing was the", ".", ["light"], "Not the cold: the light, because the sun doesn't set in June.", "The real problem was the light."],
+        ["She set an", "to make herself stop cycling.", ["alarm"], "An alarm told her when to stop; she also wore an eye mask to sleep.", "setting an alarm to tell me to stop cycling"],
+        ["On some Saturdays her dinner was porridge oats and", ".", ["chocolate", "a bar of chocolate", "a chocolate bar"], "Porridge oats and a bar of chocolate, when the shops were closed.", "had to make dinner out of porridge oats and a bar of chocolate."],
+        ["In the Lofoten Islands, a", "brought her fish and a frying pan.", ["fisherman"], "A fisherman who had barely spoken to her.", "a fisherman in the Lofoten Islands, who barely said a word to me on the quay, turned up an hour later with a bag of fresh cod and a frying pan."],
+        ["The main thing that changed for Rachel was her sense of", ".", ["distance"], "Her sense of distance: a hundred kilometres now feels like a pleasant day.", "What changed was my sense of distance."]
+      ] },
+
+    { id: "c1-l2-pencil", skill: "listening", level: 5, type: "complete", time: 10, exam: "c1", part: "l2",
+      title: "The history of the pencil", topic: "Science and history",
+      speakers: { Narrator: V.narr, David: V.m2 },
+      script: [
+        ["Narrator", P2("a radio presenter called David Lowe talking about the history of the pencil")],
+        ["David", "Pick up a pencil and you're holding one of the most successful designs in history – and one of the most misleadingly named. There has never been any lead in a 'lead' pencil. The confusion goes back to the sixteenth century, when a large deposit of a strange black mineral was found at Borrowdale, in the north of England. It left a dark mark like lead, so people called it 'black lead'. We now know it as graphite."],
+        ["David", "Borrowdale graphite was so pure that it could be cut into sticks and used straight from the ground. At first people wrapped the sticks in string or sheepskin to keep their fingers clean. It was also so valuable that the mine was guarded, and at times it was opened for only a few weeks a year to stop prices falling."],
+        ["David", "The breakthrough came in France in the 1790s. France was at war with Britain and could no longer import English graphite, so the government asked an engineer, Nicolas-Jacques Conté, to find an alternative. He ground poorer-quality graphite into powder, mixed it with clay and baked it in a kiln. The genius of the method was that by changing the amount of clay, you could make the pencil harder or softer. That's the origin of the grading system we still use, from hard H pencils to soft B ones."],
+        ["David", "Why are so many pencils hexagonal? Partly so that they don't roll off desks, and partly because a six-sided pencil is easier to grip for long periods. Round pencils exist, of course, but they're mostly used by artists, who like to turn the pencil as they draw."],
+        ["David", "And why yellow? In the 1890s a European manufacturer launched a luxury pencil painted yellow, a colour then associated with the high-quality graphite coming from China. It was so successful that rivals copied the colour, and in North America, at least, yellow became the standard."],
+        ["David", "As for the rubber on the end, it's far from universal. Most pencils sold in Europe don't have one, while in the United States a pencil without an eraser looks strangely unfinished."]
+      ],
+      sentences: [
+        ["The mineral found at Borrowdale was called", "because of the mark it left.", ["black lead"], "It left a mark like lead, so people called it 'black lead'.", "so people called it 'black lead'."],
+        ["The first users wrapped graphite sticks in string or", ".", ["sheepskin"], "String or sheepskin, to keep their fingers clean.", "At first people wrapped the sticks in string or sheepskin to keep their fingers clean."],
+        ["The mine was sometimes opened for only a few weeks a year to stop", "falling.", ["prices"], "To keep the price of the valuable graphite high.", "to stop prices falling."],
+        ["Conté mixed graphite powder with", ".", ["clay"], "Powdered graphite mixed with clay.", "mixed it with clay and baked it in a kiln."],
+        ["He then baked the mixture in a", ".", ["kiln"], "A kiln is an oven for baking clay.", "mixed it with clay and baked it in a kiln."],
+        ["Round pencils are mainly used by", ".", ["artists"], "Artists like to turn the pencil as they draw.", "they're mostly used by artists, who like to turn the pencil as they draw."],
+        ["In the 1890s, yellow was associated with high-quality graphite from", ".", ["China"], "The colour suggested graphite from China.", "a colour then associated with the high-quality graphite coming from China."],
+        ["Most pencils sold in", "do not have a rubber on the end.", ["Europe"], "In Europe most pencils have no rubber; in the United States they usually do.", "Most pencils sold in Europe don't have one"]
+      ] },
+
+    /* ---------- Part 3 · an interview or discussion, six questions (4 options) ---------- */
+    { id: "c1-l3-sound", skill: "listening", level: 5, type: "lmc", time: 12, exam: "c1", part: "l3",
+      title: "Designing sound", topic: "The media and technology",
+      speakers: { Narrator: V.narr, Presenter: V.w2, Maya: V.w1 },
+      script: [
+        ["Narrator", P3("an interview with Maya Okoro, who designs the sound for films and video games")],
+        ["Presenter", "My guest today is Maya Okoro, who designs the sound for films and video games. Maya, most people never notice sound design. Does that bother you?"],
+        ["Maya", "Not at all – it's rather the point. If the audience notices the sound, I've usually done something wrong. The best compliment I ever had was from a viewer who said a film had felt 'unusually real' but couldn't say why. That 'why' was about two hundred hours of my work."],
+        ["Presenter", "How did you get into it?"],
+        ["Maya", "Completely by accident. I was studying music and recording bands, and a friend who was making a short film asked me to help, because nobody else owned a decent microphone. I spent a weekend recording footsteps in a car park and realised I found it far more absorbing than the bands."],
+        ["Presenter", "Footsteps?"],
+        ["Maya", "Most of what you hear in a film isn't recorded on set. Dialogue is, mostly, but footsteps, doors, clothes rustling – all of that is added later by people we call Foley artists. They watch the film and perform the sounds in a studio in real time. It's an extraordinary skill: a good Foley artist can tell you which of thirty pairs of shoes suits a particular character."],
+        ["Presenter", "And games are different?"],
+        ["Maya", "Very. In a film, I know exactly what the audience will see and when. In a game, the player decides. So instead of one perfect sound, I need dozens of variations, and rules for when each one is used – otherwise the player hears the same footstep a thousand times and the illusion collapses. It's less like composing and more like building a machine that composes."],
+        ["Presenter", "Is there a sound you're particularly proud of?"],
+        ["Maya", "People expect me to say an explosion or a monster, but it's actually rain. For one game I recorded rain on about forty different surfaces – tin roofs, leaves, umbrellas, a car bonnet – so that the rain would change as the player moved through the world. Hardly anyone mentioned it in the reviews, which, as I said, is exactly how it should be."],
+        ["Presenter", "What advice would you give someone who wants to do your job?"],
+        ["Maya", "Listen more than you think you need to. Carry a small recorder, sit in a café and just listen. Most people's ears are far lazier than their eyes. And don't be too precious about equipment – some of my most-used recordings were made on a phone."]
+      ],
+      questions: [
+        ["What does Maya say about audiences and her work?", ["She is pleased when they are not aware of it.", "She wishes they understood how long it takes.", "She often receives compliments from viewers.", "She relies on their reactions to improve it."], 0,
+          "If the audience notices the sound, she has usually done something wrong; her best compliment came from someone who couldn't say why the film felt real.",
+          "If the audience notices the sound, I've usually done something wrong."],
+        ["How did Maya start working in sound design?", ["She helped a friend who needed her equipment and skills.", "She was offered a job after a music course.", "She recorded sound effects for local bands.", "She studied film at university."], 0,
+          "A friend making a short film asked her to help because nobody else had a good microphone.",
+          "a friend who was making a short film asked me to help, because nobody else owned a decent microphone."],
+        ["What does Maya suggest about Foley artists?", ["Their work requires remarkable judgement.", "They record most of the dialogue on set.", "They are gradually being replaced by technology.", "They work closely with directors during filming."], 0,
+          "She calls it 'an extraordinary skill': they can choose the right shoes for a character among thirty pairs. Dialogue is the part recorded on set.",
+          "It's an extraordinary skill: a good Foley artist can tell you which of thirty pairs of shoes suits a particular character."],
+        ["According to Maya, what makes sound design for games different?", ["The sounds must vary according to what the player does.", "Games need fewer sounds than films.", "The sounds are composed by musicians.", "Players notice the sound more than film audiences."], 0,
+          "The player decides what happens, so she needs many variations and rules for using them.",
+          "So instead of one perfect sound, I need dozens of variations, and rules for when each one is used"],
+        ["Why is Maya proud of her rain recordings?", ["They made the game world respond to the player.", "They were praised by critics.", "They were very difficult to record.", "They were used in several games."], 0,
+          "The rain changed as the player moved through the world; hardly anyone mentioned it in reviews.",
+          "so that the rain would change as the player moved through the world."],
+        ["What advice does Maya give?", ["Train yourself to pay attention to sound.", "Invest in professional equipment.", "Study music before sound design.", "Record sounds only in quiet places."], 0,
+          "'Listen more than you think you need to'; she says equipment matters less – a phone can be enough.",
+          "Listen more than you think you need to."]
+      ] },
+
+    { id: "c1-l3-citizen", skill: "listening", level: 5, type: "lmc", time: 12, exam: "c1", part: "l3",
+      title: "Citizen science", topic: "Science",
+      speakers: { Narrator: V.narr, Presenter: V.m2, Ben: V.m1, Clara: V.w1 },
+      script: [
+        ["Narrator", P3("a radio discussion about citizen science with an ecologist, Ben Hart, and an astronomer, Clara Ruiz")],
+        ["Presenter", "Today we're talking about citizen science – projects in which members of the public help to collect or analyse scientific data. With me are ecologist Ben Hart and astronomer Clara Ruiz. Ben, your project asks people to count the birds in their gardens. Why involve amateurs at all?"],
+        ["Ben", "Simply because of scale. My team could survey perhaps a hundred sites in a year. Last spring, over sixty thousand people took part, from every corner of the country. No research budget could ever buy that kind of coverage."],
+        ["Presenter", "But can you trust the data? Surely some people get it wrong."],
+        ["Ben", "Of course they do – people confuse similar species all the time. But errors in large datasets tend to be random, and they cancel each other out. What would worry me is a systematic bias, and we have found one: people are far more likely to take part in pleasant weather, so we have to correct for that statistically."],
+        ["Presenter", "Clara, in astronomy the volunteers don't go outside at all, do they?"],
+        ["Clara", "No, they classify images on a website – galaxies, mostly. And I'll be honest: when the first projects started, a lot of my colleagues were dismissive. They assumed volunteers would be careless. In fact, when you combine the judgements of many volunteers, the results are as accurate as those of experts, and occasionally better, because experts get tired and make assumptions."],
+        ["Presenter", "Have volunteers made genuine discoveries?"],
+        ["Clara", "Several. The best known is a strange green cloud spotted by a schoolteacher in the Netherlands, which turned out to be a completely new type of object. A computer would probably have discarded it as noise. That's what humans are good at – noticing something that doesn't fit."],
+        ["Presenter", "Ben, is there a risk that this becomes a source of cheap labour?"],
+        ["Ben", "It's a fair question, and we think about it a lot. The answer, I hope, is that the relationship goes both ways. Our volunteers tell us they notice the natural world far more than before; many say it's changed the way they garden. If people were just giving us data and getting nothing back, I'd be uncomfortable."],
+        ["Clara", "I'd go slightly further. Citizen science changes how people see science itself. Volunteers learn that research is messy and uncertain, which is a useful corrective to headlines that present every study as a breakthrough."],
+        ["Presenter", "Finally – where's the field going?"],
+        ["Ben", "Smartphones have already transformed it. People can record a bird's song and an app suggests the species. That's wonderful, but I worry a little that people will stop learning to identify birds themselves."],
+        ["Clara", "Whereas in my field, the danger is the opposite. Machine learning is getting so good at classifying galaxies that volunteers may soon find there's nothing left for them to do – unless we design projects around the strange cases that machines can't handle."]
+      ],
+      questions: [
+        ["According to Ben, what is the main advantage of using volunteers?", ["Data can be collected over a very wide area.", "Each survey costs less.", "The identifications are more accurate.", "It encourages people to support research funding."], 0,
+          "'Simply because of scale': sixty thousand people from every corner of the country.",
+          "Last spring, over sixty thousand people took part, from every corner of the country."],
+        ["What does Ben say about the mistakes volunteers make?", ["Random errors matter less than consistent patterns.", "They make the data unreliable.", "They are mostly caused by bad weather.", "They can be avoided with better training."], 0,
+          "Random errors cancel each other out; what worries him is a systematic bias, such as people taking part mainly in good weather.",
+          "But errors in large datasets tend to be random, and they cancel each other out."],
+        ["How did Clara's colleagues first react to citizen science?", ["They doubted that volunteers would take care.", "They worried that it would replace professional astronomers.", "They welcomed help with routine work.", "They thought the images were too complex."], 0,
+          "They were dismissive and assumed volunteers would be careless.",
+          "They assumed volunteers would be careless."],
+        ["Clara mentions the schoolteacher's discovery to show that", ["people can recognise things that do not fit a pattern.", "computers are better at finding unusual objects.", "most discoveries are made by accident.", "the website needed to be redesigned."], 0,
+          "A computer would probably have discarded it; humans are good at noticing what doesn't fit.",
+          "That's what humans are good at – noticing something that doesn't fit."],
+        ["What do Ben and Clara agree about?", ["Citizen science benefits the volunteers as well as the researchers.", "Volunteers should be paid for their work.", "Media reports of research are usually accurate.", "Volunteers should be trained before taking part."], 0,
+          "Ben says the relationship goes both ways; Clara agrees and goes further: volunteers learn how science really works.",
+          "I'd go slightly further. Citizen science changes how people see science itself."],
+        ["What concern does Clara express about the future?", ["Volunteers may have nothing left to contribute.", "Apps will make volunteers less skilled.", "Machine learning will make more mistakes.", "Fewer people will be interested in astronomy."], 0,
+          "Machines classify galaxies so well that volunteers may have nothing left to do. Apps making people less skilled is Ben's worry.",
+          "volunteers may soon find there's nothing left for them to do"]
+      ] },
+
+    { id: "c1-l3-chef", skill: "listening", level: 5, type: "lmc", time: 12, exam: "c1", part: "l3",
+      title: "From the kitchen to the classroom", topic: "Education and work",
+      speakers: { Narrator: V.narr, Presenter: V.w1, Daniel: V.m2 },
+      script: [
+        ["Narrator", P3("an interview with Daniel Price, a former chef who now teaches cookery in schools")],
+        ["Presenter", "My guest today, Daniel Price, spent fifteen years cooking in restaurant kitchens before giving it all up to teach cookery in secondary schools. Daniel, that's quite a change."],
+        ["Daniel", "It is, although less than people think. A restaurant kitchen at eight o'clock on a Saturday night and a classroom of fourteen-year-olds have more in common than you'd imagine: noise, heat, sharp knives, and a lot of people who'd rather be somewhere else."],
+        ["Presenter", "What made you leave restaurants?"],
+        ["Daniel", "Honestly, my body. Standing for fourteen hours a day takes its toll, and by my late thirties my back was telling me to stop. I'd love to claim it was a noble calling, but the teaching came second. I volunteered at my daughter's school for a term to see if I could bear it, and found I didn't want to leave."],
+        ["Presenter", "What surprised you most about the students?"],
+        ["Daniel", "How little many of them had cooked. I don't mean anything sophisticated – I mean cracking an egg. But what struck me more was how quickly that changes. Give a teenager a knife and a pile of vegetables and, within a few weeks, the ones who'd been written off as difficult are often the most focused people in the room. Some of them have never been good at anything at school before."],
+        ["Presenter", "There's been a lot of debate about whether cookery should be compulsory. Where do you stand?"],
+        ["Daniel", "Firmly in favour, but not for the reasons usually given. People talk about healthy eating, and that matters, but if you lecture teenagers about nutrition, they switch off. What actually changes behaviour is competence. Once a student knows they can make a decent meal for six pounds, they start making different choices without being told to."],
+        ["Presenter", "Do you miss restaurant cooking?"],
+        ["Daniel", "The adrenaline, sometimes. There's nothing quite like a busy service when everything goes right. But I don't miss the hierarchy. In a kitchen the chef's word is law, and I was as guilty as anyone of shouting. In a classroom that simply doesn't work, and learning to explain rather than command has made me a better cook, oddly – I understand my own methods far better now."],
+        ["Presenter", "Any plans to go back?"],
+        ["Daniel", "Only as a customer. But I've started running a summer course for teachers who want to teach cookery but have never worked in a kitchen. That's where I think I can make the biggest difference now."]
+      ],
+      questions: [
+        ["What point does Daniel make about restaurant kitchens and classrooms?", ["They are demanding environments with similar challenges.", "Classrooms are more stressful than kitchens.", "Teaching requires the same skills as cooking.", "Both depend on strict discipline."], 0,
+          "Both have noise, heat, sharp knives and people who would rather be elsewhere.",
+          "have more in common than you'd imagine: noise, heat, sharp knives, and a lot of people who'd rather be somewhere else."],
+        ["Why did Daniel leave his restaurant career?", ["The job was affecting him physically.", "He wanted to do more meaningful work.", "His daughter's school offered him a job.", "He disliked working at weekends."], 0,
+          "Fourteen hours a day on his feet hurt his back. He says the teaching 'came second', not as a noble calling.",
+          "Standing for fourteen hours a day takes its toll, and by my late thirties my back was telling me to stop."],
+        ["What has impressed Daniel most about his students?", ["how much some of them change once they start cooking", "how much they already know about cooking", "how quickly they learn complicated recipes", "how interested they are in nutrition"], 0,
+          "Many had hardly cooked, but 'what struck me more' is how quickly students considered difficult become focused.",
+          "But what struck me more was how quickly that changes."],
+        ["Daniel supports compulsory cookery lessons because he believes", ["practical skill leads students to make better choices.", "they reduce health problems among teenagers.", "students enjoy them more than other subjects.", "nutrition should be taught from an early age."], 0,
+          "Lecturing about nutrition doesn't work; competence changes behaviour.",
+          "What actually changes behaviour is competence."],
+        ["What does Daniel say about his time in restaurant kitchens?", ["He admits that he sometimes behaved badly.", "He misses the respect he received as a chef.", "He never really enjoyed busy services.", "He found the hierarchy useful."], 0,
+          "He was 'as guilty as anyone of shouting'; he misses the adrenaline, not the hierarchy.",
+          "In a kitchen the chef's word is law, and I was as guilty as anyone of shouting."],
+        ["Where does Daniel think he can make the biggest difference now?", ["training teachers to teach cookery", "opening a restaurant of his own", "writing a cookery book for schools", "running courses for professional chefs"], 0,
+          "His summer course for teachers who have never worked in a kitchen.",
+          "But I've started running a summer course for teachers who want to teach cookery but have never worked in a kitchen."]
+      ] },
+
+    /* ---------- Part 4 · five speakers, two matching tasks ---------- */
+    { id: "c1-l4-jobs", skill: "listening", level: 5, type: "lmatch", time: 12, exam: "c1", part: "l4",
+      title: "Changing jobs", topic: "Work",
+      speakers: { Narrator: V.narr, "Speaker 1": V.m2, "Speaker 2": V.w1, "Speaker 3": V.m1, "Speaker 4": V.w2, "Speaker 5": V.w5 },
+      script: [
+        ["Narrator", P4("changing their job")],
+        ["Narrator", "Speaker One. [pause 1]"],
+        ["Speaker 1", "I'd been an accountant at the same firm for twenty-two years, and I'd have happily stayed another twenty – I'm not one of those people who get restless. But the firm was bought by a bigger company, and our whole office was shut down within six months. I retrained as a teaching assistant in a primary school, which I love. The hardest adjustment, though, has been walking into a staff room where most of my colleagues are young enough to be my children. They're kind, but I often feel like a visitor from another era. [pause 2]"],
+        ["Narrator", "Speaker Two. [pause 1]"],
+        ["Speaker 2", "I spent ten years in an office managing other people's projects, staring at a screen from eight till six. What I really wanted was to be outside – I'd spend every weekend hiking – so I trained as a tree surgeon. Physically it's demanding, and the days can be long in summer, but honestly I don't mind that at all. What I do find hard is the money. I took a big pay cut, and there are months when I check my bank balance with a certain amount of dread. [pause 2]"],
+        ["Narrator", "Speaker Three. [pause 1]"],
+        ["Speaker 3", "When my father became ill, someone needed to be nearby, and my brother lives abroad, so it had to be me. I left a sales job in London and found work in a small software company near my parents' town. The people are lovely, and nobody minds when I have to leave early. What I've struggled with is the technical side – I'd always relied on other people to deal with the systems, and suddenly I'm expected to understand them myself. I spent my first month feeling completely lost. [pause 2]"],
+        ["Narrator", "Speaker Four. [pause 1]"],
+        ["Speaker 4", "I'd always got on well with my colleagues, but when a new director arrived, things went downhill fast. He questioned every decision I made, and after a year of arguments I decided I'd rather work for myself. I'm now a freelance translator. The money's actually better than I expected. The difficulty is that nobody tells me when to start or stop. Some days I don't get going until lunchtime, others I achieve nothing at all, and I've had to learn to build my own routine from scratch. [pause 2]"],
+        ["Narrator", "Speaker Five. [pause 1]"],
+        ["Speaker 5", "For years I designed packaging for a supermarket chain – cereal boxes, mostly. It paid well and the people were great, but I had no say in anything; I was carrying out other people's ideas. So I left to illustrate children's books, which is what I'd dreamed of doing since I was a child. I love the work, but I hadn't realised how much I'd miss having colleagues around me. Some weeks the only person I speak to is the postman."]
+      ],
+      tasks: [
+        { ask: "Task One: For each speaker, choose the main reason why they changed job.",
+          options: [["A", "a health problem of their own"], ["B", "a wish to do more creative work"], ["C", "a family situation"], ["D", "an offer of better pay"], ["E", "boredom with routine"], ["F", "a conflict with a manager"], ["G", "a wish to work outdoors"], ["H", "the closure of their workplace"]],
+          items: [
+            [spk[0], "H", "The firm was bought and the office closed. He says he is 'not one of those people who get restless' (E).", "our whole office was shut down within six months."],
+            [spk[1], "G", "She wanted to be outside, so she became a tree surgeon.", "What I really wanted was to be outside"],
+            [spk[2], "C", "His father became ill and he had to live nearby. The illness is his father's, not his own (A).", "When my father became ill, someone needed to be nearby"],
+            [spk[3], "F", "A new director questioned every decision, and they argued for a year.", "He questioned every decision I made, and after a year of arguments I decided I'd rather work for myself."],
+            [spk[4], "B", "She had no say and carried out other people's ideas; now she illustrates books.", "I had no say in anything; I was carrying out other people's ideas."]
+          ] },
+        { ask: "Task Two: For each speaker, choose what they have found most difficult in their new job.",
+          options: [["A", "learning to use new technology"], ["B", "earning less money"], ["C", "working alone"], ["D", "the long hours"], ["E", "being older than their colleagues"], ["F", "a lack of structure"], ["G", "dealing with customers"], ["H", "travelling for work"]],
+          items: [
+            [spk[0], "E", "His colleagues are young enough to be his children.", "most of my colleagues are young enough to be my children."],
+            [spk[1], "B", "She doesn't mind the long days (D); the pay cut is the hard part.", "What I do find hard is the money."],
+            [spk[2], "A", "He has to understand the systems himself.", "What I've struggled with is the technical side"],
+            [spk[3], "F", "Nobody tells her when to start or stop; she has had to build her own routine.", "The difficulty is that nobody tells me when to start or stop."],
+            [spk[4], "C", "She misses having colleagues around her.", "I hadn't realised how much I'd miss having colleagues around me."]
+          ] }
+      ] },
+
+    { id: "c1-l4-skills", skill: "listening", level: 5, type: "lmatch", time: 12, exam: "c1", part: "l4",
+      title: "Learning something new", topic: "Education and learning",
+      speakers: { Narrator: V.narr, "Speaker 1": V.w2, "Speaker 2": V.m1, "Speaker 3": V.w1, "Speaker 4": V.w3, "Speaker 5": V.m2 },
+      script: [
+        ["Narrator", P4("learning a new skill as an adult")],
+        ["Narrator", "Speaker One. [pause 1]"],
+        ["Speaker 1", "I'd never been on a boat until a holiday in Croatia three years ago, when we hired a skipper for a day and he let me take the helm. I was hooked. Back home I joined a sailing club, and I'm not a natural – I capsized four times in my first month, in front of a crowd of teenagers who were far better than me. Oddly, that's been the best part. I used to avoid anything I might be bad at. Now falling in the water just feels like part of learning. [pause 2]"],
+        ["Narrator", "Speaker Two. [pause 1]"],
+        ["Speaker 2", "My daughter, who's fourteen, bet me that I couldn't learn to skateboard before my fiftieth birthday. She was probably joking, but I took it seriously. Two months of bruises later, I can just about get from one end of the park to the other. The skill itself is modest, but something else has changed: she and I used to struggle to find anything to talk about, and now we go to the skate park together every Sunday. She teaches me, which she finds hilarious. [pause 2]"],
+        ["Narrator", "Speaker Three. [pause 1]"],
+        ["Speaker 3", "When we moved to Edinburgh, I didn't know a soul, and my husband was away for work most weeks. I saw a poster in the library for a community choir that met on Tuesday evenings, and although I'd never sung outside the shower, I went along. I'm still not much of a singer, to be honest. But the choir has given me a whole circle of people I now see outside rehearsals – we go walking, we have dinners. I can't imagine my life here without them. [pause 2]"],
+        ["Narrator", "Speaker Four. [pause 1]"],
+        ["Speaker 4", "It started with one of those television competitions where amateur potters have to make a teapot in two hours. I watched every episode and eventually signed up for an evening class. Pottery has taught me something I badly needed: you can't hurry clay. If you rush, it collapses, and you start again. I used to be the most impatient person I knew, and I've noticed that I'm calmer now in all kinds of situations – even in traffic. [pause 2]"],
+        ["Narrator", "Speaker Five. [pause 1]"],
+        ["Speaker 5", "My company opened an office in Madrid and I was told I'd be managing the team there, so I had to learn Spanish quickly. I took intensive classes, which I found exhausting at first. What I hadn't expected was how much the language would open up – through my teacher I discovered Spanish films, regional food, the way people organise their day around a late lunch. I understand the country far better than I ever would have just through work."]
+      ],
+      tasks: [
+        { ask: "Task One: For each speaker, choose what made them start learning the skill.",
+          options: [["A", "a friend's suggestion"], ["B", "a childhood ambition"], ["C", "a challenge from a family member"], ["D", "a requirement of their job"], ["E", "an experience on holiday"], ["F", "a television programme"], ["G", "a need to reduce stress"], ["H", "a move to a new area"]],
+          items: [
+            [spk[0], "E", "A skipper let her steer a boat on holiday in Croatia.", "I'd never been on a boat until a holiday in Croatia three years ago"],
+            [spk[1], "C", "His daughter bet that he couldn't do it.", "My daughter, who's fourteen, bet me that I couldn't learn to skateboard before my fiftieth birthday."],
+            [spk[2], "H", "She moved to Edinburgh and didn't know anyone; she found the choir on a poster, not through a friend (A).", "When we moved to Edinburgh, I didn't know a soul"],
+            [spk[3], "F", "A television competition for amateur potters.", "It started with one of those television competitions where amateur potters have to make a teapot in two hours."],
+            [spk[4], "D", "He had to manage the team in Madrid.", "I was told I'd be managing the team there, so I had to learn Spanish quickly."]
+          ] },
+        { ask: "Task Two: For each speaker, choose what else they have gained from learning the skill.",
+          options: [["A", "new friends"], ["B", "more confidence at work"], ["C", "a new career"], ["D", "a better relationship with a family member"], ["E", "a sense of achievement"], ["F", "more patience"], ["G", "a deeper knowledge of another culture"], ["H", "a more positive attitude to failure"]],
+          items: [
+            [spk[0], "H", "She used to avoid anything she might be bad at; now falling in is part of learning.", "Now falling in the water just feels like part of learning."],
+            [spk[1], "D", "He and his daughter now have something to share every Sunday.", "she and I used to struggle to find anything to talk about, and now we go to the skate park together every Sunday."],
+            [spk[2], "A", "A circle of people she sees outside rehearsals.", "the choir has given me a whole circle of people I now see outside rehearsals"],
+            [spk[3], "F", "She was very impatient and is now calmer.", "I used to be the most impatient person I knew"],
+            [spk[4], "G", "He discovered films, food and daily life in Spain.", "I understand the country far better than I ever would have just through work."]
+          ] }
+      ] },
+
+    { id: "c1-l4-moving", skill: "listening", level: 5, type: "lmatch", time: 12, exam: "c1", part: "l4",
+      title: "Moving to a new city", topic: "Cities and lifestyles",
+      speakers: { Narrator: V.narr, "Speaker 1": V.m1, "Speaker 2": V.w2, "Speaker 3": V.w1, "Speaker 4": V.m4, "Speaker 5": V.w6 },
+      script: [
+        ["Narrator", P4("moving to a new city")],
+        ["Narrator", "Speaker One. [pause 1]"],
+        ["Speaker 1", "My wife was offered a research post in Glasgow, and it was too good for her to turn down, so we packed up and left Bristol. I found work at a hospital there a few months later. I'd assumed that, since we all speak English, communication wouldn't be an issue. I was wrong. For the first few months I nodded and smiled through half my conversations, especially on the phone. My colleagues found this very entertaining. [pause 2]"],
+        ["Narrator", "Speaker Two. [pause 1]"],
+        ["Speaker 2", "Rents in London had become absurd – I was spending more than half my salary on a tiny flat – so when I was allowed to work from home, I moved to a town in the north where I could afford a house with a garden. I expected people to be polite but distant. Instead, within a week, the couple next door had invited me for dinner, and an old man across the road had offered to fix my fence. [pause 2]"],
+        ["Narrator", "Speaker Three. [pause 1]"],
+        ["Speaker 3", "I came to Manchester for my master's degree, and everyone told me I'd love it – the music, the nightlife, the energy. And I do enjoy it. But what nobody warned me about was how homesick I'd feel for Lisbon. Not the big things – the small ones: the light in the late afternoon, a particular café, the sound of the trams. Two years on, I still get a lump in my throat when I see photos. [pause 2]"],
+        ["Narrator", "Speaker Four. [pause 1]"],
+        ["Speaker 4", "After thirty winters in Stockholm, I'd had enough of the dark. When I retired, I sold the flat and moved to Valencia, purely for the sunshine. I imagined myself reading in cafés all day. In fact, I'm hardly ever indoors – I swim in the sea most mornings, cycle along the old riverbed and have taken up beach volleyball, of all things, at sixty-six. [pause 2]"],
+        ["Narrator", "Speaker Five. [pause 1]"],
+        ["Speaker 5", "I moved to Nottingham to open a bakery with an old friend – we'd been talking about it for years, and the right premises finally came up. I'd lived in small towns all my life and assumed I'd need a car in a city this size. I sold it within three months. The buses and trams are so frequent that I can get almost anywhere in twenty minutes."]
+      ],
+      tasks: [
+        { ask: "Task One: For each speaker, choose the main reason why they moved.",
+          options: [["A", "to study"], ["B", "to be closer to family"], ["C", "to find a cheaper place to live"], ["D", "because of a partner's job"], ["E", "because of their own job"], ["F", "to get away from a noisy area"], ["G", "for a better climate"], ["H", "to start a business"]],
+          items: [
+            [spk[0], "D", "His wife's research post; he found his own job only later (E).", "My wife was offered a research post in Glasgow"],
+            [spk[1], "C", "London rents were absurd; working from home made the move possible, but the reason was cost.", "Rents in London had become absurd"],
+            [spk[2], "A", "She came for her master's degree.", "I came to Manchester for my master's degree"],
+            [spk[3], "G", "He moved purely for the sunshine.", "I sold the flat and moved to Valencia, purely for the sunshine."],
+            [spk[4], "H", "She moved to open a bakery with a friend.", "I moved to Nottingham to open a bakery with an old friend"]
+          ] },
+        { ask: "Task Two: For each speaker, choose what surprised them after the move.",
+          options: [["A", "how friendly the neighbours were"], ["B", "how expensive the city was"], ["C", "how quickly they felt at home"], ["D", "how much they missed their old city"], ["E", "how good the public transport was"], ["F", "how hard the local accent was to understand"], ["G", "how busy the city was at night"], ["H", "how much time they spent outdoors"]],
+          items: [
+            [spk[0], "F", "He nodded and smiled through conversations he couldn't follow.", "For the first few months I nodded and smiled through half my conversations"],
+            [spk[1], "A", "She expected distance; her neighbours invited her to dinner and offered help.", "Instead, within a week, the couple next door had invited me for dinner"],
+            [spk[2], "D", "She enjoys Manchester's nightlife, but nobody warned her how homesick she would be.", "But what nobody warned me about was how homesick I'd feel for Lisbon."],
+            [spk[3], "H", "He imagined reading in cafés but is hardly ever indoors.", "In fact, I'm hardly ever indoors"],
+            [spk[4], "E", "She sold her car because the buses and trams are so frequent.", "The buses and trams are so frequent that I can get almost anywhere in twenty minutes."]
+          ] }
+      ] }
+  );
+})();

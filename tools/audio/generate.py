@@ -18,7 +18,7 @@ Outputs:
   english/real-life/audio/*.mp3        + english/real-life/data/audio.js (window.RL_AUDIO): one track per line
                                          of each dialogue (speaker's voice) and per word or expression
 """
-import hashlib, json, os, subprocess, sys, tempfile, time, urllib.request, urllib.error
+import hashlib, json, os, re, subprocess, sys, tempfile, time, urllib.request, urllib.error
 from xml.sax.saxutils import escape, quoteattr
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -88,13 +88,22 @@ def ssml(job):
             f"<voice name=\"{VOICE[job['accent']]}\"><prosody rate=\"{RATE}\">{inner}</prosody></voice></speak>").encode("utf-8")
 
 
+def pauses(t):
+    """The text with "[pause 3]" marks (Skill Development listening: the silences of the exam recordings) turned
+    into SSML breaks of at most 5 seconds each."""
+    def brk(m):
+        ms = int(float(m.group(1)) * 1000)
+        return "".join(f"<break time=\"{min(5000, ms - i)}ms\"/>" for i in range(0, ms, 5000))
+    return re.sub(r"\s*\[pause (\d+(?:\.\d+)?)\]\s*", brk, escape(t))
+
+
 def voice_el(v, t, rate, last):
     """One voice element. Dragon HD voices don't accept <prosody>: they set their own pace and intonation from the
     text; temperature 0.8 keeps them a little more consistent than the default."""
     brk = "" if last else "<break time=\"700ms\"/>"
     if ":DragonHD" in v:
-        return f"<voice name={quoteattr(v)} parameters=\"temperature=0.8\">{escape(t)}{brk}</voice>"
-    return f"<voice name={quoteattr(v)}><prosody rate=\"{rate}\">{escape(t)}</prosody>{brk}</voice>"
+        return f"<voice name={quoteattr(v)} parameters=\"temperature=0.8\">{pauses(t)}{brk}</voice>"
+    return f"<voice name={quoteattr(v)}><prosody rate=\"{rate}\">{pauses(t)}</prosody>{brk}</voice>"
 
 
 def ssml_track(job):
