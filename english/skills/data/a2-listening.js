@@ -185,9 +185,11 @@
       script: [
         ["Narrator", "Part Two. For each question, write the correct answer in the gap. Write one word or a number or a date or a time. You will hear a teacher talking to her class about a school trip. [pause 5]"],
         ["Teacher", "Right, everyone, listen carefully, because I've got some information about our trip to the Science Museum. We're going on Thursday the twelfth of March. Last year the trip was on a Friday, but the museum is very busy then, so this year we've chosen a Thursday."],
+        ["Teacher", "The Science Museum is one of the biggest museums in London, and you won't see everything in one day, so we've planned the visit carefully. I think you'll really enjoy it. Some of the older students went in the autumn and they said it was the best trip of the year."],
         ["Teacher", "The coach will leave from the school car park at half past eight, so please be there by twenty past. The trip costs eighteen pounds. That includes the coach and the ticket for the museum, but not lunch, so bring your own sandwiches or some money for the café."],
         ["Teacher", "At the museum, we'll do a workshop about space in the morning, and in the afternoon you can choose between two exhibitions – one about the human body and one about flight. Oh, and you'll need a notebook, because there's a short quiz at the end of the day."],
-        ["Teacher", "If you have any questions, talk to Mr Kowalski. That's K-O-W-A-L-S-K-I. He's organising the trip with me."]
+        ["Teacher", "Please wear comfortable shoes, because we'll be walking a lot, and bring a jacket. It's often cold and windy in March. You can take photos inside the museum, but you can't use your phones during the workshop. And remember, the museum shop is quite expensive, so don't spend all your money there!"],
+        ["Teacher", "If you have any questions, talk to Mr Kowalski. That's K-O-W-A-L-S-K-I. He's organising the trip with me. And please give him the form from your parents by the end of next week. Without the form, you can't come."]
       ],
       sentences: [
         ["Date: Thursday", "March", ["12th", "12", "twelfth", "the twelfth", "the 12th"], "The twelfth of March. Last year's trip was on a Friday.", "We're going on Thursday the twelfth of March."],
@@ -205,9 +207,11 @@
       script: [
         ["Narrator", "Part Two. For each question, write the correct answer in the gap. Write one word or a number or a date or a time. You will hear a recorded message about a climbing centre. [pause 5]"],
         ["Man", "Thank you for calling the Redwall Climbing Centre. That's Redwall – R-E-D-W-A-L-L. We're in Mill Street, just behind the train station."],
+        ["Man", "We opened last year, and we now have more than forty different climbing walls, for beginners and for experienced climbers. There's also a small café where parents can wait and watch."],
         ["Man", "Our beginners' classes for teenagers are on Tuesdays and Fridays. They used to be on Mondays as well, but not any more. Each class lasts ninety minutes and costs nine pounds fifty."],
+        ["Man", "Our teachers are all qualified instructors, and there are never more than eight students in a group, so everyone gets plenty of help. In the first class, you'll learn how to use the ropes safely. After that, you'll start climbing higher every week."],
         ["Man", "You don't need any special equipment – we'll give you shoes and a helmet – but please wear comfortable clothes and bring a bottle of water. On your first visit, you'll also need a photo for your membership card."],
-        ["Man", "To book a class, visit our website or call us during opening hours. See you on the wall!"]
+        ["Man", "If you're not sure that climbing is for you, you can come and watch a class first. It's free. To book a class, visit our website or call us during opening hours. See you on the wall!"]
       ],
       sentences: [
         ["Name of the centre:", "Climbing Centre", ["Redwall"], "The name is spelled R-E-D-W-A-L-L.", "That's Redwall – R-E-D-W-A-L-L."],
@@ -225,9 +229,11 @@
       script: [
         ["Narrator", "Part Two. For each question, write the correct answer in the gap. Write one word or a number or a date or a time. You will hear a woman talking about a summer art course. [pause 5]"],
         ["Woman", "The summer art course at the Riverside Arts Centre starts on the twenty-first of July and lasts two weeks. Classes are in the mornings, from ten until one, Monday to Friday."],
+        ["Woman", "The centre is next to the river, of course, and we have a lovely big room upstairs with lots of light – perfect for painting. On sunny days, we sometimes take the class outside to draw in the park."],
         ["Woman", "This year the teacher is a local artist called Daniel Frith – that's F-R-I-T-H. In the first week you'll learn to draw people, and in the second week you'll make your own comic book."],
+        ["Woman", "Daniel has written and drawn several books for children, and his pictures are in a small exhibition downstairs this month, so come and have a look. He's very friendly, and he's happy to help students who have never drawn before."],
         ["Woman", "The course is for young people between twelve and sixteen. It costs a hundred and twenty pounds for the two weeks, and that includes all the paint and paper. You only need to bring an apron, because things can get messy!"],
-        ["Woman", "To join, fill in the form at the reception desk."]
+        ["Woman", "At the end of the course, there's a small party, and families can come and see all the students' work. Places are limited, so don't wait too long. To join, fill in the form at the reception desk."]
       ],
       sentences: [
         ["The course starts on:", "July", ["21st", "21", "twenty-first", "the 21st", "the twenty-first", "twenty first"], "The twenty-first of July; the course lasts two weeks.", "starts on the twenty-first of July"],
