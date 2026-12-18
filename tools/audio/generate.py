@@ -179,45 +179,49 @@ def hd_tempo(job):
     return hd_pace(job)[0]
 
 
-# Dragon HD voices shorten any <break> longer than about one second, so the long silences of a listening track
-# ("[pause 45]", the end of an extract) are not sent to Azure: the track is synthesised in pieces cut at those
-# silences, and the pieces are joined with real silence of the exact length (ffmpeg).
-MAX_BREAK = 1000
+# Listening tracks are synthesised one speech at a time and joined with real silence of the exact length (ffmpeg):
+# Dragon HD voices shorten any <break> longer than about one second, and a long request mixing several voices
+# and breaks sometimes came back with a long silence and words that are not in the script. Every piece is checked
+# (length for its number of words, no silence inside longer than a pause between sentences) and made again if wrong.
 
 
 def listening_pieces(job):
-    """[("say", [(voice, text, break_after_ms), …]), ("sil", ms), …] for one listening track."""
+    """[("say", voice, text), ("sil", ms), …] for one listening track; consecutive silences add up."""
     tempo, gap, turn, before_narr = hd_pace(job)
-    parts, items = job["parts"], []
+    parts, out = job["parts"], []
+    def sil(ms):
+        if out and out[-1][0] == "sil": out[-1] = ("sil", out[-1][1] + ms)
+        elif out: out.append(("sil", ms))
     for i, (v, t) in enumerate(parts):
         bits = re.split(r"\s*\[pause (\d+(?:\.\d+)?)\]\s*", t)
         for k, b in enumerate(bits):
-            if k % 2: items.append(("sil", int(float(b) * 1000)))
-            elif b.strip(): items.append(("say", v, b.strip()))
+            if k % 2: sil(int(float(b) * 1000))
+            elif b.strip(): out.append(("say", v, b.strip()))
         if i + 1 < len(parts):
-            items.append(("sil", turn + (before_narr if parts[i + 1][0] == NARRATOR and v != NARRATOR else 0)))
-    # consecutive silences add up; a silence of up to MAX_BREAK between two speeches stays a <break>, a longer one is a cut
-    out, cur, pending = [], [], 0
-    for it in items:
-        if it[0] == "sil": pending += it[1]; continue
-        if cur and pending <= MAX_BREAK: cur[-1][2] = pending
-        else:
-            if cur: out.append(("say", cur)); cur = []
-            if pending: out.append(("sil", pending))
-        pending = 0
-        cur.append([it[1], it[2], 0])
-    if cur: out.append(("say", cur))
+            sil(turn + (before_narr if parts[i + 1][0] == NARRATOR and v != NARRATOR else 0))
+    while out and out[-1][0] == "sil": out.pop()
     return out
 
 
-def piece_ssml(elems, gap):
-    body = ""
-    for n, (v, t, after) in enumerate(elems):
-        txt = pauses(t)
-        if gap: txt = re.sub(r"([.?!])(\s+)(?=[A-Z\"'‘“])", rf'\1<break time="{gap}ms"/>\2', txt)
-        brk = f"<break time=\"{min(after, MAX_BREAK)}ms\"/>" if after and n + 1 < len(elems) else ""
-        body += f"<voice name={quoteattr(v)} parameters=\"temperature=0.8\">{txt}{brk}</voice>"
-    return f"<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xml:lang=\"en-GB\">{body}</speak>".encode("utf-8")
+def piece_ssml(v, t, gap):
+    txt = pauses(t)
+    if gap: txt = re.sub(r"([.?!])(\s+)(?=[A-Z\"'‘“])", rf'\1<break time="{gap}ms"/>\2', txt)
+    return (f"<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xml:lang=\"en-GB\">"
+            f"<voice name={quoteattr(v)} parameters=\"temperature=0.8\">{txt}</voice></speak>").encode("utf-8")
+
+
+def piece_problem(wav, text, gap):
+    """None if the piece sounds plausible for its text, else a short description of what is wrong."""
+    d = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", wav],
+                             capture_output=True, text=True).stdout or 0)
+    words = len(re.sub(r"\{([^|}]+)\|[^}]+\}", r"\1", text).split())
+    sentences = len(re.findall(r"[.?!](\s|$)", text))
+    if d < words / 5.5: return f"too short ({d:.1f}s for {words} words)"
+    if d > words / 1.7 + 1.5 + sentences * gap / 1000: return f"too long ({d:.1f}s for {words} words)"
+    out = subprocess.run(["ffmpeg", "-nostdin", "-i", wav, "-af", f"silencedetect=n=-45dB:d={1.6 + gap / 1000:.2f}", "-f", "null", "-"],
+                         capture_output=True, text=True).stderr
+    if "silence_start" in out: return "long silence inside"
+    return None
 
 
 def synth_listening(job, path):
@@ -226,16 +230,21 @@ def synth_listening(job, path):
     wavs = []
     trim = ("silenceremove=start_periods=1:start_threshold=-50dB:start_silence=0.03,"
             "areverse,silenceremove=start_periods=1:start_threshold=-50dB:start_silence=0.08,areverse")
-    pieces = listening_pieces(job)
-    for n, (kind, val) in enumerate(pieces):
+    for n, piece in enumerate(listening_pieces(job)):
         w = os.path.join(tmp, f"{n:03d}.wav")
-        if kind == "sil":
-            subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-f", "lavfi", "-i", "anullsrc=r=24000:cl=mono", "-t", f"{val / 1000:.3f}", w], check=True)
+        if piece[0] == "sil":
+            subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-f", "lavfi", "-i", "anullsrc=r=24000:cl=mono", "-t", f"{piece[1] / 1000:.3f}", w], check=True)
         else:
-            part_job = dict(job, parts=[[v, t] for v, t, a in val])
-            raw, used = fetch(part_job, data=lambda j, val=val: piece_ssml([[pv, pt, a] for (pv, pt), (_, _, a) in zip(j["parts"], val)], gap))
-            m = os.path.join(tmp, f"{n:03d}.mp3"); open(m, "wb").write(raw)
-            subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", m, "-ac", "1", "-ar", "24000", "-af", trim, w], check=True)
+            v, t = piece[1], piece[2]
+            for attempt in range(5):
+                raw, used = fetch(dict(job, parts=[[v, t]]), data=lambda j: piece_ssml(j["parts"][0][0], j["parts"][0][1], gap))
+                m = os.path.join(tmp, f"{n:03d}.mp3"); open(m, "wb").write(raw)
+                subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", m, "-ac", "1", "-ar", "24000", "-af", trim, w], check=True)
+                problem = piece_problem(w, t, gap)
+                if not problem: break
+                print(f"  {job['key']} piece {n} ({problem}), again: {t[:60]!r}", flush=True)
+            else:
+                print(f"  WARNING {job['key']}: piece {n} still {problem} after 5 tries: {t[:80]!r}", flush=True)
         wavs.append(w)
     lst = os.path.join(tmp, "list.txt")
     open(lst, "w").write("".join(f"file '{w}'\n" for w in wavs))
@@ -255,7 +264,7 @@ def main():
         out = os.path.join(ROOT, cfg["dir"]); os.makedirs(out, exist_ok=True)
         amap = {}
         for job in [j for j in JOBS if j["set"] == name]:
-            sig = (json.dumps([job.get("rate"), job["parts"]] + (["hq2"] if job.get("hq") else []) + ([f"pace{hd_pace(job)}", "pieces1"] if job.get("level") else []), ensure_ascii=False) if job.get("parts")
+            sig = (json.dumps([job.get("rate"), job["parts"]] + (["hq2"] if job.get("hq") else []) + ([f"pace{hd_pace(job)}", "pieces2"] if job.get("level") else []), ensure_ascii=False) if job.get("parts")
                    else f"{VOICE[job['accent']]}|{RATE}|{job['text']}|{job.get('ipa') or ''}")
             fn = hashlib.sha1(sig.encode()).hexdigest()[:12] + ".mp3"
             path = os.path.join(out, fn)
