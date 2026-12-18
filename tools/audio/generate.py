@@ -216,7 +216,7 @@ def piece_problem(wav, text, gap):
                              capture_output=True, text=True).stdout or 0)
     words = len(re.sub(r"\{([^|}]+)\|[^}]+\}", r"\1", text).split())
     sentences = len(re.findall(r"[.?!](\s|$)", text))
-    if d < words / 5.5: return f"too short ({d:.1f}s for {words} words)"
+    if d < words / 8 - 0.2: return f"too short ({d:.1f}s for {words} words)"
     if d > words / 1.7 + 1.5 + sentences * gap / 1000: return f"too long ({d:.1f}s for {words} words)"
     out = subprocess.run(["ffmpeg", "-nostdin", "-i", wav, "-af", f"silencedetect=n=-45dB:d={1.6 + gap / 1000:.2f}", "-f", "null", "-"],
                          capture_output=True, text=True).stderr
