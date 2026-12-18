@@ -417,7 +417,7 @@
     $(".act-foot", sec).innerHTML = checked ? `<button class="btn soft" type="button" data-act="retry">${ICON.restart} Try again</button>${sec.querySelector("input") ? `<button class="btn soft" type="button" data-act="answers">Show all answers</button>` : ""}` : "";
   }
   function check(sec, a, S, where) {
-    const n = a.type === "order" ? 1 : a.items.length;
+    const n = a.items.length; // order: one point for each line in the right place
     const val = i => { const x = $(`input[data-q="${i}"]`, sec); return x ? x.value : ""; };
     const answered = a.type === "order" ? S.order.length === a.items.length : ["gaps", "rewrite"].includes(a.type) ? a.items.every((x, i) => val(i).trim()) : Object.keys(S.sel).length === a.items.length;
     if (!answered && !S.warned) { S.warned = true; toast(a.type === "order" ? "Put all the lines in order first, or press Check answers again to check anyway." : "Answer all the questions first, or press Check answers again to check anyway."); return false; }
@@ -448,9 +448,11 @@
       $(`.qitem[data-q="${i}"] .exp`, sec).innerHTML = `<p class="kwans" translate="no">${esc(ans[0])}</p>${ans.length > 1 ? `<p class="also" translate="no"><span>Also possible:</span> ${ans.slice(1).map(esc).join(" · ")}</p>` : ""}` + why(w, good);
     });
     if (a.type === "order") {
-      const good = S.order.length === a.items.length && S.order.every((x, i) => x === i); if (good) ok = 1;
+      ok = a.items.reduce((k, x, i) => k + (S.order[i] === i ? 1 : 0), 0); const good = ok === a.items.length;
       $$(".ord-b", sec).forEach(x => x.disabled = true); $(".ord-undo", sec).hidden = true;
-      $(".ord-done", sec).innerHTML = a.items.map((x, i) => `<li class="${S.order[i] === i ? "right" : "wrong"}"><b>${esc(x[0])}</b> ${esc(x[1])}</li>`).join("");
+      // the student's order, each line marked right or wrong in its place; the lines not placed are added at the end
+      const mine = S.order.concat(a.items.map((x, i) => i).filter(i => !S.order.includes(i)));
+      $(".ord-done", sec).innerHTML = mine.map((k, i) => `<li class="${k === i && i < S.order.length ? "right" : "wrong"}"><b>${esc(a.items[k][0])}</b> ${esc(a.items[k][1])}</li>`).join("");
       $$(".ord-b", sec).forEach(x => x.hidden = true);
       $(".exp", sec).innerHTML = why(a.why || "This is the natural order of the conversation.", good);
     }
