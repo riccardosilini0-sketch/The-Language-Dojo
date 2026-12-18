@@ -324,7 +324,7 @@
   function buildPictures(t, box) {
     box.innerHTML = `<div class="split lis"><div class="pane">${lisPane(t)}</div><div class="pane qs">${t.questions.map(([q, pics], i) => `
       <div class="qitem" data-q="${i}"><p class="qq" translate="no"><span class="qn">${i + 1}</span>${esc(q)}</p>
-      <div class="pics">${pics.map(([src, alt], j) => `<button type="button" class="picb chb" data-o="${j}" aria-label="${"ABC"[j]}: ${esc(alt)}"><span class="k">${"ABC"[j]}</span><img src="${esc(src)}" alt="${esc(alt)}" width="200" height="150" loading="lazy"></button>`).join("")}</div><div class="exp"></div></div>`).join("")}</div></div>`;
+      <div class="pics">${pics.map(([src, alt], j) => `<button type="button" class="picb chb" data-o="${j}" aria-label="${"ABC"[j]}: ${esc(alt)}"><span class="k">${"ABC"[j]}</span><img src="${esc(src)}" alt="${esc(alt)}" width="200" height="150" loading="lazy" onerror="if(!this.dataset.retry){this.dataset.retry=1;setTimeout(()=>{this.src=this.getAttribute('src').split('?')[0]+'?r='+Date.now()},500)}"></button>`).join("")}</div><div class="exp"></div></div>`).join("")}</div></div>`;
     const sel = {};
     box.addEventListener("click", e => {
       const b = e.target.closest(".picb"); if (!b || cur.checked) return;
