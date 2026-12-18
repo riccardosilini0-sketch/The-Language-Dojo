@@ -138,9 +138,9 @@ RL.add({
     { type: "rewrite", title: "Soften it", instr: "Make each sentence more tactful using the words given.", items: [
       ["Your shoes are always in the hall. (It's just that)", ["It's just that your shoes are always in the hall.", "It's just that your shoes are always in the hall…"], "It's just that… introduces the problem gently."],
       ["Your friend should pay for the hot water. (What if)", ["What if your friend paid for the hot water?", "What if your friend paid for some of the hot water?", "What if your friend paid a bit towards the hot water?"], "What if + past simple (paid), even if we're talking about the future."],
-      ["I didn't know it was a problem. (realise)", ["I didn't realise it was a problem.", "I didn't realize it was a problem."], "Realise = become aware."],
+      ["I didn't know it was a problem. (realise)", ["I didn't realise it was a problem.", "I didn't realize it was a problem.", "I didn't realise that it was a problem.", "I didn't realize that it was a problem."], "Realise = become aware."],
       ["I'll use headphones starting from today. (from now on)", ["From now on I'll use headphones.", "I'll use headphones from now on.", "From now on, I'll use headphones."], "From now on = starting now and in the future."],
-      ["Let's solve this problem. (sort out)", ["Let's sort this problem out.", "Let's sort out this problem.", "Let's sort this out."], "Sort something out; with it/this the object goes in the middle: sort it out."]
+      ["Let's solve this problem. (sort out)", ["Let's sort this problem out.", "Let's sort out this problem.", "Let's sort the problem out.", "Let's sort out the problem.", "Let's sort that problem out.", "Let's sort out that problem.", "Let's sort this out.", "Let's sort it out."], "Sort something out; with it/this the object goes in the middle: sort it out."]
     ] }
   ],
 
