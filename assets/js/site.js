@@ -18,8 +18,10 @@
       input, textarea, select, [contenteditable] { -webkit-user-select: text; user-select: text; -webkit-touch-callout: default; }`;
     document.head.appendChild(st);
     const inField = e => { const t = e.target && e.target.nodeType === 3 ? e.target.parentElement : e.target; return t && t.closest && t.closest(FIELD); };
+    // dragging stays possible for what the site itself lets you move (draggable="true": the teacher's list, the worksheet builder)
+    const movable = e => { const t = e.target && e.target.nodeType === 3 ? e.target.parentElement : e.target; return t && t.closest && t.closest('[draggable="true"]'); };
     ["copy", "cut", "contextmenu", "dragstart", "selectstart"].forEach(ev =>
-      document.addEventListener(ev, e => { if (!inField(e)) e.preventDefault(); }, true));
+      document.addEventListener(ev, e => { if (!inField(e) && !(ev === "dragstart" && movable(e))) e.preventDefault(); }, true));
   })();
 
   const body = document.body;

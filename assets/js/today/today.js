@@ -92,10 +92,13 @@
     const fresh = () => ({ sig, list: location.href, title: title || "Today's activities", items: items.map(a => ({ href: new URL(href(a), location.href).href, label: label(a), title: a.title, sec: secTitle(a.sec) })), done: items.map(() => false), cur: -1,
       rec: params.get("r") === "1" ? ENDPOINT : "", code: params.get("l") || "", once: params.get("o") === "1", student: null, scores: [], opened: [], started: Date.now() });
     let S = null; try { S = JSON.parse(sessionStorage.getItem(KEY) || "null"); } catch (e) {}
-    if (!S || S.sig !== sig) { S = fresh(); clearLogs(); }
+    const isNew = !S || S.sig !== sig; // this tab has just opened the link (nothing of this lesson in it yet)
+    if (isNew) { S = fresh(); clearLogs(); }
     if (!S.rec && !S.save) S.save = saveKey(null); // no names asked: the work is kept under the link alone
     // no names asked: a copy of this lesson on this device is offered when the link is opened in a new tab (read before anything is saved)
-    const r0 = !S.rec && !S.done.some(Boolean) && !(S.scores || []).some(Boolean) ? readSave(S.save) : null;
+    const r0 = isNew && !S.rec ? readSave(S.save) : null;
+    // work saved on this device: activities done, or only answers written (not checked yet) in some activity
+    const hasWork = r => !!r && (r.S.done.some(Boolean) || Object.values(r.logs || {}).some(l => Array.isArray(l) && l.length));
     const save = () => { try { sessionStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} if (Dojo.todayKeep) Dojo.todayKeep(S); };
     // the saved work comes back into this tab: the list, the scores and the answers inside every activity
     const restore = r => {
@@ -144,7 +147,8 @@
       $("[data-new]").onclick = () => { dropSave(k); clearLogs(); const st = S.student; S = fresh(); S.student = st; S.save = k; save(); then(false); };
       const o = $("[data-other]"); if (o) o.onclick = () => { S.student = null; S.save = ""; askName(); };
     };
-    save();
+    // the saved copy is not overwritten before the student has chosen to go on or to start again
+    if (hasWork(r0)) { try { sessionStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} } else save();
     if (window.Dojo && Dojo.todayLock) Dojo.todayLock();
     document.body.classList.add("td-student");
     $("#heroTitle").textContent = S.title; $("#heroTitle").setAttribute("translate", "no");
@@ -228,7 +232,7 @@
     });
     // coming back with the browser's Back button: show the ticks set on the other pages
     window.addEventListener("pageshow", e => { if (!e.persisted) return; try { const s = JSON.parse(sessionStorage.getItem(KEY) || "null"); if (s && s.sig === sig) S = s; } catch (x) {} draw(); });
-    if (r0 && r0.S.done.some(Boolean)) askResume(r0, S.save, () => draw());
+    if (hasWork(r0)) askResume(r0, S.save, () => draw());
     else draw();
   }
 
