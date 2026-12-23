@@ -24,7 +24,10 @@
       language: [["Introducing", ["It is sometimes argued that…", "There is no doubt that…"]], ["Developing", ["This is mainly because…", "A further point is that…", "Not only…, but… also…"]], ["Concluding", ["On balance, …", "Taking everything into account, …"]]] }
   };
   const W = (genre, own, t) => ({ skill: "writing", level: 4, type: "write", time: 40, exam: "b2", part: genre === "Essay" ? "w1" : "w2", genre, words: "140–190 words", ...t, checklist: own.concat(KIT[genre].check), language: KIT[genre].language });
+  Skills.b2.W = W; // used by the examinations in b2-mock-*.js
   const ESSAY = "Write an essay using all the notes and giving reasons for your point of view. Write 140–190 words in an appropriate style.";
+
+  Skills.b2.ESSAY = ["In your English class you have been talking about TOPIC. Now your English teacher has asked you to write an essay.", ESSAY];
 
   Skills.add(
     W("Informal email", ["I said which season is better and why.", "I suggested something to do and explained what to bring."], {
