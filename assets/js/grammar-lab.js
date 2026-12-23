@@ -258,7 +258,9 @@
   function allLabel() { const ds = $$("#plist details"); $("#pall").hidden = ds.length < 2; $("#pall").textContent = ds.every(d => d.open) ? "Close all" : "Open all"; }
   function drawPractice() {
     const list = ORDERED.filter(b => (pf.lesson === "all" || b.lesson === pf.lesson) && (pf.belt === "all" || b.belt === +pf.belt) && (pf.type === "all" || b.typeKey === pf.type));
-    const ids = [...new Set(list.map(b => b.lesson))];
+    // topics in the order of the lessons, the mixed review last; inside a topic the batteries go by level
+    const pos = id => { const i = LESSONS.findIndex(l => l.id === id); return i < 0 ? LESSONS.length : i; };
+    const ids = [...new Set(list.map(b => b.lesson))].sort((a, b) => pos(a) - pos(b));
     // with every topic shown the groups start closed: the student opens the one the teacher names
     const open = ids.length <= 2 || pf.belt !== "all" || pf.type !== "all";
     $("#pcount").textContent = `${list.length} ${list.length === 1 ? "battery" : "batteries"}`;
