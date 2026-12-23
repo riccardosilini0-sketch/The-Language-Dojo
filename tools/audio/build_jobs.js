@@ -94,19 +94,24 @@ for (const f of skillFiles) {
 // An extract starts at a line of the narrator that begins with its number ("One. You hear…").
 function playTwice(script) {
   const out = []; let ext = null;
-  const close = () => { if (ext && ext.length) out.push(...ext, ["Narrator", "Now listen again. [pause 1]"], ...ext); ext = null; };
+  const close = () => { if (ext && ext.length) out.push(...ext, ["Narrator", "Now listen again. [pause 1]", -1], ...ext); ext = null; };
   script.forEach(l => { if (l[0] === "Narrator" && /^(One|Two|Three|Four|Five|Six|Seven|Eight)\. /.test(l[1])) { close(); out.push(l); ext = []; } else (ext || out).push(l); });
   close(); return out;
 }
 sctx.window.Skills.tasks.forEach(t => {
   let parts = null;
-  if (t.skill === "listening" && t.script) parts = (t.twice ? playTwice(t.script) : t.script).map(([sp, line]) => [t.speakers[sp], line]);
+  // lines: the line of the script each part comes from (-1: not in the script), used by align.py for the transcript
+  let lines = null;
+  if (t.skill === "listening" && t.script) {
+    const numbered = t.script.map(([sp, line], i) => [sp, line, i]), all = t.twice ? playTwice(numbered) : numbered;
+    parts = all.map(([sp, line]) => [t.speakers[sp], line]); lines = all.map(l => l[2]);
+  }
   else if (t.skill === "reading" && t.voice) {
     if (t.text) parts = t.text.map(p => [t.voice, p.replace(/\s*\[\d+\]\s*/g, " ")]);
     if (t.sections) parts = t.sections.flatMap(([l, name, text]) => [[t.voice, `${l}. ${name}.`], [t.voice, text]]);
     if (t.type === "notices") parts = t.items.map(([kind, text], i) => [t.voice, `${i + 1}. ${text.replace(/\n/g, ". ").replace(/\.\s*\./g, ".")}`]);
   }
-  if (parts) jobs.set("skills|" + t.id, Object.assign({ set: "skills", key: t.id, parts, rate: t.skill === "listening" ? (t.level <= 3 ? "-6%" : "0%") : "-4%" }, t.skill === "listening" ? { level: t.level } : {}));
+  if (parts) jobs.set("skills|" + t.id, Object.assign({ set: "skills", key: t.id, parts, rate: t.skill === "listening" ? (t.level <= 3 ? "-6%" : "0%") : "-4%" }, t.skill === "listening" ? { level: t.level, lines } : {}));
 });
 
 /* ---------- Real-Life English: every line of every dialogue, and the words and expressions of each lesson ---------- */

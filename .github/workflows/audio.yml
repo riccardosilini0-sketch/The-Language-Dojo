@@ -54,6 +54,10 @@ jobs:
           AZURE_SPEECH_KEY: ${{ secrets.AZURE_SPEECH_KEY }}
           AZURE_SPEECH_REGION: ${{ secrets.AZURE_SPEECH_REGION }}
         run: python3 tools/audio/generate.py
+      # times of the words of the Listening recordings: the transcript follows the audio (no key needed)
+      - name: Align transcripts
+        continue-on-error: true
+        run: pip install --quiet --break-system-packages pocketsphinx num2words && python3 tools/audio/align.py
       - name: Commit audio
         run: |
           git config user.name "Language Dojo audio bot"

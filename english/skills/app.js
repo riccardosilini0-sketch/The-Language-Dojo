@@ -302,7 +302,8 @@
   const lisPane = t => `${AUDIO[t.id]
       ? `<div class="audio-box lis-audio"><span class="al">${ICON.listening}Recording</span><audio controls preload="none" id="lisAudio" src="audio/${esc(AUDIO[t.id])}"></audio><span class="plays" id="lisPlays">${t.twice ? "Every extract is played twice, as in the exam." : "You can listen twice."}</span></div>`
       : `<div class="audio-box lis-audio"><span class="al">${ICON.listening}Recording</span><span class="plays">The recording is being prepared: it will be ready in a few minutes.</span></div>`}
-    <div class="transcript" id="tr" hidden translate="no">${t.script.map(([sp, l]) => `<p class="${spName(sp) === "Narrator" ? "narr" : ""}"><b>${esc(spName(sp))}:</b> ${esc(spoken(l))}</p>`).join("")}</div>
+    <p class="tr-hint" id="trHint" hidden>Tap any word to hear the recording from that point.</p>
+    <div class="transcript" id="tr" hidden translate="no">${t.script.map(([sp, l], i) => `<p data-l="${i}"${spName(sp) === "Narrator" ? ' class="narr"' : ""}><b>${esc(spName(sp))}:</b> ${spoken(l).split(/\s+/).map((w, j) => `<span class="w" data-w="${j}">${esc(w)}</span>`).join(" ")}</p>`).join("")}</div>
     <button class="btn soft sm" type="button" data-act="transcript" id="trBtn" disabled>Show transcript</button>`;
   function twoPlays(box) {
     const a = $("#lisAudio", box), info = $("#lisPlays", box); if (!a) return;
@@ -318,6 +319,56 @@
   function freePlays(box = document) {
     const a = $("#lisAudio", box); if (!a) return;
     a.controls = true; a.classList.remove("spent"); $("#lisPlays", box).textContent = "Listen again as many times as you like, and read the transcript.";
+    followAudio(a, $("#tr", box), $("#trHint", box));
+  }
+  /* ----- the transcript follows the recording: the line and the word being said are highlighted; a word (or the button
+     of a line) plays the recording from there. Times: audio/<recording>.json, made by tools/audio/align.py:
+     {p: [[line, start, [start of each word], end], …]} in hundredths of a second; an extract played twice has two rows
+     for each line. Without that file the transcript is plain text, as before. ----- */
+  async function followAudio(a, tr, hint) {
+    if (!tr || tr.dataset.sync) return; tr.dataset.sync = "loading";
+    let rows;
+    try { const r = await fetch(a.getAttribute("src").replace(/\.mp3$/, ".json")); if (!r.ok) throw 0; rows = (await r.json()).p; } catch (e) { delete tr.dataset.sync; return; }
+    const lines = $$("p[data-l]", tr), words = lines.map(p => $$(".w", p));
+    if (rows.some(([l, , ws]) => !words[l] || words[l].length !== ws.length)) return; // the script has changed since the recording
+    tr.dataset.sync = "on"; tr.classList.add("synced"); hint.classList.add("on"); hint.hidden = tr.hidden;
+    const label = (window.Dojo.t && window.Dojo.t("Listen from this line")) || "Listen from this line";
+    lines.forEach(p => p.insertAdjacentHTML("afterbegin", `<button type="button" class="tr-play" aria-label="${esc(label)}" title="${esc(label)}">${ICON.play}</button>`));
+    // the last item of a list of times that is not after t (-1: none)
+    const last = (list, t, at) => { let lo = 0, hi = list.length; while (lo < hi) { const m = (lo + hi) >> 1; if (at(list[m]) <= t) lo = m + 1; else hi = m; } return lo - 1; };
+    let line = null, word = null, raf = 0, hands = 0;
+    const mark = (old, now) => { if (old !== now) { if (old) old.classList.remove("now"); if (now) now.classList.add("now"); } return now; };
+    // keep the word in view, moving only the transcript, never the page; not while the reader is scrolling
+    const inView = el => {
+      if (tr.hidden || Date.now() - hands < 4000) return;
+      const b = tr.getBoundingClientRect(), r = el.getBoundingClientRect();
+      if (r.top < b.top + 24 || r.bottom > b.bottom - 60) tr.scrollTo({ top: tr.scrollTop + r.top - b.top - b.height * .3, behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth" });
+    };
+    const draw = () => {
+      const t = a.currentTime * 100 + 3, row = rows[last(rows, t, r => r[1])], on = row && t < row[3] + 40 && !(a.paused && !a.currentTime);
+      line = mark(line, on ? lines[row[0]] : null);
+      const was = word; word = mark(word, on ? words[row[0]][Math.max(0, last(row[2], t, x => x))] : null);
+      if (word && word !== was) inView(word);
+    };
+    const loop = () => { draw(); raf = a.paused ? 0 : requestAnimationFrame(loop); };
+    const start = () => { if (!raf) loop(); };
+    ["play", "playing"].forEach(ev => a.addEventListener(ev, start));
+    ["seeking", "seeked", "timeupdate", "pause"].forEach(ev => a.addEventListener(ev, draw));
+    ["wheel", "touchmove"].forEach(ev => tr.addEventListener(ev, () => { hands = Date.now(); }, { passive: true }));
+    const playFrom = t => {
+      const go = () => { a.currentTime = Math.max(0, t / 100 - .04); };
+      hands = 0;
+      if (a.readyState) go(); else a.addEventListener("loadedmetadata", go, { once: true });
+      const p = a.play(); if (p) p.catch(() => {});
+    };
+    tr.addEventListener("click", e => {
+      const p = e.target.closest("p[data-l]"), w = e.target.closest(".w"), b = e.target.closest(".tr-play");
+      if (!p || !(w || b) || (w && !getSelection().isCollapsed)) return; // selecting text to copy it is not a tap
+      const at = r => w ? r[2][+w.dataset.w] : r[1], now = a.currentTime * 100;
+      const found = rows.filter(r => r[0] === +p.dataset.l).map(at).sort((x, y) => Math.abs(x - now) - Math.abs(y - now)); // played twice: the nearer one
+      if (found.length) playFrom(found[0]);
+    });
+    draw();
   }
   const showTranscript = () => { const a = $("#trLink"); if (a) a.hidden = false; };
 
@@ -641,7 +692,7 @@
     else if (a === "reset") renderTask(cur.t);
     else if (a === "reveal") { cur.reveal(); toast("All the correct answers are shown."); $$("#tkBody .exp, #tkBody .exp-list").forEach(x => x.classList.add("open")); }
     else if (a === "restart-video") { const f = $("#vid"), v = cur.t.video; if (f) f.src = videoSrc(v) + (v.provider === "ted" ? "" : "&autoplay=1"); }
-    else if (a === "transcript") { const tr = $("#tr", b.closest(".pane")); tr.hidden = !tr.hidden; b.textContent = tr.hidden ? "Show transcript" : "Hide transcript"; }
+    else if (a === "transcript") { const tr = $("#tr", b.closest(".pane")); tr.hidden = !tr.hidden; b.textContent = tr.hidden ? "Show transcript" : "Hide transcript"; const h = $("#trHint", tr.parentElement); if (h) h.hidden = tr.hidden || !h.classList.contains("on"); }
     else if (a === "model") { const m = $("#wrModel"); m.hidden = !m.hidden; b.textContent = m.hidden ? "Show model answer" : "Hide model answer"; if (!m.hidden) m.scrollIntoView({ behavior: "smooth", block: "start" }); }
     else if (a === "send") {
       const v = $("#wrText").value;

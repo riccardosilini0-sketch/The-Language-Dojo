@@ -348,6 +348,8 @@ window.DOJO_I18N = {
       "Listen and complete the sentences with a word or a short phrase.": "Ascolta e completa le frasi con una parola o una breve espressione.",
       "Recording": "Registrazione", "Listen to the text": "Ascolta il testo", "Listen to the texts": "Ascolta i testi",
       "The recording is being prepared.": "La registrazione è in preparazione.",
+      "Tap any word to hear the recording from that point.": "Tocca una parola per ascoltare la registrazione da quel punto.",
+      "Listen from this line": "Ascolta da questa battuta",
       "Show transcript": "Mostra la trascrizione", "Hide transcript": "Nascondi la trascrizione",
       "Cambridge Exams": "Esami Cambridge",
       "Short conversations": "Brevi conversazioni",
