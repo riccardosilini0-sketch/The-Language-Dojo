@@ -327,20 +327,31 @@ a.idx-row:hover .idx-go,button.idx-row:hover .idx-go{color:var(--sumi)}
   .idx-b{align-self:start}
 }
 
-/* belts. Where the level is written, it is written on the colour of the belt (a label); where there is
-   only the colour (filters, many levels in one line) it is a small round dot. */
-.belt-chip,.br-m:has(> .bdot),.q-lv:has(> .bdot),.fc-belt:has(> .bdot){position:relative;isolation:isolate;display:inline-flex;align-items:center;gap:0;width:fit-content;min-height:30px;padding:4px 12px;font:500 14.5px/1.3 var(--sans);color:var(--sumi);white-space:nowrap}
-.belt-chip > i,.br-m > .bdot,.q-lv > .bdot,.fc-belt > .bdot{position:absolute;inset:0;z-index:-1;width:auto;height:auto;margin:0;border-radius:var(--r-c);box-shadow:inset 0 0 0 1px rgba(24,33,27,.16)}
-/* white text on the three dark belts: green, blue, black */
-:is(.belt-chip,.br-m,.q-lv,.fc-belt):has(> i:is([style*="#3a7747"],[style*="#3a5f9e"],[style*="#1d1b18"])){color:#fff}
-.bdot{display:inline-block;width:11px;height:11px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(24,33,27,.25);flex:none;vertical-align:middle}
-.idx-b[style*="background"],.lc-n[style*="background"]{display:grid;place-items:center;width:40px;height:40px;min-height:0;border-radius:var(--r-c);font:500 16px/1 var(--sans);font-variant-numeric:tabular-nums;color:var(--sumi);box-shadow:inset 0 0 0 1px rgba(24,33,27,.16)}
-:is(.idx-b,.lc-n):is([style*="#3a7747"],[style*="#3a5f9e"],[style*="#1d1b18"]){color:#fff}
-.idx-b[style*="background"] svg{width:21px;height:21px}
-/* the range of levels of a resource: the first and the last belt */
-.lvl{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;font-size:14.5px;color:var(--stone)}
-.lvl b{display:grid;place-items:center;min-width:38px;height:30px;border-radius:var(--r-c);background:var(--bc);box-shadow:inset 0 0 0 1px rgba(24,33,27,.16);font-weight:500;color:var(--sumi)}
-.lvl b.dk{color:#fff}
+/* belts. One level is a round dot in the colour of the belt, with the level written next to it, always in ink.
+   A range of levels is the whole scale from A1 to C2, with the levels it covers in colour. */
+.belt-chip,.br-m:has(> .bdot),.q-lv:has(> .bdot),.fc-belt:has(> .bdot){display:inline-flex;align-items:center;gap:9px;font:500 15px/1.3 var(--sans);color:var(--sumi);white-space:nowrap}
+.br-m:has(> .bdot){font-weight:400;color:var(--sumi-2)}
+.belt-chip > i,.br-m > .bdot,.q-lv > .bdot,.fc-belt > .bdot{width:14px;height:14px}
+.bdot,.belt-chip > i{display:inline-block;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(24,33,27,.28);flex:none;vertical-align:middle}
+.bdot{width:11px;height:11px}
+.idx-b[style*="background"],.lc-n[style*="background"]{display:flex;align-items:center;gap:10px;width:auto;min-width:52px;height:auto;background:none!important;font:500 17px/1.3 var(--sans);font-variant-numeric:tabular-nums;color:var(--sumi)}
+:is(.idx-b,.lc-n)[style*="background"]::before{content:"";flex:none;width:14px;height:14px;border-radius:50%;background:var(--bc);box-shadow:inset 0 0 0 1px rgba(24,33,27,.28)}
+:is(.idx-b,.lc-n)[style*="#f4efe4"]{--bc:#f4efe4}
+:is(.idx-b,.lc-n)[style*="#b9b2a5"]{--bc:#f4efe4}
+:is(.idx-b,.lc-n)[style*="#e3b93c"]{--bc:#e3b93c}
+:is(.idx-b,.lc-n)[style*="#dc7f2f"]{--bc:#dc7f2f}
+:is(.idx-b,.lc-n)[style*="#4f8f5c"]{--bc:#4f8f5c}
+:is(.idx-b,.lc-n)[style*="#3a5f9e"]{--bc:#3a5f9e}
+:is(.idx-b,.lc-n)[style*="#1d1b18"]{--bc:#1d1b18}
+.idx-row:has(> .idx-b[style*="background"]){grid-template-columns:58px minmax(0,1fr) auto 20px}
+/* the level is already written on the right of the row, or in the card: one dot is enough */
+.idx-row:has(.belt-chip) .idx-b::before,.les-card:has(.belt-chip) .lc-n::before{display:none!important}
+.idx-b[style*="background"] svg{width:22px;height:22px}
+@media (max-width:620px){.idx-row:has(> .idx-b[style*="background"]){grid-template-columns:56px minmax(0,1fr) 20px}}
+.lvl{display:inline-flex;align-items:center;gap:14px;white-space:nowrap;font-size:15.5px;color:var(--sumi-2)}
+.lvl i{display:inline-flex;gap:2px}
+.lvl u{width:15px;height:8px;background:var(--line-2)}
+.lvl u.on{background:var(--bc);box-shadow:inset 0 0 0 1px rgba(24,33,27,.22)}
 
 .back{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:15.5px;color:var(--sumi-2);text-decoration:none;margin:-14px 0 18px}
 .back:hover{color:var(--sumi);text-decoration:underline;text-underline-offset:5px}

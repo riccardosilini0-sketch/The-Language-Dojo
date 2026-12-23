@@ -4,7 +4,7 @@ window.DojoBelts = (function () {
     { level: 1, name: "White belt", short: "White", color: "#f4efe4", stroke: "#cfc6b6" },
     { level: 2, name: "Yellow belt", short: "Yellow", color: "#e3b93c" },
     { level: 3, name: "Orange belt", short: "Orange", color: "#dc7f2f" },
-    { level: 4, name: "Green belt", short: "Green", color: "#3a7747" },
+    { level: 4, name: "Green belt", short: "Green", color: "#4f8f5c" },
     { level: 5, name: "Blue belt", short: "Blue", color: "#3a5f9e" },
     { level: 6, name: "Black belt", short: "Black", color: "#1d1b18" }
   ];
