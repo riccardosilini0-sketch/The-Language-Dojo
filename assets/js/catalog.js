@@ -130,13 +130,19 @@ window.DOJO_CATALOG = {
     { id: "real-life", lang: "english", area: "communication", level: "A2–B2", skill: "speaking", status: "available",
       title: "Real-Life English", topic: "Dialogues and role plays", accent: "#a4492a", art: ["Hi there!", "I'm afraid…", "Deal."],
       url: "english/real-life/index.html",
-      items: ["Recorded dialogues, A2 to B2", "Useful expressions by function", "Phrasal verbs and idioms", "Role plays for class"] },
+      items: ["Recorded dialogues, A2 to B2", "Useful expressions by function", "Phrasal verbs and idioms", "Role plays for class"],
+      parts: [
+        { hash: "a2", title: "A2 dialogues", level: "A2", text: "Everyday, predictable situations: meeting people, getting around, shopping, making plans. Short, natural turns and the fixed phrases that make them work." },
+        { hash: "b1", title: "B1 dialogues", level: "B1", text: "Keep a conversation going, explain a problem, give and justify opinions, deal with the unexpected." },
+        { hash: "b2", title: "B2 dialogues", level: "B2", text: "Less predictable situations: negotiate, argue a case, mediate and react spontaneously, with the right tone." },
+        { hash: "roleplays", title: "Role plays", text: "Every role play of the path, for speaking in pairs or small groups." }
+      ] },
     { id: "skills", lang: "english", area: "skills", level: "A2–C1", skill: "reading", status: "available",
       title: "Skill Development", topic: "Reading, use of English, writing and listening", accent: "#1f5f73", art: ["read", "write", "listen"],
       url: "english/skills/index.html",
       items: ["Reading", "Use of English", "Writing", "Listening"],
       // parts: a large resource shown as its own sections in the menu, on the homepage and on the language page
-      // (hash = the address of the section inside the resource)
+      // (hash = the address of the section inside the resource; level = its own level, when it is not the whole range)
       parts: [
         { hash: "exams", title: "Cambridge Exams", text: "A2 Key, B1 Preliminary, B2 First and C1 Advanced, part by part: the same task types as in the real exams." },
         { hash: "reading", title: "Reading", text: "Understand the main ideas, details, opinions and the structure of texts." },

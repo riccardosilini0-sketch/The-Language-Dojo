@@ -144,7 +144,7 @@
     [`All ${l.name} resources`, "Every resource for this language", l.url]
   ];
   // what the lists of the site show for a resource: the resource, or its parts when it has them (Skills → Reading, Writing…)
-  const entries = r => r.parts ? r.parts.map(p => ({ title: p.title, url: r.url + "#" + p.hash, level: r.level, items: [p.text], topic: r.topic, area: r.area })) : [r];
+  const entries = r => r.parts ? r.parts.map(p => ({ title: p.title, url: r.url + "#" + p.hash, level: p.level || r.level, items: [p.text], topic: r.topic, area: r.area })) : [r];
   const navItems = [
     { k: "home", label: "Home", href: "index.html" },
     { k: "about", label: "About", href: "index.html#about", menu: [["How it works", "Learn, practise, check", "index.html#about"], ["The belt system", "Levels from White to Black", "index.html#belts"], ["For teachers", "PDF worksheets and class use", "index.html#teachers"], ["Today's activities", "Choose the activities of a lesson and share them with a QR code", "today/index.html"]] },

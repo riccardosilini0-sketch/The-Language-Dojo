@@ -1,4 +1,4 @@
-# Language Dojo — Learn. Train. Master.
+# Language Dojo
 
 A static website (HTML, CSS, JavaScript). No server, database or account needed.
 
