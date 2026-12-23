@@ -263,11 +263,6 @@ main:has(.bt-foot,.tk-foot,.q-card,.qcard,.act-foot,.rec-card,.fc,.exam-setup) +
 @media (max-width:360px){.lang-switch button{min-width:32px;padding:0 3px}.lockup{gap:8px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 
-/* entry point to the PDF Worksheet Builder */
-.ws-link{margin-left:auto;display:inline-flex;align-items:center;gap:10px;min-height:44px;font-size:15.5px;font-weight:500;color:var(--sumi);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:6px;white-space:nowrap}
-.ws-link svg{width:20px;height:20px}
-.ws-link:hover{text-decoration-color:var(--sumi)}
-@media (max-width:860px){.ws-link{margin-left:0}}
 
 /* Today's activities: the bar at the bottom of the page that leads to the next activity */
 body.has-today-bar{padding-bottom:84px}

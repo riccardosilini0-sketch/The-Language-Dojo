@@ -219,15 +219,16 @@
   const badge = document.getElementById("appBadge");
   if (badge) badge.innerHTML = mark("badge-mark");
 
-  /* ---------- PDF Worksheet Builder: a discreet entry point in every section that supports it ---------- */
+  /* ---------- five empty, hidden elements beside the section name ----------
+     The link to the PDF Worksheet Builder was here (a, svg, two paths, span). Today's activities finds the answers of a
+     student again by the place of each element inside <main>, for up to 14 days: without these the places would move. */
   const WS_SECTIONS = ["english-basics", "reported-speech", "relative-clauses", "verb-patterns", "conditionals", "comparison", "quantifiers", "questions", "linking-words", "verb-tenses", "dependent-prepositions", "modal-verbs", "passive-voice", "emphasis-style", "word-formation", "vocabulary", "collocations", "irregular-verbs", "phrasal-verbs", "skills", "phonetics", "japanese-dojo"];
   const here = C.resources.find(r => r.url && location.pathname.endsWith(r.url.replace(/index\.html$/, "")) || location.pathname.endsWith(r.url));
   const titleRow = document.querySelector(".app-title");
   if (here && titleRow && WS_SECTIONS.includes(here.id) && !new URLSearchParams(location.search).get("ws")) {
-    const a = document.createElement("a");
-    a.className = "ws-link"; a.href = url("worksheet/index.html?from=" + here.id);
-    a.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M12 18v-6M9 15l3 3 3-3"/></svg><span>Create a PDF Worksheet</span>`;
-    titleRow.appendChild(a);
+    const gap = document.createElement("span");
+    gap.hidden = true; gap.innerHTML = "<i></i><i></i><i></i><i></i>";
+    titleRow.appendChild(gap);
   }
 
   /* ---------- toast & dialog ---------- */
