@@ -35,7 +35,7 @@ Skills.add(
       ["Firstly, schoolwork takes up a huge amount of time. Many students spend six hours in class and then several more doing homework, and before exams they may study every evening and at weekends.", "Note 1, with concrete details."],
       ["What is more, a lot of what we call free time is actually organised by adults. Sports training, music lessons and extra language courses are valuable, but they leave little time to simply relax or see friends.", "Note 2: a concession (valuable, but…)."],
       ["On the other hand, many teenagers waste hours scrolling through their phones. If we used that time differently, we would probably feel much less busy.", "Own idea: the other side of the argument; second conditional."],
-      ["To sum up, I agree that young people have too little real free time. However, schools could reduce homework, and we could all learn to use our phones less.", "Conclusion: a clear answer and a suggestion. About 170 words."]
+      ["To sum up, I agree that young people have too little real free time. However, schools could reduce homework, and we could all learn to use our phones less.", "Conclusion: a clear answer and a suggestion. About 150 words."]
     ] },
 
   { id: "b2-w1-tourism", skill: "writing", level: 4, type: "write", time: 40, exam: "b2", part: "w1", genre: "Essay", words: "140–190 words",
@@ -70,7 +70,7 @@ Skills.add(
       ["One of the main advantages of tourism is the money it brings. Hotels, restaurants and shops create thousands of jobs, and in many small towns tourism is the main source of income.", "Note 1: the advantages, with an explanation."],
       ["On the other hand, local people often suffer. In my city, for instance, many flats in the historic centre are now rented to tourists, so rents have risen and families have had to move out.", "Note 2: a real example."],
       ["Another point to consider is the environment. Crowds damage beaches and old buildings, and cruise ships pollute the sea.", "Own idea: the environment."],
-      ["On balance, I think tourism brings more advantages than disadvantages, but only if towns limit the number of visitors and protect the people who live there all year round.", "Conclusion: a clear but conditional answer. About 170 words."]
+      ["On balance, I think tourism brings more advantages than disadvantages, but only if towns limit the number of visitors and protect the people who live there all year round.", "Conclusion: a clear but conditional answer. About 145 words."]
     ] },
 
   /* ---------- Part 2 · report ---------- */
@@ -102,6 +102,6 @@ Skills.add(
       ["Introduction\nThe aim of this report is to describe the facilities for teenagers in our area and to suggest how they could be improved. It is based on a survey of thirty students at my school.", "Heading + purpose + source of information."],
       ["Current facilities\nRiverside has a sports centre, a public library and a small youth club, which is open two evenings a week.", "Point 1: what exists."],
       ["Popular and unpopular places\nThe sports centre is by far the most popular facility, mainly because it is modern and cheap for students. In contrast, the youth club is rarely used: most students said it was old-fashioned and open at inconvenient times.", "Point 2: contrast with reasons (because, in contrast)."],
-      ["Recommendation\nIt is recommended that the council turn the youth club into a modern meeting space with free Wi-Fi and comfortable areas for studying, open every day after school. This would give teenagers a safe place to meet that is not only about sport.", "Point 3: a specific, explained recommendation. About 170 words."]
+      ["Recommendation\nIt is recommended that the council turn the youth club into a modern meeting space with free Wi-Fi and comfortable areas for studying, open every day after school. This would give teenagers a safe place to meet that is not only about sport.", "Point 3: a specific, explained recommendation. About 150 words."]
     ] }
 );

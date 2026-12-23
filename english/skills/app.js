@@ -22,6 +22,7 @@
     use: I('<path d="M4 20 10 4h1l6 16M6.5 14h9"/><path d="M19 4v6"/>'),
     writing: I('<path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/><path d="M13.5 6.5l4 4"/>'),
     listening: I('<path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="7" rx="1.5"/><rect x="17" y="14" width="4" height="7" rx="1.5"/>'),
+    speaking: I('<path d="M4 5h16v11H10l-5 4v-4H4z"/><path d="M8 9h8M8 12h5"/>'), mic: I('<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>'), play: I('<path d="M7 5l12 7-12 7z"/>'),
     video: I('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3z"/>'),
     clock: I('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'), exam: I('<path d="M9 4h6l1 2h3v15H5V6h3z"/><path d="M9 12l2 2 4-4"/>'), copy: I('<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/>')
   };
@@ -73,7 +74,7 @@
       ["u6", "Reading and Use of English Part 6", "Gapped text", "Six sentences have been removed from a text: choose the one that fits each gap. One sentence is extra."],
       ["u7", "Reading and Use of English Part 7", "Multiple matching", "One long text in sections or several short texts: match ten statements to the right section."],
       ["w1", "Writing Part 1", "Essay", "Write an essay giving your opinion on a question, using the two notes and an idea of your own. 140–190 words."],
-      ["w2", "Writing Part 2", "Article, email, letter, review, report or story", "Choose one task from a choice of formats. 140–190 words."],
+      ["w2", "Writing Part 2", "Article, email, letter, review or report", "Choose one task from a choice of three. 140–190 words."],
       ["l1", "Listening Part 1", "Multiple choice", "Eight short extracts – monologues or conversations – with one question each (3 options): gist, opinion, attitude, purpose, agreement."],
       ["l2", "Listening Part 2", "Sentence completion", "A talk by one speaker: complete ten sentences with a word or short phrase you hear."],
       ["l3", "Listening Part 3", "Multiple matching", "Five short monologues on one theme: for each speaker, choose the right option from a list of eight (A–H)."],
@@ -148,7 +149,7 @@
 
   /* ---------------- audio ---------------- */
   // the recording of a text, when there is one (texts without a recording simply have none)
-  const player = (id, label) => AUDIO[id]
+  const player = (id, label) => AUDIO[id] && !(cur && cur.exam)
     ? `<div class="audio-box"><span class="al">${ICON.listening}${label}</span><audio controls preload="none" src="audio/${esc(AUDIO[id])}"></audio></div>` : "";
 
   /* ---------------- authentic video (official embedded player, privacy-enhanced mode) ---------------- */
@@ -164,16 +165,25 @@
     <p class="vcredit"><span translate="no">${esc(v.speaker)}, “${esc(v.title)}”, <a href="${esc(v.page)}" target="_blank" rel="noopener">${esc(v.source)}</a>. ${esc(v.credit)}</span></p>
     <a class="btn soft sm" id="trLink" href="${esc(v.transcript)}" target="_blank" rel="noopener" hidden>Official transcript ↗</a></div>`; };
 
+  // the task on the page: {t, checked, check(), reset(), reveal()}; in a mock examination every part has its own
+  // (exam: true, off: questions before this part, so that the numbers run from 1 to 52, score: [marks, total])
+  let cur = null;
+  const num = i => i + 1 + ((cur && cur.off) || 0);
+
   /* ---------------- router ---------------- */
   $("#tabs").innerHTML = [["home", "Overview"], ["exams", "Cambridge Exams"], ...SKILLS.map(s => [s[0], s[1]])].map(([k, l]) => `<a class="tab" href="#${k}" data-tab="${k}">${l}</a>`).join("");
   const view = () => $("#view");
   function route() {
+    if (window.SkillsB2 && !window.SkillsB2.leave()) return; // a mock examination is under way and the student stays on it
+    cur = null;
     const h = location.hash.replace(/^#\/?/, "") || "home";
     const task = h.startsWith("t-") ? byId[h.slice(2)] : null;
     const pm = /^p-(a2|b1|b2|c1)-([a-z]\d)$/.exec(h), part = pm && examById[pm[1]] && examById[pm[1]].parts.find(p => p[0] === pm[2]);
-    const tab = task ? (task.exam ? "exams" : task.skill) : part || h === "exams" ? "exams" : SKILLS.some(s => s[0] === h) ? h : "home";
+    const b2 = !!window.SkillsB2 && window.SkillsB2.owns(h);
+    const tab = b2 ? "exams" : task ? (task.exam ? "exams" : task.skill) : part || h === "exams" ? "exams" : SKILLS.some(s => s[0] === h) ? h : "home";
     $$(".tab").forEach(a => { const on = a.dataset.tab === tab; a.classList.toggle("active", on); on ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"); });
     window.Dojo.toView();
+    if (b2) return window.SkillsB2.render(h, view(), API);
     if (task) return renderTask(task);
     if (part) return renderPart(examById[pm[1]], part);
     if (tab === "exams") return renderExams();
@@ -187,7 +197,8 @@
     view().innerHTML = `
       <div class="vhead"><p>Practise the four skills tested in international English exams at levels A2, B1, B2 and C1. Every text and task is original, and every answer comes with an explanation.</p></div>
       ${window.Dojo.list([window.Dojo.row({ href: "#exams", badge: ICON.exam, title: "Cambridge Exams", sub: "A2 Key, B1 Preliminary, B2 First and C1 Advanced, part by part: the same task types as in the real exams.",
-        meta: EXAMS.map(x => `<i class="bdot" style="background:${B.get(x.level).color}"></i>${CEFR[x.level]} ${TASKS.filter(t => t.exam === x.id).length}`).join(" ") })].concat(SKILLS.map(([k, name, desc]) => {
+        meta: EXAMS.map(x => `<i class="bdot" style="background:${B.get(x.level).color}"></i>${CEFR[x.level]} ${TASKS.filter(t => t.exam === x.id).length}`).join(" ") }), window.Dojo.row({ href: "#b2", badge: ICON.check, title: "B2 First: complete preparation", sub: "Mock examinations with timer and marks, practice for every part in three stages, Speaking tasks and strategies.",
+        meta: `<i class="bdot" style="background:${B.get(4).color}"></i>B2` })].concat(SKILLS.map(([k, name, desc]) => {
         const ts = TASKS.filter(t => t.skill === k);
         return window.Dojo.row({ href: `#${k}`, badge: ICON[k], title: name, sub: desc, meta: LEVELS.map(l => `<i class="bdot" style="background:${B.get(l).color}"></i>${CEFR[l]} ${ts.filter(t => t.level === l).length}`).join(" ") });
       })))}
@@ -222,20 +233,19 @@
   const inPart = (x, p) => TASKS.filter(t => t.exam === x.id && t.part === p[0]);
   function renderExams() {
     view().innerHTML = `<div class="vhead"><h2>Cambridge Exams</h2><p>Practise every part of the Cambridge English exams A2 Key, B1 Preliminary, B2 First and C1 Advanced. All the texts and tasks are original, written in the format of the exam, and every answer comes with an explanation.</p></div>
-      ${EXAMS.map(x => `<div class="lv-head">${chip(x.level)}</div>${window.Dojo.list(x.parts.map(p => {
+      ${EXAMS.map(x => `<div class="lv-head">${chip(x.level)}</div>${x.id === "b2" ? window.Dojo.list([window.Dojo.row({ href: "#b2", badge: ICON.check, color: B.get(4).color, title: "B2 First: complete preparation", sub: "Mock examinations, practice in three stages, Speaking and strategies." })]) : ""}${window.Dojo.list(x.parts.map(p => {
         const n = inPart(x, p).length;
         return window.Dojo.row({ href: `#p-${x.id}-${p[0]}`, badge: p[0].toUpperCase().replace(/^([A-Z])/, (m, c) => c === "W" || c === "L" ? c : "P"), color: B.get(x.level).color, title: `${p[1]} · ${p[2]}`, sub: p[3], meta: `${n} ${n === 1 ? "task" : "tasks"}` });
       }), x.name)}`).join("")}`;
   }
   function renderPart(x, p) {
     const ts = inPart(x, p);
-    view().innerHTML = `<a class="back" href="#exams">${ICON.back} Cambridge Exams</a>
+    view().innerHTML = `<a class="back" href="${x.id === "b2" ? "#b2" : "#exams"}">${ICON.back} ${x.id === "b2" ? "B2 First: complete preparation" : "Cambridge Exams"}</a>
       <div class="vhead"><div class="tk-chips">${chip(x.level)}<span class="tk-type">${esc(x.name)}</span></div><h2>${esc(p[1])} · ${esc(p[2])}</h2><p>${esc(p[3])}</p></div>
       ${ts.length ? window.Dojo.list(ts.map(t => window.Dojo.row({ href: `#t-${t.id}`, title: esc(t.title), notr: true, sub: `${esc(typeLabel(t))} · ${esc(t.topic)}`, meta: `${ICON.clock}${t.time} min` }))) : `<div class="card empty"><h3>No tasks yet</h3>New tasks are added regularly.</div>`}`;
   }
 
   /* ---------------- TASK page ---------------- */
-  let cur = null; // {t, checked, check(), reset(), reveal()}
   function renderTask(t) {
     cur = { t, checked: false };
     const ep = partOf(t);
@@ -244,18 +254,27 @@
       <h2>${esc(t.title)}</h2><p class="tk-intro">${instruction(t)}</p></div>
       ${t.intro ? `<p class="tk-context">${esc(t.intro)}</p>` : ""}`;
     const foot = `<div class="tk-foot" id="tkFoot"></div><div id="tkResult" aria-live="polite"></div>`;
-    const builders = { notices: buildNotices, rmc: buildChoice, lmc: buildChoice, lpic: buildPictures, lmatch: buildListenMatch, gapped: buildGapped, match: buildMatch, cross: buildMatch, mcc: buildCloze, open: buildCloze, wf: buildCloze, kwt: buildKwt, complete: buildComplete, write: buildWriting,
-      vmc: buildChoice, vtf: buildTrueFalse, vmatch: buildVideoMatch, vcomplete: buildComplete, vsentences: buildComplete };
     view().innerHTML = head + `<div id="tkBody"></div>` + (t.type === "write" ? "" : foot);
-    builders[t.type](t, $("#tkBody"));
+    BUILD()[t.type](t, $("#tkBody"));
     if (t.type !== "write") drawFoot();
   }
+  const BUILD = () => ({ notices: buildNotices, rmc: buildChoice, lmc: buildChoice, lpic: buildPictures, lmatch: buildListenMatch, gapped: buildGapped, match: buildMatch, cross: buildMatch, mcc: buildCloze, open: buildCloze, wf: buildCloze, kwt: buildKwt, complete: buildComplete, write: buildWriting,
+      vmc: buildChoice, vtf: buildTrueFalse, vmatch: buildVideoMatch, vcomplete: buildComplete, vsentences: buildComplete });
+  /* what the B2 First pages (b2.js) use: mount(task, box, off) builds a task without header and buttons and returns its state;
+     focus(state) makes it the active one; grade(state) checks it and returns [marks, total] */
+  const API = {
+    B, ICON, EXAMS, TASKS, byId, esc, toast, chip, typeLabel, instruction, countWords: s => countWords(s), writingTask: t => writingTask(t),
+    mount(t, box, off) { cur = { t, checked: false, exam: true, off }; BUILD()[t.type](t, box); return cur; },
+    focus(c) { cur = c; },
+    grade(c) { cur = c; c.warned = true; c.check(); c.checked = true; return c.score; }
+  };
   function drawFoot() {
     $("#tkFoot").innerHTML = cur.checked
       ? `<button class="btn soft" type="button" data-act="reset">${ICON.restart} Try again</button><button class="btn" type="button" data-act="reveal">Show all answers</button>`
       : `<button class="btn ink lg" type="button" data-act="check">${ICON.check} Check answers</button>`;
   }
   function showResult(ok, n) {
+    if (cur && cur.exam) { cur.score = [ok, n]; return; }
     const pct = Math.round(ok / n * 100);
     if (cur) window.Dojo && window.Dojo.result && window.Dojo.result({ title: cur.t.title, type: typeLabel(cur.t), score: ok, total: n });
     $("#tkResult").innerHTML = `<div class="card tk-result"><div class="score">${ok}<span> / ${n}</span></div>
@@ -271,7 +290,7 @@
   const spName = sp => sp.replace(/#\d+$/, "");
   const spoken = l => l.replace(/\s*\[pause [\d.]+\]\s*/g, " ").replace(/\{([^|}]+)\|[^}]+\}/g, "$1").trim();  // {written|said}: the transcript shows the written form
   const lisPane = t => `${AUDIO[t.id]
-      ? `<div class="audio-box lis-audio"><span class="al">${ICON.listening}Recording</span><audio controls preload="none" id="lisAudio" src="audio/${esc(AUDIO[t.id])}"></audio><span class="plays" id="lisPlays">You can listen twice.</span></div>`
+      ? `<div class="audio-box lis-audio"><span class="al">${ICON.listening}Recording</span><audio controls preload="none" id="lisAudio" src="audio/${esc(AUDIO[t.id])}"></audio><span class="plays" id="lisPlays">${t.twice ? "Every extract is played twice, as in the exam." : "You can listen twice."}</span></div>`
       : `<div class="audio-box lis-audio"><span class="al">${ICON.listening}Recording</span><span class="plays">The recording is being prepared: it will be ready in a few minutes.</span></div>`}
     <div class="transcript" id="tr" hidden translate="no">${t.script.map(([sp, l]) => `<p class="${spName(sp) === "Narrator" ? "narr" : ""}"><b>${esc(spName(sp))}:</b> ${esc(spoken(l))}</p>`).join("")}</div>
     <button class="btn soft sm" type="button" data-act="transcript" id="trBtn" disabled>Show transcript</button>`;
@@ -281,13 +300,14 @@
     a.addEventListener("ended", () => {
       if (cur.checked) return;
       n++;
+      if (cur.t && cur.t.twice) n = 2; // the recording itself plays every extract twice
       if (n === 1) info.textContent = "You can listen once more.";
       else { a.controls = false; a.classList.add("spent"); info.textContent = "You have listened twice. Check your answers to listen again."; }
     });
   }
-  function freePlays() {
-    const a = $("#lisAudio"); if (!a) return;
-    a.controls = true; a.classList.remove("spent"); $("#lisPlays").textContent = "Listen again as many times as you like, and read the transcript.";
+  function freePlays(box = document) {
+    const a = $("#lisAudio", box); if (!a) return;
+    a.controls = true; a.classList.remove("spent"); $("#lisPlays", box).textContent = "Listen again as many times as you like, and read the transcript.";
   }
   const showTranscript = () => { const a = $("#trLink"); if (a) a.hidden = false; };
 
@@ -298,7 +318,7 @@
       ? lisPane(t)
       : `${player(t.id, "Listen to the text")}<article class="passage" translate="no">${t.text.map(p => `<p>${esc(p)}</p>`).join("")}</article>`;
     box.innerHTML = `<div class="split${listening ? " lis" : ""}"><div class="pane">${left}</div><div class="pane qs">${t.questions.map(([q, opts], i) => `${t.heads && t.heads[i] ? `<p class="qhead" translate="no">${esc(t.heads[i])}</p>` : ""}
-      <div class="qitem" data-q="${i}"><p class="qq" translate="no"><span class="qn">${i + 1}</span>${esc(q)}</p>
+      <div class="qitem" data-q="${i}"><p class="qq" translate="no"><span class="qn">${num(i)}</span>${esc(q)}</p>
       <div class="ch" translate="no">${shuffle(opts.map((o, j) => j)).map((j, pos) => `<button type="button" class="chb" data-o="${j}"><span class="k">${"ABCD"[pos]}</span><span>${esc(opts[j])}</span></button>`).join("")}</div><div class="exp"></div></div>`).join("")}</div></div>`;
     const sel = {};
     box.addEventListener("click", e => {
@@ -313,7 +333,7 @@
         $$(".chb", q).forEach(x => { x.disabled = true; const o = +x.dataset.o; if (o === ans) x.classList.add("right"); else if (o === sel[i]) x.classList.add("wrong"); });
         $(".exp", q).innerHTML = whyX(t, w, good, time);
       });
-      if ($("#trBtn")) $("#trBtn").disabled = false; showTranscript(); freePlays();
+      if ($("#trBtn", box)) $("#trBtn", box).disabled = false; showTranscript(); freePlays(box);
       showResult(ok, t.questions.length); return true;
     };
     cur.reveal = () => {};
@@ -323,7 +343,7 @@
   /* ----- listening with pictures (A2 Key Listening Part 1): questions [question, [[image, description] ×3], answer, why, quote] ----- */
   function buildPictures(t, box) {
     box.innerHTML = `<div class="split lis"><div class="pane">${lisPane(t)}</div><div class="pane qs">${t.questions.map(([q, pics], i) => `
-      <div class="qitem" data-q="${i}"><p class="qq" translate="no"><span class="qn">${i + 1}</span>${esc(q)}</p>
+      <div class="qitem" data-q="${i}"><p class="qq" translate="no"><span class="qn">${num(i)}</span>${esc(q)}</p>
       <div class="pics">${pics.map(([src, alt], j) => `<button type="button" class="picb chb" data-o="${j}" aria-label="${"ABC"[j]}: ${esc(alt)}"><span class="k">${"ABC"[j]}</span><img src="${esc(src)}" alt="${esc(alt)}" width="200" height="150" loading="lazy" onerror="if(!this.dataset.retry){this.dataset.retry=1;setTimeout(()=>{this.src=this.getAttribute('src').split('?')[0]+'?r='+Date.now()},500)}"></button>`).join("")}</div><div class="exp"></div></div>`).join("")}</div></div>`;
     const sel = {};
     box.addEventListener("click", e => {
@@ -338,7 +358,7 @@
         $$(".picb", q).forEach(x => { x.disabled = true; const o = +x.dataset.o; if (o === ans) x.classList.add("right"); else if (o === sel[i]) x.classList.add("wrong"); });
         $(".exp", q).innerHTML = whyX(t, w, good, quote);
       });
-      $("#trBtn").disabled = false; freePlays(); showResult(ok, t.questions.length); return true;
+      $("#trBtn", box).disabled = false; freePlays(box); showResult(ok, t.questions.length); return true;
     };
     cur.reveal = () => {};
     twoPlays(box);
@@ -352,7 +372,7 @@
     box.innerHTML = `<div class="split lis"><div class="pane">${lisPane(t)}</div><div class="pane qs">${t.tasks.map((k, ti) => `
       ${t.tasks.length > 1 ? `<p class="qhead">Task ${["One", "Two"][ti]}</p>` : ""}<p class="which" translate="no">${esc(k.ask)}</p>
       <div class="sents" translate="no">${k.options.map(([l, d]) => `<div class="sent"><span class="k">${l}</span><span>${esc(d)}</span></div>`).join("")}</div>
-      ${k.items.map(it => { const i = n++; all.push([ti, it]); return `<div class="qitem" data-q="${i}"><p class="qq" translate="no"><span class="qn">${i + 1}</span>${esc(it[0])}</p>
+      ${k.items.map(it => { const i = n++; all.push([ti, it]); return `<div class="qitem" data-q="${i}"><p class="qq" translate="no"><span class="qn">${num(i)}</span>${esc(it[0])}</p>
         <div class="ml">${k.options.map(([l]) => `<button type="button" class="mlb" data-l="${l}">${l}</button>`).join("")}</div><div class="exp"></div></div>`; }).join("")}`).join("")}</div></div>`;
     const sel = {};
     box.addEventListener("click", e => { const b = e.target.closest(".mlb"); if (!b || cur.checked) return; const q = b.closest(".qitem"); sel[q.dataset.q] = b.dataset.l; $$(".mlb", q).forEach(x => x.classList.toggle("on", x === b)); });
@@ -364,7 +384,7 @@
         $$(".mlb", q).forEach(x => { x.disabled = true; if (x.dataset.l === ans) x.classList.add("right"); else if (x.dataset.l === sel[i]) x.classList.add("wrong"); });
         $(".exp", q).innerHTML = whyX(t, w, good, quote);
       });
-      $("#trBtn").disabled = false; freePlays(); showResult(ok, all.length); return true;
+      $("#trBtn", box).disabled = false; freePlays(box); showResult(ok, all.length); return true;
     };
     cur.reveal = () => {};
     twoPlays(box);
@@ -373,7 +393,7 @@
   /* ----- short texts (B1 Preliminary Reading Part 1): items [kind, text, [3 options], answer index, why] ----- */
   function buildNotices(t, box) {
     box.innerHTML = `${player(t.id, "Listen to the texts")}<div class="ntc-list">${t.items.map(([kind, text, opts], i) => `
-      <div class="qitem ntc" data-q="${i}"><span class="qn">${i + 1}</span>
+      <div class="qitem ntc" data-q="${i}"><span class="qn">${num(i)}</span>
         <div class="ntc-text ntc-${esc(kind)}" translate="no">${esc(text).split("\n").map(l => `<p>${l}</p>`).join("")}</div>
         <div class="ch" translate="no">${shuffle(opts.map((o, j) => j)).map((j, pos) => `<button type="button" class="chb" data-o="${j}"><span class="k">${"ABC"[pos]}</span><span>${esc(opts[j])}</span></button>`).join("")}</div><div class="exp"></div></div>`).join("")}</div>`;
     const sel = {};
@@ -397,7 +417,7 @@
   /* ----- gapped text ----- */
   function buildGapped(t, box) {
     const L = t.sentences.map((_, i) => "ABCDEFGH"[i]);
-    const gapHtml = n => `<span class="gslot" data-g="${n}"><label class="sr-only" for="g${n}">Gap ${n}</label><select id="g${n}" data-g="${n}"><option value="">${n} …</option>${L.map(l => `<option value="${l}">${n} · ${l}</option>`).join("")}</select><span class="gtext"></span></span>`;
+    const gapHtml = n => `<span class="gslot" data-g="${n}"><label class="sr-only" for="g${n}">Gap ${n}</label><select id="g${n}" data-g="${n}"><option value="">${num(n - 1)} …</option>${L.map(l => `<option value="${l}">${num(n - 1)} · ${l}</option>`).join("")}</select><span class="gtext"></span></span>`;
     box.innerHTML = `<div class="split"><div class="pane">${player(t.id, "Listen to the text")}<article class="passage" translate="no">${t.text.map(p => `<p>${esc(p).replace(/\[(\d+)\]/g, (m, n) => gapHtml(n))}</p>`).join("")}</article></div>
       <div class="pane qs"><div class="sents" translate="no">${t.sentences.map(([s], i) => `<div class="sent"><span class="k">${L[i]}</span><span>${esc(s)}</span></div>`).join("")}</div><div class="exp-list" id="gexp"></div></div></div>`;
     box.addEventListener("change", e => { const s = e.target.closest("select[data-g]"); if (!s) return; const i = L.indexOf(s.value); s.parentElement.querySelector(".gtext").textContent = i >= 0 ? t.sentences[i][0] : ""; });
@@ -409,10 +429,10 @@
       const exp = gaps.map(n => {
         const i = t.sentences.findIndex(s => s[1] === n), good = val(n) === L[i]; if (good) ok++;
         const slot = $(`.gslot[data-g="${n}"]`, box); slot.classList.add(good ? "right" : "wrong"); $("select", slot).disabled = true;
-        return `<div class="exp-i"><b>${n} → ${L[i]}</b>${why(t.sentences[i][2], good)}</div>`;
+        return `<div class="exp-i"><b>${num(n - 1)} → ${L[i]}</b>${why(t.sentences[i][2], good)}</div>`;
       });
       t.sentences.forEach((x, i) => { if (!x[1]) exp.push(`<div class="exp-i"><b>${L[i]} – extra</b><div class="why">${esc(x[2])}</div></div>`); });
-      $("#gexp").innerHTML = exp.join(""); showResult(ok, gaps.length); return true;
+      $("#gexp", box).innerHTML = exp.join(""); showResult(ok, gaps.length); return true;
     };
     cur.reveal = () => gaps.forEach(n => { const i = t.sentences.findIndex(s => s[1] === n); const s = $(`select[data-g="${n}"]`, box); s.value = L[i]; s.parentElement.querySelector(".gtext").textContent = t.sentences[i][0]; });
   }
@@ -421,7 +441,7 @@
   function buildMatch(t, box) {
     const letters = t.sections.map(s => s[0]);
     box.innerHTML = `<div class="split"><div class="pane">${player(t.id, "Listen to the texts")}<article class="passage" translate="no">${t.sections.map(([l, name, text]) => `<section class="msec"><h4><span class="k">${l}</span>${esc(name)}</h4><p>${esc(text)}</p></section>`).join("")}</article></div>
-      <div class="pane qs"><p class="which">${esc(t.which || "Which person…")}</p>${t.statements.map(([s], i) => `<div class="qitem" data-q="${i}"><p class="qq" translate="no"><span class="qn">${i + 1}</span>${esc(s)}</p>
+      <div class="pane qs"><p class="which">${esc(t.which || "Which person…")}</p>${t.statements.map(([s], i) => `<div class="qitem" data-q="${i}"><p class="qq" translate="no"><span class="qn">${num(i)}</span>${esc(s)}</p>
         <div class="ml">${letters.map(l => `<button type="button" class="mlb" data-l="${l}">${l}</button>`).join("")}</div><div class="exp"></div></div>`).join("")}</div></div>`;
     const sel = {};
     box.addEventListener("click", e => { const b = e.target.closest(".mlb"); if (!b || cur.checked) return; const q = b.closest(".qitem"); sel[q.dataset.q] = b.dataset.l; $$(".mlb", q).forEach(x => x.classList.toggle("on", x === b)); });
@@ -443,10 +463,10 @@
     const orders = t.type === "mcc" ? t.gaps.map(g => shuffle(g[0].map((_, i) => i))) : [];
     const gapHtml = n => {
       const g = t.gaps[n - 1];
-      if (t.type === "mcc") return `<span class="cg" data-g="${n}"><span class="gn">${n}</span><select data-g="${n}" aria-label="Gap ${n}"><option value="">…</option>${orders[n - 1].map(i => `<option value="${i}">${esc(g[0][i])}</option>`).join("")}</select></span>`;
+      if (t.type === "mcc") return `<span class="cg" data-g="${n}"><span class="gn">${num(n - 1)}</span><select data-g="${n}" aria-label="Gap ${n}"><option value="">…</option>${orders[n - 1].map(i => `<option value="${i}">${esc(g[0][i])}</option>`).join("")}</select></span>`;
       const ans = t.type === "wf" ? g[1] : g[0];
       const size = Math.max(7, Math.max(...ans.map(a => a.length)) + 2);
-      return `<span class="cg" data-g="${n}"><span class="gn">${n}</span><input type="text" data-g="${n}" size="${size}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Gap ${n}">${t.type === "wf" ? `<span class="stem">${esc(g[0])}</span>` : ""}</span>`;
+      return `<span class="cg" data-g="${n}"><span class="gn">${num(n - 1)}</span><input type="text" data-g="${n}" size="${size}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Gap ${n}">${t.type === "wf" ? `<span class="stem">${esc(g[0])}</span>` : ""}</span>`;
     };
     // the text is one paragraph or a list; a part that starts with "From: …" is shown as an email (A2 Key Part 5), one line per row
     const fill = s => esc(s).replace(/\{(\d+)\}/g, (m, n) => gapHtml(+n));
@@ -463,29 +483,40 @@
         const n = i + 1, good = right(g, n); if (good) ok++;
         const el = $(`.cg[data-g="${n}"]`, box); el.classList.add(good ? "right" : "wrong"); $(":is(select,input)", el).disabled = true;
         const answer = t.type === "mcc" ? g[0][g[1]] : (t.type === "wf" ? g[1] : g[0]).join(" / ");
-        return `<div class="exp-i"><b>${n} · ${esc(answer)}</b>${why(t.type === "mcc" ? g[2] : t.type === "wf" ? g[2] : g[1], good)}</div>`;
+        return `<div class="exp-i"><b>${num(n - 1)} · ${esc(answer)}</b>${why(t.type === "mcc" ? g[2] : t.type === "wf" ? g[2] : g[1], good)}</div>`;
       });
-      $("#cexp").innerHTML = exp.join(""); showResult(ok, t.gaps.length); return true;
+      $("#cexp", box).innerHTML = exp.join(""); showResult(ok, t.gaps.length); return true;
     };
     cur.reveal = () => t.gaps.forEach((g, i) => { const el = $(`[data-g="${i + 1}"]:is(select,input)`, box); el.value = t.type === "mcc" ? String(g[1]) : (t.type === "wf" ? g[1] : g[0])[0]; });
   }
 
   /* ----- key word transformations ----- */
+  // marks as in the exam: 2 for the whole answer, 1 when only one of its two halves is right (last field: [[first halves], [second halves]]);
+  // no marks without the key word, or with fewer than two or more than five words (contractions count as two words, can't as one)
+  function kwtMarks([, key, , , ans, , halves], given) {
+    const g = variants(given).filter(v => { const n = v.split(" ").length; return n >= 2 && n <= 5 && variants(key).some(k => (" " + v + " ").includes(" " + k + " ")); });
+    if (!g.length) return 0;
+    if (accepts(ans, given)) return 2;
+    const has = (list, test) => (list || []).some(x => variants(x).some(h => g.some(v => test(v, h))));
+    return halves && (has(halves[0], (v, h) => v.startsWith(h + " ")) || has(halves[1], (v, h) => v.endsWith(" " + h))) ? 1 : 0;
+  }
   function buildKwt(t, box) {
     box.innerHTML = `<div class="kwt">${t.items.map(([first, key, start, end, ans], i) => `<div class="kw card" data-q="${i}">
-      <p class="kw1" translate="no"><span class="qn">${i + 1}</span>${esc(first)}</p><p class="kwkey" translate="no">${esc(key)}</p>
+      <p class="kw1" translate="no"><span class="qn">${num(i)}</span>${esc(first)}</p><p class="kwkey" translate="no">${esc(key)}</p>
       <p class="kw2" translate="no">${esc(start)} <input type="text" data-q="${i}" size="${Math.max(16, Math.max(...ans.map(a => a.length)) + 2)}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Answer ${i + 1}"> ${esc(end)}</p><div class="exp"></div></div>`).join("")}</div>`;
     cur.check = () => {
       const val = i => $(`input[data-q="${i}"]`, box).value;
       if (t.items.some((x, i) => !val(i).trim()) && !confirm1()) return false;
-      let ok = 0;
+      let ok = 0, marks = 0;
       t.items.forEach(([, key, , , ans, w], i) => {
         const inp = $(`input[data-q="${i}"]`, box), given = val(i);
         const good = accepts(ans, given) && variants(given).some(v => variants(key).some(k => v.includes(k))); if (good) ok++;
         inp.disabled = true; inp.classList.add(good ? "right" : "wrong");
-        $(`.kw[data-q="${i}"] .exp`, box).innerHTML = `<p class="kwans" translate="no">${ans.slice(0, 1).map(esc).join("")}</p>` + why(w, good);
+        const m = cur.exam ? kwtMarks(t.items[i], given) : 0; marks += m;
+        $(`.kw[data-q="${i}"] .exp`, box).innerHTML = `${cur.exam ? `<p class="kwm">${["0 marks", "1 mark", "2 marks"][m]}</p>` : ""}<p class="kwans" translate="no">${ans.slice(0, 1).map(esc).join("")}</p>` + why(w, good);
       });
-      showResult(ok, t.items.length); return true;
+      if (cur.exam) showResult(marks, t.items.length * 2); else showResult(ok, t.items.length);
+      return true;
     };
     cur.reveal = () => t.items.forEach((x, i) => { $(`input[data-q="${i}"]`, box).value = x[4][0]; });
   }
@@ -494,7 +525,7 @@
   function buildComplete(t, box) {
     const left = t.video ? videoPane(t) : lisPane(t);
     box.innerHTML = `<div class="split lis"><div class="pane">${left}</div>
-      <div class="pane qs">${t.notesTitle ? `<p class="qhead notes-title" translate="no">${esc(t.notesTitle)}</p>` : ""}${t.sentences.map(([a, b, ans], i) => `<div class="qitem" data-q="${i}"><p class="cs" translate="no"><span class="qn">${i + 1}</span>${esc(a)} <input type="text" data-q="${i}" size="${Math.max(10, Math.max(...ans.map(x => x.length)) + 2)}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Answer ${i + 1}">${esc(b)}</p><div class="exp"></div></div>`).join("")}</div></div>`;
+      <div class="pane qs">${t.notesTitle ? `<p class="qhead notes-title" translate="no">${esc(t.notesTitle)}</p>` : ""}${t.sentences.map(([a, b, ans], i) => `<div class="qitem" data-q="${i}"><p class="cs" translate="no"><span class="qn">${num(i)}</span>${esc(a)} <input type="text" data-q="${i}" size="${Math.max(10, Math.max(...ans.map(x => x.length)) + 2)}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Answer ${i + 1}">${esc(b)}</p><div class="exp"></div></div>`).join("")}</div></div>`;
     cur.check = () => {
       const val = i => $(`input[data-q="${i}"]`, box).value;
       if (t.sentences.some((x, i) => !val(i).trim()) && !confirm1()) return false;
@@ -504,7 +535,7 @@
         inp.disabled = true; inp.classList.add(good ? "right" : "wrong");
         $(`.qitem[data-q="${i}"] .exp`, box).innerHTML = `<p class="kwans" translate="no">${esc(ans[0])}</p>` + whyX(t, w, good, time);
       });
-      if ($("#trBtn")) $("#trBtn").disabled = false; showTranscript(); freePlays(); showResult(ok, t.sentences.length); return true;
+      if ($("#trBtn", box)) $("#trBtn", box).disabled = false; showTranscript(); freePlays(box); showResult(ok, t.sentences.length); return true;
     };
     cur.reveal = () => t.sentences.forEach((x, i) => { $(`input[data-q="${i}"]`, box).value = x[2][0]; });
     if (t.script) twoPlays(box);
@@ -513,7 +544,7 @@
   /* ----- video: true or false ----- */
   function buildTrueFalse(t, box) {
     box.innerHTML = `<div class="split lis"><div class="pane">${videoPane(t)}</div><div class="pane qs">${t.statements.map(([st], i) => `
-      <div class="qitem" data-q="${i}"><p class="qq" translate="no"><span class="qn">${i + 1}</span>${esc(st)}</p>
+      <div class="qitem" data-q="${i}"><p class="qq" translate="no"><span class="qn">${num(i)}</span>${esc(st)}</p>
       <div class="tf"><button type="button" class="tfb" data-v="1">${ICON.check} True</button><button type="button" class="tfb" data-v="0">${ICON.x} False</button></div><div class="exp"></div></div>`).join("")}</div></div>`;
     const sel = {};
     box.addEventListener("click", e => { const b = e.target.closest(".tfb"); if (!b || cur.checked) return; const q = b.closest(".qitem"); sel[q.dataset.q] = b.dataset.v === "1"; $$(".tfb", q).forEach(x => x.classList.toggle("on", x === b)); });
@@ -536,7 +567,7 @@
     box.innerHTML = `<div class="split lis"><div class="pane">${videoPane(t)}</div><div class="pane qs">
       <p class="which">${esc(t.ask)}</p>
       <div class="sents" translate="no">${t.options.map(([k, d]) => `<div class="sent"><span class="k">${k}</span><span>${esc(d)}</span></div>`).join("")}</div>
-      ${t.items.map(([it], i) => `<div class="qitem" data-q="${i}"><p class="qq" translate="no"><span class="qn">${i + 1}</span>${esc(it)}</p>
+      ${t.items.map(([it], i) => `<div class="qitem" data-q="${i}"><p class="qq" translate="no"><span class="qn">${num(i)}</span>${esc(it)}</p>
         <div class="ml">${keys.map(k => `<button type="button" class="mlb" data-l="${k}">${k}</button>`).join("")}</div><div class="exp"></div></div>`).join("")}</div></div>`;
     const sel = {};
     box.addEventListener("click", e => { const b = e.target.closest(".mlb"); if (!b || cur.checked) return; const q = b.closest(".qitem"); sel[q.dataset.q] = b.dataset.l; $$(".mlb", q).forEach(x => x.classList.toggle("on", x === b)); });
@@ -555,16 +586,17 @@
 
   /* ----- writing ----- */
   const countWords = s => (s.trim().match(/[A-Za-zÀ-ÿ0-9’'-]+/g) || []).length;
+  const writingTask = t => `<div class="wr-task card"><div translate="no">${t.prompt.map(p => `<p>${esc(p)}</p>`).join("")}</div>
+        ${t.input ? `<div class="wr-input" translate="no"><span class="wl">${esc(t.input.title)}</span>${t.input.lines.map(l => `<p>${esc(l)}</p>`).join("")}</div>` : ""}
+        ${t.notes ? `<div class="wr-notes"><b>${esc(t.notesLabel || "Write about:")}</b><ol translate="no">${t.notes.map(n => `<li>${esc(n)}</li>`).join("")}</ol></div>` : ""}
+        ${t.pictures ? `<div class="wr-pics">${t.pictures.map(([src, alt], i) => `<figure><img src="${esc(src)}" alt="${esc(alt)}" width="360" height="270" loading="lazy"><figcaption>${i + 1}</figcaption></figure>`).join("")}</div>` : ""}
+        <p class="wr-words">${ICON.writing}<span translate="no">${esc(t.words)}</span></p></div>`;
   function buildWriting(t, box) {
     // in Today's activities, when the teacher collects the results, the text can be sent to the teacher's sheet;
     // with one attempt only it is sent once, and the model answer appears after sending
     const D = window.Dojo, rec = !!(D.todayRec && D.todayRec()), once = rec && !!(D.todayOnce && D.todayOnce());
     box.innerHTML = `
-      <div class="wr-task card"><div translate="no">${t.prompt.map(p => `<p>${esc(p)}</p>`).join("")}</div>
-        ${t.input ? `<div class="wr-input" translate="no"><span class="wl">${esc(t.input.title)}</span>${t.input.lines.map(l => `<p>${esc(l)}</p>`).join("")}</div>` : ""}
-        ${t.notes ? `<div class="wr-notes"><b>${esc(t.notesLabel || "Write about:")}</b><ol translate="no">${t.notes.map(n => `<li>${esc(n)}</li>`).join("")}</ol></div>` : ""}
-        ${t.pictures ? `<div class="wr-pics">${t.pictures.map(([src, alt], i) => `<figure><img src="${esc(src)}" alt="${esc(alt)}" width="360" height="270" loading="lazy"><figcaption>${i + 1}</figcaption></figure>`).join("")}</div>` : ""}
-        <p class="wr-words">${ICON.writing}<span translate="no">${esc(t.words)}</span></p></div>
+      ${writingTask(t)}
       <div class="wr-grid">
         <div class="wr-main">
           <label class="wl" for="wrText">Your text</label>
@@ -587,7 +619,7 @@
     box.addEventListener("change", e => { if (e.target.matches("[data-ck]")) ck(); }); ck();
   }
 
-  function confirm1() { toast("Answer all the questions first, or press Check answers again to check anyway."); if (cur.warned) return true; cur.warned = true; return false; }
+  function confirm1() { if (cur.exam) return true; toast("Answer all the questions first, or press Check answers again to check anyway."); if (cur.warned) return true; cur.warned = true; return false; }
 
   /* ---------------- events ---------------- */
   view().addEventListener("click", e => {
@@ -597,7 +629,7 @@
     else if (a === "reset") renderTask(cur.t);
     else if (a === "reveal") { cur.reveal(); toast("All the correct answers are shown."); $$("#tkBody .exp, #tkBody .exp-list").forEach(x => x.classList.add("open")); }
     else if (a === "restart-video") { const f = $("#vid"), v = cur.t.video; if (f) f.src = videoSrc(v) + (v.provider === "ted" ? "" : "&autoplay=1"); }
-    else if (a === "transcript") { const tr = $("#tr"); tr.hidden = !tr.hidden; b.textContent = tr.hidden ? "Show transcript" : "Hide transcript"; }
+    else if (a === "transcript") { const tr = $("#tr", b.closest(".pane")); tr.hidden = !tr.hidden; b.textContent = tr.hidden ? "Show transcript" : "Hide transcript"; }
     else if (a === "model") { const m = $("#wrModel"); m.hidden = !m.hidden; b.textContent = m.hidden ? "Show model answer" : "Hide model answer"; if (!m.hidden) m.scrollIntoView({ behavior: "smooth", block: "start" }); }
     else if (a === "send") {
       const v = $("#wrText").value;
@@ -612,5 +644,5 @@
   });
 
   route();
-  window.__skills = { variants, accepts, TASKS, typeLabel, instruction, EXAMS, partOf }; // used by automated tests
+  window.__skills = { variants, accepts, kwtMarks, TASKS, typeLabel, instruction, EXAMS, partOf }; // used by automated tests
 })();

@@ -29,7 +29,7 @@ Skills.add(
       [["deal", "lot", "amount", "number"], 0, "A great deal = very much. ‘A lot’ is not used with ‘great’ in this way."],
       [["on", "in", "at", "with"], 0, "Rely on something or someone."],
       [["bother", "mind", "care", "matter"], 0, "Something bothers someone = worries or annoys them. ‘Mind’ and ‘care’ need a person as the subject (players don’t mind / care), and ‘matter’ needs ‘to’ (matter to anyone)."],
-      [["and", "so", "but", "yet"], 0, "‘And’ simply adds a second idea. There is no result (so) or contrast (but, yet) between the two parts."]
+      [["and", "or", "unless", "until"], 0, "‘And’ simply adds a second idea. There is no alternative (or), condition (unless) or limit in time (until) between the two parts."]
     ] },
 
   /* ---------- Part 2 · open cloze ---------- */
@@ -55,7 +55,7 @@ Skills.add(
     gaps: [
       [["one"], "One of + superlative + plural noun: one of the oldest ways."],
       [["who", "that"], "A relative pronoun for people: people who lived in small flats."],
-      [["ever"], "More popular than ever = more popular than at any time before."],
+      [["ever", "before"], "More popular than ever = more popular than at any time before. ‘Before’ is also correct."],
       [["less"], "A comparison of price: costs much less than (much makes it stronger)."],
       [["being"], "Watch something being done: the passive -ing form (the food is being cooked)."],
       [["although", "though", "while", "whilst"], "A contrast between two clauses: Although some people worry…, most stall owners take great care."],
@@ -99,8 +99,8 @@ Skills.add(
     title: "Key word transformations 1", topic: "Travel and daily life",
     items: [
       ["I’ve never seen such a beautiful beach.", "EVER", "It’s the most beautiful beach", "seen.", ["I have ever", "I've ever"], "Superlative + present perfect with ever: the most beautiful … I have ever seen."],
-      ["‘Don’t forget to bring your passport,’ my mother said to me.", "REMINDED", "My mother", "my passport.", ["reminded me to bring", "reminded me to take"], "Remind someone to do something (reported speech)."],
-      ["It wasn’t necessary for us to buy tickets in advance.", "NEED", "We", "tickets in advance.", ["did not need to buy", "didn't need to buy"], "Didn’t need to = it wasn’t necessary. (Needn’t have bought would mean that we bought them anyway.)"],
+      ["‘Don’t forget to bring your passport,’ my mother said to me.", "REMINDED", "My mother", "my passport.", ["reminded me to bring", "reminded me to take", "reminded me not to forget"], "Remind someone to do something (reported speech)."],
+      ["It wasn’t necessary for us to buy tickets in advance.", "NEED", "We", "tickets in advance.", ["did not need to buy", "didn't need to buy", "had no need to buy"], "Didn’t need to = it wasn’t necessary. (Needn’t have bought would mean that we bought them anyway.)"],
       ["The train was so crowded that we couldn’t find a seat.", "SUCH", "It was", "that we couldn’t find a seat.", ["such a crowded train"], "Such + a + adjective + noun + that…"],
       ["I’d prefer to stay at home tonight.", "RATHER", "I", "at home tonight.", ["would rather stay", "'d rather stay"], "Would rather + infinitive without to."],
       ["People say that this hotel is the best in the city.", "SAID", "This hotel", "the best in the city.", ["is said to be"], "Passive reporting structure: subject + is said + to-infinitive."]
@@ -110,8 +110,8 @@ Skills.add(
     title: "Key word transformations 2", topic: "Work and study",
     items: [
       ["Although she was tired, she finished the report.", "SPITE", "In", "tired, she finished the report.", ["spite of being", "spite of feeling"], "In spite of + -ing (or a noun)."],
-      ["It was a mistake not to bring an umbrella.", "SHOULD", "I", "an umbrella.", ["should have brought", "should have taken"], "Should have + past participle = criticism or regret about the past."],
-      ["Someone stole my bike last night.", "GOT", "I", "last night.", ["got my bike stolen"], "Get something done: something happened to you, often something bad (I got my bike stolen)."],
+      ["It was a mistake not to bring an umbrella.", "SHOULD", "I", "an umbrella.", ["should have brought", "should have taken", "should have remembered to bring"], "Should have + past participle = criticism or regret about the past."],
+      ["Someone stole my bike last night.", "HAD", "I", "last night.", ["had my bike stolen"], "Have something done can also describe something bad that happened to you: I had my bike stolen."],
       ["I’m sure Paolo didn’t send that email.", "CAN’T", "Paolo", "that email.", ["can't have sent", "cannot have sent"], "Can’t have + past participle = I’m sure it didn’t happen."],
       ["Tom started working here three years ago.", "BEEN", "Tom", "here for three years.", ["has been working", "'s been working", "has been employed"], "Present perfect continuous + for = an action that started in the past and continues now."],
       ["I finished the project only because Anna helped me.", "IF", "I wouldn’t have finished the project", "me.", ["if Anna had not helped", "if Anna hadn't helped"], "Third conditional: if + past perfect, would have + past participle."]

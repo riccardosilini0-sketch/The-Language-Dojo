@@ -30,13 +30,13 @@ Skills.add(
     text: "You don’t need to cross an ocean to have an adventure. That is the idea {1} the growing trend for ‘microadventures’: short, cheap trips close to home that fit into ordinary working life. A typical microadventure might {2} catching a train after work, walking into the countryside and sleeping under the stars before heading back to the office the next morning. Supporters argue that the point is not distance but a change of {3}: seeing a familiar place in a new way. For people who feel they never have time for a ‘proper’ holiday, it offers a {4} alternative. It also {5} a challenge to the idea that adventure is only for the wealthy or the extremely fit. Of course, a little planning is still required, and it is {6} checking the weather forecast before setting off. But many who try it say the experience {7} them feeling more refreshed than a week by a hotel pool – and that they can’t wait to {8} out again.",
     gaps: [
       [["behind", "under", "beneath", "below"], 0, "“The idea behind something” = the reason or principle that explains it."],
-      [["involve", "include", "contain", "consist"], 0, "“Involve + -ing” describes what an activity requires. “Include” takes a noun, and “consist” needs “of”."],
+      [["involve", "insist", "contain", "consist"], 0, "“Involve + -ing” describes what an activity requires. “Insist” needs “on” and “consist” needs “of”; “contain” is used for what is inside something."],
       [["perspective", "view", "sight", "look"], 0, "“A change of perspective” = a new way of seeing things."],
       [["realistic", "true", "real", "certain"], 0, "A “realistic alternative” = one that is possible in practice."],
       [["poses", "puts", "places", "sets"], 0, "The collocation is “pose a challenge (to)”."],
       [["worth", "useful", "valuable", "necessary"], 0, "“It is worth + -ing” = it is a good idea to do something."],
       [["leaves", "makes", "lets", "gets"], 0, "“Leave someone feeling…” = cause someone to feel something afterwards."],
-      [["head", "go", "move", "take"], 0, "“Head out” = leave to go somewhere. “Go out” usually means going out socially."]
+      [["head", "leave", "lead", "take"], 0, "“Head out” = start a trip, leave to go somewhere. The other verbs are not used with “out” in this meaning."]
     ] },
   { id: "u-b2-yawning", skill: "use", level: 4, type: "open", time: 10,
     title: "Why do we yawn?", topic: "Science",

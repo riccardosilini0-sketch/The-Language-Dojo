@@ -90,7 +90,7 @@ Skills.add(
       ["If you think spy dramas are all about glamorous agents and fast cars, think again. This British series follows a group of intelligence officers who have been sent to a shabby office as a punishment for their mistakes.", "Engaging opening; brief, spoiler-free summary."],
       ["What impressed me most was the writing. The dialogue is sharp and often very funny, yet the series never loses its tension, and each episode ends in a way that makes it almost impossible not to watch the next one. The acting is excellent too, particularly the lead, who manages to be both disgusting and strangely lovable.", "Specific strengths with examples; varied adjectives."],
       ["My only criticism is that some of the plots are rather complicated, and you need to pay close attention to follow who is working for whom.", "A balanced weakness."],
-      ["Overall, I would highly recommend it to anyone who enjoys clever thrillers with a dark sense of humour. However, if you prefer action to conversation, you might find it a little slow.", "Clear recommendation and target audience. About 180 words."]
+      ["Overall, I would highly recommend it to anyone who enjoys clever thrillers with a dark sense of humour. However, if you prefer action to conversation, you might find it a little slow.", "Clear recommendation and target audience. About 160 words."]
     ] },
 
   /* ---------- B2 · formal email ---------- */
@@ -124,7 +124,7 @@ Skills.add(
       ["I believe I would be a good volunteer because I am outgoing, punctual and calm under pressure. I also speak English, Italian and some Spanish, which could be useful when welcoming visitors from abroad.", "Point 1: personal qualities supported by evidence."],
       ["Last summer I worked as an assistant at a children’s holiday camp, where I was responsible for organising activities and dealing with parents’ questions. This experience taught me how to stay patient and solve problems quickly.", "Point 2: relevant experience and what was learnt."],
       ["I would prefer to work as a visitor guide, as I enjoy meeting people and would like to improve my communication skills. However, I would be happy to help wherever I am needed.", "Point 3: preference with a reason, plus flexibility."],
-      ["I am available for the whole festival and would be glad to attend an interview. I look forward to hearing from you.\nYours sincerely,\nGiulia Rossi", "Formal closing. About 170 words."]
+      ["I am available for the whole festival and would be glad to attend an interview. I look forward to hearing from you.\nYours sincerely,\nGiulia Rossi", "Formal closing. About 155 words."]
     ] },
 
   /* ---------- C1 · essay ---------- */
