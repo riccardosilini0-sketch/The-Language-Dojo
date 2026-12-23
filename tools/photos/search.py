@@ -17,7 +17,7 @@ def get(url, tries=3):
             time.sleep(15 if getattr(e, "code", 0) == 429 else 3)
     print("  !", url[:110], err, flush=True)
 def commons(q):
-    p = dict(action="query", format="json", generator="search", gsrsearch=q + " filetype:bitmap", gsrnamespace=6, gsrlimit=40,
+    p = dict(action="query", format="json", generator="search", gsrsearch=q + " filetype:bitmap", gsrnamespace=6, gsrlimit=16,
         prop="imageinfo", iiprop="url|size|mime|extmetadata", iiurlwidth=500)
     for k in range(9):                         # the search server is often busy: wait and ask again
         b = get("https://commons.wikimedia.org/w/api.php?" + urllib.parse.urlencode(p)); time.sleep(1)
@@ -30,6 +30,7 @@ def commons(q):
         i = x["imageinfo"][0]; m = i["extmetadata"]; g = lambda k: re.sub("<[^>]+>", "", m.get(k, {}).get("value", "")).strip()
         if i["mime"] != "image/jpeg" or i["width"] < 1100 or i["width"] < i["height"] * 1.15: continue
         if not re.match(r"(CC0|Public domain|CC BY)", g("LicenseShortName")): continue
+        if re.search(r"\b(1[5-8]\d\d|19[0-6]\d)\b", g("DateTimeOriginal") + " " + x["title"]): continue
         r.append(dict(src="commons", url=i["url"], thumb=i["thumburl"], page=i["descriptionurl"], title=x["title"][5:],
             by=g("Artist"), lic=g("LicenseShortName"), licurl=g("LicenseUrl"), w=i["width"], h=i["height"]))
     return r
@@ -42,13 +43,12 @@ for name, qs in Q.items():
     lists = []
     for q in qs:
         lists.append(commons(q))
-        if sum(map(len, lists)) >= 34 and sum(1 for l in lists if l) >= 2: break
     seen, cands = set(), []
     for row in range(20):                      # interleave the searches
         for l in lists:
             if row < len(l) and l[row]["page"] not in seen:
                 seen.add(l[row]["page"]); cands.append(l[row])
-    cands = cands[:30]
+    cands = cands[:45]
     with ThreadPoolExecutor(5) as ex: ims = list(ex.map(thumb, cands))
     pairs = [(c, i) for c, i in zip(cands, ims) if i]
     W, H, C = 300, 210, 5
