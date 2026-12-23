@@ -141,6 +141,17 @@ Folder names and ids never change when a section is renamed (`comparison` is Adj
 - **Linking Words**: lessons-2.js adds whatever, however, no matter how, whether … or not.
 - **Emphasis and Style** (`emphasis-style/`, C1–C2): inversion, cleft sentences, other ways to add emphasis, participle clauses, ellipsis and substitution, the formal subjunctive, nominalisation and formal register.
 
+## B2 First: complete preparation
+
+`english/skills/#b2` (Skill Development → Cambridge Exams) gathers the B2 First course: complete mock examinations, practice by part in three stages (Foundation, Intermediate, Advanced), Speaking, writing guide and strategies. Audit, plan of the next batches and open corrections: `docs/B2-FIRST.md`.
+
+- **Code.** `english/skills/b2.js` draws the pages `#b2…`; the tasks are the ones of `app.js`, mounted together as a paper (`API` in `app.js`). Leaving a paper under way asks for confirmation; nothing is saved.
+- **Stages and examinations.** `data/b2-exam.js`. New tasks carry `stage: 1–3`; a task with `mock: <n>` belongs only to that examination and is not shown in the practice lists (it is available in Today's activities and in the PDF Worksheet Builder).
+- **Part 4** is marked as in the exam, two marks for each sentence: the last field of an item holds the two halves of the answer.
+- **Listening Part 1** with `twice: true` is recorded with every extract played twice in a row.
+- **Speaking.** `data/b2-speaking.js`. The photographs of Part 2 are supplied by the author: save them in `english/skills/img/speaking/` with the names given in the data (`node tools/b2-check.js --photos` prints the names still missing, each with a brief). Until then the space stays white.
+- **Checks.** Run `node tools/b2-check.js` after every change of content.
+
 ## Exercise headers
 
 Every exercise in every section is introduced by the same three levels:

@@ -227,7 +227,7 @@ def piece_problem(wav, text, gap):
 def synth_listening(job, path):
     gap = hd_pace(job)[1]
     tmp = tempfile.mkdtemp()
-    wavs = []
+    wavs, same = [], {}  # an extract played twice is recorded once
     trim = ("silenceremove=start_periods=1:start_threshold=-50dB:start_silence=0.03,"
             "areverse,silenceremove=start_periods=1:start_threshold=-50dB:start_silence=0.08,areverse")
     for n, piece in enumerate(listening_pieces(job)):
@@ -236,6 +236,8 @@ def synth_listening(job, path):
             subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-f", "lavfi", "-i", "anullsrc=r=24000:cl=mono", "-t", f"{piece[1] / 1000:.3f}", w], check=True)
         else:
             v, t = piece[1], piece[2]
+            if (v, t) in same: wavs.append(same[(v, t)]); continue
+            same[(v, t)] = w
             for attempt in range(5):
                 raw, used = fetch(dict(job, parts=[[v, t]]), data=lambda j: piece_ssml(j["parts"][0][0], j["parts"][0][1], gap))
                 m = os.path.join(tmp, f"{n:03d}.mp3"); open(m, "wb").write(raw)
