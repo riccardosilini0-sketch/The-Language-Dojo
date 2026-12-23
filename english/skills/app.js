@@ -212,31 +212,41 @@
   /* ---------------- SKILL page ---------------- */
   // a task that is also in Cambridge Exams says so: the exam and the part (A2 Key · Part 3, B1 Preliminary · Writing Part 1…)
   const examTag = t => { const ep = partOf(t); return ep ? `<span class="sk-exam" translate="no">${esc(ep.exam.name)} · ${esc(ep.part[1].replace(/^Reading and (Use of English|Writing) /, ""))}</span>` : ""; };
+  // the level filter, shared by the skills and by Cambridge Exams: the level chosen stays on from one page to the next
   const filter = { level: "all" };
+  const LEVEL_BAR = `<div class="seg lv-filter" id="skLevels" role="group" aria-label="Level"></div><div id="skList"></div>`;
+  const drawLevels = () => { $("#skLevels").innerHTML = [["all", "All levels"], ...LEVELS.map(l => [String(l), CEFR[l]])].map(([v, l]) => `<button type="button" data-level="${v}" class="${filter.level === v ? "on" : ""}">${v !== "all" ? `<i class="bdot" style="background:${B.get(+v).color}"></i>` : ""}${l}</button>`).join(""); };
+  const onLevel = draw => $("#skLevels").addEventListener("click", e => { const b = e.target.closest("[data-level]"); if (b) { filter.level = b.dataset.level; draw(); } });
   function renderSkill(k) {
     const desc = (SKILLS.find(s => s[0] === k) || [])[2] || "";
     const draw = () => {
       const ts = TASKS.filter(t => t.skill === k && (filter.level === "all" || t.level === +filter.level));
-      $("#skLevels").innerHTML = [["all", "All levels"], ...LEVELS.map(l => [String(l), CEFR[l]])].map(([v, l]) => `<button type="button" data-level="${v}" class="${filter.level === v ? "on" : ""}">${v !== "all" ? `<i class="bdot" style="background:${B.get(+v).color}"></i>` : ""}${l}</button>`).join("");
+      drawLevels();
       $("#skList").innerHTML = LEVELS.filter(l => ts.some(t => t.level === l)).map(l => `
         <div class="lv-head">${chip(l)}</div>
         ${window.Dojo.list(ts.filter(t => t.level === l).map(t => window.Dojo.row({ href: `#t-${t.id}`, title: esc(t.title), notr: true, sub: `${esc(typeLabel(t))} · ${esc(t.topic)}`, meta: `${examTag(t)}${ICON.clock}${t.time} min` })))}`).join("")
         || `<div class="card empty"><h3>No tasks at this level yet</h3>New tasks are added regularly.</div>`;
     };
     view().innerHTML = `<div class="vhead"><h2>${skillName(k)}</h2><p>${desc}</p></div>
-      <div class="seg lv-filter" id="skLevels" role="group" aria-label="Level"></div><div id="skList"></div>`;
+      ${LEVEL_BAR}`;
     draw();
-    $("#skLevels").addEventListener("click", e => { const b = e.target.closest("[data-level]"); if (b) { filter.level = b.dataset.level; draw(); } });
+    onLevel(draw);
   }
 
   /* ---------------- CAMBRIDGE EXAMS: the parts of A2 Key, B1 Preliminary, B2 First and C1 Advanced ---------------- */
   const inPart = (x, p) => TASKS.filter(t => t.exam === x.id && t.part === p[0]);
   function renderExams() {
-    view().innerHTML = `<div class="vhead"><h2>Cambridge Exams</h2><p>Practise every part of the Cambridge English exams A2 Key, B1 Preliminary, B2 First and C1 Advanced. All the texts and tasks are original, written in the format of the exam, and every answer comes with an explanation.</p></div>
-      ${EXAMS.map(x => `<div class="lv-head">${chip(x.level)}</div>${x.id === "b2" ? window.Dojo.list([window.Dojo.row({ href: "#b2", badge: ICON.check, color: B.get(4).color, title: "B2 First: complete preparation", sub: "Mock examinations, practice in three stages, Speaking and strategies." })]) : ""}${window.Dojo.list(x.parts.map(p => {
+    const draw = () => {
+      drawLevels();
+      $("#skList").innerHTML = EXAMS.filter(x => filter.level === "all" || x.level === +filter.level).map(x => `<div class="lv-head">${chip(x.level)}</div>${x.id === "b2" ? window.Dojo.list([window.Dojo.row({ href: "#b2", badge: ICON.check, color: B.get(4).color, title: "B2 First: complete preparation", sub: "Mock examinations, practice in three stages, Speaking and strategies." })]) : ""}${window.Dojo.list(x.parts.map(p => {
         const n = inPart(x, p).length;
         return window.Dojo.row({ href: `#p-${x.id}-${p[0]}`, badge: p[0].toUpperCase().replace(/^([A-Z])/, (m, c) => c === "W" || c === "L" ? c : "P"), color: B.get(x.level).color, title: `${p[1]} · ${p[2]}`, sub: p[3], meta: `${n} ${n === 1 ? "task" : "tasks"}` });
-      }), x.name)}`).join("")}`;
+      }), x.name)}`).join("");
+    };
+    view().innerHTML = `<div class="vhead"><h2>Cambridge Exams</h2><p>Practise every part of the Cambridge English exams A2 Key, B1 Preliminary, B2 First and C1 Advanced. All the texts and tasks are original, written in the format of the exam, and every answer comes with an explanation.</p></div>
+      ${LEVEL_BAR}`;
+    draw();
+    onLevel(draw);
   }
   function renderPart(x, p) {
     const ts = inPart(x, p);
