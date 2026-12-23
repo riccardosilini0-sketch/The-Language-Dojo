@@ -2,7 +2,7 @@
    Original texts, scripts and tasks written for Language Dojo. People, places and organisations are invented.
    Writing: b2-writing-2.js · Speaking: b2-speaking.js (set "four"). */
 (() => {
-  const M = { level: 4, exam: "b2", mock: 4 };
+  const M = { level: 4, exam: "b2", stage: 2 };
   Skills.add(
     { ...M, id: "b2-m4-u1", skill: "use", part: "u1", type: "mcc", time: 9, title: "The return of the night train", topic: "Travel and the environment",
       text: ["For much of the last century, going to bed in one city and waking up in another was a normal way to travel across Europe. Then came low-cost airlines, and one sleeper service after another was {1} out of business. Few people expected the night train to {2} a comeback. Yet that is exactly what is happening. Several companies have launched new routes, and tickets for the most popular ones often sell out weeks in {3}.",

@@ -22,7 +22,7 @@ for (const t of ts) {
   if (tasks.filter(x => x.id === t.id).length > 1) err("id used twice");
   const [type, n] = FORMAT[t.part]; if (t.type !== type) err(`type ${t.type} in ${t.part}`);
   if (n && list(t).length !== n) err(`${list(t).length} questions, not ${n}`);
-  if (!t.stage && !t.mock && !b2.stages[t.id]) err("no stage");
+  if (!t.stage && !b2.stages[t.id]) err("no stage");
   list(t).forEach((x, i) => { const why = { mcc: 2, open: 1, wf: 2, kwt: 5, rmc: 3, lmc: 3, gapped: 2, match: 2, complete: 3, lmatch: 2 }[t.type]; if (why && !String(x[why] || "").trim()) err(`${i + 1}: no explanation`); });
   if (t.gaps) { const nums = [].concat(t.text).join(" ").match(/\{(\d)\}/g) || []; if (nums.join() !== "{1},{2},{3},{4},{5},{6},{7},{8}") err("gaps in the text: " + nums); }
   if (t.type === "mcc" || t.type === "rmc" || t.type === "lmc") list(t).forEach((q, i) => { const o = t.type === "mcc" ? q[0] : q[1], a = t.type === "mcc" ? q[1] : q[2];
@@ -51,10 +51,12 @@ for (const t of ts) {
     qs.forEach((q, i) => { const w = String(q[3] || q[2]); (w.match(/[‘“]([^“”]+?)[’”](?=[\s,.;:?)]|$)/g) || []).forEach(m => m.slice(1, -1).split("…").forEach(x => { const y = plain(x).toLowerCase().replace(/[.,;?]$/, "").trim(); if (y.split(" ").length > 3 && !all.includes(y)) note(`${i + 1}: check the quotation “${x.trim()}”`); })); }); }
 }
 for (const m of b2.mocks) {
-  for (const [p] of Object.entries(FORMAT)) { const ids = p === "w1" ? [m.w1] : p === "w2" ? m.w2 : [m.parts[p]]; ids.forEach(id => { const t = ts.find(x => x.id === id); if (!t) errors.push(`mock ${m.n} ${p}: ${id} not found`); else { if (t.part !== p) errors.push(`mock ${m.n}: ${id} is ${t.part}, not ${p}`); if (!m.shared && t.mock !== m.n) errors.push(`mock ${m.n}: ${id} without mock: ${m.n}`); } }); }
+  for (const [p] of Object.entries(FORMAT)) { const ids = p === "w1" ? [m.w1] : p === "w2" ? m.w2 : [m.parts[p]]; ids.forEach(id => { const t = ts.find(x => x.id === id); if (!t) errors.push(`mock ${m.n} ${p}: ${id} not found`); else { if (t.part !== p) errors.push(`mock ${m.n}: ${id} is ${t.part}, not ${p}`); } }); }
   if (m.w2.length !== 3 || new Set(m.w2.map(id => (ts.find(x => x.id === id) || {}).genre)).size !== 3) errors.push(`mock ${m.n}: Part 2 needs three different text types`);
   if (!b2.speaking.some(s => s.id === m.s)) errors.push(`mock ${m.n}: Speaking set ${m.s} not found`);
 }
+const used = b2.mocks.flatMap(m => [...Object.values(m.parts), m.w1, ...m.w2]); if (new Set(used).size !== used.length) errors.push("a task is in two examinations");
+for (const p of Object.keys(FORMAT)) { const n = ts.filter(t => t.part === p).length; if (n < 10) notes.push(`${p}: only ${n} tasks`); }
 const photos = [];
 for (const s of b2.speaking) {
   const err = x => errors.push(`speaking ${s.id}: ${x}`);

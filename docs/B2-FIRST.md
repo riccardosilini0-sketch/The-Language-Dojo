@@ -22,19 +22,19 @@ Reference: *B2 First Handbook for teachers*, Cambridge, September 2026 edition (
 
 **A note on the brief.** It describes Part 6 as six missing *paragraphs*. In B2 First six *sentences* are removed (handbook, pp. 7 and 15); paragraphs are removed in C1 Advanced. The tasks follow the handbook.
 
-## 2. Corrections proposed for the earlier tasks (not applied)
+## 2. Corrections made to the earlier tasks (approved on 23 December 2026)
 
-| Task | Problem | Proposal |
+| Task | Problem | Correction |
 |---|---|---|
 | Microadventures (Part 1), gap 2 | *might include catching a train* is correct English; the explanation says that *include* takes only a noun | replace *include* with *insist* and rewrite the explanation |
-| Microadventures, gap 8 | *can't wait to go out again* is possible | replace *go* with *walk off* or change the sentence |
-| Board games are back (Part 1), gap 8 | *but* also fits (*Time flies…, but it's never too late…*) | replace *but* with *or* |
+| Microadventures, gap 8 | *can't wait to go out again* is possible | replace *go* and *move* with *leave* and *lead* |
+| Board games are back (Part 1), gap 8 | *but* also fits (*Time flies…, but it’s never too late…*) | new options: *and, or, unless, until* |
 | Street food (Part 2), gap 3 | *more popular than before* is also correct | accept *before* |
 | Key word transformations 1, no. 2 | *reminded me not to forget* is correct | add it |
 | Key word transformations 1, no. 3 | *had no need to buy* is correct | add it |
 | Key word transformations 2, no. 2 | *should have remembered to bring* is correct | add it |
 | Key word transformations 2, no. 3 | *I got my bike stolen* is unusual with this meaning | key word HAD: *had my bike stolen* |
-| Five Writing models | the comment says "About 170 / 180 words", the texts have 145–160 | correct the numbers |
+| Six Writing models | the comment says "About 170 / 180 words", the texts have 145–160 | correct the numbers |
 | PDF Worksheet Builder | multiple-choice options are printed in the order of the data: in the earlier Part 1 and Listening tasks the answer is **always A** | shuffle the options in `adapters.js` (pass an id to `mc`), for every level |
 
 ## 3. Architecture

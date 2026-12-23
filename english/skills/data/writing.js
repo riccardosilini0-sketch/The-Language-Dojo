@@ -70,7 +70,7 @@ Skills.add(
       ["The most obvious advantage is opportunity. Cities offer a far wider choice of universities, jobs and training courses than small towns, and they allow young people to meet others from different backgrounds. This experience can make them more independent and open-minded.", "Note 1 (opportunities): a clear topic sentence, then reasons and a result."],
       ["On the other hand, life in a city is expensive. Rent alone can take more than half of a student’s income, and many young people end up working long hours just to pay their bills, which may affect their studies.", "Note 2 (cost of living): a contrasting linker and a concrete example."],
       ["Another point to consider is personal wellbeing. Some people love the energy of a big city, while others feel lonely and miss the support of their family and friends.", "Own idea: wellbeing, developed with a contrast (while)."],
-      ["To sum up, I believe that leaving home can open many doors, but young people should think carefully about their finances and personality before making such an important decision.", "Conclusion: restates the opinion without repeating the same words. About 180 words."]
+      ["To sum up, I believe that leaving home can open many doors, but young people should think carefully about their finances and personality before making such an important decision.", "Conclusion: restates the opinion without repeating the same words. About 170 words."]
     ] },
 
   /* ---------- C1 · proposal ---------- */

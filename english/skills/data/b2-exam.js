@@ -2,9 +2,8 @@
    Load it after the B2 tasks and before the other b2-*.js files of the course.
      stages   1 Foundation · 2 Intermediate · 3 Advanced, for the tasks written before the stages existed
               (new tasks carry stage: 1–3 in their own data)
-     mocks    n, topics (one line), parts {u1…u7, l1…l4: task id}, w1 (essay), w2 [three tasks], s (Speaking set),
-              shared: true when its tasks are also in the practice pages.
-              A task with mock: <n> in its data belongs only to that examination and is left out of the practice lists.
+     mocks    n, topics (one line), parts {u1…u7, l1…l4: task id}, w1 (essay), w2 [three tasks], s (Speaking set).
+              Every task is also in the practice list of its part, with the number of its examination.
      halves   Part 4 marking: every answer is worth 2 marks, one for each half. New kwt items carry their halves as last field:
               [[first halves], [second halves]]; those of the earlier tasks are here.
    Checks: node tools/b2-check.js (formats, answer keys, word limits, word counts, quotes). */
@@ -19,15 +18,15 @@
   S(3, ["r-b2-boredom"]);
 
   b2.mocks.push(
-    { n: 1, shared: true, topics: "Citizen science, sleep, a miniature maker, a museum at night, young chefs, beekeeping",
+    { n: 1, topics: "Citizen science, sleep, a miniature maker, a museum at night, young chefs, beekeeping",
       parts: { u1: "b2-u1-citizen-science", u2: "b2-u2-sleep", u3: "b2-u3-volunteering", u4: "b2-u4-set-1", u5: "b2-u5-miniature", u6: "b2-u6-museum-night", u7: "b2-u7-young-chefs",
         l1: "b2-l1-school", l2: "b2-l2-robots", l3: "b2-l3-cooking", l4: "b2-l4-bees" },
       w1: "b2-w1-free-time", w2: ["b2-w2-report-town", "b2-w2-email-visit", "b2-w2-review-app"], s: "one" },
-    { n: 2, shared: true, topics: "Board games, street food, urban bees, life offline, Kilimanjaro, learning languages, an app for books",
+    { n: 2, topics: "Board games, street food, urban bees, life offline, Kilimanjaro, learning languages, an app for books",
       parts: { u1: "b2-u1-board-games", u2: "b2-u2-street-food", u3: "b2-u3-bees", u4: "b2-u4-set-2", u5: "b2-u5-offline", u6: "b2-u6-kilimanjaro", u7: "b2-u7-adult-learners",
         l1: "b2-l1-places", l2: "b2-l2-island", l3: "b2-l3-jobs", l4: "b2-l4-app" },
       w1: "b2-w1-tourism", w2: ["w-b2-formal-email", "b2-w2-article-mistake", "b2-w2-review-book"], s: "two" },
-    { n: 3, shared: true, topics: "Microadventures, yawning, remote work, fear, boredom, young founders, open-water swimming",
+    { n: 3, topics: "Microadventures, yawning, remote work, fear, boredom, young founders, open-water swimming",
       parts: { u1: "u-b2-microadventures", u2: "u-b2-yawning", u3: "u-b2-remote-work", u4: "u-b2-transformations", u5: "r-b2-fear", u6: "r-b2-boredom", u7: "r-b2-young-founders",
         l1: "b2-l1-people", l2: "b2-l2-radio", l3: "b2-l3-moving", l4: "b2-l4-swim" },
       w1: "w-b2-essay", w2: ["w-b2-review", "b2-w2-article-object", "b2-w2-report-canteen"], s: "three" },
@@ -37,8 +36,8 @@
   );
 
   const halves = {
-    "b2-u4-set-1": [[["I have"], ["have ever"]], [["reminded me"], ["to bring", "to take"]], [["did not need"], ["to buy"]], [["such a"], ["crowded train"]], [["would rather"], ["stay"]], [["is said"], ["to be"]]],
-    "b2-u4-set-2": [[["spite of"], ["being", "feeling"]], [["should have"], ["brought", "taken"]], [["got my bike"], ["stolen"]], [["can't have"], ["sent"]], [["has been"], ["working", "employed"]], [["if Anna"], ["had not helped"]]],
+    "b2-u4-set-1": [[["I have"], ["have ever"]], [["reminded me"], ["to bring", "to take", "not to forget"]], [["did not need", "had no need"], ["to buy"]], [["such a"], ["crowded train"]], [["would rather"], ["stay"]], [["is said"], ["to be"]]],
+    "b2-u4-set-2": [[["spite of"], ["being", "feeling"]], [["should have"], ["brought", "taken", "to bring"]], [["had my bike"], ["stolen"]], [["can't have"], ["sent"]], [["has been"], ["working", "employed"]], [["if Anna"], ["had not helped"]]],
     "u-b2-transformations": [[["since"], ["I last went"]], [["may have"], ["missed"]], [["will be"], ["announced"]], [["wish I"], ["had studied"]], [["even though"], ["it was"]], [["you mind"], ["lending"]]]
   };
   Object.entries(halves).forEach(([id, hs]) => { const t = Skills.tasks.find(x => x.id === id); hs.forEach((h, i) => { t.items[i][6] = h; }); });

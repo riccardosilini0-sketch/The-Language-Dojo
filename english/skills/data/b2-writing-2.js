@@ -102,7 +102,7 @@
 
     /* Mock Examination 4 */
     W("Essay", [], {
-      id: "b2-m4-w1", mock: 4, title: "Fewer things, better things?", topic: "Consumers and the environment",
+      id: "b2-m4-w1", stage: 2, title: "Fewer things, better things?", topic: "Consumers and the environment",
       prompt: ["In your English class you have been talking about the way people shop. Now your English teacher has asked you to write an essay.", ESSAY],
       input: { title: "Essay question", lines: ["Is it better to buy a few expensive things than a lot of cheap ones?", "Notes – write about:", "1. how long things last", "2. the environment", "3. ……………… (your own idea)"] },
       notes: ["how long things last", "the environment", "your own idea"],
@@ -114,7 +114,7 @@
         ["On balance, I believe that it is better to buy less but to choose carefully, as long as we remember that not everybody has that choice.", "Conclusion: a clear answer that takes the third idea into account."]
       ] }),
     W("Article", ["I described the place so that the reader can imagine it.", "I said when I go there and explained why everyone needs such a place."], {
-      id: "b2-m4-w2-article", mock: 4, title: "A place where I can think", topic: "Places",
+      id: "b2-m4-w2-article", stage: 2, title: "A place where I can think", topic: "Places",
       prompt: ["You see this announcement in an English-language magazine.", "Write your article in 140–190 words in an appropriate style."],
       input: { title: "Articles wanted: a place where I can think", lines: ["Where do you go when you want some peace and quiet?", "What is special about the place? When do you go there?", "Do you think everyone needs somewhere like this?", "Write us an article answering these questions. We will publish the best ones."] },
       notes: ["What is special about the place", "When you go there", "Does everyone need such a place?"],
@@ -126,7 +126,7 @@
         ["I am convinced that everyone needs a place like this. It does not have to be beautiful, or even comfortable. It only has to be somewhere that expects nothing from you. So, where is yours?", "Opinion, and a final question to the reader."]
       ] }),
     W("Formal letter", ["I explained how the change would affect students.", "I suggested an alternative."], {
-      id: "b2-m4-w2-letter", mock: 4, title: "The library that closes at five", topic: "Education",
+      id: "b2-m4-w2-letter", stage: 2, title: "The library that closes at five", topic: "Education",
       prompt: ["You have read this notice at the college where you study. You do not agree with the decision.", "Write your letter to the principal in 140–190 words in an appropriate style."],
       input: { title: "Notice to all students", lines: ["From next month, the library will close at 5 p.m. instead of 9 p.m. in order to reduce costs.", "If you wish to comment, write to the principal, Ms Hall. Explain how the change would affect you and suggest other ways to save money."] },
       notes: ["How the change would affect students", "Other ways to save money"],
@@ -138,7 +138,7 @@
         ["I hope that you will take these points into account before the final decision is made.\nYours sincerely,\nElena Moretti", "Polite closing; ‘Yours sincerely’ matches ‘Dear Ms Hall’."]
       ] }),
     W("Review", ["I described the museum or exhibition.", "I said how it could be improved."], {
-      id: "b2-m4-w2-review", mock: 4, title: "A museum worth visiting?", topic: "Culture",
+      id: "b2-m4-w2-review", stage: 2, title: "A museum worth visiting?", topic: "Culture",
       prompt: ["You see this announcement on a travel website.", "Write your review in 140–190 words in an appropriate style."],
       input: { title: "Reviews wanted: museums and exhibitions", lines: ["Have you been to an interesting museum or exhibition?", "Write a review telling us what you can see there and what you thought of it.", "Is there anything that could be improved? Would you recommend it to families with children?"] },
       notes: ["What you can see there, and your opinion", "What could be improved", "Is it suitable for families with children?"],

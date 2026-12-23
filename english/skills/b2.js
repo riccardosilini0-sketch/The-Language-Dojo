@@ -36,6 +36,9 @@
   const back = (href, label) => `<a class="back" href="${href}">${A.ICON.back} ${label}</a>`;
   const clock = s => `${s < 0 ? "+" : ""}${Math.floor(Math.abs(s) / 60)}:${String(Math.abs(s) % 60).padStart(2, "0")}`;
   const pct = (a, b) => Math.round(a / b * 100);
+  // the examination that uses a task (shown in the practice lists, so that a teacher can keep an exam unseen)
+  const examOf = {}; mocks.forEach(m => [...Object.values(m.parts), m.w1, ...m.w2, "s:" + m.s].forEach(id => { examOf[id] = m.n; }));
+  const tag = id => examOf[id] ? `<span class="sk-exam">Mock ${examOf[id]}</span>` : "";
   const stageOf = t => t.stage || stages[t.id] || 2;
 
   /* ---------- the six areas ---------- */
@@ -47,7 +50,7 @@
     ["listening", "Listening Practice", "The four parts of the paper, with recordings, answers and transcripts.", "listening", ["l1", "l2", "l3", "l4"]],
     ["speaking", "Speaking Practice", "The four parts of the interview, with the real timing, alone or with a partner.", "speaking"]
   ];
-  const tasksIn = p => A.LISTED.filter(t => t.exam === "b2" && t.part === p);
+  const tasksIn = p => A.TASKS.filter(t => t.exam === "b2" && t.part === p);
   function hub() {
     V.innerHTML = `${back("#exams", "Cambridge Exams")}
       <div class="vhead"><div class="tk-chips">${A.chip(4)}</div><h2>B2 First: complete preparation</h2><p>Practise one part at a time, then sit complete examinations. All the material is original and follows the current format of the exam.</p></div>
@@ -59,7 +62,7 @@
       <div class="card sk-note"><h3>How to use this section</h3><ul>
         <li>Start each part with the Foundation tasks, then move to Intermediate and Advanced.</li>
         <li>Read the strategy of a part before your first task.</li>
-        <li>Keep the complete examinations for the last weeks: their texts are best seen for the first time under exam conditions.</li>
+        <li>Every task of an examination can also be done on its own. The label Mock shows which examination it comes from: leave those tasks out if you want to sit that examination without having seen its texts.</li>
         <li>The marks on this site are a guide for your study, not official Cambridge scores.</li></ul></div>`;
   }
 
@@ -75,11 +78,11 @@
     const body = k === "speaking" ? [1, 2, 3, 4].map(n => {
       const ss = speaking.filter(s => inStage(s.stage));
       return `<h3 class="idx-h">${`Part ${n}`} · ${SPEAK[n][0]}</h3><p class="b2-desc">${SPEAK[n][2]}</p>${strategy("s" + n)}
-        ${ss.length ? window.Dojo.list(ss.map(s => window.Dojo.row({ href: `#b2-s-${s.id}-${n}`, title: A.esc(n === 1 ? s.part1.map(x => x[0]).join(", ") : n === 2 ? s.part2.title : n === 3 ? s.part3.title : s.part4.title), notr: true, sub: STAGE[s.stage], meta: `${A.ICON.clock}${SPEAK[n][1]} min` }))) : none}`;
+        ${ss.length ? window.Dojo.list(ss.map(s => window.Dojo.row({ href: `#b2-s-${s.id}-${n}`, title: A.esc(n === 1 ? s.part1.map(x => x[0]).join(", ") : n === 2 ? s.part2.title : n === 3 ? s.part3.title : s.part4.title), notr: true, sub: STAGE[s.stage], meta: `${tag("s:" + s.id)}${A.ICON.clock}${SPEAK[n][1]} min` }))) : none}`;
     }).join("") : ps.map(p => {
       const ts = tasksIn(p).filter(t => inStage(stageOf(t))).sort((a, b) => stageOf(a) - stageOf(b));
       return `<h3 class="idx-h">${shortPart(p)} · ${part(p)[2]}</h3><p class="b2-desc">${part(p)[3]}</p>${strategy(p)}
-        ${ts.length ? window.Dojo.list(ts.map(t => window.Dojo.row({ href: `#t-${t.id}`, title: A.esc(t.title), notr: true, sub: `${STAGE[stageOf(t)]} · ${p === "w2" ? A.typeLabel(t) + " · " : ""}${A.esc(t.topic)}`, meta: `${A.ICON.clock}${t.time} min` }))) : none}`;
+        ${ts.length ? window.Dojo.list(ts.map(t => window.Dojo.row({ href: `#t-${t.id}`, title: A.esc(t.title), notr: true, sub: `${STAGE[stageOf(t)]} · ${p === "w2" ? A.typeLabel(t) + " · " : ""}${A.esc(t.topic)}`, meta: `${tag(t.id)}${A.ICON.clock}${t.time} min` }))) : none}`;
     }).join("");
     V.innerHTML = `${back("#b2", "B2 First: complete preparation")}<div class="vhead"><h2>${name}</h2><p>${desc}</p></div>
       ${k === "writing" ? `<h3 class="idx-h">Writing guide</h3>${toolkit(guides.writing)}` : k === "speaking" ? `<h3 class="idx-h">Useful language and strategies</h3>${toolkit(guides.speaking)}` : ""}
@@ -92,7 +95,7 @@
   const done = m => PAPERS.filter(p => results[`${m.n}-${p[0]}`]).length;
   function mockList() {
     V.innerHTML = `${back("#b2", "B2 First: complete preparation")}<div class="vhead"><h2>Complete Mock Examinations</h2><p>Each examination has the four papers of B2 First. You can sit them in one session or one at a time.</p></div>
-      ${window.Dojo.list(mocks.map(m => window.Dojo.row({ href: `#b2-m${m.n}`, badge: m.n, color: A.B.get(4).color, title: `Mock Examination ${m.n}`, sub: no(m.topics), meta: done(m) ? `${done(m)} of 4 papers done` : m.shared ? "Tasks also in the practice pages" : "New texts, only in this exam" })))}
+      ${window.Dojo.list(mocks.map(m => window.Dojo.row({ href: `#b2-m${m.n}`, badge: m.n, color: A.B.get(4).color, title: `Mock Examination ${m.n}`, sub: no(m.topics), meta: done(m) ? `${done(m)} of 4 papers done` : "4 papers" })))}
       <div class="card sk-note"><h3>How it works</h3><ul>
         <li>The timer starts when you press Start. You can move freely between the parts of a paper.</li>
         <li>Answers, explanations and transcripts appear only when you finish the paper.</li>

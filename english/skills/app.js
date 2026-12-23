@@ -8,7 +8,6 @@
   const { esc, toast } = window.Dojo;
   const B = window.DojoBelts;
   const TASKS = window.Skills.tasks;
-  const LISTED = TASKS.filter(t => !t.mock); // the tasks written for a complete mock examination are not shown in the practice lists
   const AUDIO = window.SKILLS_AUDIO || {};
   const byId = Object.fromEntries(TASKS.map(t => [t.id, t]));
   const $ = (s, r = document) => r.querySelector(s);
@@ -198,9 +197,9 @@
     view().innerHTML = `
       <div class="vhead"><p>Practise the four skills tested in international English exams at levels A2, B1, B2 and C1. Every text and task is original, and every answer comes with an explanation.</p></div>
       ${window.Dojo.list([window.Dojo.row({ href: "#exams", badge: ICON.exam, title: "Cambridge Exams", sub: "A2 Key, B1 Preliminary, B2 First and C1 Advanced, part by part: the same task types as in the real exams.",
-        meta: EXAMS.map(x => `<i class="bdot" style="background:${B.get(x.level).color}"></i>${CEFR[x.level]} ${LISTED.filter(t => t.exam === x.id).length}`).join(" ") }), window.Dojo.row({ href: "#b2", badge: ICON.check, title: "B2 First: complete preparation", sub: "Mock examinations with timer and marks, practice for every part in three stages, Speaking tasks and strategies.",
+        meta: EXAMS.map(x => `<i class="bdot" style="background:${B.get(x.level).color}"></i>${CEFR[x.level]} ${TASKS.filter(t => t.exam === x.id).length}`).join(" ") }), window.Dojo.row({ href: "#b2", badge: ICON.check, title: "B2 First: complete preparation", sub: "Mock examinations with timer and marks, practice for every part in three stages, Speaking tasks and strategies.",
         meta: `<i class="bdot" style="background:${B.get(4).color}"></i>B2` })].concat(SKILLS.map(([k, name, desc]) => {
-        const ts = LISTED.filter(t => t.skill === k);
+        const ts = TASKS.filter(t => t.skill === k);
         return window.Dojo.row({ href: `#${k}`, badge: ICON[k], title: name, sub: desc, meta: LEVELS.map(l => `<i class="bdot" style="background:${B.get(l).color}"></i>${CEFR[l]} ${ts.filter(t => t.level === l).length}`).join(" ") });
       })))}
       <div class="card sk-note"><h3>How it works</h3><ul>
@@ -217,7 +216,7 @@
   function renderSkill(k) {
     const desc = (SKILLS.find(s => s[0] === k) || [])[2] || "";
     const draw = () => {
-      const ts = LISTED.filter(t => t.skill === k && (filter.level === "all" || t.level === +filter.level));
+      const ts = TASKS.filter(t => t.skill === k && (filter.level === "all" || t.level === +filter.level));
       $("#skLevels").innerHTML = [["all", "All levels"], ...LEVELS.map(l => [String(l), CEFR[l]])].map(([v, l]) => `<button type="button" data-level="${v}" class="${filter.level === v ? "on" : ""}">${v !== "all" ? `<i class="bdot" style="background:${B.get(+v).color}"></i>` : ""}${l}</button>`).join("");
       $("#skList").innerHTML = LEVELS.filter(l => ts.some(t => t.level === l)).map(l => `
         <div class="lv-head">${chip(l)}</div>
@@ -231,7 +230,7 @@
   }
 
   /* ---------------- CAMBRIDGE EXAMS: the parts of A2 Key, B1 Preliminary, B2 First and C1 Advanced ---------------- */
-  const inPart = (x, p) => LISTED.filter(t => t.exam === x.id && t.part === p[0]);
+  const inPart = (x, p) => TASKS.filter(t => t.exam === x.id && t.part === p[0]);
   function renderExams() {
     view().innerHTML = `<div class="vhead"><h2>Cambridge Exams</h2><p>Practise every part of the Cambridge English exams A2 Key, B1 Preliminary, B2 First and C1 Advanced. All the texts and tasks are original, written in the format of the exam, and every answer comes with an explanation.</p></div>
       ${EXAMS.map(x => `<div class="lv-head">${chip(x.level)}</div>${x.id === "b2" ? window.Dojo.list([window.Dojo.row({ href: "#b2", badge: ICON.check, color: B.get(4).color, title: "B2 First: complete preparation", sub: "Mock examinations, practice in three stages, Speaking and strategies." })]) : ""}${window.Dojo.list(x.parts.map(p => {
@@ -264,7 +263,7 @@
   /* what the B2 First pages (b2.js) use: mount(task, box, off) builds a task without header and buttons and returns its state;
      focus(state) makes it the active one; grade(state) checks it and returns [marks, total] */
   const API = {
-    B, ICON, EXAMS, LISTED, byId, esc, toast, chip, typeLabel, instruction, countWords: s => countWords(s), writingTask: t => writingTask(t),
+    B, ICON, EXAMS, TASKS, byId, esc, toast, chip, typeLabel, instruction, countWords: s => countWords(s), writingTask: t => writingTask(t),
     mount(t, box, off) { cur = { t, checked: false, exam: true, off }; BUILD()[t.type](t, box); return cur; },
     focus(c) { cur = c; },
     grade(c) { cur = c; c.warned = true; c.check(); c.checked = true; return c.score; }
