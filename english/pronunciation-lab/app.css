@@ -55,7 +55,7 @@
 .q-actions .sp{flex:1}
 .q-actions .btn svg{width:16px;height:16px}
 .results .score small{font-size:.42em;color:var(--stone)}
-.results h3{font-size:28px;font-weight:400;margin-top:20px}
+.results h3{font-size:28px;font-weight:500;margin-top:20px}
 .results p{color:var(--stone);margin:4px 0 0}
 .review{margin-top:22px;text-align:left}
 .review h4{font-size:19px;font-weight:500;margin-bottom:14px}
@@ -65,7 +65,7 @@
 /* tricky words */
 .tw-group{margin-bottom:72px}
 .tw-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-.tw-head h3{font-size:27px;font-weight:400;letter-spacing:-.015em}
+.tw-head h3{font-size:27px;font-weight:500;letter-spacing:-.015em}
 .tw-intro{margin:6px 0 22px;color:var(--stone);font-size:17px}
 .tw-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
 .tw{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;padding:20px 60px 22px 20px;border:0;border-radius:0;background:var(--paper);cursor:pointer;font:inherit;transition:background .12s}

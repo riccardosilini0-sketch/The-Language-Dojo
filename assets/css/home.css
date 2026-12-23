@@ -5,32 +5,31 @@
    floor closes the composition on the right; the space between them is part of the drawing. */
 .hero{padding:34px 0 90px}
 .hero .wrap{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;grid-template-rows:auto 1fr;align-items:end}
-.hero-title{grid-column:1/8;grid-row:1;align-self:start;position:relative;z-index:1;font-size:clamp(60px,10vw,148px);line-height:.98;letter-spacing:-.05em;margin:18px 0 0 -.05em;white-space:nowrap;pointer-events:none}
+.hero-title{font-weight:500;grid-column:1/8;grid-row:1;align-self:start;position:relative;z-index:1;font-size:clamp(58px,9.4vw,138px);line-height:.98;letter-spacing:-.035em;margin:18px 0 0 -.03em;white-space:nowrap;pointer-events:none}
 .hero-title span{display:block}
 .hero-title span + span{margin-left:.62em}
 .hero-text{grid-column:1/7;grid-row:2;max-width:500px;padding-top:64px}
-.hero-lead{margin:0;font-size:clamp(18px,1.6vw,21px);line-height:1.65;color:var(--sumi-2)}
-.hero .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:12px}
 
 /* the floor: four mats and a half (yojōhan), laid in a spiral around the half mat.
-   Only surfaces and the space between them: no outlines, no colours of the areas here. */
+   Each mat has the pale colour of its training area; the half mat in the centre is ink. */
 .floor{grid-column:8/13;grid-row:1/3;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));aspect-ratio:1;gap:6px}
-.mat{display:flex;flex-direction:column;justify-content:space-between;min-width:0;padding:20px 22px;text-decoration:none;background:var(--mat);transition:background .2s,color .2s}
+.mat{display:flex;flex-direction:column;justify-content:space-between;min-width:0;padding:20px 22px;text-decoration:none;background:var(--ac-bg);transition:background .2s,color .2s}
 .mat:nth-child(1){grid-area:1/1/2/3}
-.mat:nth-child(2){grid-area:1/3/3/4;background:var(--mat-2)}
+.mat:nth-child(2){grid-area:1/3/3/4}
 .mat:nth-child(3){grid-area:3/2/4/4}
-.mat:nth-child(4){grid-area:2/1/4/2;background:var(--mat-2)}
-.mat:nth-child(5){grid-area:2/2/3/3;background:var(--mat-deep);color:#fff}
+.mat:nth-child(4){grid-area:2/1/4/2}
+.mat:nth-child(5){grid-area:2/2/3/3;background:var(--sumi);color:#fff}
 .mat b{font:500 clamp(17px,1.45vw,20px)/1.25 var(--display);letter-spacing:-.005em}
 .mat span{font:400 clamp(16px,1.35vw,19px)/1.35 var(--serif);color:var(--sumi-2)}
 .mat:nth-child(5) span{color:rgba(255,255,255,.86)}
-.mat:hover,.mat:focus-visible{background:var(--sumi);color:#fff}
+.mat:hover,.mat:focus-visible{background:var(--ac);color:#fff}
 .mat:hover span,.mat:focus-visible span{color:rgba(255,255,255,.86)}
 
 /* ---------- three real mini-exercises ---------- */
 .demos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:56px}
 .demo{display:grid;grid-template-rows:auto 76px 76px 50px auto;align-content:start;border-top:1px solid var(--sumi);padding-top:16px}
-.demo h3{font-size:17px;color:var(--stone);font-weight:400;letter-spacing:0;margin-bottom:12px}
+.demo h3{font-size:17px;color:var(--stone);font-weight:500;letter-spacing:0;margin-bottom:12px}
 .demo-q{margin:0;font-size:24px;line-height:1.3;letter-spacing:-.01em}
 .demo-say{font-family:var(--serif);letter-spacing:0;font-size:26px}
 .demo-listen,.demo-rec{display:flex;align-items:center;gap:20px}
@@ -69,7 +68,7 @@
 /* ---------- every topic, by area ---------- */
 .topics .tp{display:grid;grid-template-columns:260px minmax(0,1fr);gap:20px 64px;padding:32px 0 36px;border-top:1px solid var(--line)}
 .topics .tp:first-child{border-top-color:var(--sumi)}
-.tp h3{font-size:22px;line-height:1.3;padding-left:22px;border-left:3px solid var(--ac);align-self:start}
+.tp h3{font-size:22px;line-height:1.3;align-self:start}
 .tp h3 a{text-decoration:none}
 .tp h3 a:hover,.tp li a:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
 .tp ul{list-style:none;margin:0;padding:0;columns:2;column-gap:48px}

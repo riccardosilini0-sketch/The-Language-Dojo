@@ -8,7 +8,7 @@
 .ref-tools .search{flex:1 1 280px}
 .rcount{font-size:15px;color:var(--stone);margin:10px 0 24px}
 .ref-cat{margin-bottom:56px}
-.ref-cat h3{font-size:24px;font-weight:400;padding-bottom:14px;border-bottom:1px solid var(--sumi)}
+.ref-cat h3{font-size:24px;font-weight:500;padding-bottom:14px;border-bottom:1px solid var(--sumi)}
 .ref-list{display:block}
 .ref-item{border-bottom:1px solid var(--line)}
 .ref-item summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(150px,1fr) 1.3fr auto;gap:18px;align-items:baseline;min-height:60px;padding:14px 0}

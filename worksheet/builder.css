@@ -41,7 +41,7 @@
 .ws-act svg{width:16px;height:16px}
 .ws-side-f{display:flex;justify-content:space-between;gap:10px;margin-top:16px;padding-top:0}
 .ws-form{max-width:760px;padding:0;border:0;background:none}
-.ws-form h2{font-size:clamp(28px,3.6vw,42px);font-weight:400;letter-spacing:-.02em}
+.ws-form h2{font-size:clamp(28px,3.6vw,42px);font-weight:500;letter-spacing:-.02em}
 .ws-lead{color:var(--sumi-2);font-size:18px;margin:10px 0 34px}
 .fl{display:flex;flex-direction:column;gap:9px;margin-bottom:24px;border:0;padding:0;min-width:0}
 .fl > span,.fl legend{font:500 16px var(--sans)}
@@ -59,7 +59,7 @@
 .ws-form-f{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:34px}
 .ws-prev{display:grid;grid-template-columns:380px minmax(0,1fr);gap:48px;align-items:start}
 .ws-sum{padding:18px 0 0;border:0;border-top:3px solid var(--sumi);background:none}
-.ws-sum h2{font-size:30px;font-weight:400;margin:8px 0 18px;overflow-wrap:anywhere}
+.ws-sum h2{font-size:30px;font-weight:500;margin:8px 0 18px;overflow-wrap:anywhere}
 .ws-dl{display:grid;grid-template-columns:1fr 1fr;gap:16px 24px;margin:0 0 24px}
 .ws-dl div{border-top:1px solid var(--line);padding-top:10px}
 .ws-dl dt{font-size:15px;color:var(--stone)}

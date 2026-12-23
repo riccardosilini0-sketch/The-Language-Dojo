@@ -102,7 +102,7 @@ td.c-it{color:var(--stone);font-size:16px}
 .btn.knowit:hover{background:#1b4f2c;border-color:#1b4f2c;color:#fff}
 .finish{text-align:left;padding:52px}
 .finish .mk{width:72px;height:72px;color:var(--shu)}
-.finish h3{font-size:36px;font-weight:400;margin:18px 0 8px}
+.finish h3{font-size:36px;font-weight:500;margin:18px 0 8px}
 .finish p{color:var(--stone);font-size:17px;margin:0}
 .finish .sum{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}
 .finish .sum span{padding:10px 16px;border-radius:var(--r);font-weight:500}
@@ -141,7 +141,7 @@ td.c-it{color:var(--stone);font-size:16px}
 .slot .fix svg{width:15px;height:15px}
 .fb .ans{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font:400 23px/1.3 var(--serif);margin-top:6px}
 .fb .note{font-size:16px;color:var(--sumi-2);margin-top:6px}
-.results h3{font-size:30px;font-weight:400;margin:22px 0 6px}
+.results h3{font-size:30px;font-weight:500;margin:22px 0 6px}
 .results p{color:var(--sumi-2);font-size:18px;margin:0}
 .review{text-align:left;margin-top:44px;border-top:1px solid var(--sumi);padding-top:22px}
 .review h4{font-size:20px;margin-bottom:6px}
@@ -163,7 +163,7 @@ td.c-it{color:var(--stone);font-size:16px}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:40px;margin-bottom:64px}
 .stat{padding:16px 0 0;border:0;border-top:1px solid var(--sumi);background:none}
 .stat small{display:block;font-size:15.5px;color:var(--stone)}
-.stat b{display:block;font:400 56px/1.1 var(--display);letter-spacing:-.03em;font-variant-numeric:tabular-nums;margin-top:6px}
+.stat b{display:block;font:500 56px/1.1 var(--display);letter-spacing:-.03em;font-variant-numeric:tabular-nums;margin-top:6px}
 .tricky{padding:18px 0 0;margin-bottom:40px;border:0;border-top:1px solid var(--sumi);background:none}
 .tricky h3{font-size:26px}
 .tricky > p{margin:6px 0 20px;color:var(--stone)}
@@ -296,7 +296,7 @@ td.c-it{color:var(--stone);font-size:16px}
 .ptype.i{background:#faecdb}
 .ptype.n{background:#e9efd8}
 .how{margin-top:96px;padding:0;border:0;background:none}
-.how h2{font-size:clamp(28px,3.4vw,42px);font-weight:400;letter-spacing:-.02em;margin-bottom:10px}
+.how h2{font-size:clamp(28px,3.4vw,42px);font-weight:500;letter-spacing:-.02em;margin-bottom:10px}
 .how-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:36px;margin-top:32px}
 .how-grid > div{border-top:1px solid var(--sumi);padding-top:18px}
 .how-grid h3{font-size:19px;margin:8px 0 6px}

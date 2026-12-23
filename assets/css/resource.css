@@ -1,6 +1,6 @@
 /* Language Dojo — shared shell for learning resources (title bar, tabs, belts, sessions) */
 .empty{padding:44px 40px;text-align:left;color:var(--stone)}
-.empty h3{color:var(--sumi);font-weight:400;font-size:26px;margin-bottom:8px}
+.empty h3{color:var(--sumi);font-weight:500;font-size:26px;margin-bottom:8px}
 /* belts */
 .belt-ic{width:70px;height:70px;border-radius:var(--r);background:var(--washi);display:grid;place-items:center;flex:none}
 .belt-ic svg{width:54px;height:54px}
@@ -19,7 +19,7 @@
 .fb .ans b{color:var(--ok)}
 .fb .why{margin:8px 0 0;font-size:16px;color:var(--sumi-2)}
 .fb .you{margin:6px 0 0;font-size:15px;color:var(--stone)}
-.results h3{font-size:30px;font-weight:400;margin:22px 0 6px}
+.results h3{font-size:30px;font-weight:500;margin:22px 0 6px}
 .results .meta{color:var(--stone);font-size:17px}
 .results .nums{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}
 .results .nums span{padding:8px 14px;font-weight:500}
@@ -44,7 +44,7 @@
 .lmap{position:relative;margin:48px 0 0;padding:38px 44px 40px;background:var(--app-bg);border:solid var(--app);border-width:3px 0}
 .lm-center{display:flex;flex-direction:column;align-items:flex-start;gap:14px}
 .lm-k{font-size:15px;color:var(--stone)}
-.lm-title{font:400 clamp(24px,2.6vw,32px)/1.2 var(--display);letter-spacing:-.015em}
+.lm-title{font:500 clamp(24px,2.6vw,32px)/1.2 var(--display);letter-spacing:-.015em}
 .lm-k + .lm-title{margin-top:-10px}
 .lm-forms{display:flex;flex-wrap:wrap;gap:10px 32px}
 .lm-forms.rows{flex-direction:column;gap:8px}

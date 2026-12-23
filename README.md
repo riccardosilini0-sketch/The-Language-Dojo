@@ -10,7 +10,7 @@ assets/css/practice.css         Shared practice components: batteries, options, 
 assets/css/fonts.css            Web fonts, served from assets/fonts/web (no external service)
 assets/css/home.css             Homepage styles
 assets/css/language.css         Styles shared by every language page
-assets/js/brand.js              Logo mark (brush ensō with speech-bubble tail)
+assets/js/brand.js              Logo mark (speech bubble, half ink and half paper, with a red sun)
 assets/js/catalog.js            CONTENT CATALOG: languages, training areas, resources, news
 assets/js/site.js               Shared header, footer, icons and helpers
 assets/js/home.js               Builds the homepage sections from the catalog
@@ -80,7 +80,7 @@ english/irregular-verbs/        First learning app
 
 - **Ma.** Empty space separates things; a hairline comes second, a box last. No shadows, no cards inside cards.
 - **Two voices.** The interface is set in Zen Kaku Gothic New (`--sans`). English as the subject of study (examples, questions, texts, options, phonetic symbols) is always set in Gentium Plus (`--serif`), which has the complete IPA.
-- **The mat.** The homepage lays the five training areas out like a room of four and a half tatami mats. A tatami surface (`--mat`, `--mat-pale`) marks a place where you choose or practise: pages with questions to answer have the pale mat as their ground (rule `main:has(…)` in `dojo.css`), lessons stay on white.
+- **The mat.** The homepage lays the five training areas out like a room of four and a half tatami mats, each in the pale colour of its area. A mat surface (`--mat`, `--mat-pale`) marks a place where you choose or practise: pages with questions to answer have the pale mat as their ground (rule `main:has(…)` in `dojo.css`), lessons stay on white.
 - **Colours have one meaning each.** A thin coloured edge is the training area (`--a-grammar`, `--a-lexis`, `--a-pronunciation`, `--a-communication`, `--a-skills`; every section sets `--app` to one of them in its `app.css`). Belts are the level. Vermilion (`--shu`) is where you are. Ink is the button to press next. Green and red are right and wrong.
 - **A new area** needs its two tokens (`--a-<id>`, `--a-<id>-bg`); a new language needs none: menus, homepage and language page read the catalog.
 - **Pages of the activities: change the CSS, not the HTML.** Today's activities puts back the answers of a student by the position of the elements inside `<main>`: adding or removing elements there would misplace the work already begun (kept up to 14 days).

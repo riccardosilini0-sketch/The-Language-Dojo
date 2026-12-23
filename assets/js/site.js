@@ -96,13 +96,13 @@
   const url = p => ROOT + p;
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
-  /* logo mark: a brush-drawn ensō whose stroke ends in a speech-bubble tail */
+  /* logo mark (assets/js/brand.js) */
   function mark(cls = "mark", label) {
     const id = "ldBrush" + (++markCount);
     return `<svg class="${cls}" viewBox="0 0 100 100" ${label ? `role="img" aria-label="${esc(label)}"` : 'aria-hidden="true"'}>${(window.DOJO_MARK_SVG || "").replace(/ldBrush/g, id)}</svg>`;
   }
   function lockup(href) {
-    return `<a class="lockup" href="${href}" aria-label="Language Dojo — home">${mark()}<span><span class="name">Language Dojo</span><span class="tagline">Learn. Train. Master.</span></span></a>`;
+    return `<a class="lockup" href="${href}" aria-label="Language Dojo — home">${mark()}<span class="name">Language Dojo</span></a>`;
   }
 
   /* icons (stroke icons, 24px grid) */
@@ -209,7 +209,7 @@
         <div><h4>Tools</h4><ul><li><a href="${url("today/index.html")}">Today's activities</a></li><li><a href="${url("worksheet/index.html")}">PDF Worksheet Builder</a></li></ul></div>
         <div><h4>Language Dojo</h4><ul><li><a href="${url("index.html#about")}">How it works</a></li><li><a href="${url("index.html#belts")}">The belt system</a></li><li><a href="${url("index.html#teachers")}">For teachers</a></li></ul></div>
       </div>
-      <div class="bottom"><span>© ${year} Language Dojo · Created by Riccardo Silini Nedrotti. All rights reserved.</span><span>Learn. Train. Master.</span></div>
+      <div class="bottom"><span>© ${year} Language Dojo · Created by Riccardo Silini Nedrotti. All rights reserved.</span></div>
       ${liveLangs.some(l => l.id === "japanese") ? `<div class="credits">Stroke-order data: <a href="https://kanjivg.tagaini.net" rel="noopener">KanjiVG</a> by Ulrich Apel, CC BY-SA 3.0.</div>` : ""}</div>`;
   }
 

@@ -51,7 +51,7 @@
 .topic .best{font-weight:500;color:var(--ok)}
 /* topic page */
 .topic-page{display:grid;grid-template-columns:1.35fr .8fr;gap:80px;align-items:start}
-.topic-page h2{font-size:clamp(34px,5vw,60px);font-weight:400;line-height:1.08;letter-spacing:-.03em}
+.topic-page h2{font-size:clamp(34px,5vw,60px);font-weight:500;line-height:1.08;letter-spacing:-.03em}
 .topic-page .intro{font-size:20px;color:var(--sumi-2);margin:20px 0 30px;line-height:1.65}
 .form{display:block;padding:20px 24px;border:solid var(--app);border-width:3px 0;background:var(--app-bg);font:400 20px/1.55 var(--serif);margin-bottom:40px}
 .form b{font:500 15px/1.4 var(--sans);color:var(--app);margin-right:10px}
@@ -169,7 +169,7 @@
 .tp-sum div:last-child{border-bottom:0}
 .train .start2{width:100%;margin-top:10px}
 .bat-sec{margin-top:84px;scroll-margin-top:40px}
-.bat-head h3{font-size:clamp(26px,3vw,36px);font-weight:400;letter-spacing:-.02em;margin-bottom:18px}
+.bat-head h3{font-size:clamp(26px,3vw,36px);font-weight:500;letter-spacing:-.02em;margin-bottom:18px}
 .pr-tools{display:flex;flex-direction:column;gap:10px;margin-bottom:6px}
 .pr-tools .seg{flex-wrap:wrap;width:fit-content;max-width:100%}
 .pr-tools .seg button{display:inline-flex;align-items:center;gap:6px}

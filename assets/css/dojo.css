@@ -12,20 +12,20 @@
    ===================================================================== */
 :root{
   /* surfaces */
-  --ground:#fcfdfa; --paper:#ffffff; --washi:#f2f5ec;
-  /* tatami: fresh rush, lighter or darker as the light falls on the weave; the half mat is the deep one */
-  --mat:#e3e9d2; --mat-2:#d7dfc2; --mat-pale:#f0f3e8; --mat-deep:#2c4435;
+  --ground:#fdfdfc; --paper:#ffffff; --washi:#f4f5f2;
+  /* mats: neutral surfaces for the tools and for the ground of the exercises */
+  --mat:#e8eae5; --mat-pale:#f3f4f1;
   /* ink */
   --sumi:#18211b; --sumi-2:#2f3a33; --stone:#4e5a52; --stone-2:#6a766e;
   --line:#d5dcd0; --line-2:#e6ebe1;
   /* where you are */
   --shu:#c2321f; --shu-d:#a02616; --shu-bg:#fbe9e5;
   /* training areas: a dark tone for the edge and the text, a pale one for surfaces */
-  --a-grammar:#3f5a1c; --a-grammar-bg:#e9efd8;
-  --a-lexis:#1f4d78; --a-lexis-bg:#e4edf5;
-  --a-pronunciation:#6c3d79; --a-pronunciation-bg:#f2e9f4;
-  --a-communication:#944611; --a-communication-bg:#faecdb;
-  --a-skills:#0f5a5a; --a-skills-bg:#e0efed;
+  --a-grammar:#41601f; --a-grammar-bg:#d9e4c3;
+  --a-lexis:#1f4d78; --a-lexis-bg:#cfe0ee;
+  --a-pronunciation:#5d4285; --a-pronunciation-bg:#e2d8ee;
+  --a-communication:#87400f; --a-communication-bg:#f5dec7;
+  --a-skills:#0f5757; --a-skills-bg:#cfe5e1;
   --a-tools:#18211b; --a-tools-bg:#edf0ea;
   /* the colours of the section on this page (each section sets them in its app.css) */
   --app:var(--a-tools); --app-2:var(--a-tools); --app-bg:var(--a-tools-bg);
@@ -62,7 +62,7 @@ a{color:inherit}
 
 /* ---------- typography ---------- */
 h1,h2,h3,h4{margin:0;font-family:var(--display);font-weight:500;letter-spacing:-.01em;line-height:1.25}
-h1,.h2{font-weight:400}
+h1,.h2{font-weight:500}
 .display{font-size:clamp(44px,7vw,92px);line-height:1.05;letter-spacing:-.03em}
 .h2{font-size:clamp(30px,3.6vw,46px);line-height:1.15;letter-spacing:-.02em}
 .h3{font-size:24px}
@@ -101,9 +101,8 @@ h1,.h2{font-weight:400}
 .site-header{position:relative;z-index:100;background:var(--ground)}
 .site-header .wrap{position:relative;display:flex;align-items:center;justify-content:space-between;gap:20px;height:88px}
 .lockup{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--sumi)}
-.lockup .mark{width:44px;height:44px;color:var(--shu);flex:none}
+.lockup .mark{width:42px;height:42px;flex:none}
 .lockup .name{display:block;font:500 20px/1.1 var(--display);letter-spacing:-.01em;white-space:nowrap}
-.lockup .tagline{display:block;font:400 13px/1.2 var(--sans);color:var(--stone);margin-top:3px}
 .hd-tools{display:flex;align-items:center;gap:20px}
 .site-nav{display:flex;align-items:center;gap:8px}
 .site-nav a.nl{display:flex;align-items:center;min-height:44px;text-decoration:none;font-weight:500;font-size:16px;color:var(--sumi);padding:0 12px;position:relative}
@@ -159,9 +158,8 @@ h1,.h2{font-weight:400}
 .app-title .t{display:flex;align-items:flex-end;gap:22px}
 .app-title h1{font-size:clamp(36px,5.6vw,68px);line-height:1.04;letter-spacing:-.03em;text-wrap:balance}
 .app-title p{margin:14px 0 0;color:var(--stone);font-size:17px;max-width:640px}
-/* the badge is a small mat: its edges have the colour of the area */
-.app-badge{order:-1;width:44px;height:88px;flex:none;align-self:flex-start;margin-top:4px;background:var(--mat);border:solid var(--app);border-width:0 3px}
-.app-badge > *{display:none}
+/* the badge of earlier versions stays in the pages (Today's activities counts the elements) but is not shown */
+.app-badge{display:none}
 .tabs{position:relative;z-index:40;border-bottom:1px solid var(--line);margin-top:44px}
 .tabs .wrap{display:flex;gap:32px;overflow-x:auto;scrollbar-width:none}
 .tabs .wrap::-webkit-scrollbar{display:none}
@@ -176,7 +174,7 @@ h1,.h2{font-weight:400}
 .view{padding:56px 0 110px;animation:vin .2s ease}
 @keyframes vin{from{opacity:0}to{opacity:1}}
 .vhead{margin-bottom:40px}
-.vhead h2{font-size:clamp(28px,3.6vw,42px);font-weight:400;letter-spacing:-.02em}
+.vhead h2{font-size:clamp(28px,3.6vw,42px);font-weight:500;letter-spacing:-.02em}
 .vhead p{margin:12px 0 0;color:var(--sumi-2);font-size:18px;max-width:680px}
 /* inside a section (a lesson, a task, a quiz) the title steps back and leaves the room to the content */
 main:has(.view:not([hidden]) :is(.back,.q-card,.qcard,.rec-card,.fc)) .app-hero{padding-top:14px}
@@ -184,7 +182,6 @@ main:has(.view:not([hidden]) :is(.back,.q-card,.qcard,.rec-card,.fc)) .crumbs{ma
 main:has(.view:not([hidden]) :is(.back,.q-card,.qcard,.rec-card,.fc)) .app-title h1{font-size:clamp(26px,3vw,34px);line-height:1.2;letter-spacing:-.02em}
 main:has(.view:not([hidden]) :is(.back,.q-card,.qcard,.rec-card,.fc)) .app-title p{display:none}
 main:has(.view:not([hidden]) :is(.back,.q-card,.qcard,.rec-card,.fc)) .app-title,main:has(.view:not([hidden]) :is(.back,.q-card,.qcard,.rec-card,.fc)) .app-title .t{align-items:center;gap:14px}
-main:has(.view:not([hidden]) :is(.back,.q-card,.qcard,.rec-card,.fc)) .app-badge{width:21px;height:42px;border-width:0 3px;margin:0;align-self:center}
 main:has(.view:not([hidden]) :is(.back,.q-card,.qcard,.rec-card,.fc)) .tabs{margin-top:16px}
 /* practice takes place on the mat: the ground changes when there are questions to answer */
 main:has(.bt-foot,.tk-foot,.q-card,.qcard,.act-foot,.rec-card,.fc,.exam-setup){background:var(--mat-pale)}
@@ -226,7 +223,7 @@ main:has(.bt-foot,.tk-foot,.q-card,.qcard,.act-foot,.rec-card,.fc,.exam-setup) +
 @media (max-width:860px){
   :root{--gut:20px}
   .site-header .wrap{height:72px}
-  .lockup .mark{width:38px;height:38px}
+  .lockup .mark{width:36px;height:36px}
   .lockup .name{font-size:18px}
   .hd-tools{gap:4px}
   .menu-btn{display:grid}
@@ -252,7 +249,6 @@ main:has(.bt-foot,.tk-foot,.q-card,.qcard,.act-foot,.rec-card,.fc,.exam-setup) +
   .app-hero{padding-top:20px}
   .app-title,.app-title .t{gap:16px;align-items:flex-start}
   .app-title p{font-size:16px}
-  .app-badge{width:32px;height:64px;border-width:0 3px;margin-top:2px}
   .tabs{margin-top:30px}
   .tabs .wrap{gap:26px}
   .view{padding:36px 0 80px}
@@ -261,7 +257,6 @@ main:has(.bt-foot,.tk-foot,.q-card,.qcard,.act-foot,.rec-card,.fc,.exam-setup) +
 }
 @media (max-width:560px){
   .site-footer .top{grid-template-columns:1fr 1fr;padding-bottom:48px}
-  .site-header .lockup .tagline{display:none}
 }
 @media (max-width:360px){.lang-switch button{min-width:32px;padding:0 3px}.lockup{gap:8px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
@@ -270,7 +265,7 @@ main:has(.bt-foot,.tk-foot,.q-card,.qcard,.act-foot,.rec-card,.fc,.exam-setup) +
 .ws-link{margin-left:auto;display:inline-flex;align-items:center;gap:10px;min-height:44px;font-size:15.5px;font-weight:500;color:var(--sumi);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:6px;white-space:nowrap}
 .ws-link svg{width:20px;height:20px}
 .ws-link:hover{text-decoration-color:var(--sumi)}
-@media (max-width:860px){.ws-link{margin-left:48px}}
+@media (max-width:860px){.ws-link{margin-left:0}}
 
 /* Today's activities: the bar at the bottom of the page that leads to the next activity */
 body.has-today-bar{padding-bottom:84px}
