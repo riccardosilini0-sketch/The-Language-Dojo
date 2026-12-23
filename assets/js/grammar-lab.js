@@ -95,6 +95,16 @@
   // the key word of a transformation is in the answer (every reading of 's and 'd counts: HAS = he's, WOULD = I'd)
   const keyUsed = (key, given) => { if (!key) return true; const ks = sentNorm(key); return sentNorm(given).some(v => { const a = " " + v + " "; return ks.some(k => a.includes(" " + k + " ") || v.split(" ").some(w => w && w.startsWith(k))); }); };
 
+  // the part of a transformation answer that belongs in the gap: the words printed before or after it are taken away
+  const inGap = (given, start, end) => {
+    const w = x => String(x || "").toLowerCase().replace(/[’‘`´ʼ′]/g, "'").replace(/[.,!?;:…"“”]/g, " ").split(/\s+/).filter(Boolean);
+    let g = String(given || "").trim().split(/\s+/);
+    const low = () => w(g.join(" ")), s0 = w(start), e0 = w(end);
+    if (s0.length && g.length > s0.length && s0.every((x, i) => low()[i] === x)) g = g.slice(s0.length);
+    if (e0.length && g.length > e0.length && e0.every((x, i) => low()[low().length - e0.length + i] === x)) g = g.slice(0, g.length - e0.length);
+    return g.join(" ");
+  };
+
   /* ---------------- router ---------------- */
   $("#tabs").innerHTML = [["home", "Overview"], ["lessons", "Lessons"], ["practice", "Practice"]].map(([k, l]) => `<a class="tab" href="#${k}" data-tab="${k}">${l}</a>`).join("");
   const view = () => $("#view");
@@ -399,8 +409,10 @@
       b.items.forEach(([first, key, start, end, acc, why], i) => {
         const li = $(`.qi[data-q="${i}"]`, box), x = $("input", li);
         // the key word must be used (contractions are expanded: NEEDN'T = need not, CAN = can / cannot)
-        const keyOk = keyUsed(key, x.value);
-        const good = accepts(acc, x.value) && keyOk; if (good) ok++;
+        // words of the second sentence typed again in the gap ("cannot ski" before "ski.") are not counted as a mistake
+        const given = inGap(x.value, start, end);
+        const keyOk = keyUsed(key, given);
+        const good = accepts(acc, given) && keyOk; if (good) ok++;
         x.disabled = true; x.classList.add(good ? "right" : "wrong");
         $(".fbx", li).innerHTML = fb(good, `${esc(start)} <b>${esc(acc[0])}</b> ${esc(end)}`, why);
       });
