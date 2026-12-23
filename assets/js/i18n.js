@@ -2038,7 +2038,6 @@ window.DOJO_I18N = {
       "{0} activities": "{0} attività",
       "1 activity": "1 attività",
       "Title for the students": "Titolo per gli studenti",
-      "e.g. 2N · Past simple": "es. 2N · Past simple",
       "Show the QR code": "Mostra il codice QR",
       "Copy the link": "Copia il link",
       "Open as a student": "Apri come studente",
