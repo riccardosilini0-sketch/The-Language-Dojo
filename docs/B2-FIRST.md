@@ -42,13 +42,15 @@ Reference: *B2 First Handbook for teachers*, Cambridge, September 2026 edition (
 Six areas at `#b2`: Complete Mock Examinations, Reading (Parts 5–7), Use of English (Parts 1–4), Writing, Listening, Speaking. Every practice list is ordered by stage and can be filtered. The strategy of each part opens above its tasks.
 Marks follow the handbook: Reading = Parts 1, 5, 6, 7 (42 marks), Use of English = Parts 2, 3, 4 (28), Writing 40, Listening 30. Results are never presented as Cambridge scores.
 
-## 4. Batches
+## 4. Contents (23 December 2026)
 
-| Batch | Contents | State |
-|---|---|---|
-| 1 | Pages and marking; Mock Examinations 1–3 completed (Speaking, choice of three in Writing Part 2); Mock Examination 4, all new; 5 Advanced sets for Parts 1–4; 10 Writing tasks (4 of them in Mock 4); 4 Speaking sets; strategies, writing guide, speaking toolkit; checks | done |
-| 2 | Mock Examinations 5 and 6; practice for Parts 5, 6, 7 (Foundation and Advanced) | to do |
-| 3 | Mock Examinations 7 and 8; practice for the four Listening parts with adult speakers (Foundation and Advanced) | to do |
-| 4 | Mock Examinations 9 and 10; more practice for Parts 1–4, Writing and Speaking | to do |
+| | |
+|---|---|
+| Complete mock examinations | 10. Numbers 1–3 use the earlier tasks; 4–10 are new |
+| Tasks for each part, also usable on their own | Parts 1–3: 11 each · Part 4: 12 · Parts 5–7: 10 each · Essay: 10 · Writing Part 2: 30 · Listening: 10 for each part · Speaking: 10 for each part |
+| Stages | every task is Foundation, Intermediate or Advanced; the examinations become harder from 8 to 10 |
+| Still to add | the photographs of Speaking Part 2 (`node tools/b2-check.js --photos`) |
 
-Topics kept free for the next examinations: sleep and health technology, sport and money, food of the future, fashion, architecture, volunteering, animals, language change, crime fiction, memory, advertising, space, islands, education without marks.
+To add an examination: copy one of the files `data/b2-mock-5.js` … `b2-mock-10.js` (each contains all the papers), change the content and the ids, add the file to `english/skills/index.html` and run the checks. The recordings are made by the Audio workflow when the file reaches `main`.
+
+**Next step suggested by the author:** complete simulations for A2 Key, B1 Preliminary and C1 Advanced as well. `b2.js` can be extended for this: the parts, the questions and the marks of a paper are in the constants at the top of the file.
