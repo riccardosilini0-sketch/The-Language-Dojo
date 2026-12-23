@@ -162,7 +162,7 @@
           <h2>Before you start</h2>
           <p>Your teacher will see your name, the score of each exercise you check and the texts you send.</p>
           <label class="fl"><span>Name and surname</span><input id="sn" type="text" required maxlength="60" value="${esc(old.name || "")}" autocomplete="name"></label>
-          <label class="fl"><span>Class</span><input id="sk" type="text" maxlength="20" value="${esc(old.klass || "")}" placeholder="e.g. 2N"></label>
+          <label class="fl"><span>Class</span><input id="sk" type="text" maxlength="20" value="${esc(old.klass || "")}"></label>
           <button type="submit" class="btn primary lg">Start ${ICON.arrow}</button>
           <p class="td-resume-tip">Did you start these activities before? Type the same name and class: you go on where you left off.</p>
         </form>`;

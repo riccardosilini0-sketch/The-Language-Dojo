@@ -2107,7 +2107,6 @@ window.DOJO_I18N = {
       "{0} activities you had already done were found": "Ho ritrovato {0} attività che avevi già svolto",
       "Your teacher will see your name, the activities you open and your scores.": "L'insegnante vedrà il tuo nome, le attività che apri e i tuoi punteggi.",
       "Name and surname": "Nome e cognome",
-      "e.g. 2N": "es. 2N",
       "Your last score": "Il tuo ultimo punteggio",
       "Your results are sent to your teacher as": "I tuoi risultati vengono inviati all'insegnante a nome di",
       "Change": "Cambia",
