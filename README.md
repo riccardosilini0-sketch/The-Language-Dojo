@@ -10,7 +10,7 @@ assets/css/practice.css         Shared practice components: batteries, options, 
 assets/css/fonts.css            Web fonts, served from assets/fonts/web (no external service)
 assets/css/home.css             Homepage styles
 assets/css/language.css         Styles shared by every language page
-assets/js/brand.js              Logo mark (speech bubble, half ink and half paper, with a red sun)
+assets/js/brand.js              Logo mark (the L and the D of Language Dojo, ink and red)
 assets/js/catalog.js            CONTENT CATALOG: languages, training areas, resources, news
 assets/js/site.js               Shared header, footer, icons and helpers
 assets/js/home.js               Builds the homepage sections from the catalog
