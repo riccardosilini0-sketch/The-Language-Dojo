@@ -442,5 +442,53 @@
   "licurl": "https://creativecommons.org/licenses/by/2.0",
   "w": 6016,
   "h": 4016
+ },
+ "three-b2": {
+  "src": "commons",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/b/bc/Blew_out_the_candles_for_the_Nineteenth_time.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Blew_out_the_candles_for_the_Nineteenth_time.jpg/500px-Blew_out_the_candles_for_the_Nineteenth_time.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "page": "https://commons.wikimedia.org/wiki/File:Blew_out_the_candles_for_the_Nineteenth_time.jpg",
+  "title": "Blew out the candles for the Nineteenth time.jpg",
+  "by": "Bailey Rae Weaver",
+  "lic": "CC BY 2.0",
+  "licurl": "https://creativecommons.org/licenses/by/2.0",
+  "w": 3872,
+  "h": 2592
+ },
+ "eight-a2": {
+  "src": "commons",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/d/d7/UW-Bothell_class_presentation.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/UW-Bothell_class_presentation.jpg/500px-UW-Bothell_class_presentation.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "page": "https://commons.wikimedia.org/wiki/File:UW-Bothell_class_presentation.jpg",
+  "title": "UW-Bothell class presentation.jpg",
+  "by": "Wiki Education Foundation",
+  "lic": "CC BY-SA 4.0",
+  "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "w": 2048,
+  "h": 1365
+ },
+ "three-a1": {
+  "src": "commons",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/a/af/Marines_break_language_barrier_with_Okinawa_community_members_140222-M-TF269-585.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/Marines_break_language_barrier_with_Okinawa_community_members_140222-M-TF269-585.jpg/500px-Marines_break_language_barrier_with_Okinawa_community_members_140222-M-TF269-585.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "page": "https://commons.wikimedia.org/wiki/File:Marines_break_language_barrier_with_Okinawa_community_members_140222-M-TF269-585.jpg",
+  "title": "Marines break language barrier with Okinawa community members 140222-M-TF269-585.jpg",
+  "by": "Lance Cpl. Cedric Haller",
+  "lic": "Public domain",
+  "licurl": "",
+  "w": 4288,
+  "h": 2848
+ },
+ "three-a1x": {
+  "src": "commons",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/b/b3/Marines_break_language_barrier_with_Okinawa_community_members_140222-M-TF269-524.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Marines_break_language_barrier_with_Okinawa_community_members_140222-M-TF269-524.jpg/500px-Marines_break_language_barrier_with_Okinawa_community_members_140222-M-TF269-524.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "page": "https://commons.wikimedia.org/wiki/File:Marines_break_language_barrier_with_Okinawa_community_members_140222-M-TF269-524.jpg",
+  "title": "Marines break language barrier with Okinawa community members 140222-M-TF269-524.jpg",
+  "by": "Lance Cpl. Cedric Haller",
+  "lic": "Public domain",
+  "licurl": "",
+  "w": 4288,
+  "h": 2848
  }
 }
