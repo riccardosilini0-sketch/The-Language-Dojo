@@ -80,5 +80,27 @@ window.DojoEx = (function () {
     list.forEach(x => { const t = topicOf(x); if (t) tot[t] = (tot[t] || 0) + 1; });
     list.forEach(x => { const t = topicOf(x); if (!t) return; seen[t] = (seen[t] || 0) + 1; setTitle(x, numbered(t, seen[t], tot[t])); });
   }
-  return { TYPE, INSTR, numbered, numberAll };
+  /* The order of the questions never gives the answers away ("make" eight times, then "do" eight times).
+     spread(id, items, answerOf): when the same answer comes three times in a row, or the answers are grouped, the
+     questions are mixed; otherwise they stay as written. The new order depends only on the id, so it is the same
+     on the site, in Today's activities and in the PDF worksheets. Not for questions that follow a text or a recording. */
+  function runs(keys) { let run = 1, max = 1, blocks = 1; for (let i = 1; i < keys.length; i++) { if (keys[i] === keys[i - 1]) run++; else { run = 1; blocks++; } max = Math.max(max, run); } return { max, blocks }; }
+  function spread(id, items, answerOf) {
+    // an activity started before December 2026's mixed order keeps the order it was started with (see todayMemory in site.js)
+    if (items.length < 4 || (window.Dojo && window.Dojo.todayOldOrder && window.Dojo.todayOldOrder())) return items;
+    const key = it => String(answerOf(it)).toLowerCase().trim(), keys = items.map(key), kinds = new Set(keys).size, now = runs(keys);
+    if (kinds < 2 || !(now.max >= 3 || (items.length - kinds >= 2 && now.blocks <= kinds))) return items;
+    const top = Math.max(...[...new Set(keys)].map(k => keys.filter(x => x === k).length));
+    const goal = Math.max(2, Math.ceil(top / (items.length - top + 1)));
+    let s = 0; for (const ch of String(id)) s = (s * 31 + ch.charCodeAt(0)) >>> 0;
+    const rnd = () => { s = (s + 0x6D2B79F5) >>> 0; let x = Math.imul(s ^ (s >>> 15), s | 1); x ^= x + Math.imul(x ^ (x >>> 7), x | 61); return ((x ^ (x >>> 14)) >>> 0) / 4294967296; };
+    let best = items, score = Infinity;
+    for (let n = 0; n < 600 && score > 0; n++) {
+      const a = [...items]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+      const r = runs(a.map(key)), sc = Math.max(0, r.max - goal) + (r.blocks === a.length && kinds === 2 ? .5 : 0); // make, do, make, do… is a pattern too
+      if (sc < score) { best = a; score = sc; }
+    }
+    return best;
+  }
+  return { TYPE, INSTR, numbered, numberAll, spread };
 })();

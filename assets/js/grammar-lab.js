@@ -57,6 +57,8 @@
   BATS.forEach(b => {
     if (b.type === "text" && b.parts.some(p => p[0] && p[0] !== "#")) b.type = "dialogue";
     b.typeKey = KEY[b.type];
+    const answerOf = { mc: it => it[1][it[2]], sort: it => it[1], gap: it => it[1].map(g => g[0]).join("|") }[b.type];
+    if (answerOf && !b.img) b.items = EX.spread(b.id, b.items, answerOf);
     b.instr = b.instr || CFG.instr && CFG.instr[b.type] || DEFAULT_INSTR[b.type];
     b.n = isText(b) ? b.gaps.length : b.type === "halves" ? b.left.length : b.items.length;
   });

@@ -30,7 +30,6 @@
 .gl-table{width:100%;border-collapse:collapse}
 .gl-table th{text-align:left;font:500 15px/1.35 var(--sans);color:var(--stone);padding:14px 20px 14px 0;white-space:nowrap}
 .gl-table td{padding:14px 20px 14px 0;border-top:1px solid var(--line);vertical-align:top;font:400 19px/1.45 var(--serif);min-width:120px}
-.gl-table td:first-child{font:500 16px/1.7 var(--sans)}
 
 .mi .w,.mi .r{display:flex;gap:12px;align-items:baseline;font:400 20px/1.45 var(--serif)}
 .mi .w{color:var(--bad-ink);text-decoration:line-through;text-decoration-thickness:1px}

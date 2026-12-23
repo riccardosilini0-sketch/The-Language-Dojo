@@ -529,14 +529,18 @@
      Check, Try again…) is written down in this tab only (sessionStorage). When the activity is opened again, the
      same exercise is drawn (the random choices of the page start from the same point) and the steps are done
      again, so the student finds the answers and the result as they left them. Nothing is sent again. */
-  let replaying = false;
+  let replaying = false, oldOrder = false;
   function todayMemory(page) {
     const KEY = "dojo-today-log:" + page;
     // the same random choices every time this activity is opened in this tab
     let seed = 2166136261; for (const ch of page) seed = Math.imul(seed ^ ch.charCodeAt(0), 16777619) >>> 0;
     Math.random = function () { seed = (seed + 0x6D2B79F5) >>> 0; let x = seed; x = Math.imul(x ^ (x >>> 15), x | 1); x ^= x + Math.imul(x ^ (x >>> 7), x | 61); return ((x ^ (x >>> 14)) >>> 0) / 4294967296; };
     let log = []; try { log = JSON.parse(sessionStorage.getItem(KEY) || "[]"); } catch (e) {}
-    const save = () => { try { sessionStorage.setItem(KEY, JSON.stringify(log.slice(-800))); } catch (e) {} todayKeep(todayGet()); };
+    // since December 2026 grouped questions are mixed (spread, in exercises.js): a log that starts with ["o"] was written
+    // with the mixed order; a log without it is older, and its activity is drawn in the old order
+    const MIXED = ["o", "", 0];
+    oldOrder = log.length > 0 && log[0][0] !== "o";
+    const save = () => { if (!oldOrder && log.length && (log.length > 800 || log[0][0] !== "o")) log = [MIXED, ...log.filter(x => x[0] !== "o").slice(-799)]; try { sessionStorage.setItem(KEY, JSON.stringify(log.slice(-800))); } catch (e) {} todayKeep(todayGet()); };
     // an element is found again by its place inside the page content (main) or inside the open dialog
     const roots = () => ({ m: document.querySelector("main") || body, d: [...document.querySelectorAll(".modal")].pop() });
     const where = el => { const r = roots(); for (const k of ["d", "m"]) if (r[k] && r[k].contains(el)) return [k, [...r[k].getElementsByTagName("*")].indexOf(el)]; return null; };
@@ -605,7 +609,7 @@
   }
   const list = (rows, title, id) => `${title ? `<h3 class="idx-h"${id ? ` id="${id}"` : ""}>${title}</h3>` : ""}<div class="idx-list">${rows.join("")}</div>`;
 
-  window.Dojo = { ROOT, areaColor, entries, url, esc, mark, icon, row, list, levels, status, STATUS, catalog: C, toast, dialog, reveal, toView, lang: LANG, t, result, todaySend, todayKeep, todayLock, todayText, todayRec, todayOnce, transForms, transOk };
+  window.Dojo = { ROOT, areaColor, entries, url, esc, mark, icon, row, list, levels, status, STATUS, catalog: C, toast, dialog, reveal, toView, lang: LANG, t, result, todaySend, todayKeep, todayLock, todayText, todayRec, todayOnce, todayOldOrder: () => oldOrder, transForms, transOk };
   // translate the page now, and everything the apps draw later
   if (DICT) {
     translate(document.body); translate(document.querySelector("title"));

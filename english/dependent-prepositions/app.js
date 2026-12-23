@@ -49,6 +49,10 @@
   };
   const TEXT_TITLE = { "o-cloze": "My first summer job", "pack-cloze": "A new life in Dublin" };
   const SPECIFIC = { "pack-combo": "Complete the sentences with the words in brackets: add the correct preposition and use the right form of the second word." };
+  BATS.forEach(b => {
+    const answerOf = { mc: it => it[1][it[2]], gap: it => it[1].map(g => g[0]).join("|") }[b.type];
+    if (answerOf) b.items = EX.spread(b.id, b.items, answerOf);
+  });
   BATS.forEach(b => { b.typeKey = typeKey(b); b.instr = SPECIFIC[b.id] || INSTR[b.typeKey]; });
   // numbered in the order in which the batteries are listed (by level)
   EX.numberAll([1, 2, 3].flatMap(l => BATS.filter(b => b.belt === l)), b => TEXT_TITLE[b.id] ? null : TOPIC[TOPIC_OF[b.id] || "mixed"], (b, t) => { b.title = t; });
