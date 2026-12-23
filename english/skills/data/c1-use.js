@@ -102,7 +102,7 @@ Skills.add(
       ["Tom and his brother get on very well.", "TERMS", "Tom and his brother are", ".", ["on very good terms", "on extremely good terms", "on good terms"], "Be on good terms (with someone) = have a friendly relationship."],
       ["I only realised how much I depended on my parents after I moved abroad.", "UNTIL", "It", "abroad that I realised how much I depended on my parents.", ["was not until I moved", "wasn't until I moved"], "It was not until … that … emphasises the moment when something happened."],
       ["Ana regrets not apologising to her friend sooner.", "WISHES", "Ana", "to her friend sooner.", ["wishes she had apologised", "wishes that she had apologised", "wishes she'd apologised", "wishes she had apologized", "wishes that she had apologized"], "Wish + past perfect expresses regret about the past."],
-      ["I’m sure Mark didn’t mean to upset you.", "CAN’T", "Mark", "to upset you.", ["can't have meant", "cannot have meant"], "Can’t have + past participle = I’m sure something did not happen."],
+      ["I’m sure Mark didn’t mean to upset you.", "CAN’T", "Mark", "to upset you.", ["can't have meant"], "Can’t have + past participle = I’m sure something did not happen."],
       ["She didn’t take any notice of my advice about the relationship.", "HEED", "She", "about the relationship.", ["paid no heed to my advice", "took no heed of my advice", "did not heed my advice", "didn't heed my advice"], "Pay no heed to / take no heed of something = ignore it (formal)."],
       ["He finds it hard to trust people he has just met.", "DIFFICULTY", "He", "people he has just met.", ["has difficulty trusting", "has difficulty in trusting"], "Have difficulty (in) + -ing."]
     ] },

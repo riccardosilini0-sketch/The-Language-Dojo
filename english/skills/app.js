@@ -520,7 +520,9 @@
       let ok = 0, marks = 0;
       t.items.forEach(([, key, , , ans, w], i) => {
         const inp = $(`input[data-q="${i}"]`, box), given = val(i);
-        const good = accepts(ans, given) && variants(given).some(v => variants(key).some(k => v.includes(k))); if (good) ok++;
+        // the word given is used without changing it (CAN'T is not cannot, WOULD is not 'd)
+        const kn = x => " " + String(x || "").toLowerCase().replace(/[’‘`´ʼ′]/g, "'").replace(/[^a-z' ]+/g, " ").replace(/\s+/g, " ").trim() + " ";
+        const good = accepts(ans, given) && kn(given).includes(" " + kn(key).trim() + " "); if (good) ok++;
         inp.disabled = true; inp.classList.add(good ? "right" : "wrong");
         const m = cur.exam ? kwtMarks(t.items[i], given) : 0; marks += m;
         $(`.kw[data-q="${i}"] .exp`, box).innerHTML = `${cur.exam ? `<p class="kwm">${["0 marks", "1 mark", "2 marks"][m]}</p>` : ""}<p class="kwans" translate="no">${ans.slice(0, 1).map(esc).join("")}</p>` + why(w, good);

@@ -94,6 +94,12 @@
 
   // the key word of a transformation is in the answer (every reading of 's and 'd counts: HAS = he's, WOULD = I'd)
   const keyUsed = (key, given) => { if (!key) return true; const ks = sentNorm(key); return sentNorm(given).some(v => { const a = " " + v + " "; return ks.some(k => a.includes(" " + k + " ") || v.split(" ").some(w => w && w.startsWith(k))); }); };
+  // in a transformation the key word is used without changing it: CAN is not can't, CAN'T is not cannot, WOULD is not 'd
+  const keyKept = (key, given) => {
+    if (!key) return true;
+    const n = x => " " + String(x || "").toLowerCase().replace(/[’‘`´ʼ′]/g, "'").replace(/[^a-z' ]+/g, " ").replace(/\s+/g, " ").trim() + " ";
+    return n(given).includes(" " + n(key).trim() + " ");
+  };
 
   // the part of a transformation answer that belongs in the gap: the words printed before or after it are taken away
   const inGap = (given, start, end) => {
@@ -411,7 +417,7 @@
         // the key word must be used (contractions are expanded: NEEDN'T = need not, CAN = can / cannot)
         // words of the second sentence typed again in the gap ("cannot ski" before "ski.") are not counted as a mistake
         const given = inGap(x.value, start, end);
-        const keyOk = keyUsed(key, given);
+        const keyOk = keyKept(key, given);
         const good = accepts(acc, given) && keyOk; if (good) ok++;
         x.disabled = true; x.classList.add(good ? "right" : "wrong");
         $(".fbx", li).innerHTML = fb(good, `${esc(start)} <b>${esc(acc[0])}</b> ${esc(end)}`, why);
@@ -516,5 +522,5 @@
   view().addEventListener("keydown", e => { if (e.key === "Enter" && e.target.matches("#btBody input") && !cur?.checked) { e.preventDefault(); const ins = $$("#btBody input:not([disabled])"); const i = ins.indexOf(e.target); if (ins[i + 1]) ins[i + 1].focus(); } });
 
   route();
-  window.__grammar = { variants, accepts, acceptsExact, sameSentence, keyUsed, BATS, LESSONS, ORDERED }; // used by automated tests
+  window.__grammar = { variants, accepts, acceptsExact, sameSentence, keyUsed, keyKept, BATS, LESSONS, ORDERED }; // used by automated tests
 })();

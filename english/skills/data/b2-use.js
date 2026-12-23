@@ -112,7 +112,7 @@ Skills.add(
       ["Although she was tired, she finished the report.", "SPITE", "In", "tired, she finished the report.", ["spite of being", "spite of feeling"], "In spite of + -ing (or a noun)."],
       ["It was a mistake not to bring an umbrella.", "SHOULD", "I", "an umbrella.", ["should have brought", "should have taken", "should have remembered to bring"], "Should have + past participle = criticism or regret about the past."],
       ["Someone stole my bike last night.", "HAD", "I", "last night.", ["had my bike stolen"], "Have something done can also describe something bad that happened to you: I had my bike stolen."],
-      ["I’m sure Paolo didn’t send that email.", "CAN’T", "Paolo", "that email.", ["can't have sent", "cannot have sent"], "Can’t have + past participle = I’m sure it didn’t happen."],
+      ["I’m sure Paolo didn’t send that email.", "CAN’T", "Paolo", "that email.", ["can't have sent"], "Can’t have + past participle = I’m sure it didn’t happen."],
       ["Tom started working here three years ago.", "BEEN", "Tom", "here for three years.", ["has been working", "'s been working", "has been employed"], "Present perfect continuous + for = an action that started in the past and continues now."],
       ["I finished the project only because Anna helped me.", "IF", "I wouldn’t have finished the project", "me.", ["if Anna had not helped", "if Anna hadn't helped"], "Third conditional: if + past perfect, would have + past participle."]
     ] }

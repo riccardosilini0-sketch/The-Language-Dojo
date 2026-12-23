@@ -66,11 +66,11 @@ P({ id: "can-mc", lesson: "can-could", type: "mc", belt: 2, items: [
   ["I looked everywhere, but I ___ find my glasses.", ["couldn't", "wasn't able", "can't"], 0, "Negative past: couldn't is correct even for one occasion. Wasn't able needs to."]
 ] });
 P({ id: "can-transform", lesson: "can-could", type: "transform", belt: 2, items: [
-  ["I don't know how to ski.", "CAN", "I", "ski.", ["can't", "cannot"], "Not know how to = [can't]."],
+  ["I don't know how to ski.", "CAN'T", "I", ".", ["can't ski"], "Not know how to = [can't]."],
   ["Is it OK if I sit here?", "CAN", "", "sit here?", ["Can I"], "Asking for permission: [Can I…?]"],
   ["Please help me with this suitcase.", "COULD", "", "help me with this suitcase?", ["Could you"], "Polite request: [Could you…?]"],
   ["She succeeded in passing the exam despite being ill.", "ABLE", "She", "pass the exam despite being ill.", ["was able to"], "One specific success in the past: [was able to]."],
-  ["It was impossible for me to sleep last night.", "COULDN'T", "I", "last night.", ["couldn't sleep", "could not sleep"], "Past inability: [couldn't sleep]."],
+  ["It was impossible for me to sleep last night.", "COULDN'T", "I", "last night.", ["couldn't sleep"], "Past inability: [couldn't sleep]."],
   ["Next year it will be possible for you to vote.", "ABLE", "Next year you", "vote.", ["will be able to", "'ll be able to"], "Future: [will be able to]."],
   ["I haven't had the chance to call him yet.", "ABLE", "I", "call him yet.", ["haven't been able to", "have not been able to"], "Present perfect of can: [haven't been able to]."],
   ["Perhaps the meeting will finish late.", "COULD", "The meeting", "late.", ["could finish"], "A specific possibility in the future: [could]."],
@@ -109,7 +109,7 @@ P({ id: "may-transform", lesson: "may-might", type: "transform", belt: 3, items:
   ["Perhaps she is at the gym.", "MIGHT", "She", "at the gym.", ["might be"], "Perhaps + present = [might be]."],
   ["Perhaps it will snow tonight.", "MAY", "It", "tonight.", ["may snow"], "Perhaps + future = [may] + base form."],
   ["Is it all right if I leave early?", "MAY", "", "leave early?", ["May I"], "Formal permission: [May I…?]"],
-  ["Perhaps they don't know the address.", "MIGHT", "They", "the address.", ["might not know", "mightn't know"], "Perhaps not = [might not]."],
+  ["Perhaps they don't know the address.", "MIGHT", "They", "the address.", ["might not know"], "Perhaps not = [might not]."],
   ["It's possible that he's working late.", "MAY", "He", "late.", ["may be working"], "An action perhaps in progress: [may be + -ing]."],
   ["Students are allowed to use a calculator.", "MAY", "Students", "a calculator.", ["may use"], "Formal permission: [may] + base form."],
   ["Maybe we won't have enough chairs.", "MAY", "We", "enough chairs.", ["may not have"], "Maybe not = [may not]."],
@@ -231,14 +231,14 @@ P({ id: "need-gap", lesson: "need", type: "gap", belt: 3, instr: "Complete the s
   ["Does she ___ (sign) the contract today?", [["need to sign"]], "After does: base form [need to sign]."]
 ] });
 P({ id: "need-transform", lesson: "need", type: "transform", belt: 4, items: [
-  ["It isn't necessary for you to call me back.", "NEEDN'T", "You", "me back.", ["needn't call", "need not call"], "No necessity: [needn't] + base form."],
+  ["It isn't necessary for you to call me back.", "NEEDN'T", "You", "me back.", ["needn't call"], "No necessity: [needn't] + base form."],
   ["The windows are dirty. Someone should clean them.", "CLEANING", "The windows", ".", ["need cleaning"], "Need + -ing has a passive meaning: [need cleaning]."],
   ["It wasn't necessary for us to buy tickets, so we didn't.", "NEED", "We", "tickets.", ["didn't need to buy", "did not need to buy"], "Not necessary, not done: [didn't need to]."],
   ["Is it necessary for me to bring anything?", "NEED", "Do", "bring anything?", ["I need to"], "Question with the ordinary verb: [Do I need to…?]"],
   ["It's necessary for him to see a doctor.", "NEEDS", "He", "a doctor.", ["needs to see"], "Necessity: [needs to] + base form."],
-  ["You don't have to wear a tie.", "NEED", "You", "a tie.", ["don't need to wear", "do not need to wear", "needn't wear", "need not wear"], "Don't have to = [don't need to] / [needn't]."],
+  ["You don't have to wear a tie.", "NEED", "You", "a tie.", ["don't need to wear", "do not need to wear", "need not wear"], "Don't have to = [don't need to] / [need not]."],
   ["Your hair is too long. You should have it cut.", "CUTTING", "Your hair", ".", ["needs cutting"], "Need + -ing: [needs cutting]."],
-  ["There's no need to hurry.", "NEEDN'T", "We", ".", ["needn't hurry", "need not hurry"], "No need = [needn't]."],
+  ["There's no need to hurry.", "NEEDN'T", "We", ".", ["needn't hurry"], "No need = [needn't]."],
   ["The car must be washed.", "WASHING", "The car", ".", ["needs washing"], "Passive meaning: [needs washing]."],
-  ["It's not necessary for her to come to the meeting.", "DOESN'T", "She", "to the meeting.", ["doesn't need to come", "does not need to come", "doesn't have to come", "does not have to come"], "No necessity: [doesn't need to] / doesn't have to."]
+  ["It's not necessary for her to come to the meeting.", "DOESN'T", "She", "to the meeting.", ["doesn't need to come", "doesn't have to come"], "No necessity: [doesn't need to] / doesn't have to."]
 ] });

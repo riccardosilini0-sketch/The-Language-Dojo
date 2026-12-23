@@ -4,7 +4,7 @@ P({ id: "must-transform", lesson: "must", type: "transform", belt: 2, items: [
   ["It's necessary for all visitors to sign in at reception.", "MUST", "All visitors", "at reception.", ["must sign in"], "A written rule: [must] + base form."],
   ["It was necessary for me to work late yesterday.", "HAD", "I", "late yesterday.", ["had to work"], "Past obligation: [had to] (must has no past)."],
   ["You really need to try the pasta here – it's amazing!", "MUST", "You", "the pasta here – it's amazing!", ["must try"], "Strong recommendation: [must]."],
-  ["Smoking is not allowed in the building.", "MUSTN'T", "You", "in the building.", ["mustn't smoke", "must not smoke"], "Prohibition: [mustn't]."],
+  ["Smoking is not allowed in the building.", "MUSTN'T", "You", "in the building.", ["mustn't smoke"], "Prohibition: [mustn't]."],
   ["It will be necessary for us to change trains in Bologna.", "HAVE", "We will", "trains in Bologna.", ["have to change"], "Future obligation: [will have to]."],
   ["I feel that I need to call my grandmother more often.", "MUST", "I", "my grandmother more often.", ["must call"], "Personal obligation: [must]."],
   ["Is it necessary for me to bring my passport?", "HAVE", "Do", "bring my passport?", ["I have to"], "Question: [Do I have to…?]"],
@@ -41,15 +41,15 @@ P({ id: "should-errors", lesson: "should", type: "correct", belt: 3, items: [
 
 P({ id: "will-would-transform", lesson: "will-would", type: "transform", belt: 4, items: [
   ["Please close the door.", "WOULD", "", "closing the door?", ["Would you mind"], "Polite request: [Would you mind + -ing?]"],
-  ["I don't have a car, so I can't drive you.", "WOULD", "If I had a car, I", "you.", ["would drive", "'d drive"], "Imaginary present: [would] + base form."],
-  ["The window refuses to open.", "WON'T", "The window", ".", ["won't open", "will not open"], "Refusal of a thing: [won't open]."],
-  ["As a child, I often went fishing with my dad.", "WOULD", "As a child, I", "fishing with my dad.", ["would often go", "would go", "'d often go"], "Repeated past action: [would] + base form."],
+  ["I don't have a car, so I can't drive you.", "WOULD", "If I had a car, I", "you.", ["would drive"], "Imaginary present: [would] + base form."],
+  ["The window refuses to open.", "WON'T", "The window", ".", ["won't open"], "Refusal of a thing: [won't open]."],
+  ["As a child, I often went fishing with my dad.", "WOULD", "As a child, I", "fishing with my dad.", ["would often go", "would go"], "Repeated past action: [would] + base form."],
   ["Do you want a sandwich?", "LIKE", "Would", "a sandwich?", ["you like"], "Polite offer: [Would you like…?]"],
-  ["‘I'll help you,’ she said.", "WOULD", "She said", "me.", ["she would help", "she'd help"], "Reported speech: will → [would]."],
-  ["My advice is not to sign the contract.", "WOULDN'T", "I", "the contract if I were you.", ["wouldn't sign", "would not sign"], "Advice: [I wouldn't … if I were you]."],
-  ["He refused to apologise.", "WOULDN'T", "He", ".", ["wouldn't apologise", "would not apologise", "wouldn't apologize"], "Refusal in the past: [wouldn't]."],
+  ["‘I'll help you,’ she said.", "WOULD", "She said", "me.", ["she would help"], "Reported speech: will → [would]."],
+  ["My advice is not to sign the contract.", "WOULDN'T", "I", "the contract if I were you.", ["wouldn't sign"], "Advice: [I wouldn't … if I were you]."],
+  ["He refused to apologise.", "WOULDN'T", "He", ".", ["wouldn't apologise", "wouldn't apologize"], "Refusal in the past: [wouldn't]."],
   ["I prefer to stay at home tonight.", "RATHER", "I'd", "at home tonight.", ["rather stay"], "Preference: [would rather] + base form."],
-  ["I promise to call you tonight.", "WILL", "I", "you tonight, I promise.", ["will call", "'ll call"], "A promise: [will]."]
+  ["I promise to call you tonight.", "WILL", "I", "you tonight, I promise.", ["will call"], "A promise: [will]."]
 ] });
 
 P({ id: "may-contrast", lesson: "may-might", type: "mc", belt: 3, items: [

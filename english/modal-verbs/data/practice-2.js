@@ -17,15 +17,15 @@ P({ id: "should-mc", lesson: "should", type: "mc", belt: 2, items: [
 ] });
 P({ id: "should-transform", lesson: "should", type: "transform", belt: 3, items: [
   ["It's a good idea for you to get more sleep.", "SHOULD", "You", "more sleep.", ["should get"], "Advice: [should] + base form."],
-  ["My advice is not to eat so late at night.", "SHOULDN'T", "You", "so late at night.", ["shouldn't eat", "should not eat"], "Negative advice: [shouldn't]."],
+  ["My advice is not to eat so late at night.", "SHOULDN'T", "You", "so late at night.", ["shouldn't eat"], "Negative advice: [shouldn't]."],
   ["Take an umbrella or you'll get wet.", "BETTER", "You", "an umbrella or you'll get wet.", ["had better take", "'d better take"], "Strong advice with a consequence: [had better] + base form."],
   ["I expect the meeting to finish by five.", "SHOULD", "The meeting", "by five.", ["should finish"], "Expectation: [should]."],
   ["It would be right for you to thank her.", "OUGHT", "You", "her.", ["ought to thank"], "Moral duty: [ought to] + base form."],
   ["Don't make any noise or you'll wake the baby.", "BETTER", "You", "any noise or you'll wake the baby.", ["had better not make", "'d better not make"], "Negative: [had better not] + base form."],
   ["Do you think I need to tell him?", "SHOULD", "", "tell him?", ["Should I"], "Asking for advice: [Should I…?]"],
-  ["It's wrong to waste so much food.", "OUGHT", "We", "so much food.", ["ought not to waste", "oughtn't to waste"], "Negative: [ought not to] / oughtn't to."],
+  ["It's wrong to waste so much food.", "OUGHT", "We", "so much food.", ["ought not to waste"], "Negative: [ought not to]."],
   ["I recommend booking early.", "SHOULD", "You", "early.", ["should book"], "Recommendation: [should] + base form."],
-  ["There probably won't be any problems.", "SHOULDN'T", "There", "any problems.", ["shouldn't be", "should not be"], "Expectation, negative: [shouldn't be]."]
+  ["There probably won't be any problems.", "SHOULDN'T", "There", "any problems.", ["shouldn't be"], "Expectation, negative: [shouldn't be]."]
 ] });
 
 /* ---------- shall ---------- */
@@ -91,14 +91,14 @@ P({ id: "deduction-mc", lesson: "deduction", type: "mc", belt: 3, items: [
 ] });
 P({ id: "deduction-transform", lesson: "deduction", type: "transform", belt: 3, items: [
   ["I'm sure he's at work.", "MUST", "He", "at work.", ["must be"], "I'm sure it's true = [must be]."],
-  ["I'm sure she isn't at home.", "CAN'T", "She", "at home.", ["can't be", "cannot be"], "I'm sure it isn't true = [can't be]."],
+  ["I'm sure she isn't at home.", "CAN'T", "She", "at home.", ["can't be"], "I'm sure it isn't true = [can't be]."],
   ["Perhaps he's sleeping.", "MIGHT", "He", ".", ["might be sleeping"], "Possibility, action in progress: [might be + -ing]."],
   ["I'm sure they're having dinner.", "MUST", "They", "dinner.", ["must be having"], "Certainty, action in progress: [must be + -ing]."],
-  ["It's impossible that this is the right address.", "CAN'T", "This", "the right address.", ["can't be", "cannot be"], "Impossibility: [can't be]."],
+  ["It's impossible that this is the right address.", "CAN'T", "This", "the right address.", ["can't be"], "Impossibility: [can't be]."],
   ["Perhaps the keys are in the car.", "COULD", "The keys", "in the car.", ["could be"], "Possibility: [could be]."],
   ["I'm certain you're joking!", "MUST", "You", "!", ["must be joking"], "Certainty, action in progress: [must be joking]."],
-  ["Maybe she doesn't know the answer.", "MIGHT", "She", "the answer.", ["might not know", "mightn't know"], "Possibility, negative: [might not]."],
-  ["I'm sure that isn't Paolo: he's in Paris.", "CAN'T", "That", "Paolo: he's in Paris.", ["can't be", "cannot be"], "Impossibility: [can't be]."],
+  ["Maybe she doesn't know the answer.", "MIGHT", "She", "the answer.", ["might not know"], "Possibility, negative: [might not]."],
+  ["I'm sure that isn't Paolo: he's in Paris.", "CAN'T", "That", "Paolo: he's in Paris.", ["can't be"], "Impossibility: [can't be]."],
   ["It's possible that the train is late.", "MAY", "The train", "late.", ["may be"], "Possibility: [may be]."]
 ] });
 
@@ -133,12 +133,12 @@ P({ id: "past-gap", lesson: "past-modals", type: "gap", belt: 4, instr: "Complet
 ] });
 P({ id: "past-transform", lesson: "past-modals", type: "transform", belt: 4, items: [
   ["I'm sure she forgot about the meeting.", "MUST", "She", "about the meeting.", ["must have forgotten"], "I'm sure it happened = [must have] + past participle."],
-  ["It's impossible that he wrote this: he can't spell.", "CAN'T", "He", "this: he can't spell.", ["can't have written", "cannot have written"], "Impossible in the past = [can't have] + past participle."],
+  ["It's impossible that he wrote this: he can't spell.", "CAN'T", "He", "this: he can't spell.", ["can't have written"], "Impossible in the past = [can't have] + past participle."],
   ["It was a mistake not to book a table.", "SHOULD", "We", "a table.", ["should have booked"], "Regret = [should have] + past participle."],
   ["Perhaps they took the wrong road.", "MIGHT", "They", "the wrong road.", ["might have taken"], "Perhaps it happened = [might have] + past participle."],
-  ["It was a mistake to shout at him.", "SHOULDN'T", "You", "at him.", ["shouldn't have shouted", "should not have shouted"], "Criticism = [shouldn't have] + past participle."],
+  ["It was a mistake to shout at him.", "SHOULDN'T", "You", "at him.", ["shouldn't have shouted"], "Criticism = [shouldn't have] + past participle."],
   ["It was possible for you to ask for help, but you didn't.", "COULD", "You", "for help.", ["could have asked"], "A missed possibility = [could have asked]."],
-  ["We bought a present for her, but it wasn't necessary.", "NEEDN'T", "We", "a present for her.", ["needn't have bought", "need not have bought"], "Done, but unnecessary = [needn't have bought]."],
+  ["We bought a present for her, but it wasn't necessary.", "NEEDN'T", "We", "a present for her.", ["needn't have bought"], "Done, but unnecessary = [needn't have bought]."],
   ["I'm sure they were waiting for a long time.", "MUST", "They", "for a long time.", ["must have been waiting"], "Continuous deduction: [must have been + -ing]."],
   ["I didn't go because I didn't know about the party.", "WOULD", "I", "if I had known about the party.", ["would have gone"], "Hypothetical past: [would have gone]."],
   ["It's possible that she didn't receive my email.", "MAY", "She", "my email.", ["may not have received"], "Perhaps not = [may not have received]."]
