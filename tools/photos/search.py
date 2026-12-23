@@ -19,7 +19,10 @@ def get(url, tries=3):
 def commons(q):
     p = dict(action="query", format="json", generator="search", gsrsearch=q + " filetype:bitmap", gsrnamespace=6, gsrlimit=40,
         prop="imageinfo", iiprop="url|size|mime|extmetadata", iiurlwidth=500)
-    b = get("https://commons.wikimedia.org/w/api.php?" + urllib.parse.urlencode(p)); time.sleep(1)
+    for k in range(9):                         # the search server is often busy: wait and ask again
+        b = get("https://commons.wikimedia.org/w/api.php?" + urllib.parse.urlencode(p)); time.sleep(1)
+        if b and b"too-busy" not in b: break
+        time.sleep(4)
     pages = json.loads(b).get("query", {}).get("pages", {}) if b else {}
     print("  commons:", q, len(pages), "" if pages else (b or b"")[:200], flush=True)
     r = []
@@ -36,7 +39,10 @@ def thumb(c):
     except Exception: return None
 Q = json.loads(Path(sys.argv[1]).read_text()); font = ImageFont.load_default(20)
 for name, qs in Q.items():
-    lists = [commons(q) for q in qs]
+    lists = []
+    for q in qs:
+        lists.append(commons(q))
+        if sum(map(len, lists)) >= 34 and sum(1 for l in lists if l) >= 2: break
     seen, cands = set(), []
     for row in range(20):                      # interleave the searches
         for l in lists:
