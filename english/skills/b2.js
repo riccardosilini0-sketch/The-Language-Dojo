@@ -76,7 +76,7 @@
   function practice(area) {
     const [k, name, desc, , ps] = area;
     const body = k === "speaking" ? [1, 2, 3, 4].map(n => {
-      const ss = speaking.filter(s => inStage(s.stage));
+      const ss = speaking.filter(s => inStage(s.stage)).sort((a, b) => a.stage - b.stage);
       return `<h3 class="idx-h">${`Part ${n}`} · ${SPEAK[n][0]}</h3><p class="b2-desc">${SPEAK[n][2]}</p>${strategy("s" + n)}
         ${ss.length ? window.Dojo.list(ss.map(s => window.Dojo.row({ href: `#b2-s-${s.id}-${n}`, title: A.esc(n === 1 ? s.part1.map(x => x[0]).join(", ") : n === 2 ? s.part2.title : n === 3 ? s.part3.title : s.part4.title), notr: true, sub: STAGE[s.stage], meta: `${tag("s:" + s.id)}${A.ICON.clock}${SPEAK[n][1]} min` }))) : none}`;
     }).join("") : ps.map(p => {
