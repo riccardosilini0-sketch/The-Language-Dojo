@@ -131,8 +131,8 @@
       };
       if (t.intro && t.skill !== "reading") parts.push({ k: "p", text: t.intro, style: "instr" });
       switch (t.type) {
-        case "notices": parts.push({ k: "q", items: t.items.map(([kind, text, o, a, why]) => mc(text.replace(/\n/g, " – "), o, a, why, null)) }); break;
-        case "rmc": parts.push({ k: "passage", paras: t.text }); parts.push({ k: "q", items: t.questions.map(([q, o, a, why]) => mc(q, o, a, why, null)) }); break;
+        case "notices": parts.push({ k: "q", items: t.items.map(([kind, text, o, a, why], i) => mc(text.replace(/\n/g, " – "), o, a, why, `${i * 7 + 3}:${t.id}`)) }); break;
+        case "rmc": parts.push({ k: "passage", paras: t.text }); parts.push({ k: "q", items: t.questions.map(([q, o, a, why], i) => mc(q, o, a, why, `${i * 7 + 3}:${t.id}`)) }); break;
         case "gapped": {
           const letters = t.sentences.map((_, i) => L[i].toUpperCase());
           parts.push({ k: "passage", numbered: true, paras: t.text.map(p => p.replace(/\[(\d+)\]/g, "{$1}")) });
@@ -147,7 +147,7 @@
           t.sections.forEach(([l, name, text]) => { parts.push({ k: "p", text: `${l}   ${name}`, style: "bodyB" }); parts.push({ k: "passage", paras: Array.isArray(text) ? text : [text] }); });
           parts.push({ k: "q", items: t.statements.map(([s, l, why]) => ({ t: "gap", text: `${s}   ___`, ans: ["A"], key: l, why })) });
           break;
-        case "mcc": parts.push({ k: "passage", title: "", numbered: true, paras: lines(t.text) }); parts.push({ k: "q", items: t.gaps.map(([o, a, why], i) => Object.assign(mc(`(${i + 1})`, o, a, why, null), { text: `Gap ${i + 1}` })) }); break;
+        case "mcc": parts.push({ k: "passage", title: "", numbered: true, paras: lines(t.text) }); parts.push({ k: "q", items: t.gaps.map(([o, a, why], i) => Object.assign(mc(`(${i + 1})`, o, a, why, `${i * 7 + 3}:${t.id}`), { text: `Gap ${i + 1}` })) }); break;
         case "open": parts.push({ k: "passage", numbered: true, keyed: true, paras: lines(t.text), answers: t.gaps.map(g => g[0].join(" / ")), whys: t.gaps.map(g => g[1]) }); break;
         case "wf": parts.push({ k: "passage", numbered: true, keyed: true, paras: [].concat(t.text).map(p => p.replace(/\{(\d+)\}/g, (m, n) => `{${n}} (${t.gaps[n - 1][0]})`)), answers: t.gaps.map(g => g[1].join(" / ")), whys: t.gaps.map(g => g[2]) }); break;
         case "kwt": parts.push({ k: "q", items: t.items.map(([f, kw, s, e, acc, why]) => ({ t: "transform", first: f, kw, start: s, end: e, ans: acc[0], key: `${s} ${acc[0]} ${e}`.replace(/\s+/g, " ").trim(), why })) }); break;
@@ -157,7 +157,7 @@
           parts.push({ k: "writing", prompt: [].concat(t.prompt).concat(t.input ? [t.input.title + ":"].concat(t.input.lines) : []), points: t.notes || [], lines: t.level >= 5 ? 22 : t.level >= 4 ? 18 : 14, model: (t.model || []).map(m => m[0]) });
           if (t.checklist) parts.push({ k: "p", text: "Checklist: " + t.checklist.join(" · "), style: "instr" });
           break;
-        case "lmc": case "vmc": media(); parts.push({ k: "q", items: t.questions.map(([q, o, a, why]) => mc(q, o, a, why, null)) }); break;
+        case "lmc": case "vmc": media(); parts.push({ k: "q", items: t.questions.map(([q, o, a, why], i) => mc(q, o, a, why, `${i * 7 + 3}:${t.id}`)) }); break;
         // pictures cannot be printed: each option is described in words
         case "lpic": media(); parts.push({ k: "q", items: t.questions.map(([q, o, a, why]) => mc(q, o.map(p => p[1]), a, why, null)) }); break;
         case "lmatch": media(); t.tasks.forEach(k => {

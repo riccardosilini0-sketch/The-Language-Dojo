@@ -90,9 +90,17 @@ for (const f of skillFiles) {
   if (f === "core") src = src.replace("window.Skills =", "window.Skills = this.Skills =");
   vm.runInContext(src.replace(/^Skills\./m, "window.Skills."), sctx);
 }
+// twice: true (B2 First Listening Part 1) → every extract is played twice, one after the other, as in the exam.
+// An extract starts at a line of the narrator that begins with its number ("One. You hear…").
+function playTwice(script) {
+  const out = []; let ext = null;
+  const close = () => { if (ext && ext.length) out.push(...ext, ["Narrator", "Now listen again. [pause 1]"], ...ext); ext = null; };
+  script.forEach(l => { if (l[0] === "Narrator" && /^(One|Two|Three|Four|Five|Six|Seven|Eight)\. /.test(l[1])) { close(); out.push(l); ext = []; } else (ext || out).push(l); });
+  close(); return out;
+}
 sctx.window.Skills.tasks.forEach(t => {
   let parts = null;
-  if (t.skill === "listening" && t.script) parts = t.script.map(([sp, line]) => [t.speakers[sp], line]);
+  if (t.skill === "listening" && t.script) parts = (t.twice ? playTwice(t.script) : t.script).map(([sp, line]) => [t.speakers[sp], line]);
   else if (t.skill === "reading" && t.voice) {
     if (t.text) parts = t.text.map(p => [t.voice, p.replace(/\s*\[\d+\]\s*/g, " ")]);
     if (t.sections) parts = t.sections.flatMap(([l, name, text]) => [[t.voice, `${l}. ${name}.`], [t.voice, text]]);
