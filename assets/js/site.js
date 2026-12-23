@@ -594,11 +594,13 @@
       <span class="idx-t"><b${o.notr ? ' translate="no"' : ""}>${o.title}</b>${o.sub ? `<span>${o.sub}</span>` : ""}</span>
       ${o.meta ? `<span class="idx-m">${o.meta}</span>` : ""}${tag !== "div" ? `<span class="idx-go" aria-hidden="true">${icon("arrow")}</span>` : ""}</${tag}>`;
   }
-  // the levels a resource covers ("A1–B1"), as six strips in the colours of the belts and in words
+  // the levels a resource covers ("A1–B1"): the first and the last, each on the colour of its belt
   const CEFR = ["A1", "A2", "B1", "B2", "C1", "C2"];
   function levels(level) {
-    const f = String(level || "").match(/[ABC][12]/g), a = f ? CEFR.indexOf(f[0]) : 0, b = f ? CEFR.indexOf(f[f.length - 1]) : 5, L = window.DojoBelts ? window.DojoBelts.list : [];
-    return `<span class="lvl">${L.length ? `<i aria-hidden="true">${CEFR.map((c, i) => `<u${i >= a && i <= b ? ` class="on" style="--bc:${L[i].color}"` : ""}></u>`).join("")}</i>` : ""}<span>${esc(level || "")}</span></span>`;
+    const f = String(level || "").match(/[ABC][12]/g), L = window.DojoBelts ? window.DojoBelts.list : [];
+    if (!f || !L.length) return `<span class="lvl"><span>${esc(level || "")}</span></span>`;
+    const tag = c => { const i = CEFR.indexOf(c); return `<b${i > 2 ? ' class="dk"' : ""} style="--bc:${L[i].color}" translate="no">${c}</b>`; };
+    return `<span class="lvl">${[...new Set([f[0], f[f.length - 1]])].map(tag).join("–")}</span>`;
   }
   const list = (rows, title, id) => `${title ? `<h3 class="idx-h"${id ? ` id="${id}"` : ""}>${title}</h3>` : ""}<div class="idx-list">${rows.join("")}</div>`;
 

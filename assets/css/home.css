@@ -26,45 +26,6 @@
 .mat:hover,.mat:focus-visible{background:var(--ac);color:#fff}
 .mat:hover span,.mat:focus-visible span{color:rgba(255,255,255,.86)}
 
-/* ---------- three real mini-exercises ---------- */
-.demos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:56px}
-.demo{display:grid;grid-template-rows:auto 76px 76px 50px auto;align-content:start;border-top:1px solid var(--sumi);padding-top:16px}
-.demo h3{font-size:17px;color:var(--stone);font-weight:500;letter-spacing:0;margin-bottom:12px}
-.demo-q{margin:0;font-size:24px;line-height:1.3;letter-spacing:-.01em}
-.demo-say{font-family:var(--serif);letter-spacing:0;font-size:26px}
-.demo-listen,.demo-rec{display:flex;align-items:center;gap:20px}
-.demo button{font:500 16px/1.2 var(--sans)}
-.demo-spk,.demo-mic{width:60px;height:60px;border-radius:50%;border:1px solid var(--sumi);background:var(--sumi);color:#fff;display:grid;place-items:center;flex:none;padding:0;transition:background .15s}
-.demo-mic{background:var(--paper);color:var(--sumi)}
-.demo-spk svg,.demo-mic svg{width:26px;height:26px}
-.demo-spk:hover{background:#35443a}
-.demo-mic:hover:not(:disabled){background:var(--mat-pale)}
-.demo-mic:disabled{opacity:.5;cursor:default}
-.demo-fc.rec .demo-mic{background:var(--shu);border-color:var(--shu);color:#fff}
-.demo-wave{display:flex;align-items:center;gap:5px;height:34px}
-.demo-wave i{display:block;width:3px;height:22px;background:var(--stone-2);transform:scaleY(.18);transition:transform .2s}
-.demo-ex.playing .demo-wave i{animation:wave .9s ease-in-out infinite;background:var(--sumi)}
-.demo-wave i:nth-child(odd){animation-delay:-.4s!important}
-.demo-wave i:nth-child(3n){animation-delay:-.7s!important}
-@keyframes wave{0%,100%{transform:scaleY(.25)}50%{transform:scaleY(1.2)}}
-.demo-opts,.demo-rbtns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.demo-opts button,.demo-rbtns button,.demo-next{min-height:50px;border:1px solid var(--stone-2);border-radius:var(--r-c);background:var(--paper);transition:border-color .12s,background .12s}
-.demo-opts button{font:400 21px/1 var(--serif)}
-.demo-opts button:hover:not(:disabled),.demo-rbtns button:hover:not(:disabled),.demo-next:hover{border-color:var(--sumi);background:var(--washi)}
-.demo-opts button:disabled,.demo-rbtns button:disabled{cursor:default}
-.demo-rbtns button:disabled{opacity:.45}
-.demo-opts button.ok{border-color:var(--ok);background:var(--ok);color:#fff}
-.demo-opts button.no{border-color:var(--bad);background:var(--bad-bg);color:var(--bad-ink)}
-.demo-ok{display:flex;gap:8px;margin:14px 0 0;min-height:52px;font-size:16px;line-height:1.6;color:var(--ok-ink)}
-.demo-ok svg{width:18px;height:18px;flex:none;margin-top:4px}
-.demo-ok.demo-hint{color:var(--stone)}
-.demo-ok.demo-no{color:var(--bad-ink)}
-.demo-wf{display:flex;align-items:center;gap:18px;white-space:nowrap}
-.demo-wf b{font:700 16px/1 var(--sans);letter-spacing:.04em}
-.demo-wf span{font:400 clamp(23px,2.2vw,30px)/1.2 var(--serif)}
-.demo-wf span.pop{animation:pop .25s ease}
-@keyframes pop{from{opacity:.2}to{opacity:1}}
-
 /* ---------- every topic, by area ---------- */
 .topics .tp{display:grid;grid-template-columns:260px minmax(0,1fr);gap:20px 64px;padding:32px 0 36px;border-top:1px solid var(--line)}
 .topics .tp:first-child{border-top-color:var(--sumi)}
@@ -102,7 +63,6 @@
 .t-tools span{font-size:16px;color:var(--sumi-2)}
 
 @media (max-width:1100px){
-  .demos{gap:36px}
   .topics .tp{grid-template-columns:220px minmax(0,1fr);gap:20px 40px}
   .t-tools{grid-template-columns:1fr;gap:16px}
 }
@@ -110,14 +70,13 @@
   .hero .wrap{grid-template-columns:minmax(0,1fr);row-gap:32px}
   .hero-title,.hero-text,.floor{grid-column:1;grid-row:auto}
   .hero-title{font-size:clamp(56px,16.5vw,132px)}
-  .hero-text{max-width:600px;padding-top:0}
-  .floor{margin-top:16px;max-width:640px;width:100%}
+  .hero-title{margin:18px 0 0;text-align:center;white-space:normal}
+  .hero-title span + span{margin-left:0}
+  .hero-text{max-width:none;padding-top:0}
+  .hero .ctas{justify-content:center}
+  .floor{margin:16px auto 0;max-width:640px;width:100%}
   .mat b{font-size:clamp(16px,3vw,22px)}
   .mat span{font-size:clamp(15px,2.4vw,19px)}
-  .demos{grid-template-columns:minmax(0,1fr);gap:48px;max-width:560px}
-  .demo{grid-template-rows:none}
-  .demo-listen,.demo-rec,.demo-wf{min-height:92px}
-  .demo-ok{min-height:0}
   .about{grid-template-columns:minmax(0,1fr)}
 }
 @media (max-width:620px){
