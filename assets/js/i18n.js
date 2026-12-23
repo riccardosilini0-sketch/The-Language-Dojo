@@ -2289,6 +2289,7 @@ window.DOJO_I18N = {
       "The recording stays on your device.": "La registrazione resta sul tuo dispositivo.",
       "The microphone is not available. Check the permissions of the browser.": "Il microfono non è disponibile. Controlla i permessi del browser.",
       "Sample answer (B2)": "Risposta di esempio (B2)",
+      "Photographs (cropped), from Wikimedia Commons:": "Fotografie (ritagliate), da Wikimedia Commons:",
       "Sample dialogue (B2)": "Dialogo di esempio (B2)",
       "Every extract is played twice.": "Ogni brano viene ripetuto due volte.",
       "Every extract is played twice, as in the exam.": "Ogni brano viene ripetuto due volte, come all’esame.",

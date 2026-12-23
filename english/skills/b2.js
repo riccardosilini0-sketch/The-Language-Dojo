@@ -241,8 +241,12 @@
   const timer = (sec, label) => `<button type="button" class="btn soft b2-timer" data-sec="${sec}">${A.ICON.clock}<span>${label}</span> <b translate="no">${clock(sec)}</b></button>`;
   const says = t => `<div class="b2-says"><span>Examiner</span><p translate="no">${A.esc(t)}</p>${window.speechSynthesis ? `<button type="button" class="btn soft sm" data-say="${A.esc(t)}">${A.ICON.play} Listen</button>` : ""}</div>`;
   const sample = (rows, label) => rows ? `<details class="b2-guide"><summary>${label || "Sample answer (B2)"}</summary><div translate="no">${rows.map(([p, c]) => `<div class="md-row"><div class="md-p">${A.esc(p).replace(/\n/g, "<br>")}</div><div class="md-c">${A.esc(c)}</div></div>`).join("")}</div></details>` : "";
-  // The photographs are supplied by the author: until the file exists the space stays white (see data/b2-speaking.js)
-  const photos = ps => `<div class="b2-photos">${ps.map(([src], i) => `<figure><img src="${A.esc(src)}" alt="" onerror="this.remove()"><figcaption translate="no">${i + 1}</figcaption></figure>`).join("")}</div>`;
+  // Until a file exists its space stays white. The licences ask for author, licence and link: they are printed under the photographs (data/b2-photo-credits.js)
+  const credit = ([src], i) => { const c = (X.photoCredits || {})[src.replace(/^.*\/|\.jpg$/g, "")]; if (!c) return "";
+    const [title, by, lic, url, page] = c, link = (h, t, x) => `<a href="${A.esc(h)}" target="_blank" rel="noopener"${x ? ` title="${A.esc(x)}"` : ""}>${A.esc(t)}</a>`;
+    return `<span translate="no">${i + 1}. ${link(page, by, title)}, ${url ? link(url, lic) : A.esc(lic)}</span>`; };
+  const photos = ps => { const cr = ps.map(credit).filter(Boolean).join(" · ");
+    return `<div class="b2-photos">${ps.map(([src, alt], i) => `<figure><img src="${A.esc(src)}" alt="${A.esc(alt)}" onerror="this.remove()"><figcaption translate="no">${i + 1}</figcaption></figure>`).join("")}</div>${cr ? `<p class="b2-credits"><span>Photographs (cropped), from Wikimedia Commons:</span> ${cr}</p>` : ""}`; };
   const canRec = () => !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder);
   const recorder = () => canRec() ? `<div class="b2-rec"><button type="button" class="btn soft" data-rec>${A.ICON.mic} <span>Record yourself</span></button><audio controls hidden></audio><small>The recording stays on your device.</small></div>` : "";
   function speakHTML(s, n) {

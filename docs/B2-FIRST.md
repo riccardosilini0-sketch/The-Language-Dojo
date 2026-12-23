@@ -49,7 +49,7 @@ Marks follow the handbook: Reading = Parts 1, 5, 6, 7 (42 marks), Use of English
 | Complete mock examinations | 10. Numbers 1–3 use the earlier tasks; 4–10 are new |
 | Tasks for each part, also usable on their own | Parts 1–3: 11 each · Part 4: 12 · Parts 5–7: 10 each · Essay: 10 · Writing Part 2: 30 · Listening: 10 for each part · Speaking: 10 for each part |
 | Stages | every task is Foundation, Intermediate or Advanced; the examinations become harder from 8 to 10 |
-| Still to add | the photographs of Speaking Part 2 (`node tools/b2-check.js --photos`) |
+| Photographs of Speaking Part 2 | 40, from Wikimedia Commons with free licences; authors and licences in `data/b2-photo-credits.js`, printed under the photographs |
 
 To add an examination: copy one of the files `data/b2-mock-5.js` … `b2-mock-10.js` (each contains all the papers), change the content and the ids, add the file to `english/skills/index.html` and run the checks. The recordings are made by the Audio workflow when the file reaches `main`.
 

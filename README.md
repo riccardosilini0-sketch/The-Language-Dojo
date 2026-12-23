@@ -149,7 +149,7 @@ Folder names and ids never change when a section is renamed (`comparison` is Adj
 - **Stages and examinations.** `data/b2-exam.js`. New tasks carry `stage: 1–3`. Every task of an examination is also in the practice list of its part, with a label that names the examination.
 - **Part 4** is marked as in the exam, two marks for each sentence: the last field of an item holds the two halves of the answer.
 - **Listening Part 1** with `twice: true` is recorded with every extract played twice in a row.
-- **Speaking.** `data/b2-speaking.js`. The photographs of Part 2 are supplied by the author: save them in `english/skills/img/speaking/` with the names given in the data (`node tools/b2-check.js --photos` prints the names still missing, each with a brief). Until then the space stays white.
+- **Speaking.** `data/b2-speaking.js`. The photographs of Part 2 are in `english/skills/img/speaking/`, with the names given in the data; they come from Wikimedia Commons and their credits, in `data/b2-photo-credits.js`, are printed under them as the licences ask. To replace one, keep the name of the file and correct its credit and description (`node tools/b2-check.js --photos` prints the names still missing).
 - **Checks.** Run `node tools/b2-check.js` after every change of content.
 
 ## Exercise headers

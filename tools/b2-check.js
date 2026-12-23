@@ -64,6 +64,7 @@ for (const s of b2.speaking) {
   for (const c of ["A", "B"]) { const x = s.part2[c]; if (x.photos.length !== 2) err("two photographs for each candidate"); photos.push(...x.photos); if (!x.question.endsWith("?")) err("question of Part 2"); const n = x.sample.reduce((a, r) => a + words(r[0]), 0); if (n < 100 || n > 165) notes.push(`speaking ${s.id}: sample ${c} of ${n} words (one minute: about 110–150)`); }
 }
 const missing = photos.filter(p => !fs.existsSync(path.join(ROOT, dir, p[0])));
+for (const p of photos) if (!missing.includes(p) && !(b2.photoCredits || {})[path.basename(p[0], ".jpg")]) notes.push(`speaking: no credit for ${path.basename(p[0])} (needed unless it is your own photograph)`);
 if (process.argv.includes("--photos")) { missing.forEach(p => console.log(`${path.basename(p[0])}: ${p[1]}`)); process.exit(0); }
 console.log(`${ts.length} tasks, ${b2.mocks.length} mock examinations, ${b2.speaking.length} Speaking sets; ${missing.length} photographs still to add (list: --photos)`);
 if (notes.length) console.log("\nNotes\n" + notes.map(x => "  " + x).join("\n"));
