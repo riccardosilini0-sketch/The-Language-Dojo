@@ -134,7 +134,17 @@ window.DOJO_CATALOG = {
     { id: "skills", lang: "english", area: "skills", level: "A2–C1", skill: "reading", status: "available",
       title: "Skill Development", topic: "Reading, use of English, writing and listening", accent: "#1f5f73", art: ["read", "write", "listen"],
       url: "english/skills/index.html",
-      items: ["Reading", "Use of English", "Writing", "Listening"] },
+      items: ["Reading", "Use of English", "Writing", "Listening"],
+      // parts: a large resource shown as its own sections in the menu, on the homepage and on the language page
+      // (hash = the address of the section inside the resource)
+      parts: [
+        { hash: "exams", title: "Cambridge Exams", text: "A2 Key, B1 Preliminary, B2 First and C1 Advanced, part by part: the same task types as in the real exams." },
+        { hash: "reading", title: "Reading", text: "Understand the main ideas, details, opinions and the structure of texts." },
+        { hash: "use", title: "Use of English", text: "Grammar and vocabulary in context: collocations, word formation and transformations." },
+        { hash: "writing", title: "Writing", text: "Exam-style writing tasks with self-assessment checklists and annotated model answers." },
+        { hash: "listening", title: "Listening", text: "Recordings in the format of the Cambridge exams: listen twice, answer, then read the transcript." },
+        { hash: "video", title: "Video Comprehension", text: "Short educational videos, each with three tasks: true or false, multiple choice and sentence completion." }
+      ] },
     { id: "japanese-dojo", lang: "japanese", area: "writing-system", skill: "writing", status: "hidden",
       title: "Writing System", topic: "Hiragana, katakana and kanji", accent: "#8c2f39", art: ["あ", "ア", "字"], artJa: true,
       url: "japanese/writing-system/index.html",

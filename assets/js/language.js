@@ -41,7 +41,7 @@
     <section class="search-res" id="sres" hidden aria-live="polite"></section>
     ${areas.map(a => `<section class="area-block" id="area-${esc(a.id)}" style="--ac:${window.Dojo.areaColor(a.id)}">
         <div class="area-head"><h2 class="area-title">${esc(a.name)}</h2>${a.intro ? `<p class="area-intro">${esc(a.intro)}</p>` : ""}</div>
-        <div class="res-list">${res.filter(r => r.area === a.id).map(r => row(r, a)).join("")}</div></section>`).join("")}
+        <div class="res-list">${res.filter(r => r.area === a.id).flatMap(window.Dojo.entries).map(r => row(r, a)).join("")}</div></section>`).join("")}
     ${loose.length ? `<section class="area-block"><div class="res-list">${loose.map(r => row(r, null)).join("")}</div></section>` : ""}
     <div class="card empty lang-none" hidden><h3>No topics found</h3>Try another word or another level.</div>
     <section class="lang-teachers" aria-label="For teachers">

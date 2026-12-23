@@ -24,7 +24,7 @@
   // what you can train: every topic, one line for each area
   $("#areasGrid").innerHTML = areas.map(a => `<section class="tp" style="--ac:${window.Dojo.areaColor(a.id)}">
     <h3><a href="${url(lang.url)}#area-${esc(a.id)}">${esc(a.name)}</a></h3>
-    <ul>${inArea(a).map(r => `<li><a href="${url(r.url)}">${esc(r.title)}</a></li>`).join("")}</ul></section>`).join("");
+    <ul>${inArea(a).flatMap(window.Dojo.entries).map(r => `<li><a href="${url(r.url)}">${esc(r.title)}</a></li>`).join("")}</ul></section>`).join("");
 
   // the belt system
   const CEFR = ["A1", "A2", "B1", "B2", "C1", "C2"];

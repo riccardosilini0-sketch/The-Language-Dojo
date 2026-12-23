@@ -143,6 +143,8 @@
     ...C.resources.filter(r => r.lang === l.id && r.status === "available").map(r => [r.title, r.size || "", r.url]),
     [`All ${l.name} resources`, "Every resource for this language", l.url]
   ];
+  // what the lists of the site show for a resource: the resource, or its parts when it has them (Skills → Reading, Writing…)
+  const entries = r => r.parts ? r.parts.map(p => ({ title: p.title, url: r.url + "#" + p.hash, level: r.level, items: [p.text], topic: r.topic, area: r.area })) : [r];
   const navItems = [
     { k: "home", label: "Home", href: "index.html" },
     { k: "about", label: "About", href: "index.html#about", menu: [["How it works", "Learn, practise, check", "index.html#about"], ["The belt system", "Levels from White to Black", "index.html#belts"], ["For teachers", "PDF worksheets and class use", "index.html#teachers"], ["Today's activities", "Choose the activities of a lesson and share them with a QR code", "today/index.html"]] },
@@ -165,8 +167,8 @@
         <div class="dropdown mega">${n.groups.map(({ l, items }) => {
           const areas = (C.areas || []).map(a => ({ a, rs: items.filter(r => r.area === a.id) })).filter(x => x.rs.length);
           return `<div class="dd-group">${n.groups.length > 1 ? `<a class="dd-lang" href="${url(l.url)}"><b>${esc(l.name)}</b></a>` : ""}
-          <div class="dd-areas">${areas.map(({ a, rs }) => `<div class="dd-area${rs.length > 8 ? " wide" : ""}" style="--ac:${areaColor(a.id)}"><a class="dd-h" href="${url(l.url)}#area-${esc(a.id)}"><b>${esc(a.name)}</b></a>
-            <div class="dd-links">${rs.map(r => `<a href="${url(r.url)}">${esc(r.title)}</a>`).join("")}</div></div>`).join("")}
+          <div class="dd-areas">${areas.map(({ a, rs }) => `<div class="dd-area${rs.length > 8 ? " wide" : ""}${rs.flatMap(entries).length > 4 ? " tall" : ""}" style="--ac:${areaColor(a.id)}"><a class="dd-h" href="${url(l.url)}#area-${esc(a.id)}"><b>${esc(a.name)}</b></a>
+            <div class="dd-links">${rs.flatMap(entries).map(r => `<a href="${url(r.url)}">${esc(r.title)}</a>`).join("")}</div></div>`).join("")}
           <a class="dd-all" href="${url(l.url)}"><b>All ${esc(l.name)} resources</b></a></div></div>`;
         }).join("")}</div></div>`;
       if (!n.menu) return `<div class="nav-item"><a class="nl${active}" href="${url(n.href)}">${n.label}</a></div>`;
@@ -604,7 +606,7 @@
   }
   const list = (rows, title, id) => `${title ? `<h3 class="idx-h"${id ? ` id="${id}"` : ""}>${title}</h3>` : ""}<div class="idx-list">${rows.join("")}</div>`;
 
-  window.Dojo = { ROOT, areaColor, url, esc, mark, icon, row, list, levels, status, STATUS, catalog: C, toast, dialog, reveal, toView, lang: LANG, t, result, todaySend, todayKeep, todayLock, todayText, todayRec, todayOnce, transForms, transOk };
+  window.Dojo = { ROOT, areaColor, entries, url, esc, mark, icon, row, list, levels, status, STATUS, catalog: C, toast, dialog, reveal, toView, lang: LANG, t, result, todaySend, todayKeep, todayLock, todayText, todayRec, todayOnce, transForms, transOk };
   // translate the page now, and everything the apps draw later
   if (DICT) {
     translate(document.body); translate(document.querySelector("title"));
