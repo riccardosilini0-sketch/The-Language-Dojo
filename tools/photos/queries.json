@@ -1,15 +1,26 @@
 {
-"two-a1":["incategory:Telecommuting","woman laptop baby home","father laptop toddler","parent working computer child lap","working at home kids laptop","mother computer child desk 2020"],
-"two-b2":["incategory:\"Museum visitors\" bench","visitor sitting in front of painting gallery","woman sitting bench art museum","man sitting museum gallery bench","contemplating painting museum","incategory:\"People looking at paintings\""],
-"three-a1":["old man using tablet","elderly woman tablet computer","grandfather tablet grandchild","senior citizen smartphone help","elderly people computers digital literacy","old woman laptop young helper"],
-"three-b2":["incategory:\"Moving (address)\"","unpacking boxes new home","packed boxes living room moving","moving day friends carrying boxes","carrying sofa moving house","people carrying furniture stairs"],
-"four-b2":["students working on robot competition","FIRST robotics team working","makerspace students","fab lab students","teenagers building robot","engineering students workshop robot"],
-"six-a1":["tourist couple map city","tourists reading map","asking for directions","police officer giving directions tourists","tourist information volunteer helping","tourists with map old town"],
-"six-a2":["student studying library laptop","studying late night","woman studying desk books","man reading books desk lamp night","student library night","homework desk laptop student"],
-"seven-b1":["traffic jam holiday","traffic jam motorway summer","traffic jam highway cars","children sleeping car","passengers car back seat","family road trip car luggage roof"],
-"seven-b2":["group kayaking river friends","travellers slow boat Mekong","passengers boat deck river backpack","people sitting on boat roof","rafting group people river","tourists on boat Laos"],
-"eight-a2":["driving test","student driver car wheel","driving school lesson inside car","woman driving car steering wheel","young driver steering wheel","incategory:\"Driving schools\""],
-"nine-a1":["airport reunion hug","people hugging airport arrivals","family airport suitcase","saying goodbye train station","farewell train platform","hug departure family homecoming airport"],
-"nine-b1":["elderly couple laptop","grandmother laptop","video call family tablet","Skype call family","grandparents smartphone","video chat elderly pandemic"],
-"nine-b2":["people smartphones cafe","friends restaurant table phone","people using mobile phones restaurant","young people looking at smartphones","phubbing","teenagers smartphones sitting"]
+ "three-a1": [
+  "tutoring student teacher helping",
+  "volunteer helping elderly woman",
+  "teacher helping adult student computer",
+  "nurse helping elderly walk",
+  "mentor teaching student one-on-one",
+  "volunteer teaching language class"
+ ],
+ "three-b2": [
+  "graduates throwing caps",
+  "graduation ceremony happy students",
+  "birthday party candles friends",
+  "graduation family hug",
+  "newly married couple celebrating guests",
+  "friends celebrating new year"
+ ],
+ "eight-a2": [
+  "student giving presentation class",
+  "public speaking student audience",
+  "student presentation classroom projector",
+  "speaker conference audience back view",
+  "karaoke singer",
+  "theatre school performance rehearsal actors"
+ ]
 }

@@ -13,9 +13,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: pip install -q pillow
+      - run: python3 tools/photos/fetch.py
       - run: python3 tools/photos/search.py tools/photos/queries.json
       - if: always()
         run: |
           git config user.name "Language Dojo photo bot"
           git config user.email "actions@users.noreply.github.com"
-          git add photo-candidates && git commit -qm "Photo candidates" && git pull -q --rebase && git push
+          git add photo-candidates photo-picks && git commit -qm "Photo candidates" && git pull -q --rebase && git push
