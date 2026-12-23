@@ -1,4 +1,4 @@
-"""Contact sheets of openly licensed photo candidates (Openverse, Wikimedia Commons)."""
+"""Contact sheets of openly licensed photo candidates (Wikimedia Commons)."""
 import io, json, re, sys, time, urllib.parse, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -16,16 +16,12 @@ def get(url, tries=3):
             if getattr(e, "code", 0) in (401, 403, 404): break
             time.sleep(15 if getattr(e, "code", 0) == 429 else 3)
     print("  !", url[:110], err, flush=True)
-def openverse(q):
-    p = dict(q=q, license="cc0,pdm,by,by-sa", aspect_ratio="wide", size="large", page_size=20, mature="false")
-    b = get("https://api.openverse.org/v1/images/?" + urllib.parse.urlencode(p)); time.sleep(3.5)
-    return [dict(src=x["source"], url=x["url"], thumb=x["thumbnail"], page=x["foreign_landing_url"], title=x["title"],
-        by=x.get("creator"), lic=f'{x["license"]} {x.get("license_version") or ""}'.strip(), licurl=x.get("license_url"),
-        w=x.get("width"), h=x.get("height")) for x in (json.loads(b)["results"] if b else [])]
 def commons(q):
-    p = dict(action="query", format="json", generator="search", gsrsearch=q + " filetype:bitmap", gsrnamespace=6, gsrlimit=14,
+    p = dict(action="query", format="json", generator="search", gsrsearch=q + " filetype:bitmap", gsrnamespace=6, gsrlimit=40,
         prop="imageinfo", iiprop="url|size|mime|extmetadata", iiurlwidth=500)
     b = get("https://commons.wikimedia.org/w/api.php?" + urllib.parse.urlencode(p)); time.sleep(1)
+    pages = json.loads(b).get("query", {}).get("pages", {}) if b else {}
+    print("  commons:", q, len(pages), "" if pages else (b or b"")[:200], flush=True)
     r = []
     for x in sorted((json.loads(b).get("query", {}).get("pages", {}) if b else {}).values(), key=lambda x: x["index"]):
         i = x["imageinfo"][0]; m = i["extmetadata"]; g = lambda k: re.sub("<[^>]+>", "", m.get(k, {}).get("value", "")).strip()
@@ -40,7 +36,7 @@ def thumb(c):
     except Exception: return None
 Q = json.loads(Path(sys.argv[1]).read_text()); font = ImageFont.load_default(20)
 for name, qs in Q.items():
-    lists = [openverse(q) for q in qs] + [commons(qs[0])]
+    lists = [commons(q) for q in qs]
     seen, cands = set(), []
     for row in range(20):                      # interleave the searches
         for l in lists:
