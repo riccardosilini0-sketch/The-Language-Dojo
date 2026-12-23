@@ -162,7 +162,7 @@
           <h2>Before you start</h2>
           <p>Your teacher will see your name, the score of each exercise you check and the texts you send.</p>
           <label class="fl"><span>Name and surname</span><input id="sn" type="text" required maxlength="60" value="${esc(old.name || "")}" autocomplete="name"></label>
-          <label class="fl"><span>Class</span><input id="sk" type="text" maxlength="20" value="${esc(old.klass || "")}" placeholder="e.g. 2N"></label>
+          <label class="fl"><span>Class</span><input id="sk" type="text" maxlength="20" value="${esc(old.klass || "")}"></label>
           <button type="submit" class="btn primary lg">Start ${ICON.arrow}</button>
           <p class="td-resume-tip">Did you start these activities before? Type the same name and class: you go on where you left off.</p>
         </form>`;
@@ -337,7 +337,7 @@
     function drawSide() {
       const n = st.items.length;
       $("#side").innerHTML = `<div class="ws-side-h"><h3>Your lesson</h3><span class="ws-count">${n} ${n === 1 ? "activity" : "activities"}</span></div>
-        <label class="fl td-title"><span>Title for the students</span><input id="tt" type="text" value="${esc(st.title)}" placeholder="e.g. 2N · Past simple" maxlength="60"></label>
+        <label class="fl td-title"><span>Title for the students</span><input id="tt" type="text" value="${esc(st.title)}" maxlength="60"></label>
         ${n ? `<ol class="ws-sel" id="sel">${st.items.map((a, i) => `<li draggable="true" data-i="${i}"><span class="grip" title="Drag to reorder">${ICON.grip}</span><span class="n">${i + 1}</span>
             <span class="ws-st"><span class="bt-type">${esc(label(a))}</span><b translate="no">${esc(a.title)}</b><small>${esc(secTitle(a.sec))}</small></span>
             <span class="ws-act"><button type="button" data-mv="-1" aria-label="Move up" ${i ? "" : "disabled"}>${ICON.up}</button><button type="button" data-mv="1" aria-label="Move down" ${i < n - 1 ? "" : "disabled"}>${ICON.down}</button><button type="button" data-rm aria-label="Remove">${ICON.x}</button></span></li>`).join("")}</ol>
