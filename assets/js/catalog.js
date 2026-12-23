@@ -38,7 +38,8 @@ window.DOJO_CATALOG = {
     { id: "writing-system", name: "Writing system", icon: "writing", intro: "The scripts of the language, one character at a time." },
   ],
 
-  // art: short lines shown on resource cards · accent: card colour
+  // art, accent: used by earlier versions of the cards. The colour of a resource is now the colour of its area
+  // (--a-grammar, --a-lexis… in assets/css/dojo.css)
   // topic: the subject, shown under the title in the Languages menu and on the homepage
   // (the order here is the order on the site; inside each area it is the suggested path)
   resources: [

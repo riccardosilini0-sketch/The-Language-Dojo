@@ -1,3 +1,2 @@
 /* The Passive Voice — colours (layout: assets/css/grammar-lab.css) */
-:root{ --app:#2c4f7c; --app-2:#3e6696; --app-bg:#e4ecf5; }
-.ob.on .k{color:#fff}
+:root{ --app:var(--a-grammar); --app-2:var(--a-grammar); --app-bg:var(--a-grammar-bg); }

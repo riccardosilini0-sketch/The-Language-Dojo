@@ -1,3 +1,2 @@
 /* Topic Vocabulary — colours (layout: assets/css/grammar-lab.css) */
-:root{ --app:#2f7a6b; --app-2:#2f7a6b; --app-bg:#f3efe8; }
-.ob.on .k{color:#fff}
+:root{ --app:var(--a-lexis); --app-2:var(--a-lexis); --app-bg:var(--a-lexis-bg); }

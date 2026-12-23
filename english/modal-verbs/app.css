@@ -1,3 +1,2 @@
 /* Modal Verbs — colours (layout: assets/css/grammar-lab.css) */
-:root{ --app:#6b4f1d; --app-2:#86662c; --app-bg:#f3ecdf; }
-.ob.on .k{color:#fff}
+:root{ --app:var(--a-grammar); --app-2:var(--a-grammar); --app-bg:var(--a-grammar-bg); }

@@ -5,7 +5,9 @@ A static website (HTML, CSS, JavaScript). No server, database or account needed.
 ## Structure
 ```
 index.html                      Homepage (brand, method, languages, training areas, news)
-assets/css/dojo.css             Shared design system (colours, type, header, footer, buttons)
+assets/css/dojo.css             Shared design system: tokens (colours, type), header, footer, buttons, section titles and tabs, lists, form controls
+assets/css/practice.css         Shared practice components: batteries, options, gaps, matching, feedback, results
+assets/css/fonts.css            Web fonts, served from assets/fonts/web (no external service)
 assets/css/home.css             Homepage styles
 assets/css/language.css         Styles shared by every language page
 assets/js/brand.js              Logo mark (brush ensō with speech-bubble tail)
@@ -61,7 +63,7 @@ japanese/writing-system/        Writing System (hiragana, katakana, kanji)
   data/kana.js                  Hiragana and katakana tables, loanwords
   data/kanji.js                 The kanji (meanings, readings, words, sentences) - add more here
   data/strokes.js               Stroke order from KanjiVG (CC BY-SA 3.0)
-assets/css/resource.css         Shared shell for learning resources
+assets/css/resource.css         Shared lesson components (lesson map, examples, forms, word bank) and one-by-one quizzes
 assets/js/belts.js              The belt system shared by all resources
 english/phrasal-verbs/          Phrasal Verbs (same pattern as Irregular Verbs: belt selector, list, flashcards, practice)
   phrasal-data.js               183 phrasal verbs in six belts: [phrasal verb, Italian, {b, t: "s" separable / "i" not separable / "n" no object, ex}]
@@ -73,6 +75,16 @@ english/irregular-verbs/        First learning app
   verbs-data.js                 The verb list: 179 verbs in six belts (White → Black), each with two example sentences
   audio-data.js                 Recorded British English pronunciation for every form
 ```
+
+## Design system
+
+- **Ma.** Empty space separates things; a hairline comes second, a box last. No shadows, no cards inside cards.
+- **Two voices.** The interface is set in Zen Kaku Gothic New (`--sans`). English as the subject of study (examples, questions, texts, options, phonetic symbols) is always set in Gentium Plus (`--serif`), which has the complete IPA.
+- **The mat.** The homepage lays the five training areas out like a room of four and a half tatami mats. A tatami surface (`--mat`, `--mat-pale`) marks a place where you choose or practise: pages with questions to answer have the pale mat as their ground (rule `main:has(…)` in `dojo.css`), lessons stay on white.
+- **Colours have one meaning each.** A thin coloured edge is the training area (`--a-grammar`, `--a-lexis`, `--a-pronunciation`, `--a-communication`, `--a-skills`; every section sets `--app` to one of them in its `app.css`). Belts are the level. Vermilion (`--shu`) is where you are. Ink is the button to press next. Green and red are right and wrong.
+- **A new area** needs its two tokens (`--a-<id>`, `--a-<id>-bg`); a new language needs none: menus, homepage and language page read the catalog.
+- **Pages of the activities: change the CSS, not the HTML.** Today's activities puts back the answers of a student by the position of the elements inside `<main>`: adding or removing elements there would misplace the work already begun (kept up to 14 days).
+- After changing a shared stylesheet or script, change its `?v=` in the pages.
 
 ## Irregular Verbs — belts and examples
 

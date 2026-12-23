@@ -153,24 +153,27 @@
   ];
   // language pages and their resources highlight "Languages"
   const ACTIVE = PAGE === "today" ? "about" : ["home", "about"].includes(PAGE) ? PAGE : "languages";
+  // the colour of each training area is a token of the design system (assets/css/dojo.css: --a-grammar, --a-lexis…)
+  const areaColor = id => `var(--a-${esc(id)},var(--a-tools))`;
   const header = document.getElementById("site-header");
   if (header) {
     header.className = "site-header";
     const item = n => {
       const active = n.k === ACTIVE ? ' active" aria-current="page' : "";
-      // the menu lists the sections (areas) of each language page, not every topic: each links to its section
-      if (n.groups) return `<div class="nav-item has-menu"><a class="nl${active}" href="${url(n.href)}">${n.label}</a><button class="sub-toggle" type="button" aria-label="Show ${n.label} menu" aria-expanded="false">${caret}</button>
-        <div class="dropdown mega${n.groups.length === 1 ? " single" : ""}">${n.groups.map(({ l, items }) => {
-          const areas = (C.areas || []).map(a => ({ a, k: items.filter(r => r.area === a.id).length })).filter(x => x.k);
-          return `<div class="dd-group"><a class="dd-lang" href="${url(l.url)}"><b>${esc(l.name)}</b>${l.native && l.native !== l.name ? `<span lang="ja">${esc(l.native)}</span>` : ""}</a>
-          <div class="dd-topics">${areas.map(({ a, k }) => `<a href="${url(l.url)}#area-${esc(a.id)}"><b>${esc(a.name)}</b></a>`).join("")}
+      // the menu lists the training areas of each language with their topics: any topic is one move away from any page
+      if (n.groups) return `<div class="nav-item has-menu is-mega"><a class="nl${active}" href="${url(n.href)}">${n.label}</a><button class="sub-toggle" type="button" aria-label="Show ${n.label} menu" aria-expanded="false">${caret}</button>
+        <div class="dropdown mega">${n.groups.map(({ l, items }) => {
+          const areas = (C.areas || []).map(a => ({ a, rs: items.filter(r => r.area === a.id) })).filter(x => x.rs.length);
+          return `<div class="dd-group">${n.groups.length > 1 ? `<a class="dd-lang" href="${url(l.url)}"><b>${esc(l.name)}</b></a>` : ""}
+          <div class="dd-areas">${areas.map(({ a, rs }) => `<div class="dd-area${rs.length > 8 ? " wide" : ""}" style="--ac:${areaColor(a.id)}"><a class="dd-h" href="${url(l.url)}#area-${esc(a.id)}"><b>${esc(a.name)}</b></a>
+            <div class="dd-links">${rs.map(r => `<a href="${url(r.url)}">${esc(r.title)}</a>`).join("")}</div></div>`).join("")}
           <a class="dd-all" href="${url(l.url)}"><b>All ${esc(l.name)} resources</b></a></div></div>`;
         }).join("")}</div></div>`;
       if (!n.menu) return `<div class="nav-item"><a class="nl${active}" href="${url(n.href)}">${n.label}</a></div>`;
       return `<div class="nav-item has-menu"><a class="nl${active}" href="${url(n.href)}">${n.label}</a><button class="sub-toggle" type="button" aria-label="Show ${n.label} menu" aria-expanded="false">${caret}</button>
         <div class="dropdown">${n.menu.map(([t, sub, h]) => h ? `<a href="${url(h)}"><b>${esc(t)}</b>${sub ? `<span>${esc(sub)}</span>` : ""}</a>` : `<span class="dd-off"><b>${esc(t)}</b><span>${esc(sub)}</span></span>`).join("")}</div></div>`;
     };
-    header.innerHTML = `<div class="wrap">${lockup(url("index.html"))}
+    header.innerHTML = `<button class="skip" type="button">Skip to content</button><div class="wrap">${lockup(url("index.html"))}
       <div class="hd-tools">
       <nav class="site-nav" id="site-nav" aria-label="Main">
         ${navItems.map(item).join("")}
@@ -179,17 +182,19 @@
       <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">${icon("menu")}</button>
       </div></div>`;
     header.querySelector(".lang-switch").addEventListener("click", e => { const b = e.target.closest("[data-ui-lang]"); if (b && b.dataset.uiLang !== LANG) setLang(b.dataset.uiLang); });
+    // a button, not a #link: the learning apps use the # of the address for their own pages
+    header.querySelector(".skip").addEventListener("click", () => { const m = document.querySelector("main"); if (m) { m.tabIndex = -1; m.style.outline = "none"; m.focus(); m.scrollIntoView(); } });
     const btn = header.querySelector(".menu-btn"), nav = header.querySelector(".site-nav");
-    btn.addEventListener("click", () => { const o = nav.classList.toggle("open"); btn.setAttribute("aria-expanded", o); btn.innerHTML = icon(o ? "close" : "menu"); });
+    const menu = o => { nav.classList.toggle("open", o); btn.setAttribute("aria-expanded", o); btn.setAttribute("aria-label", t(o ? "Close menu" : "Open menu")); btn.innerHTML = icon(o ? "close" : "menu"); document.documentElement.style.overflow = o ? "hidden" : ""; };
+    btn.addEventListener("click", () => menu(!nav.classList.contains("open")));
+    window.matchMedia("(max-width:860px)").addEventListener("change", () => menu(false));
     nav.addEventListener("click", e => {
-      const t = e.target.closest(".sub-toggle");
-      if (t) { const it = t.parentElement, o = !it.classList.contains("open"); header.querySelectorAll(".nav-item.open").forEach(x => { x.classList.remove("open"); x.querySelector(".sub-toggle").setAttribute("aria-expanded", "false"); }); if (o) { it.classList.add("open"); t.setAttribute("aria-expanded", "true"); } return; }
-      if (e.target.closest("a")) { nav.classList.remove("open"); btn.innerHTML = icon("menu"); btn.setAttribute("aria-expanded", "false"); header.querySelectorAll(".nav-item.open").forEach(x => x.classList.remove("open")); }
+      const tg = e.target.closest(".sub-toggle");
+      if (tg) { const it = tg.parentElement, o = !it.classList.contains("open"); header.querySelectorAll(".nav-item.open").forEach(x => { x.classList.remove("open"); x.querySelector(".sub-toggle").setAttribute("aria-expanded", "false"); }); if (o) { it.classList.add("open"); tg.setAttribute("aria-expanded", "true"); } return; }
+      if (e.target.closest("a")) { menu(false); header.querySelectorAll(".nav-item.open").forEach(x => x.classList.remove("open")); }
     });
     document.addEventListener("click", e => { if (!header.contains(e.target)) header.querySelectorAll(".nav-item.open").forEach(x => x.classList.remove("open")); });
-    document.addEventListener("keydown", e => { if (e.key === "Escape") header.querySelectorAll(".nav-item.open").forEach(x => x.classList.remove("open")); });
-    const onScroll = () => header.classList.toggle("scrolled", window.scrollY > 8);
-    window.addEventListener("scroll", onScroll, { passive: true }); onScroll();
+    document.addEventListener("keydown", e => { if (e.key !== "Escape") return; header.querySelectorAll(".nav-item.open").forEach(x => { x.classList.remove("open"); x.querySelector(".sub-toggle").setAttribute("aria-expanded", "false"); }); if (nav.classList.contains("open")) { menu(false); btn.focus(); } });
   }
 
   /* ---------- footer ---------- */
@@ -199,7 +204,7 @@
     const year = Math.max(2026, new Date().getFullYear());
     footer.innerHTML = `<div class="wrap">
       <div class="top">
-        <div>${lockup(url("index.html"))}<p>A training space for language learners, with short, focused practice.</p></div>
+        <div>${lockup(url("index.html"))}<p>Free English practice, from the first words to C2.</p></div>
         ${liveLangs.map(l => `<div><h4>${esc(l.name)}</h4><ul>${(C.areas || []).filter(a => C.resources.some(r => r.lang === l.id && r.area === a.id && r.status === "available")).map(a => `<li><a href="${url(l.url)}#area-${a.id}">${esc(a.name)}</a></li>`).join("")}</ul></div>`).join("")}
         <div><h4>Tools</h4><ul><li><a href="${url("today/index.html")}">Today's activities</a></li><li><a href="${url("worksheet/index.html")}">PDF Worksheet Builder</a></li></ul></div>
         <div><h4>Language Dojo</h4><ul><li><a href="${url("index.html#about")}">How it works</a></li><li><a href="${url("index.html#belts")}">The belt system</a></li><li><a href="${url("index.html#teachers")}">For teachers</a></li></ul></div>
@@ -589,9 +594,15 @@
       <span class="idx-t"><b${o.notr ? ' translate="no"' : ""}>${o.title}</b>${o.sub ? `<span>${o.sub}</span>` : ""}</span>
       ${o.meta ? `<span class="idx-m">${o.meta}</span>` : ""}${tag !== "div" ? `<span class="idx-go" aria-hidden="true">${icon("arrow")}</span>` : ""}</${tag}>`;
   }
+  // the levels a resource covers ("A1–B1"), as six strips in the colours of the belts and in words
+  const CEFR = ["A1", "A2", "B1", "B2", "C1", "C2"];
+  function levels(level) {
+    const f = String(level || "").match(/[ABC][12]/g), a = f ? CEFR.indexOf(f[0]) : 0, b = f ? CEFR.indexOf(f[f.length - 1]) : 5, L = window.DojoBelts ? window.DojoBelts.list : [];
+    return `<span class="lvl">${L.length ? `<i aria-hidden="true">${CEFR.map((c, i) => `<u${i >= a && i <= b ? ` class="on" style="--bc:${L[i].color}"` : ""}></u>`).join("")}</i>` : ""}<span>${esc(level || "")}</span></span>`;
+  }
   const list = (rows, title, id) => `${title ? `<h3 class="idx-h"${id ? ` id="${id}"` : ""}>${title}</h3>` : ""}<div class="idx-list">${rows.join("")}</div>`;
 
-  window.Dojo = { ROOT, url, esc, mark, icon, row, list, status, STATUS, catalog: C, toast, dialog, reveal, toView, lang: LANG, t, result, todaySend, todayKeep, todayLock, todayText, todayRec, todayOnce, transForms, transOk };
+  window.Dojo = { ROOT, areaColor, url, esc, mark, icon, row, list, levels, status, STATUS, catalog: C, toast, dialog, reveal, toView, lang: LANG, t, result, todaySend, todayKeep, todayLock, todayText, todayRec, todayOnce, transForms, transOk };
   // translate the page now, and everything the apps draw later
   if (DICT) {
     translate(document.body); translate(document.querySelector("title"));

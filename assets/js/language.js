@@ -22,15 +22,13 @@
 
   const areas = (C.areas || []).filter(a => res.some(r => r.area === a.id));
   const loose = res.filter(r => !areas.some(a => a.id === r.area));
-  const areaIcon = a => a.icon || "grammar";
   // searchable in English and in the interface language (Italian titles: "periodo ipotetico")
   const tr = window.Dojo.t || (x => x);
   const words = (r, a) => { const t = [r.title, r.topic, ...(r.items || []), a ? a.name : ""]; return t.concat(t.map(x => tr(x || ""))).join(" ").toLowerCase(); };
   const row = (r, a) => `
     <a class="res-row" href="${url(r.url)}" data-text="${esc(words(r, a))}" data-lv="${range(r).join("-")}">
-      <span class="rr-ic" style="background:${r.accent || "var(--ai)"}" aria-hidden="true">${icon(a ? areaIcon(a) : "grammar")}</span>
       <span class="rr-t"><b>${esc(r.title)}</b><span>${esc((r.items || []).join(" · "))}</span></span>
-      ${r.level ? `<span class="rr-lv">${esc(r.level)}</span>` : ""}
+      ${r.level ? window.Dojo.levels(r.level) : "<span></span>"}
       <span class="rr-go" aria-hidden="true">${icon("arrow")}</span>
     </a>`;
 
@@ -38,19 +36,19 @@
   box.innerHTML = `
     <div class="lang-tools">
       <label class="lang-search">${icon("search")}<input id="lq" type="search" placeholder="Find a topic…" autocomplete="off" aria-label="Find a topic"></label>
-      ${levels.length > 1 ? `<div class="lang-lv" role="group" aria-label="Level"><button type="button" class="on" data-lv="0">All levels</button>${levels.map(l => `<button type="button" data-lv="${CEFR.indexOf(l) + 1}">${l}</button>`).join("")}</div>` : ""}
+      ${levels.length > 1 ? `<div class="lang-lv seg" role="group" aria-label="Level"><button type="button" class="on" aria-pressed="true" data-lv="0">All levels</button>${levels.map(l => `<button type="button" aria-pressed="false" data-lv="${CEFR.indexOf(l) + 1}">${l}</button>`).join("")}</div>` : ""}
     </div>
     <section class="search-res" id="sres" hidden aria-live="polite"></section>
-    ${areas.map(a => `<section class="area-block" id="area-${esc(a.id)}">
-        <h2 class="area-title"><span class="si">${icon(areaIcon(a))}</span>${esc(a.name)}</h2>${a.intro ? `<p class="area-intro">${esc(a.intro)}</p>` : ""}
+    ${areas.map(a => `<section class="area-block" id="area-${esc(a.id)}" style="--ac:${window.Dojo.areaColor(a.id)}">
+        <div class="area-head"><h2 class="area-title">${esc(a.name)}</h2>${a.intro ? `<p class="area-intro">${esc(a.intro)}</p>` : ""}</div>
         <div class="res-list">${res.filter(r => r.area === a.id).map(r => row(r, a)).join("")}</div></section>`).join("")}
     ${loose.length ? `<section class="area-block"><div class="res-list">${loose.map(r => row(r, null)).join("")}</div></section>` : ""}
     <div class="card empty lang-none" hidden><h3>No topics found</h3>Try another word or another level.</div>
     <section class="lang-teachers" aria-label="For teachers">
       <h2>For teachers</h2>
       <div class="lt-grid">
-        <a class="lang-teach" href="${url("today/index.html")}"><span class="si">${icon("target")}</span><span><b>Today's activities</b><span>Choose the exercises of a lesson, share them with a QR code and receive the scores.</span></span>${icon("arrow")}</a>
-        <a class="lang-teach" href="${url("worksheet/index.html")}"><span class="si">${icon("file")}</span><span><b>PDF Worksheet Builder</b><span>Printable worksheets with the exercises you choose, with or without the answer key.</span></span>${icon("arrow")}</a>
+        <a class="lang-teach" href="${url("today/index.html")}"><span><b>Today's activities</b><span>Choose the exercises of a lesson, share them with a QR code and receive the scores.</span></span>${icon("arrow")}</a>
+        <a class="lang-teach" href="${url("worksheet/index.html")}"><span><b>PDF Worksheet Builder</b><span>Printable worksheets with the exercises you choose, with or without the answer key.</span></span>${icon("arrow")}</a>
       </div>
     </section>`;
 
@@ -73,9 +71,9 @@
     // every word must start a word of the title ("can" finds "Can / could", not "American")
     const hits = index.filter(x => words.every(w => x.s.includes(" " + w)) && (!lv || (() => { const [a, b] = range(byId[x.sec] || {}); return a <= lv && lv <= b; })()));
     const shown = showAll ? hits : hits.slice(0, LIMIT);
-    out.innerHTML = `<h2 class="sr-h">Lessons and exercises <span>${hits.length}</span></h2>
+    out.innerHTML = `<h2 class="sr-h">Lessons and exercises <span>(${hits.length})</span></h2>
       ${hits.length ? `<div class="sr-list">${shown.map(x => { const r = byId[x.sec] || {}; return `<a class="sr-row" href="${url(r.url)}#${esc(x.h)}">
-        <span class="sr-dot" style="background:${r.accent || "var(--ai)"}" aria-hidden="true"></span>
+        <span class="sr-dot" style="background:${window.Dojo.areaColor(r.area)}" aria-hidden="true"></span>
         <span class="sr-t"><span class="bt-type">${esc(x.k)}</span><b>${esc(x.t)}</b></span><span class="sr-s">${esc(r.title || "")}</span><span class="rr-go" aria-hidden="true">${icon("arrow")}</span></a>`; }).join("")}</div>
         ${hits.length > shown.length ? `<button type="button" class="btn soft sm sr-more">Show all ${hits.length} results</button>` : ""}`
       : `<p class="sr-wait">No lessons or exercises found.</p>`}`;
@@ -108,6 +106,6 @@
   const lvBox = box.querySelector(".lang-lv");
   if (lvBox) lvBox.addEventListener("click", e => {
     const b = e.target.closest("[data-lv]"); if (!b) return;
-    lv = +b.dataset.lv; lvBox.querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b)); apply();
+    lv = +b.dataset.lv; lvBox.querySelectorAll("button").forEach(x => { x.classList.toggle("on", x === b); x.setAttribute("aria-pressed", x === b); }); apply();
   });
 })();

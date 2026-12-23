@@ -22,7 +22,7 @@
   const bdot = l => `<i class="bdot" style="background:${B.get(l).color}" title="${B.get(l).name}"></i>`;
   // [text] marks the key words of an example; ~~text~~ marks a wrong form
   const hl = s => esc(s).replace(/\[([^\]]+)\]/g, '<b class="hl">$1</b>').replace(/~~([^~]+)~~/g, '<s class="no">$1</s>');
-  const plain = s => String(s).replace(/[[\]]/g, "");
+  const plain = s => String(s).replace(/ \[(?='(?:ll|m|re|ve|s|d)\b)/g, "").replace(/[[\]]/g, "");
 
   const I = p => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
   const ICON = {
@@ -151,10 +151,10 @@
     const t = l.table;
     if (t && t.length === 2) {
       const row = t[1];
-      return `<div class="lm-forms" translate="no">${t[0].slice(1).map((h, i) => row[i + 1] ? `<span class="lm-f"><i>${SIGN(h) || esc(h)}</i>${esc(row[i + 1])}</span>` : "").join("")}</div>`;
+      return `<div class="lm-forms" translate="no">${t[0].slice(1).map((h, i) => row[i + 1] ? `<span class="lm-f"><i>${SIGN(h) || esc(h)}</i>${esc(plain(row[i + 1]))}</span>` : "").join("")}</div>`;
     }
     // several rows (zero / first conditional, I / you / he…): one line per row with its first two forms
-    if (t && t.length > 2 && t.length <= 7 && t[1][0]) return `<div class="lm-forms rows" translate="no">${t.slice(1).map(r => `<span class="lm-f"><i>${esc(r[0])}</i>${r.slice(1, 3).filter(Boolean).map(esc).join(", ")}</span>`).join("")}</div>`;
+    if (t && t.length > 2 && t.length <= 7 && t[1][0]) return `<div class="lm-forms rows" translate="no">${t.slice(1).map(r => `<span class="lm-f"><i>${esc(r[0])}</i>${r.slice(1, 3).filter(Boolean).map(x => esc(plain(x))).join(", ")}</span>`).join("")}</div>`;
     return l.form && l.form.length ? `<p class="lm-rule">${hl(l.form[0].split(/[.:] /)[0])}</p>` : "";
   }
   // a transformation shown as a map: what changes into what (reported speech: tenses, time and place words)
@@ -187,8 +187,8 @@
   }
   function formCards(t) {
     // a small table (one or two rows) becomes one card per column; a larger one stays a table
-    if (t.length <= 3 && t[0].length <= 6) return `<div class="fcards" translate="no">${t[0].slice(1).map((h, c) => `<div class="fcard"><span class="fc-h">${SIGN(h) ? `<i>${SIGN(h)}</i>` : ""}${esc(h)}</span>${t.slice(1).map(r => `<span class="fc-v">${t.length > 2 && r[0] ? `<small>${esc(r[0])}</small>` : ""}${esc(r[c + 1] || "")}</span>`).join("")}</div>`).join("")}</div>`;
-    return `<div class="gl-table-wrap"><table class="gl-table" translate="no"><thead><tr>${t[0].map(h => `<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>${t.slice(1).map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+    if (t.length <= 3 && t[0].length <= 6) return `<div class="fcards" translate="no">${t[0].slice(1).map((h, c) => `<div class="fcard"><span class="fc-h">${SIGN(h) ? `<i>${SIGN(h)}</i>` : ""}${esc(h)}</span>${t.slice(1).map(r => `<span class="fc-v">${t.length > 2 && r[0] ? `<small>${esc(r[0])}</small>` : ""}${esc(plain(r[c + 1] || ""))}</span>`).join("")}</div>`).join("")}</div>`;
+    return `<div class="gl-table-wrap"><table class="gl-table" translate="no"><thead><tr>${t[0].map(h => `<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>${t.slice(1).map(r => `<tr>${r.map(c => `<td>${esc(plain(c))}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
   }
   // a topic's words, grouped by meaning: one card per group, English and Italian side by side
   const wordBank = groups => `<div class="wbank">${groups.map(([g, ws]) => `<div class="wb-card"><h4>${esc(g)}<span>${ws.length}</span></h4>

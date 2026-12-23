@@ -1,3 +1,2 @@
 /* Comparatives and Superlatives — colours (layout: assets/css/grammar-lab.css) */
-:root{ --app:#6a4c93; --app-2:#6a4c93; --app-bg:#f3efe8; }
-.ob.on .k{color:#fff}
+:root{ --app:var(--a-grammar); --app-2:var(--a-grammar); --app-bg:var(--a-grammar-bg); }

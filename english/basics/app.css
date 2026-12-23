@@ -1,3 +1,2 @@
 /* English Basics — colours (layout: assets/css/grammar-lab.css) */
-:root{ --app:#8c4a2f; --app-2:#a65d3d; --app-bg:#f5e9e1; }
-.ob.on .k{color:#fff}
+:root{ --app:var(--a-grammar); --app-2:var(--a-grammar); --app-bg:var(--a-grammar-bg); }
