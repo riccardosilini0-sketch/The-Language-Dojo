@@ -62,7 +62,7 @@
         ["‘Why don’t we take a taxi?’ said Kim.", "SUGGESTED", "Kim", "a taxi.", ["suggested taking", "suggested that we take", "suggested we take", "suggested that they take", "suggested they take", "suggested that we should take", "suggested we should take"], "Suggest + -ing, or suggest (that) somebody do something. Never ‘suggest to do’.", [["suggested"], ["taking", "take"]]]
       ] },
 
-    { ...T, id: "b2-m9-u5", skill: "reading", part: "u5", type: "rmc", time: 14, title: "A day with the piano tuner", topic: "Music and work",
+    { ...T, id: "b2-m9-u5", skill: "reading", voice: "en-US-Andrew:DragonHDLatestNeural", part: "u5", type: "rmc", time: 14, title: "A day with the piano tuner", topic: "Music and work",
       instr: ["You are going to read a magazine article about a man who tunes pianos.", "For each question, choose the answer which you think fits best according to the text."],
       text: [
         "By nine in the morning, Osman Reyes has driven eighty kilometres, eaten two breakfasts and been bitten by a goose. He is one of the last travelling piano tuners in the region, and the goose, he says, is new. He visits four or five houses a day, most of them at the end of tracks that my telephone refuses to believe in. ‘Nobody needs me,’ he tells me cheerfully as we climb over a gate. ‘You can live without a piano. That’s why they’re always so pleased to see me.’",
@@ -81,7 +81,7 @@
         ["In the final paragraph, the writer", ["regrets that he forgot to ask an important question.", "expresses concern about the future of the profession.", "chooses not to finish in the way that readers might expect.", "admits that he had lost interest in the subject."], 2, "He knows which question ‘is supposed to come at the end of an article like this’, and ends with a joke about the goose instead."]
       ] },
 
-    { ...T, stage: 2, id: "b2-m9-u6", skill: "reading", part: "u6", type: "gapped", time: 12, title: "An orchestra for people who can’t play", topic: "Music and learning",
+    { ...T, stage: 2, id: "b2-m9-u6", skill: "reading", voice: "en-GB-Sonia:DragonHDLatestNeural", part: "u6", type: "gapped", time: 12, title: "An orchestra for people who can’t play", topic: "Music and learning",
       instr: ["You are going to read an article about an orchestra. Six sentences have been removed from the article.", "Choose the sentence which fits each gap. There is one extra sentence which you do not need to use."],
       text: [
         "The poster in the library window was hard to ignore. ‘Can you play an instrument?’ it said. ‘Then this is not for you.’ It invited people who had never had a music lesson in their lives to come and form an orchestra. [1] Sixty-four came, and there were not enough chairs.",
@@ -101,7 +101,7 @@
         ["Grown-ups, on the other hand, expect to be good at things immediately.", 2, "‘On the other hand’ makes the contrast with children, and ‘They’ in the next sentence = grown-ups."]
       ] },
 
-    { ...T, id: "b2-m9-u7", skill: "reading", part: "u7", type: "match", time: 13, title: "Not an ordinary house", topic: "Homes and lifestyle",
+    { ...T, id: "b2-m9-u7", skill: "reading", voices: ["en-GB-Ada:DragonHDLatestNeural", "en-US-Andrew:DragonHDLatestNeural", "en-US-Ava:DragonHDLatestNeural", "en-GB-Ryan:DragonHDLatestNeural"], part: "u7", type: "match", time: 13, title: "Not an ordinary house", topic: "Homes and lifestyle",
       instr: ["You are going to read an article in which four people describe the unusual places where they live.", "For each question, choose from the people A–D. The people may be chosen more than once."],
       which: "Which person…",
       sections: [

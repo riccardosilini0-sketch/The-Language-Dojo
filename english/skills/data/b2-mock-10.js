@@ -63,7 +63,7 @@
         ["The meeting has been postponed until Friday.", "PUT", "They", "until Friday.", ["have put off the meeting", "have put the meeting off", "put off the meeting", "put the meeting off"], "Put off = postpone. The object can go before or after ‘off’.", [["have put", "put off", "put the"], ["off the meeting", "the meeting off", "the meeting"]]]
       ] },
 
-    { ...T, id: "b2-m10-u5", skill: "reading", part: "u5", type: "rmc", time: 14, title: "The plant in the lobby", topic: "Fiction: work and choices",
+    { ...T, id: "b2-m10-u5", skill: "reading", voice: "en-GB-Ryan:DragonHDLatestNeural", part: "u5", type: "rmc", time: 14, title: "The plant in the lobby", topic: "Fiction: work and choices",
       instr: ["You are going to read an extract from a story about a man who worked at night in a hotel.", "For each question, choose the answer which you think fits best according to the text."],
       text: [
         "The Hotel Meridian had forty-two rooms, a lift that worked when it felt like it and, from eleven at night until seven in the morning, me. I had taken the job in order to study. It was perfect, everybody said so: eight quiet hours, a good lamp and nobody to disturb me. By the end of the first month I had learnt that people who cannot sleep will come downstairs in their socks and tell a stranger anything, and I had read nine pages of my book on tax law.",
@@ -82,7 +82,7 @@
         ["What does the final paragraph show about the narrator?", ["He has no regrets about giving up law.", "He would like to have a better relationship with his father.", "He finds running a hotel harder than he had imagined.", "He failed the exam in spite of having worked hard."], 0, "He failed on purpose, he now owns the hotel, and he still does the night shift because he enjoys it."]
       ] },
 
-    { ...T, id: "b2-m10-u6", skill: "reading", part: "u6", type: "gapped", time: 12, title: "Thirty people and a cat", topic: "Language and society",
+    { ...T, id: "b2-m10-u6", skill: "reading", voice: "en-GB-Ada:DragonHDLatestNeural", part: "u6", type: "gapped", time: 12, title: "Thirty people and a cat", topic: "Language and society",
       instr: ["You are going to read an article about a language. Six sentences have been removed from the article.", "Choose the sentence which fits each gap. There is one extra sentence which you do not need to use."],
       text: [
         "When Ada Linde was a child, the language was for the kitchen. Her grandmother used it to talk to the cat, to count eggs and to say what she really thought of the neighbours. At school it was forbidden. [1] By the time she was thirty, Linde could understand everything and say almost nothing.",
@@ -102,7 +102,7 @@
         ["As far as she knows, no other language has anything like it.", 4, "‘It’ = the verb about the shopping bag. ‘When that word goes’ then refers to the same verb."]
       ] },
 
-    { ...T, id: "b2-m10-u7", skill: "reading", part: "u7", type: "match", time: 13, title: "The stranger I never forgot", topic: "People and kindness",
+    { ...T, id: "b2-m10-u7", skill: "reading", voices: ["en-GB-Ollie:DragonHDLatestNeural", "en-GB-Sonia:DragonHDLatestNeural", "en-US-Brian:DragonHDLatestNeural", "en-GB-Ada:DragonHDLatestNeural"], part: "u7", type: "match", time: 13, title: "The stranger I never forgot", topic: "People and kindness",
       instr: ["You are going to read an article in which four people describe a meeting between strangers.", "For each question, choose from the people A–D. The people may be chosen more than once."],
       which: "Which person…",
       sections: [

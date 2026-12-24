@@ -47,6 +47,7 @@ for (const t of ts) {
     const p = words(t.prompt.concat(t.input ? [t.input.title].concat(t.input.lines) : []).join(" ")), max = t.part === "w1" ? 120 : 82; if (p > max) note(`task of ${p} words`); }
   if (t.part === "u5" || t.part === "u6" || t.part === "u7") { const n = words([].concat(t.text || [], (t.sections || []).map(s => s[2]), t.type === "gapped" ? t.sentences.filter(s => s[1]).map(s => s[0]) : []).join(" ")); if (n < 480) note(`text of ${n} words (exam texts: about 500–650)`); }
   // quotations from the text in the explanations of the reading tasks
+  if (t.skill === "reading") { const v = t.voices || [t.voice]; if (!v[0]) err("no voice: the text would have no recording"); else if (/^b2-m/.test(t.id) && v.some(x => !/:DragonHD/.test(x))) err("use Dragon HD voices"); if (t.voices && t.voices.length !== t.sections.length) err("one voice for each section"); }
   if (t.skill === "reading") { const all = plain([].concat(t.text || [], (t.sections || []).map(s => s[2])).join(" ")).toLowerCase(), qs = [].concat(t.questions || [], t.statements || [], []);
     qs.forEach((q, i) => { const w = String(q[3] || q[2]); (w.match(/[‘“]([^“”]+?)[’”](?=[\s,.;:?)]|$)/g) || []).forEach(m => m.slice(1, -1).split("…").forEach(x => { const y = plain(x).toLowerCase().replace(/[.,;?]$/, "").trim(); if (y.split(" ").length > 3 && !all.includes(y)) note(`${i + 1}: check the quotation “${x.trim()}”`); })); }); }
 }

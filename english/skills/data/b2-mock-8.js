@@ -62,7 +62,7 @@
         ["Nobody except Luke knew the answer.", "ONE", "Luke was the", "knew the answer.", ["only one who", "only one that"], "The only one who … = nobody except him.", [["only one"], ["one who", "one that"]]]
       ] },
 
-    { ...T, id: "b2-m8-u5", skill: "reading", part: "u5", type: "rmc", time: 14, title: "The door on the third floor", topic: "Fiction: work and memory",
+    { ...T, id: "b2-m8-u5", skill: "reading", voice: "en-GB-Ollie:DragonHDLatestNeural", part: "u5", type: "rmc", time: 14, title: "The door on the third floor", topic: "Fiction: work and memory",
       instr: ["You are going to read an extract from a story about a young locksmith.", "For each question, choose the answer which you think fits best according to the text."],
       text: [
         "My uncle used to say that a locksmith has to be a good judge of two things, metal and people, and that metal is easier. I had been working for him for five months when the call came, at twenty past one on a Sunday morning, and since he was in bed with a bad back, I went alone. It was the first time. I remember that I put on a tie.",
@@ -81,7 +81,7 @@
         ["What does the uncle’s reaction suggest?", ["He had not been listening carefully.", "He was annoyed that the narrator had not been paid.", "He approved of the way the narrator had behaved.", "He thought that the narrator had been dressed wrongly for the job."], 2, "The narrator expected a lecture. The uncle’s only comment is a joke, and ‘Good’ refers to more than the tie."]
       ] },
 
-    { ...T, id: "b2-m8-u6", skill: "reading", part: "u6", type: "gapped", time: 12, title: "Why forgetting is good for you", topic: "Science and memory",
+    { ...T, id: "b2-m8-u6", skill: "reading", voice: "en-GB-Ada:DragonHDLatestNeural", part: "u6", type: "gapped", time: 12, title: "Why forgetting is good for you", topic: "Science and memory",
       instr: ["You are going to read an article about memory. Six sentences have been removed from the article.", "Choose the sentence which fits each gap. There is one extra sentence which you do not need to use."],
       text: [
         "Most of us would like to have a better memory. We forget names, birthdays and the reason why we have just walked into the kitchen, and we worry that there is something wrong with us. [1] According to them, a brain that remembered everything would be of very little use.",
@@ -101,7 +101,7 @@
         ["That is why teachers recommend closing the book and testing yourself.", 5, "‘That’ = the fact that the effort of remembering makes the memory stronger. ‘It’ in the next sentence = testing yourself."]
       ] },
 
-    { ...T, id: "b2-m8-u7", skill: "reading", part: "u7", type: "match", time: 13, title: "Starting again after forty", topic: "Work and life changes",
+    { ...T, id: "b2-m8-u7", skill: "reading", voices: ["en-US-Brian:DragonHDLatestNeural", "en-GB-Sonia:DragonHDLatestNeural", "en-GB-Ollie:DragonHDLatestNeural", "en-US-Emma:DragonHDLatestNeural"], part: "u7", type: "match", time: 13, title: "Starting again after forty", topic: "Work and life changes",
       instr: ["You are going to read an article in which four people talk about changing career.", "For each question, choose from the people A–D. The people may be chosen more than once."],
       which: "Which person…",
       sections: [

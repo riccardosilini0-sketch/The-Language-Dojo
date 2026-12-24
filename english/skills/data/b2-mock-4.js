@@ -59,7 +59,7 @@
         ["They didn’t start building the bridge until last spring.", "THAT", "It was not", "they started building the bridge.", ["until last spring that"], "It was not until … that … puts the emphasis on the time.", [["until last spring"], ["spring that"]]]
       ] },
 
-    { ...M, id: "b2-m4-u5", skill: "reading", part: "u5", type: "rmc", time: 14, title: "The Regal", topic: "Fiction: family and work",
+    { ...M, id: "b2-m4-u5", skill: "reading", voice: "en-GB-Ada:DragonHDLatestNeural", part: "u5", type: "rmc", time: 14, title: "The Regal", topic: "Fiction: family and work",
       instr: ["You are going to read an extract from a story about a young woman and a cinema.", "For each question, choose the answer which you think fits best according to the text."],
       text: [
         "My grandfather’s cinema had one screen, eighty-four seats and a smell that no amount of cleaning could shift: dust, sugar and warm electricity. He left it to me in a will that took up less than half a page. ‘The Regal goes to Nell,’ it said, ‘who will know what to do with it.’ I was twenty-six, I worked for an insurance company in a city two hundred miles away, and I had absolutely no idea what to do with it. My mother thought I should sell. So did the bank, my flatmate and the man who came to value the building, who spent most of his visit measuring the car park.",
@@ -78,7 +78,7 @@
         ["What does Nell’s final question to Arthur tell us?", ["She has begun to change her mind about the future of the cinema.", "She would like him to finish the tasks on her list.", "She is worried about leaving him alone in the building.", "She has understood that he is disappointed with her."], 0, "She admits that her grandfather ‘had been quite right about me’ (she does know what to do with the cinema), and asking when Arthur gets in means that she will be there. She does see his disappointment, but the question goes further than that."]
       ] },
 
-    { ...M, id: "b2-m4-u6", skill: "reading", part: "u6", type: "gapped", time: 12, title: "The art of fake footsteps", topic: "Cinema and work",
+    { ...M, id: "b2-m4-u6", skill: "reading", voice: "en-US-Andrew:DragonHDLatestNeural", part: "u6", type: "gapped", time: 12, title: "The art of fake footsteps", topic: "Cinema and work",
       instr: ["You are going to read an article about a person who makes sounds for films. Six sentences have been removed from the article.", "Choose the sentence which fits each gap. There is one extra sentence which you do not need to use."],
       text: [
         "When a character in a film walks through snow, there is a good chance that you are not hearing snow at all. You may well be listening to somebody squeezing a bag of flour in a dark studio. [1] Their job is to create all the small everyday sounds that the microphones on the film set failed to catch.",
@@ -98,7 +98,7 @@
         ["A nervous person, she explains, does not put down a cup in the same way as an angry one.", 3, "It gives an example of how the actors move, and leads to ‘what a character is feeling’."]
       ] },
 
-    { ...M, id: "b2-m4-u7", skill: "reading", part: "u7", type: "match", time: 13, title: "Sharing a home across the generations", topic: "Society",
+    { ...M, id: "b2-m4-u7", skill: "reading", voices: ["en-US-Andrew:DragonHDLatestNeural", "en-GB-Sonia:DragonHDLatestNeural", "en-GB-Ollie:DragonHDLatestNeural", "en-US-Emma:DragonHDLatestNeural"], part: "u7", type: "match", time: 13, title: "Sharing a home across the generations", topic: "Society",
       instr: ["You are going to read an article in which four people talk about schemes that bring older and younger people together in the same home.", "For each question, choose from the people A–D. The people may be chosen more than once."],
       which: "Which person…",
       sections: [

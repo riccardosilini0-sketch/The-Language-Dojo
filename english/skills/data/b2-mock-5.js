@@ -61,7 +61,7 @@
         ["If you don’t leave now, you’ll miss the bus.", "UNLESS", "You’ll miss the bus", "now.", ["unless you leave"], "Unless = if … not.", [["unless you"], ["you leave"]]]
       ] },
 
-    { ...T, stage: 2, id: "b2-m5-u5", skill: "reading", part: "u5", type: "rmc", time: 14, title: "Follow your nose", topic: "Cities and the senses",
+    { ...T, stage: 2, id: "b2-m5-u5", skill: "reading", voice: "en-US-Brian:DragonHDLatestNeural", part: "u5", type: "rmc", time: 14, title: "Follow your nose", topic: "Cities and the senses",
       instr: ["You are going to read a magazine article about a woman who makes unusual maps.", "For each question, choose the answer which you think fits best according to the text."],
       text: [
         "Ask Kate Merrow for directions and you may get an unusual answer. ‘Go towards the bread,’ she’ll say, ‘turn left when it becomes diesel, and if you can smell wet dogs, you’ve gone too far.’ Merrow makes maps, but not the kind you would want in your car. Hers show what a city smells like, street by street and hour by hour. Her map of the town where we meet is spread over the table between us: pale yellow circles of coffee, a thin blue line of river and, covering the whole of the east side like spilt ink, a purple cloud labelled ‘brewery, Tuesdays’.",
@@ -80,7 +80,7 @@
         ["What does the last sentence suggest?", ["Smells can say a lot about where a person comes from.", "Merrow already knew where the writer had grown up.", "Merrow was not really interested in the answer.", "The writer had misunderstood the question."], 0, "Three smells are enough for her, ‘as if I had told her my address’: they tell her where he belongs."]
       ] },
 
-    { ...T, id: "b2-m5-u6", skill: "reading", part: "u6", type: "gapped", time: 12, title: "The other queue is always faster", topic: "Psychology and everyday life",
+    { ...T, id: "b2-m5-u6", skill: "reading", voice: "en-GB-Ollie:DragonHDLatestNeural", part: "u6", type: "gapped", time: 12, title: "The other queue is always faster", topic: "Psychology and everyday life",
       instr: ["You are going to read an article about queues. Six sentences have been removed from the article.", "Choose the sentence which fits each gap. There is one extra sentence which you do not need to use."],
       text: [
         "It happens in supermarkets, at airports and on motorways. You look carefully at the queues, you choose the shortest one, and within a minute the line next to yours starts to move. [1] Mathematicians, however, say that there is nothing personal about it.",
@@ -100,7 +100,7 @@
         ["It is fair, because whoever arrives first is served first.", 4, "‘It’ = the single line. ‘Nevertheless’ in the next sentence contrasts with this advantage."]
       ] },
 
-    { ...T, id: "b2-m5-u7", skill: "reading", part: "u7", type: "match", time: 13, title: "My office has no roof", topic: "Work and nature",
+    { ...T, id: "b2-m5-u7", skill: "reading", voices: ["en-GB-Ada:DragonHDLatestNeural", "en-US-Brian:DragonHDLatestNeural", "en-GB-Sonia:DragonHDLatestNeural", "en-GB-Ryan:DragonHDLatestNeural"], part: "u7", type: "match", time: 13, title: "My office has no roof", topic: "Work and nature",
       instr: ["You are going to read an article in which four people talk about working outdoors.", "For each question, choose from the people A–D. The people may be chosen more than once."],
       which: "Which person…",
       sections: [

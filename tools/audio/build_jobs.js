@@ -106,12 +106,14 @@ sctx.window.Skills.tasks.forEach(t => {
     const numbered = t.script.map(([sp, line], i) => [sp, line, i]), all = t.twice ? playTwice(numbered) : numbered;
     parts = all.map(([sp, line]) => [t.speakers[sp], line]); lines = all.map(l => l[2]);
   }
-  else if (t.skill === "reading" && t.voice) {
+  else if (t.skill === "reading" && (t.voice || t.voices)) {
     if (t.text) parts = t.text.map(p => [t.voice, p.replace(/\s*\[\d+\]\s*/g, " ")]);
-    if (t.sections) parts = t.sections.flatMap(([l, name, text]) => [[t.voice, `${l}. ${name}.`], [t.voice, text]]);
+    if (t.sections) parts = t.sections.flatMap(([l, name, text], i) => { const v = t.voices ? t.voices[i] : t.voice; return [[v, `${l}. ${name}.`], [v, text]]; });
     if (t.type === "notices") parts = t.items.map(([kind, text], i) => [t.voice, `${i + 1}. ${text.replace(/\n/g, ". ").replace(/\.\s*\./g, ".")}`]);
   }
-  if (parts) jobs.set("skills|" + t.id, Object.assign({ set: "skills", key: t.id, parts, rate: t.skill === "listening" ? (t.level <= 3 ? "-6%" : "0%") : "-4%" }, t.skill === "listening" ? { level: t.level, lines } : {}));
+  if (parts) jobs.set("skills|" + t.id, Object.assign({ set: "skills", key: t.id, parts, rate: t.skill === "listening" ? (t.level <= 3 ? "-6%" : "0%") : "-4%" }, t.skill === "listening" ? { level: t.level, lines }
+    // a reading text with Dragon HD voices is made like the listening tracks: paragraph by paragraph, each one checked
+    : parts.every(([v]) => v.includes(":DragonHD")) ? { level: 5 } : {}));
 });
 
 /* ---------- Real-Life English: every line of every dialogue, and the words and expressions of each lesson ---------- */

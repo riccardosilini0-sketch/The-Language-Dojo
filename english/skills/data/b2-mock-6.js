@@ -62,7 +62,7 @@
         ["You can see the castle from my window.", "BE", "The castle", "from my window.", ["can be seen"], "Passive with a modal verb: can be + past participle.", [["can be"], ["be seen"]]]
       ] },
 
-    { ...T, id: "b2-m6-u5", skill: "reading", part: "u5", type: "rmc", time: 14, title: "An easy evening", topic: "Fiction: work and languages",
+    { ...T, id: "b2-m6-u5", skill: "reading", voice: "en-US-Emma:DragonHDLatestNeural", part: "u5", type: "rmc", time: 14, title: "An easy evening", topic: "Fiction: work and languages",
       instr: ["You are going to read an extract from a story about a young interpreter.", "For each question, choose the answer which you think fits best according to the text."],
       text: [
         "The agency had said that it would be an easy evening. Two small towns, one in Scotland and one in Portugal, had been partners for twenty-five years, and there was to be a dinner. I would sit between the two mayors and translate. ‘They’re old friends,’ said the woman from the agency. ‘You’ll hardly have to open your mouth.’ I was twenty-three, I had a new certificate and a borrowed jacket, and I believed her.",
@@ -81,7 +81,7 @@
         ["What do we learn at the end of the extract?", ["Senhora Matos was angry about the false translations.", "The two mayors had been testing the narrator for fun.", "Other interpreters had done the job better.", "The mayors would not need an interpreter in future."], 1, "‘We do this every year’: both understand each other’s language, and the rude remarks are a game. The previous interpreter gave up sooner than she did."]
       ] },
 
-    { ...T, id: "b2-m6-u6", skill: "reading", part: "u6", type: "gapped", time: 12, title: "The village that painted itself", topic: "Art and community",
+    { ...T, id: "b2-m6-u6", skill: "reading", voice: "en-US-Ava:DragonHDLatestNeural", part: "u6", type: "gapped", time: 12, title: "The village that painted itself", topic: "Art and community",
       instr: ["You are going to read an article about a village. Six sentences have been removed from the article.", "Choose the sentence which fits each gap. There is one extra sentence which you do not need to use."],
       text: [
         "Fifteen years ago, Monteluna was dying. The school had closed, the last baker had retired, and of the nine hundred people who had once lived in the village only a hundred and forty remained. [1] ‘You could walk from one end to the other and count the shutters that were still open,’ remembers Rosa Ferri, who was mayor at the time.",
@@ -101,7 +101,7 @@
         ["Success has brought its own problems, however.", 4, "‘However’ contrasts with the good news, and the next sentence gives examples of the problems."]
       ] },
 
-    { ...T, id: "b2-m6-u7", skill: "reading", part: "u7", type: "match", time: 13, title: "Thirty days without it", topic: "Lifestyle and psychology",
+    { ...T, id: "b2-m6-u7", skill: "reading", voices: ["en-US-Ava:DragonHDLatestNeural", "en-GB-Ollie:DragonHDLatestNeural", "en-GB-Ryan:DragonHDLatestNeural", "en-GB-Ada:DragonHDLatestNeural"], part: "u7", type: "match", time: 13, title: "Thirty days without it", topic: "Lifestyle and psychology",
       instr: ["You are going to read an article in which four people describe what happened when they gave something up for a month.", "For each question, choose from the people A–D. The people may be chosen more than once."],
       which: "Which person…",
       sections: [

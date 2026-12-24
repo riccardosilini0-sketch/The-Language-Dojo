@@ -60,7 +60,7 @@
         ["She couldn’t take part in the race because of her injury.", "PREVENTED", "Her injury", "part in the race.", ["prevented her from taking", "prevented her taking"], "Prevent somebody (from) doing something.", [["prevented her"], ["from taking", "her taking"]]]
       ] },
 
-    { ...T, stage: 3, id: "b2-m7-u5", skill: "reading", part: "u5", type: "rmc", time: 14, title: "My father’s dictionary", topic: "Language and family",
+    { ...T, stage: 3, id: "b2-m7-u5", skill: "reading", voice: "en-GB-Sonia:DragonHDLatestNeural", part: "u5", type: "rmc", time: 14, title: "My father’s dictionary", topic: "Language and family",
       instr: ["You are going to read an extract from an essay by a woman whose father moved to Britain.", "For each question, choose the answer which you think fits best according to the text."],
       text: [
         "My father learnt English from a dictionary. I don’t mean that he used one. He read it, from the front to the back, two pages a night, at the kitchen table of a flat above a laundry, with his shoes still on. He had come to Leeds at the age of thirty-four to drive a bus, and somebody had told him that a man who knew every word in that book would never be laughed at. He believed it. It took him two years and four months, and by the end of it he could say ‘melancholy’ but not ‘two returns to the station, please’.",
@@ -79,7 +79,7 @@
         ["Why does the writer look for something in her bag at the end of the text?", ["She wants to check the meaning of a word.", "She does not want her students to see how she feels.", "She is annoyed with the students who smile.", "She is in a hurry to finish the lesson."], 1, "The student who uses a word that is too big reminds her of her father, and she is moved: the bag is an excuse to hide her face."]
       ] },
 
-    { ...T, id: "b2-m7-u6", skill: "reading", part: "u6", type: "gapped", time: 12, title: "The bookshop that comes to you", topic: "Books and business",
+    { ...T, id: "b2-m7-u6", skill: "reading", voice: "en-GB-Ryan:DragonHDLatestNeural", part: "u6", type: "gapped", time: 12, title: "The bookshop that comes to you", topic: "Books and business",
       instr: ["You are going to read an article about an unusual bookshop. Six sentences have been removed from the article.", "Choose the sentence which fits each gap. There is one extra sentence which you do not need to use."],
       text: [
         "On the last Sunday of the month, the people of Little Haddon walk down to the canal with their children, their dogs and their shopping bags. They are waiting for a bookshop. [1] It is twenty-two metres long, it is painted dark green, and it travels at the speed of somebody out for a stroll.",
@@ -99,7 +99,7 @@
         ["What saved her was an idea that came from one of her regular customers.", 4, "It explains why she didn’t sell the boat, and the next sentence says what the idea was."]
       ] },
 
-    { ...T, id: "b2-m7-u7", skill: "reading", part: "u7", type: "match", time: 13, title: "Not your usual festival", topic: "Culture and traditions",
+    { ...T, id: "b2-m7-u7", skill: "reading", voices: ["en-GB-Sonia:DragonHDLatestNeural", "en-GB-Ryan:DragonHDLatestNeural", "en-GB-Ada:DragonHDLatestNeural", "en-US-Andrew:DragonHDLatestNeural"], part: "u7", type: "match", time: 13, title: "Not your usual festival", topic: "Culture and traditions",
       instr: ["You are going to read an article in which four people talk about unusual festivals.", "For each question, choose from the people A–D. The people may be chosen more than once."],
       which: "Which person…",
       sections: [

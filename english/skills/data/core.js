@@ -16,7 +16,8 @@
      cross    as match: four writers on one topic (C1 Advanced Part 6); statements ask who agrees or disagrees with whom
      notices  items: [[kind (sign, message, note, email, label, ad), text, [3 options], answer index, why]]
      paragraph gapped texts (C1 Advanced Part 7): gapped with whole paragraphs as the "sentences"
-     Reading texts are also recorded (voice: an Azure voice name).
+     Reading texts are also recorded: voice: an Azure voice name, or voices: [one for each section]. Use only Dragon HD
+     voices ("en-GB-Ada:DragonHDLatestNeural"), mostly British, with some American ones.
    Use of English (gaps in the text are written {1}, {2}…)
      mcc      text, gaps: [[[options], answer index, why]]
               text may be a list of parts; a part that starts with "From: …" is shown as an email
