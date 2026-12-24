@@ -317,7 +317,8 @@ window.DOJO_I18N = {
 
       /* ---------- Skill Development ---------- */
       "Skill Development": "Sviluppo delle abilità", "Skill Development sections": "Sezioni di Sviluppo delle abilità",
-      "Reading, use of English, writing and listening": "Lettura, use of English, scrittura e ascolto",
+      "Reading, use of English, writing, listening and speaking": "Lettura, use of English, scrittura, ascolto e produzione orale",
+      "Interview, long turn with photographs, collaborative task and discussion, with timers and sample answers.": "Colloquio, confronto di fotografie, compito a coppie e discussione, con timer e risposte di esempio.",
       "Use of English": "Use of English", "Writing": "Scrittura",
       "Understand the main ideas, details, opinions and the structure of texts.": "Comprendere idee principali, dettagli, opinioni e struttura dei testi.",
       "Grammar and vocabulary in context: collocations, word formation and transformations.": "Grammatica e lessico nel contesto: collocazioni, formazione delle parole e trasformazioni.",
@@ -861,7 +862,7 @@ window.DOJO_I18N = {
       "From the foundations to complex sentences: start with the topic you need to practise.": "Dalle basi alle frasi complesse: comincia dall'argomento su cui ti serve esercitarti.",
       "The words and combinations that grammar alone doesn't give you.": "Le parole e le combinazioni che la grammatica da sola non ti dà.",
       "The sounds, stress and rhythm of English.": "I suoni, l'accento e il ritmo dell'inglese.",
-      "Reading, use of English, writing and listening tasks on real topics.": "Attività di lettura, use of English, scrittura e ascolto su temi reali.",
+      "Reading, use of English, writing, listening and speaking tasks on real topics.": "Attività di lettura, use of English, scrittura, ascolto e produzione orale su temi reali.",
       "The scripts of the language, one character at a time.": "I sistemi di scrittura della lingua, un carattere alla volta.",
       /* Comparatives and Quantifiers */
       "Comparatives and Quantifiers": "Comparativi e quantificatori",

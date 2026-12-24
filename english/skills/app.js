@@ -32,6 +32,7 @@
     ["use", "Use of English", "Grammar and vocabulary in context: collocations, word formation and transformations."],
     ["writing", "Writing", "Exam-style writing tasks with self-assessment checklists and annotated model answers."],
     ["listening", "Listening", "Recordings in the format of the Cambridge exams: listen twice, answer, then read the transcript."],
+    ["speaking", "Speaking", "Interview, long turn with photographs, collaborative task and discussion, with timers and sample answers."],
     ["video", "Video Comprehension", "Short educational videos, each with three tasks: true or false, multiple choice and sentence completion."]
   ];
   const skillName = k => (SKILLS.find(s => s[0] === k) || [k, k])[1];
@@ -180,7 +181,7 @@
     const task = h.startsWith("t-") ? byId[h.slice(2)] : null;
     const pm = /^p-(a2|b1|b2|c1)-([a-z]\d)$/.exec(h), part = pm && examById[pm[1]] && examById[pm[1]].parts.find(p => p[0] === pm[2]);
     const b2 = !!window.SkillsB2 && window.SkillsB2.owns(h);
-    const tab = b2 ? "exams" : task ? (task.exam ? "exams" : task.skill) : part || h === "exams" ? "exams" : SKILLS.some(s => s[0] === h) ? h : "home";
+    const tab = b2 ? window.SkillsB2.tab(h) : task ? (task.exam ? "exams" : task.skill) : part || h === "exams" ? "exams" : SKILLS.some(s => s[0] === h) ? h : "home";
     $$(".tab").forEach(a => { const on = a.dataset.tab === tab; a.classList.toggle("active", on); on ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"); });
     window.Dojo.toView();
     if (b2) return window.SkillsB2.render(h, view(), API);
@@ -200,7 +201,7 @@
         meta: EXAMS.map(x => `<i class="bdot" style="background:${B.get(x.level).color}"></i>${CEFR[x.level]} ${TASKS.filter(t => t.exam === x.id).length}`).join(" ") }), window.Dojo.row({ href: "#b2", badge: ICON.check, title: "B2 First: complete preparation", sub: "Mock examinations with timer and marks, practice for every part in three stages, Speaking tasks and strategies.",
         meta: `<i class="bdot" style="background:${B.get(4).color}"></i>B2` })].concat(SKILLS.map(([k, name, desc]) => {
         const ts = TASKS.filter(t => t.skill === k);
-        return window.Dojo.row({ href: `#${k}`, badge: ICON[k], title: name, sub: desc, meta: LEVELS.map(l => `<i class="bdot" style="background:${B.get(l).color}"></i>${CEFR[l]} ${ts.filter(t => t.level === l).length}`).join(" ") });
+        return window.Dojo.row({ href: `#${k}`, badge: ICON[k], title: name, sub: desc, meta: k === "speaking" ? `<i class="bdot" style="background:${B.get(4).color}"></i>B2 ${window.SkillsB2.speaking}` : LEVELS.map(l => `<i class="bdot" style="background:${B.get(l).color}"></i>${CEFR[l]} ${ts.filter(t => t.level === l).length}`).join(" ") });
       })))}
       <div class="card sk-note"><h3>How it works</h3><ul>
         <li>Choose a skill and a level, then a task.</li>

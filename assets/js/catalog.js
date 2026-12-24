@@ -34,7 +34,7 @@ window.DOJO_CATALOG = {
     { id: "lexis", name: "Verbs and vocabulary", icon: "verbs", intro: "The words and combinations that grammar alone doesn't give you." },
     { id: "pronunciation", name: "Pronunciation", icon: "pronunciation", intro: "The sounds, stress and rhythm of English." },
     { id: "communication", name: "Dialogues", icon: "speaking", intro: "Real conversations to listen to, the expressions people actually use, and role plays to get ready to speak in class." },
-    { id: "skills", name: "Skills", icon: "reading", intro: "Reading, use of English, writing and listening tasks on real topics." },
+    { id: "skills", name: "Skills", icon: "reading", intro: "Reading, use of English, writing, listening and speaking tasks on real topics." },
     { id: "writing-system", name: "Writing system", icon: "writing", intro: "The scripts of the language, one character at a time." },
   ],
 
@@ -138,9 +138,9 @@ window.DOJO_CATALOG = {
         { hash: "roleplays", title: "Role plays", text: "Every role play of the path, for speaking in pairs or small groups." }
       ] },
     { id: "skills", lang: "english", area: "skills", level: "A2–C1", skill: "reading", status: "available",
-      title: "Skill Development", topic: "Reading, use of English, writing and listening", accent: "#1f5f73", art: ["read", "write", "listen"],
+      title: "Skill Development", topic: "Reading, use of English, writing, listening and speaking", accent: "#1f5f73", art: ["read", "write", "listen"],
       url: "english/skills/index.html",
-      items: ["Reading", "Use of English", "Writing", "Listening"],
+      items: ["Reading", "Use of English", "Writing", "Listening", "Speaking"],
       // parts: a large resource shown as its own sections in the menu, on the homepage and on the language page
       // (hash = the address of the section inside the resource; level = its own level, when it is not the whole range)
       parts: [
@@ -149,6 +149,7 @@ window.DOJO_CATALOG = {
         { hash: "use", title: "Use of English", text: "Grammar and vocabulary in context: collocations, word formation and transformations." },
         { hash: "writing", title: "Writing", text: "Exam-style writing tasks with self-assessment checklists and annotated model answers." },
         { hash: "listening", title: "Listening", text: "Recordings in the format of the Cambridge exams: listen twice, answer, then read the transcript." },
+        { hash: "speaking", title: "Speaking", level: "B2", text: "Interview, long turn with photographs, collaborative task and discussion, with timers and sample answers." },
         { hash: "video", title: "Video Comprehension", text: "Short educational videos, each with three tasks: true or false, multiple choice and sentence completion." }
       ] },
     { id: "japanese-dojo", lang: "japanese", area: "writing-system", skill: "writing", status: "hidden",
