@@ -48,7 +48,7 @@ for name, qs in Q.items():
         for l in lists:
             if row < len(l) and l[row]["page"] not in seen:
                 seen.add(l[row]["page"]); cands.append(l[row])
-    cands = cands[:45]
+    cands = cands[:30]
     with ThreadPoolExecutor(5) as ex: ims = list(ex.map(thumb, cands))
     pairs = [(c, i) for c, i in zip(cands, ims) if i]
     W, H, C = 300, 210, 5

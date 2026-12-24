@@ -1,1 +1,122 @@
-{}
+{
+ "p1-a": [
+  "cooking class people kitchen",
+  "cooking workshop participants",
+  "friends cooking together kitchen",
+  "people preparing food kitchen table"
+ ],
+ "p1-b": [
+  "street cafe terrace people",
+  "outdoor cafe customers tables",
+  "people sitting cafe terrace summer",
+  "sidewalk cafe people coffee"
+ ],
+ "p2-a": [
+  "people waiting train platform",
+  "passengers railway platform luggage",
+  "commuters waiting train station",
+  "travellers platform suitcase"
+ ],
+ "p2-b": [
+  "camping tent people",
+  "campsite family tent",
+  "campers cooking tent",
+  "people camping lake"
+ ],
+ "p3-a": [
+  "band rehearsal",
+  "musicians rehearsing guitar drums",
+  "street band playing people",
+  "amateur band playing"
+ ],
+ "p3-b": [
+  "library students reading",
+  "people reading library tables",
+  "university library readers",
+  "public library people"
+ ],
+ "p4-a": [
+  "clothes shop customers",
+  "people shopping clothes",
+  "clothing market shoppers",
+  "second hand clothes shop customer"
+ ],
+ "p4-b": [
+  "cyclists city street",
+  "people cycling city bike lane",
+  "bicycle commuters street",
+  "group cyclists town"
+ ],
+ "p5-a": [
+  "people playing board games",
+  "board game evening",
+  "playing cards table friends",
+  "board game players convention"
+ ],
+ "p5-b": [
+  "hikers mountain path",
+  "group hiking mountains",
+  "hikers resting mountain",
+  "walkers trail backpacks"
+ ],
+ "p6-a": [
+  "volunteers painting wall",
+  "painting room wall roller",
+  "people painting house",
+  "painting fence volunteers"
+ ],
+ "p6-b": [
+  "picnic park people",
+  "friends picnic grass",
+  "people relaxing park grass",
+  "picnic blanket park"
+ ],
+ "p7-a": [
+  "hairdresser salon customer",
+  "barber shop customer",
+  "hairdresser cutting hair",
+  "barber cutting hair"
+ ],
+ "p7-b": [
+  "beach volleyball players amateur",
+  "people playing volleyball beach",
+  "volleyball park friends",
+  "beach games people"
+ ],
+ "p8-a": [
+  "walking dogs park",
+  "people with dogs park",
+  "dog walker",
+  "woman walking dog"
+ ],
+ "p8-b": [
+  "adult language class",
+  "teacher whiteboard adult students",
+  "classroom adults learning",
+  "workshop participants classroom table"
+ ],
+ "p9-a": [
+  "people fishing pier",
+  "angler river bank",
+  "fishing harbour people",
+  "fishing lake men"
+ ],
+ "p9-b": [
+  "ice skating rink people",
+  "outdoor ice rink",
+  "people ice skating",
+  "ice skating winter city"
+ ],
+ "p10-a": [
+  "wedding dancing guests",
+  "people dancing party",
+  "folk dance people outdoors",
+  "dancing street festival"
+ ],
+ "p10-b": [
+  "bicycle repair workshop",
+  "repairing bicycle people",
+  "repair cafe volunteers",
+  "bike mechanic workshop"
+ ]
+}
