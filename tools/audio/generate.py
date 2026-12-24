@@ -256,9 +256,19 @@ def synth_listening(job, path):
     shutil.rmtree(tmp, ignore_errors=True)
 
 
+def list_hd_voices():
+    """Prints the Dragon HD voices of English that this Azure region offers (to choose the voices of new recordings)."""
+    try:
+        req = urllib.request.Request(f"https://{REGION}.tts.speech.microsoft.com/cognitiveservices/voices/list", headers={"Ocp-Apim-Subscription-Key": KEY})
+        vs = json.loads(urllib.request.urlopen(req, timeout=60).read())
+        print("English HD voices: " + ", ".join(sorted(f"{v['ShortName']} ({v['Gender'][0]}, {v.get('Status', '')})" for v in vs if v["Locale"].startswith("en-") and "DragonHD" in v["ShortName"])), flush=True)
+    except Exception as e: print("The list of voices is not available:", type(e).__name__)
+
+
 def main():
     if not KEY or not REGION:
         raise SystemExit("AZURE_SPEECH_KEY / AZURE_SPEECH_REGION are not set (repository secrets).")
+    list_hd_voices()
     only = set(os.environ.get("ONLY_SETS", "phonetics,verbs,phrasal,pronlab,skills,reallife").split(","))
     made = reused = 0
     for name, cfg in SETS.items():
