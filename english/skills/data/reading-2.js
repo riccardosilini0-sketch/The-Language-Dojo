@@ -2,7 +2,7 @@
 Skills.add(
   /* ---------- B1 · matching people and texts ---------- */
   { id: "r-b1-clubs", skill: "reading", level: 3, type: "match", time: 15,
-    title: "Find the right club", topic: "Free time", voice: "en-GB-SoniaNeural",
+    title: "Find the right club", topic: "Free time", voice: "en-US-Ava:DragonHDLatestNeural",
     intro: "Five young people are looking for an after-school club. Read the descriptions of eight clubs and decide which club would be best for each person.",
     sections: [
       ["A", "Climbing Wall", "Our indoor wall is open on Tuesday and Thursday evenings. Beginners are welcome, and all equipment is included in the price. Instructors stay with you the whole time, so it’s safe even if you’ve never climbed before."],
@@ -24,7 +24,7 @@ Skills.add(
 
   /* ---------- B1 · gapped text (story) ---------- */
   { id: "r-b1-wrong-train", skill: "reading", level: 3, type: "gapped", time: 15,
-    title: "The wrong train", topic: "Travel stories", voice: "en-GB-RyanNeural",
+    title: "The wrong train", topic: "Travel stories", voice: "en-GB-Ollie:DragonHDLatestNeural",
     text: [
       "Last spring, I was going to visit my cousin in Bristol for the weekend. I had never travelled alone by train before, so I was a bit nervous. My mum came with me to the station and helped me find the right platform. [1]",
       "I found a seat by the window, put on my headphones and started reading a book. The train was quiet and comfortable, and after a while I fell asleep. [2] Outside the window there were mountains, and I was sure there were no mountains between London and Bristol.",
@@ -43,7 +43,7 @@ Skills.add(
 
   /* ---------- B2 · multiple choice ---------- */
   { id: "r-b2-fear", skill: "reading", level: 4, type: "rmc", time: 20,
-    title: "Why we enjoy being scared", topic: "Psychology and entertainment", voice: "en-GB-SoniaNeural",
+    title: "Why we enjoy being scared", topic: "Psychology and entertainment", voice: "en-GB-Ada:DragonHDLatestNeural",
     text: [
       "Every October, thousands of people queue for hours and pay good money to be chased through dark corridors by actors dressed as zombies. Horror films regularly top the box office, and roller coasters keep getting taller. At first sight, it makes little sense: fear evolved to keep us away from danger, so why would anyone go looking for it?",
       "Part of the answer lies in what happens in the body. When we are frightened, the brain releases a rush of adrenaline and other chemicals that sharpen the senses and prepare us to fight or run. In a genuinely dangerous situation, that feeling is deeply unpleasant. But when we know, at some level, that we are safe, the same physical reaction can be experienced as excitement – even joy. Researchers who interviewed visitors leaving a haunted house found that many felt calmer and happier afterwards than before they went in.",
@@ -75,7 +75,7 @@ Skills.add(
 
   /* ---------- B2 · multiple matching ---------- */
   { id: "r-b2-young-founders", skill: "reading", level: 4, type: "match", time: 20,
-    title: "Young founders", topic: "Business and work", voice: "en-GB-RyanNeural",
+    title: "Young founders", topic: "Business and work", voices: ["en-US-Emma:DragonHDLatestNeural", "en-GB-Ollie:DragonHDLatestNeural", "en-GB-Ada:DragonHDLatestNeural", "en-US-Brian:DragonHDLatestNeural"],
     intro: "Four people who started a business before the age of 25 talk about their experience.",
     sections: [
       ["A", "Hana, second-hand clothes app", "The idea came from my own wardrobe: it was full of things I’d worn twice. I built the first version of the app with a friend from my coding course, and for months we did everything ourselves, from customer service to packaging. What I underestimated was how lonely it can be. When things go wrong at two in the morning, there’s no manager to call. These days we have twelve employees, and the thing I’m proudest of isn’t the sales figures – it’s that people actually enjoy working here."],
@@ -98,7 +98,7 @@ Skills.add(
 
   /* ---------- C1 · multiple choice ---------- */
   { id: "r-c1-slow-reading", skill: "reading", level: 5, type: "rmc", time: 22,
-    title: "In defence of slow reading", topic: "Culture and the mind", voice: "en-GB-SoniaNeural",
+    title: "In defence of slow reading", topic: "Culture and the mind", voice: "en-GB-Sonia:DragonHDLatestNeural",
     text: [
       "It has become something of a ritual for commentators to lament the death of reading. Yet by most measures we read more words today than at any time in history: messages, headlines, captions, threads. What has changed is not the quantity but the texture of our reading. We skim, we scan, we hop from link to link, and the long, uninterrupted engagement with a single text – once the default – now feels almost like an act of resistance.",
       "Researchers who study reading on screens have noticed a pattern they describe, rather unkindly, as ‘F-shaped’: the eye moves across the first lines, drops down the left-hand side and picks up the occasional phrase. This is an efficient strategy for extracting information from a web page. The trouble begins when the habit migrates to texts that were never designed to be read that way – a novel, a closely argued essay, a contract. Comprehension of detail, studies suggest, suffers most when readers are under the impression that they have understood perfectly well.",
@@ -130,7 +130,7 @@ Skills.add(
 
   /* ---------- C1 · gapped text ---------- */
   { id: "r-c1-walkable", skill: "reading", level: 5, type: "gapped", time: 22,
-    title: "The city that walks", topic: "Cities and design", voice: "en-GB-RyanNeural",
+    title: "The city that walks", topic: "Cities and design", voice: "en-US-Brian:DragonHDLatestNeural",
     text: [
       "For much of the twentieth century, cities were designed around a single, unquestioned assumption: that the future belonged to the car. Streets were widened, pavements narrowed and whole neighbourhoods divided by motorways. [1] Today, a growing number of planners argue that this vision was not merely unattractive but economically and socially costly.",
       "The case for ‘walkable’ cities rests partly on health. People who live in neighbourhoods where shops, schools and parks are within a short walk tend to be more active, often without deliberately exercising at all. [2] Over a population, small differences in daily movement add up to significant reductions in illnesses linked to inactivity.",

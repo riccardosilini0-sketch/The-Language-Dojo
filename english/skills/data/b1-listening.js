@@ -66,7 +66,7 @@
     /* ---------- Part 1 · seven short recordings, three pictures each ---------- */
     { id: "b1-l1-plans", skill: "listening", level: 3, type: "lpic", time: 10, exam: "b1", part: "l1",
       title: "Plans and arrangements", topic: "Daily life",
-      speakers: { Narrator: V.narr, Girl: V.girl, Boy: V.boy, "Girl#2": V.girl3, "Boy#2": V.boy2, "Girl#3": V.girl4, "Boy#3": V.boy3, "Girl#4": V.girl2, "Boy#4": V.boy, Woman: V.woman3, "Girl#5": V.girl, Woman2: V.woman2 },
+      speakers: { Narrator: V.narr, Girl: V.woman, Boy: V.boy, "Girl#2": V.girl3, "Boy#2": V.man2, "Girl#3": V.woman2, "Boy#3": V.boy3, "Girl#4": V.girl2, "Boy#4": V.man2, Woman: V.woman3, "Girl#5": V.woman, Woman2: V.woman2 },
       script: [
         ["Narrator", P1],
         q1(0, "What time will the friends meet?"),
@@ -118,7 +118,7 @@
 
     { id: "b1-l1-home", skill: "listening", level: 3, type: "lpic", time: 10, exam: "b1", part: "l1",
       title: "At home and at school", topic: "Home and school",
-      speakers: { Narrator: V.narr, Girl: V.girl3, Man: V.man, Boy: V.boy2, Mother: V.woman, Teacher: V.man3, Forecaster: V.woman4, "Boy#2": V.boy, "Girl#2": V.girl, "Mother#2": V.woman2, "Teacher#2": V.woman3 },
+      speakers: { Narrator: V.narr, Girl: V.girl3, Man: V.man2, Boy: V.boy2, Mother: V.woman, Teacher: V.man3, Forecaster: V.woman2, "Boy#2": V.boy, "Girl#2": V.woman, "Mother#2": V.woman2, "Teacher#2": V.woman3 },
       script: [
         ["Narrator", P1],
         q1(0, "What will the family have for dinner?"),
@@ -167,7 +167,7 @@
 
     { id: "b1-l1-out", skill: "listening", level: 3, type: "lpic", time: 10, exam: "b1", part: "l1",
       title: "Free time and holidays", topic: "Free time",
-      speakers: { Narrator: V.narr, Girl: V.girl4, "Girl#2": V.girl2, Boy: V.boy3, "Girl#3": V.girl, "Boy#2": V.boy, "Boy#3": V.boy2, "Girl#4": V.girl3, Guide: V.man2, "Boy#4": V.boy3, "Girl#5": V.girl4, Mother: V.woman2 },
+      speakers: { Narrator: V.narr, Girl: V.woman2, "Girl#2": V.girl2, Boy: V.man2, "Girl#3": V.girl, "Boy#2": V.boy, "Boy#3": V.boy2, "Girl#4": V.woman, Guide: V.man2, "Boy#4": V.boy3, "Girl#5": V.girl4, Mother: V.woman2 },
       script: [
         ["Narrator", P1],
         q1(0, "Where did the girl's family stay on holiday?"),
@@ -224,7 +224,7 @@
     /* ---------- Part 2 · six short conversations, one question each ---------- */
     { id: "b1-l2-friends", skill: "listening", level: 3, type: "lmc", time: 10, exam: "b1", part: "l2",
       title: "Six conversations: friends and family", topic: "People",
-      speakers: { Narrator: V.narr, Boy: V.boy, Girl: V.girl3, "Girl#2": V.girl, "Boy#2": V.boy3, "Girl#3": V.girl2, "Girl#4": V.girl4, "Boy#3": V.boy2, "Girl#5": V.girl3, "Boy#4": V.boy, "Girl#6": V.girl },
+      speakers: { Narrator: V.narr, Boy: V.man2, Girl: V.girl3, "Girl#2": V.woman2, "Boy#2": V.boy3, "Girl#3": V.girl2, "Girl#4": V.girl4, "Boy#3": V.man2, "Girl#5": V.woman, "Boy#4": V.boy, "Girl#6": V.girl },
       heads: ctx(C1),
       script: [
         ["Narrator", P2],
@@ -279,7 +279,7 @@
 
     { id: "b1-l2-school", skill: "listening", level: 3, type: "lmc", time: 10, exam: "b1", part: "l2",
       title: "Six conversations: school life", topic: "School",
-      speakers: { Narrator: V.narr, Girl: V.girl, Boy: V.boy3, Teacher: V.woman, "Boy#2": V.boy2, "Girl#2": V.girl4, "Girl#3": V.girl2, "Boy#3": V.boy, "Girl#4": V.girl3, "Boy#4": V.boy2, "Girl#5": V.girl },
+      speakers: { Narrator: V.narr, Girl: V.girl, Boy: V.man2, Teacher: V.woman, "Boy#2": V.boy2, "Girl#2": V.woman2, "Girl#3": V.girl2, "Boy#3": V.boy, "Girl#4": V.woman, "Boy#4": V.man2, "Girl#5": V.girl },
       heads: ctx(C2),
       script: [
         ["Narrator", P2],
@@ -333,7 +333,7 @@
 
     { id: "b1-l2-free", skill: "listening", level: 3, type: "lmc", time: 10, exam: "b1", part: "l2",
       title: "Six conversations: free time", topic: "Free time",
-      speakers: { Narrator: V.narr, Girl: V.girl2, Boy: V.boy, "Boy#2": V.boy3, "Girl#2": V.girl, "Boy#3": V.boy2, "Girl#3": V.girl4, "Boy#4": V.boy, "Girl#4": V.girl3, "Boy#5": V.boy3, "Boy#6": V.boy2 },
+      speakers: { Narrator: V.narr, Girl: V.woman2, Boy: V.boy, "Boy#2": V.boy3, "Girl#2": V.woman, "Boy#3": V.boy2, "Girl#3": V.girl4, "Boy#4": V.man2, "Girl#4": V.woman2, "Boy#5": V.boy3, "Boy#6": V.man2 },
       heads: ctx(C3),
       script: [
         ["Narrator", P2],
@@ -386,7 +386,7 @@
       title: "A summer activity camp", topic: "Free time",
       instr: ["For each question, write the correct answer in the gap.", "Write one or two words or a number or a date or a time.", "You can listen twice."],
       notesTitle: "Pine Lake Activity Camp",
-      speakers: { Narrator: V.narr, Kate: V.woman3 },
+      speakers: { Narrator: V.narr, Kate: V.woman },
       script: [
         ["Narrator", P3("a camp leader talking about a summer activity camp")],
         ["Kate", "Hello, everyone, and thanks for coming. I'm Kate, and I'm one of the leaders at Pine Lake Activity Camp. Let me tell you about this summer."],
@@ -410,7 +410,7 @@
       title: "A new library", topic: "Town and services",
       instr: ["For each question, write the correct answer in the gap.", "Write one or two words or a number or a date or a time.", "You can listen twice."],
       notesTitle: "The new Central Library",
-      speakers: { Narrator: V.narr, Daniel: V.man },
+      speakers: { Narrator: V.narr, Daniel: V.man2 },
       script: [
         ["Narrator", P3("a man talking about a new library in his town")],
         ["Daniel", "Good morning. I'm Daniel Ward, the manager of the new Central Library, and I'd like to tell you a little about it before it opens."],
@@ -455,7 +455,7 @@
     /* ---------- Part 4 · an interview, six questions ---------- */
     { id: "b1-l4-baker", skill: "listening", level: 3, type: "lmc", time: 10, exam: "b1", part: "l4",
       title: "A young baker", topic: "Food",
-      speakers: { Narrator: V.narr, Interviewer: V.man3, Sophie: V.girl },
+      speakers: { Narrator: V.narr, Interviewer: V.man3, Sophie: V.woman2 },
       script: [
         ["Narrator", P4("an interview with a girl called Sophie Turner, who has won a baking competition")],
         ["Interviewer", "Today I'm talking to Sophie Turner, who's fifteen and has just won a national baking competition for young people. Sophie, how did you start baking?"],
@@ -495,7 +495,7 @@
 
     { id: "b1-l4-wildlife", skill: "listening", level: 3, type: "lmc", time: 10, exam: "b1", part: "l4",
       title: "Volunteering at a wildlife park", topic: "Animals",
-      speakers: { Narrator: V.narr, Interviewer: V.woman4, Jack: V.boy3 },
+      speakers: { Narrator: V.narr, Interviewer: V.woman, Jack: V.boy3 },
       script: [
         ["Narrator", P4("an interview with a boy called Jack Hughes, who volunteers at a wildlife park")],
         ["Interviewer", "My guest today is Jack Hughes, who's sixteen and spends his weekends working as a volunteer at Oakwood Wildlife Park. Jack, why did you decide to volunteer there?"],

@@ -2,7 +2,7 @@
 Skills.add(
   /* ---------- B1 · multiple choice ---------- */
   { id: "r-b1-phone-box", skill: "reading", level: 3, type: "rmc", time: 15,
-    title: "From phone box to library", topic: "Community", voice: "en-GB-SoniaNeural",
+    title: "From phone box to library", topic: "Community", voice: "en-GB-Sonia:DragonHDLatestNeural",
     text: [
       "When the red phone box at the end of Elm Street stopped working, most people in the village of Hadley hardly noticed. Everyone had a mobile, and the box had been empty for years, apart from the occasional spider. But fifteen-year-old Maya Collins walked past it every morning on her way to the bus stop, and she had an idea.",
       "“My gran always said that a village without a library is like a kitchen without a kettle,” Maya explains. “Our library closed when I was ten, and the nearest one is forty minutes away by bus. I thought: why not put some shelves in the phone box and fill them with books?”",
@@ -32,7 +32,7 @@ Skills.add(
 
   /* ---------- B2 · gapped text ---------- */
   { id: "r-b2-boredom", skill: "reading", level: 4, type: "gapped", time: 20,
-    title: "The art of doing nothing", topic: "Psychology", voice: "en-GB-RyanNeural",
+    title: "The art of doing nothing", topic: "Psychology", voice: "en-US-Andrew:DragonHDLatestNeural",
     text: [
       "For most of us, boredom is something to be avoided at all costs. The moment we find ourselves waiting for a bus or standing in a queue, out comes the phone. [1] Yet a growing number of psychologists believe that by filling every empty moment, we may be losing something valuable.",
       "In one well-known experiment, a researcher asked a group of volunteers to copy numbers from a telephone directory for fifteen minutes – a task deliberately designed to be as dull as possible. [2] Then both groups were asked to think of as many uses as they could for a pair of plastic cups.",
@@ -60,7 +60,7 @@ Skills.add(
 
   /* ---------- C1 · multiple matching ---------- */
   { id: "r-c1-careers", skill: "reading", level: 5, type: "match", time: 20,
-    title: "Starting again", topic: "Work and careers", voice: "en-GB-SoniaNeural",
+    title: "Starting again", topic: "Work and careers", voices: ["en-GB-Sonia:DragonHDLatestNeural", "en-US-Andrew:DragonHDLatestNeural", "en-US-Ava:DragonHDLatestNeural", "en-GB-Ryan:DragonHDLatestNeural"],
     intro: "Four people describe changing career in the middle of their working lives.",
     sections: [
       ["A", "Marta, from lawyer to baker", "For eleven years I worked in corporate law, and by any objective measure I was successful. What I hadn’t anticipated was how little of it I would remember: whole years blurred into a sequence of deadlines. Baking had always been my way of switching off, so when a friend asked me to supply cakes for her café, I agreed almost as a joke. Within six months the orders had outgrown my kitchen. The financial drop was brutal – I earn perhaps a third of what I used to – and I won’t pretend I never lie awake doing sums. But I can point to something at the end of every day and say: I made that. My former colleagues tend to assume I had some kind of breakdown. I didn’t. I simply looked hard at my own life and didn’t like what I saw."],

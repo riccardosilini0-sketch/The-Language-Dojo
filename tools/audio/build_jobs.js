@@ -112,8 +112,9 @@ sctx.window.Skills.tasks.forEach(t => {
     if (t.type === "notices") parts = t.items.map(([kind, text], i) => [t.voice, `${i + 1}. ${text.replace(/\n/g, ". ").replace(/\.\s*\./g, ".")}`]);
   }
   if (parts) jobs.set("skills|" + t.id, Object.assign({ set: "skills", key: t.id, parts, rate: t.skill === "listening" ? (t.level <= 3 ? "-6%" : "0%") : "-4%" }, t.skill === "listening" ? { level: t.level, lines }
-    // a reading text with Dragon HD voices is made like the listening tracks: paragraph by paragraph, each one checked
-    : parts.every(([v]) => v.includes(":DragonHD")) ? { level: 5 } : {}));
+    // a reading text with Dragon HD voices is made like the listening tracks: paragraph by paragraph, each one checked;
+    // at A2 and B1 with a pause after every sentence
+    : parts.every(([v]) => v.includes(":DragonHD")) ? { level: t.level <= 3 ? t.level : 5 } : {}));
 });
 
 /* ---------- Real-Life English: every line of every dialogue, and the words and expressions of each lesson ---------- */

@@ -56,7 +56,7 @@
   Skills.add(
     { id: "b2-l1-school", skill: "listening", level: 4, type: "lmc", time: 12, exam: "b2", part: "l1",
       title: "Eight situations: school, sport and free time", topic: "Everyday life",
-      speakers: { Narrator: V.narr, Girl: V.g1, Boy: V.b1, "Boy#2": V.b2, "Girl#2": V.g3, Teacher: V.w2, "Boy#3": V.b3, "Girl#3": V.g4, "Boy#4": V.b1, Ranger: V.w3, "Girl#4": V.g2, "Boy#5": V.b2 },
+      speakers: { Narrator: V.narr, Girl: V.w1, Boy: V.b1, "Boy#2": V.m1, "Girl#2": V.g3, Teacher: V.w2, "Boy#3": V.b3, "Girl#3": V.g4, "Boy#4": V.b2, Ranger: V.w1, "Girl#4": V.g2, "Boy#5": V.m1 },
       heads: ctx(C1),
       script: [
         ["Narrator", P1],
@@ -116,7 +116,7 @@
 
     { id: "b2-l1-places", skill: "listening", level: 4, type: "lmc", time: 12, exam: "b2", part: "l1",
       title: "Eight situations: travel and daily life", topic: "Travel",
-      speakers: { Narrator: V.narr, Girl: V.g3, "Boy": V.b3, "Girl#2": V.g1, Man: V.m2, "Boy#2": V.b1, "Girl#3": V.g4, "Girl#4": V.g2, Mother: V.w1, "Boy#3": V.b2, Guide: V.w4, "Girl#5": V.g3, "Boy#4": V.b1 },
+      speakers: { Narrator: V.narr, Girl: V.w2, "Boy": V.b3, "Girl#2": V.g1, Man: V.m1, "Boy#2": V.b1, "Girl#3": V.w1, "Girl#4": V.g2, Mother: V.w1, "Boy#3": V.b2, Guide: V.w4, "Girl#5": V.g3, "Boy#4": V.m1 },
       heads: ctx(C2),
       script: [
         ["Narrator", P1],
@@ -176,7 +176,7 @@
 
     { id: "b2-l1-people", skill: "listening", level: 4, type: "lmc", time: 12, exam: "b2", part: "l1",
       title: "Eight situations: people and interests", topic: "People",
-      speakers: { Narrator: V.narr, Girl: V.g4, Boy: V.b2, "Girl#2": V.g1, "Boy#2": V.b3, Coach: V.m2, "Girl#3": V.g3, Chef: V.m1, "Boy#3": V.b1, "Girl#4": V.g2, "Girl#5": V.g1 },
+      speakers: { Narrator: V.narr, Girl: V.w1, Boy: V.b2, "Girl#2": V.g1, "Boy#2": V.m1, Coach: V.m2, "Girl#3": V.w2, Chef: V.m1, "Boy#3": V.b1, "Girl#4": V.g2, "Girl#5": V.w1 },
       heads: ctx(C3),
       script: [
         ["Narrator", P1],
@@ -233,7 +233,7 @@
     { id: "b2-l2-robots", skill: "listening", level: 4, type: "complete", time: 10, exam: "b2", part: "l2",
       title: "A robotics summer camp", topic: "Science and technology",
       notesTitle: "Sofia's robotics camp",
-      speakers: { Narrator: V.narr, Sofia: V.g1 },
+      speakers: { Narrator: V.narr, Sofia: V.w1 },
       script: [
         ["Narrator", P2("a girl called Sofia talking about a robotics summer camp she went to")],
         ["Sofia", "Hi, I'm Sofia, and last summer I spent two weeks at a robotics camp at a university about an hour from where I live. I'd seen adverts for it online for years without paying much attention, and my parents had never heard of it. It was actually my science teacher who handed me a leaflet and said, 'You'd love this.' She was right."],
@@ -262,7 +262,7 @@
     { id: "b2-l2-island", skill: "listening", level: 4, type: "complete", time: 10, exam: "b2", part: "l2",
       title: "A week on a nature island", topic: "Nature",
       notesTitle: "Daniel's week on Holm Island",
-      speakers: { Narrator: V.narr, Daniel: V.b3 },
+      speakers: { Narrator: V.narr, Daniel: V.m1 },
       script: [
         ["Narrator", P2("a boy called Daniel talking about a week he spent as a volunteer on a small island")],
         ["Daniel", "Hi everyone, I'm Daniel. During the Easter holidays I spent a week as a volunteer on Holm Island, a small nature reserve about three kilometres off the coast. Nobody lives there permanently – just two wardens from April to October – and the only way to get there is a small boat that runs when the sea is calm enough. We were told to bring food for an extra two days in case the weather stopped the boat coming back for us."],
@@ -319,7 +319,7 @@
     /* ---------- Part 3 · five speakers, one list of eight options ---------- */
     { id: "b2-l3-cooking", skill: "listening", level: 4, type: "lmatch", time: 10, exam: "b2", part: "l3",
       title: "Learning to cook", topic: "Food",
-      speakers: { Narrator: V.narr, "Speaker 1": V.b1, "Speaker 2": V.g1, "Speaker 3": V.b3, "Speaker 4": V.m1, "Speaker 5": V.g3 },
+      speakers: { Narrator: V.narr, "Speaker 1": V.b1, "Speaker 2": V.w1, "Speaker 3": V.b3, "Speaker 4": V.m1, "Speaker 5": V.w2 },
       script: [
         ["Narrator", P3("teenagers are talking about learning to cook")],
         sp(0),
@@ -347,7 +347,7 @@
 
     { id: "b2-l3-jobs", skill: "listening", level: 4, type: "lmatch", time: 10, exam: "b2", part: "l3",
       title: "A first part-time job", topic: "Work",
-      speakers: { Narrator: V.narr, "Speaker 1": V.g4, "Speaker 2": V.b2, "Speaker 3": V.g1, "Speaker 4": V.b1, "Speaker 5": V.g3 },
+      speakers: { Narrator: V.narr, "Speaker 1": V.w2, "Speaker 2": V.b2, "Speaker 3": V.w1, "Speaker 4": V.m1, "Speaker 5": V.g3 },
       script: [
         ["Narrator", P3("teenagers are talking about their first part-time job")],
         sp(0),
@@ -375,7 +375,7 @@
 
     { id: "b2-l3-moving", skill: "listening", level: 4, type: "lmatch", time: 10, exam: "b2", part: "l3",
       title: "Moving to a new place", topic: "Family and home",
-      speakers: { Narrator: V.narr, "Speaker 1": V.g1, "Speaker 2": V.b3, "Speaker 3": V.g4, "Speaker 4": V.b2, "Speaker 5": V.g3 },
+      speakers: { Narrator: V.narr, "Speaker 1": V.w1, "Speaker 2": V.m1, "Speaker 3": V.g4, "Speaker 4": V.b2, "Speaker 5": V.w2 },
       script: [
         ["Narrator", P3("teenagers are talking about moving to a new place")],
         sp(0),
@@ -404,7 +404,7 @@
     /* ---------- Part 4 · an interview, seven questions ---------- */
     { id: "b2-l4-bees", skill: "listening", level: 4, type: "lmc", time: 12, exam: "b2", part: "l4",
       title: "A teenage beekeeper", topic: "Nature",
-      speakers: { Narrator: V.narr, Interviewer: V.w2, Ellie: V.g1 },
+      speakers: { Narrator: V.narr, Interviewer: V.m2, Ellie: V.w1 },
       script: [
         ["Narrator", P4("an interview with a girl called Ellie Ward, who keeps bees")],
         ["Interviewer", "Today I'm talking to Ellie Ward, who at sixteen is one of the youngest beekeepers in her county. Ellie, how did you get started?"],
@@ -451,7 +451,7 @@
 
     { id: "b2-l4-app", skill: "listening", level: 4, type: "lmc", time: 12, exam: "b2", part: "l4",
       title: "A student who built an app", topic: "Technology",
-      speakers: { Narrator: V.narr, Interviewer: V.w1, Rohan: V.b3 },
+      speakers: { Narrator: V.narr, Interviewer: V.w4, Rohan: V.m1 },
       script: [
         ["Narrator", P4("an interview with a student called Rohan Mehta, who designed an app for swapping school books")],
         ["Interviewer", "My guest today is Rohan Mehta, a seventeen-year-old student whose app for swapping second-hand textbooks is now used in more than forty schools. Rohan, where did the idea come from?"],
@@ -498,7 +498,7 @@
 
     { id: "b2-l4-swim", skill: "listening", level: 4, type: "lmc", time: 12, exam: "b2", part: "l4",
       title: "An open-water swimmer", topic: "Sport",
-      speakers: { Narrator: V.narr, Interviewer: V.m2, Freya: V.g3 },
+      speakers: { Narrator: V.narr, Interviewer: V.m1, Freya: V.g3 },
       script: [
         ["Narrator", P4("an interview with a girl called Freya Lund, who has completed a long open-water swim")],
         ["Interviewer", "With me is Freya Lund, who last month completed a ten-kilometre swim across a lake in the north of England, at the age of sixteen. Freya, when did you start swimming outdoors?"],

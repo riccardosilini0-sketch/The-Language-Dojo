@@ -3,7 +3,7 @@
    on the topics of the C1 Advanced Exam Booster worksheets. People quoted in the texts are invented. */
 Skills.add(
   /* ---------- Part 5 · long text, six questions (4 options) ---------- */
-  { id: "c1-u5-tracker", skill: "reading", level: 5, type: "rmc", time: 18, voice: "en-GB-SoniaNeural", exam: "c1", part: "u5",
+  { id: "c1-u5-tracker", skill: "reading", level: 5, type: "rmc", time: 18, voice: "en-US-Emma:DragonHDLatestNeural", exam: "c1", part: "u5",
     title: "Running by numbers", topic: "Health and sport",
     intro: "You are going to read an article in which a journalist writes about using a sports watch.",
     text: [
@@ -30,7 +30,7 @@ Skills.add(
         "When feelings and numbers disagree, ‘it is usually the watch that has missed something’ – so the writer trusts their own sense more. Nothing suggests the watch caused the injury."]
     ] },
 
-  { id: "c1-u5-commute", skill: "reading", level: 5, type: "rmc", time: 18, voice: "en-GB-RyanNeural", exam: "c1", part: "u5",
+  { id: "c1-u5-commute", skill: "reading", level: 5, type: "rmc", time: 18, voice: "en-GB-Ryan:DragonHDLatestNeural", exam: "c1", part: "u5",
     title: "The journey we love to hate", topic: "Cities and transport",
     intro: "You are going to read an article about commuting.",
     text: [
@@ -58,7 +58,7 @@ Skills.add(
     ] },
 
   /* ---------- Part 6 · cross-text multiple matching ---------- */
-  { id: "c1-u6-four-day-week", skill: "reading", level: 5, type: "cross", time: 15, voice: "en-GB-RyanNeural", exam: "c1", part: "u6",
+  { id: "c1-u6-four-day-week", skill: "reading", level: 5, type: "cross", time: 15, voices: ["en-GB-Ada:DragonHDLatestNeural", "en-US-Brian:DragonHDLatestNeural", "en-GB-Sonia:DragonHDLatestNeural", "en-GB-Ryan:DragonHDLatestNeural"], exam: "c1", part: "u6",
     title: "The four-day week", topic: "Work and business",
     instr: ["You are going to read four extracts from articles in which experts give their views on the four-day working week. For each question, choose the correct expert.", "The experts may be chosen more than once."],
     which: "Which expert…",
@@ -79,7 +79,7 @@ Skills.add(
         "D does not want governments to ‘force it on employers or tempt them into it with tax breaks’. B wants exactly that: ‘tax incentives for firms that make the switch’. A and C do not mention governments."]
     ] },
 
-  { id: "c1-u6-zoos", skill: "reading", level: 5, type: "cross", time: 15, voice: "en-GB-SoniaNeural", exam: "c1", part: "u6",
+  { id: "c1-u6-zoos", skill: "reading", level: 5, type: "cross", time: 15, voices: ["en-GB-Sonia:DragonHDLatestNeural", "en-GB-Ollie:DragonHDLatestNeural", "en-US-Ava:DragonHDLatestNeural", "en-US-Andrew:DragonHDLatestNeural"], exam: "c1", part: "u6",
     title: "Do we still need zoos?", topic: "The environment",
     instr: ["You are going to read four extracts from articles in which experts give their views on zoos. For each question, choose the correct expert.", "The experts may be chosen more than once."],
     which: "Which expert…",
@@ -100,7 +100,7 @@ Skills.add(
         "For D, visitors’ money pays for conservation. For A, the need to draw crowds pushes zoos to keep large animals ‘whether or not it serves any conservation purpose’. B and C do not discuss this."]
     ] },
 
-  { id: "c1-u6-rewards", skill: "reading", level: 5, type: "cross", time: 15, voice: "en-GB-RyanNeural", exam: "c1", part: "u6",
+  { id: "c1-u6-rewards", skill: "reading", level: 5, type: "cross", time: 15, voices: ["en-US-Emma:DragonHDLatestNeural", "en-GB-Ryan:DragonHDLatestNeural", "en-GB-Ada:DragonHDLatestNeural", "en-US-Davis:DragonHDLatestNeural"], exam: "c1", part: "u6",
     title: "Should good behaviour be rewarded?", topic: "Behaviour",
     instr: ["You are going to read four extracts from articles in which experts give their views on rewarding children for good behaviour. For each question, choose the correct expert.", "The experts may be chosen more than once."],
     which: "Which expert…",
@@ -122,7 +122,7 @@ Skills.add(
     ] },
 
   /* ---------- Part 7 · gapped text: six paragraphs removed, one extra ---------- */
-  { id: "c1-u7-repair", skill: "reading", level: 5, type: "gapped", time: 18, voice: "en-GB-SoniaNeural", exam: "c1", part: "u7",
+  { id: "c1-u7-repair", skill: "reading", level: 5, type: "gapped", time: 18, voice: "en-GB-Ada:DragonHDLatestNeural", exam: "c1", part: "u7",
     title: "Broken, but not finished", topic: "Business and consumers",
     instr: ["You are going to read a magazine article about a repair café. Six paragraphs have been removed from the article. Choose the paragraph which fits each gap.", "There is one extra paragraph which you do not need to use."],
     text: [
@@ -157,7 +157,7 @@ Skills.add(
         "Gap 4: ‘such changes’ are the new laws, and ‘in people’s heads’ is what ‘That, she believes, is where…’ refers to after the gap."]
     ] },
 
-  { id: "c1-u7-web-archive", skill: "reading", level: 5, type: "gapped", time: 18, voice: "en-GB-RyanNeural", exam: "c1", part: "u7",
+  { id: "c1-u7-web-archive", skill: "reading", level: 5, type: "gapped", time: 18, voice: "en-US-Andrew:DragonHDLatestNeural", exam: "c1", part: "u7",
     title: "The internet’s memory", topic: "Technology",
     instr: ["You are going to read an article about preserving the internet. Six paragraphs have been removed from the article. Choose the paragraph which fits each gap.", "There is one extra paragraph which you do not need to use."],
     text: [
@@ -192,7 +192,7 @@ Skills.add(
         "Gap 5: the questions about privacy are ‘These concerns’ after the gap, which archivists take seriously."]
     ] },
 
-  { id: "c1-u7-piano", skill: "reading", level: 5, type: "gapped", time: 18, voice: "en-GB-SoniaNeural", exam: "c1", part: "u7",
+  { id: "c1-u7-piano", skill: "reading", level: 5, type: "gapped", time: 18, voice: "en-GB-Sonia:DragonHDLatestNeural", exam: "c1", part: "u7",
     title: "A late start", topic: "Arts and education",
     instr: ["You are going to read an article in which a writer describes learning the piano as an adult. Six paragraphs have been removed from the article. Choose the paragraph which fits each gap.", "There is one extra paragraph which you do not need to use."],
     text: [
@@ -228,7 +228,7 @@ Skills.add(
     ] },
 
   /* ---------- Part 8 · multiple matching, ten statements ---------- */
-  { id: "c1-u8-podcasters", skill: "reading", level: 5, type: "match", time: 15, voice: "en-GB-RyanNeural", exam: "c1", part: "u8",
+  { id: "c1-u8-podcasters", skill: "reading", level: 5, type: "match", time: 15, voices: ["en-GB-Ada:DragonHDLatestNeural", "en-GB-Ollie:DragonHDLatestNeural", "en-US-Emma:DragonHDLatestNeural", "en-US-Brian:DragonHDLatestNeural"], exam: "c1", part: "u8",
     title: "Talking for a living", topic: "The media",
     instr: ["You are going to read an article in which four people talk about making podcasts. For each question, choose the correct person.", "The people may be chosen more than once."],
     which: "Which podcaster…",
@@ -251,7 +251,7 @@ Skills.add(
       ["created content because listeners asked for it.", "C", "C: the series on sleep ‘came about because so many of them asked for it’."]
     ] },
 
-  { id: "c1-u8-guides", skill: "reading", level: 5, type: "match", time: 15, voice: "en-GB-SoniaNeural", exam: "c1", part: "u8",
+  { id: "c1-u8-guides", skill: "reading", level: 5, type: "match", time: 15, voices: ["en-GB-Sonia:DragonHDLatestNeural", "en-US-Andrew:DragonHDLatestNeural", "en-GB-Ada:DragonHDLatestNeural", "en-GB-Ryan:DragonHDLatestNeural"], exam: "c1", part: "u8",
     title: "Showing people around", topic: "Travel and tourism",
     instr: ["You are going to read an article in which four guides talk about their work. For each question, choose the correct guide.", "The guides may be chosen more than once."],
     which: "Which guide…",

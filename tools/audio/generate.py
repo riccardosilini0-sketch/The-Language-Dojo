@@ -198,7 +198,7 @@ def listening_pieces(job):
             if k % 2: sil(int(float(b) * 1000))
             elif b.strip(): out.append(("say", v, b.strip()))
         if i + 1 < len(parts):
-            sil(turn + (before_narr if parts[i + 1][0] == NARRATOR and v != NARRATOR else 0))
+            sil(turn + (before_narr if job.get("lines") and parts[i + 1][0] == NARRATOR and v != NARRATOR else 0))
     while out and out[-1][0] == "sil": out.pop()
     return out
 

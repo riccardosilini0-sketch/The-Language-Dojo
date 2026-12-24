@@ -3,7 +3,7 @@
    on the topics of the A2 Key Exam Booster worksheets (Daily life, Places and buildings, Services…). */
 Skills.add(
   /* ---------- Part 1 · six short texts, 3 options ---------- */
-  { id: "a2-r1-daily", skill: "reading", level: 2, type: "notices", time: 8, voice: "en-GB-SoniaNeural", exam: "a2", part: "r1",
+  { id: "a2-r1-daily", skill: "reading", level: 2, type: "notices", time: 8, voice: "en-US-Ava:DragonHDLatestNeural", exam: "a2", part: "r1",
     title: "Everyday messages", topic: "Daily life",
     items: [
       ["note", "Dad – I’ve fed the cat, but she didn’t eat much. Can you give her some more food when you get home? Thanks! Lily",
@@ -26,7 +26,7 @@ Skills.add(
         "‘Can you tell the coach?’ – Ben asks his friend to tell the coach that he will be late. He will be at practice, only ten minutes late."]
     ] },
 
-  { id: "a2-r1-town", skill: "reading", level: 2, type: "notices", time: 8, voice: "en-GB-RyanNeural", exam: "a2", part: "r1",
+  { id: "a2-r1-town", skill: "reading", level: 2, type: "notices", time: 8, voice: "en-GB-Ollie:DragonHDLatestNeural", exam: "a2", part: "r1",
     title: "Around town", topic: "Places and buildings",
     items: [
       ["sign", "CITY LIBRARY\nNew opening hours from 1 March\nMonday–Friday 9.00–20.00\nSaturday 10.00–16.00",
@@ -49,7 +49,7 @@ Skills.add(
         "The room is ready at 2 pm, so you can’t use it before then. You can arrive earlier and leave your suitcase, and the email doesn’t say that lunch is free."]
     ] },
 
-  { id: "a2-r1-services", skill: "reading", level: 2, type: "notices", time: 8, voice: "en-GB-SoniaNeural", exam: "a2", part: "r1",
+  { id: "a2-r1-services", skill: "reading", level: 2, type: "notices", time: 8, voice: "en-GB-Sonia:DragonHDLatestNeural", exam: "a2", part: "r1",
     title: "Signs and services", topic: "Services",
     items: [
       ["sign", "POST OFFICE\nParcels over 2 kg: please go to the window on the left.",
@@ -73,7 +73,7 @@ Skills.add(
     ] },
 
   /* ---------- Part 2 · three texts (A, B, C), seven questions ---------- */
-  { id: "a2-r2-nature", skill: "reading", level: 2, type: "match", time: 10, voice: "en-GB-RyanNeural", exam: "a2", part: "r2",
+  { id: "a2-r2-nature", skill: "reading", level: 2, type: "match", time: 10, voices: ["en-GB-Ada:DragonHDLatestNeural", "en-GB-Ollie:DragonHDLatestNeural", "en-US-Ava:DragonHDLatestNeural"], exam: "a2", part: "r2",
     title: "My favourite place in nature", topic: "The natural world",
     instr: ["Read the article about three young people and their favourite places in nature.", "For each question, choose A, B or C."],
     which: "Which person…",
@@ -92,7 +92,7 @@ Skills.add(
       ["goes into the water although it is cold.", "A", "A: the lake is very cold, even in August, but Ana always swims in it. Chiara listens to the sea, but she doesn’t say she swims."]
     ] },
 
-  { id: "a2-r2-learning", skill: "reading", level: 2, type: "match", time: 10, voice: "en-GB-SoniaNeural", exam: "a2", part: "r2",
+  { id: "a2-r2-learning", skill: "reading", level: 2, type: "match", time: 10, voices: ["en-US-Andrew:DragonHDLatestNeural", "en-GB-Sonia:DragonHDLatestNeural", "en-GB-Ollie:DragonHDLatestNeural"], exam: "a2", part: "r2",
     title: "Learning something new", topic: "Education and study",
     instr: ["Read the article about three people who are learning something new.", "For each question, choose A, B or C."],
     which: "Which person…",
@@ -111,7 +111,7 @@ Skills.add(
       ["doesn’t use a book in class.", "A", "A: the teacher gives them her own worksheets instead of a book."]
     ] },
 
-  { id: "a2-r2-weekend", skill: "reading", level: 2, type: "match", time: 10, voice: "en-GB-RyanNeural", exam: "a2", part: "r2",
+  { id: "a2-r2-weekend", skill: "reading", level: 2, type: "match", time: 10, voices: ["en-GB-Sonia:DragonHDLatestNeural", "en-GB-Ollie:DragonHDLatestNeural", "en-US-Emma:DragonHDLatestNeural"], exam: "a2", part: "r2",
     title: "A weekend away", topic: "Travel and holidays",
     instr: ["Read the article about three young people and their last weekend away.", "For each question, choose A, B or C."],
     which: "Which person…",
@@ -131,7 +131,7 @@ Skills.add(
     ] },
 
   /* ---------- Part 3 · one longer text, five questions (3 options) ---------- */
-  { id: "a2-r3-new-girl", skill: "reading", level: 2, type: "rmc", time: 10, voice: "en-GB-SoniaNeural", exam: "a2", part: "r3",
+  { id: "a2-r3-new-girl", skill: "reading", level: 2, type: "rmc", time: 10, voice: "en-GB-Ada:DragonHDLatestNeural", exam: "a2", part: "r3",
     title: "The new girl", topic: "Social interaction",
     intro: "Emma, 14, writes about changing school.",
     text: [
@@ -154,7 +154,7 @@ Skills.add(
         "‘Find something you enjoy doing and do it with other people.’ She says this is easier than just talking."]
     ] },
 
-  { id: "a2-r3-on-stage", skill: "reading", level: 2, type: "rmc", time: 10, voice: "en-GB-RyanNeural", exam: "a2", part: "r3",
+  { id: "a2-r3-on-stage", skill: "reading", level: 2, type: "rmc", time: 10, voice: "en-GB-Ollie:DragonHDLatestNeural", exam: "a2", part: "r3",
     title: "My first time on stage", topic: "Feelings, opinions and experiences",
     intro: "Leo, 15, writes about acting in his school play.",
     text: [
@@ -176,7 +176,7 @@ Skills.add(
         "‘I still get nervous, but … the feeling goes away when I start.’ He has already been in two more plays."]
     ] },
 
-  { id: "a2-r3-skater", skill: "reading", level: 2, type: "rmc", time: 10, voice: "en-GB-SoniaNeural", exam: "a2", part: "r3",
+  { id: "a2-r3-skater", skill: "reading", level: 2, type: "rmc", time: 10, voice: "en-US-Andrew:DragonHDLatestNeural", exam: "a2", part: "r3",
     title: "Never too old to skate", topic: "Hobbies and leisure",
     intro: "A magazine article about an unusual skateboarder.",
     text: [
