@@ -67,7 +67,16 @@ for (const s of b2.speaking) {
 const missing = photos.filter(p => !fs.existsSync(path.join(ROOT, dir, p[0])));
 for (const p of photos) if (!missing.includes(p) && !(b2.photoCredits || {})[path.basename(p[0], ".jpg")]) notes.push(`speaking: no credit for ${path.basename(p[0])} (needed unless it is your own photograph)`);
 if (process.argv.includes("--photos")) { missing.forEach(p => console.log(`${path.basename(p[0])}: ${p[1]}`)); process.exit(0); }
-console.log(`${ts.length} tasks, ${b2.mocks.length} mock examinations, ${b2.speaking.length} Speaking sets; ${missing.length} photographs still to add (list: --photos)`);
+// B1 Preliminary Speaking: one photograph for each candidate, seven ideas, five questions
+const b1s = ctx.Skills.b1Speaking || [];
+for (const s of b1s) {
+  const err = x => errors.push(`B1 speaking ${s.id}: ${x}`);
+  if (s.part1.length !== 2 || s.part1.some(([, q]) => q.length !== 3 || q.some(x => x.length !== 2 || x.some(y => !y || !/[?.]$/.test(y))))) err("Part 1: two topics, three questions each, every one with a simpler question");
+  for (const c of ["A", "B"]) { const x = s.part2[c], n = x.sample.reduce((a, r) => a + words(r[0]), 0); if (!fs.existsSync(path.join(__dirname, "../english/skills", x.photo[0]))) err(`photograph missing: ${x.photo[0]}`); if (!(b2.photoCredits || {})[path.basename(x.photo[0], ".jpg")]) notes.push(`speaking: no credit for ${x.photo[0]}`); if (n < 90 || n > 160) notes.push(`B1 speaking ${s.id}: sample ${c} of ${n} words`); }
+  if (s.part3.prompts.length !== 7) err("Part 3: seven ideas"); if (s.part4.questions.length !== 5) err("Part 4: five questions");
+  if (![1, 3, 4].every(n => s.samples[n] && s.samples[n].length)) err("sample answers");
+}
+console.log(`${b1s.length} B1 Speaking sets, ${ts.length} tasks, ${b2.mocks.length} mock examinations, ${b2.speaking.length} Speaking sets; ${missing.length} photographs still to add (list: --photos)`);
 if (notes.length) console.log("\nNotes\n" + notes.map(x => "  " + x).join("\n"));
 if (errors.length) { console.log("\nERRORS\n" + errors.map(x => "  " + x).join("\n")); process.exit(1); }
 console.log("\nNo errors.");

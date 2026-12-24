@@ -32,7 +32,7 @@
     ["use", "Use of English", "Grammar and vocabulary in context: collocations, word formation and transformations."],
     ["writing", "Writing", "Exam-style writing tasks with self-assessment checklists and annotated model answers."],
     ["listening", "Listening", "Recordings in the format of the Cambridge exams: listen twice, answer, then read the transcript."],
-    ["speaking", "Speaking", "Interview, long turn with photographs, collaborative task and discussion, with timers and sample answers."],
+    ["speaking", "Speaking", "Interview, photographs, tasks with a partner and discussion, with timers and sample answers."],
     ["video", "Video Comprehension", "Short educational videos, each with three tasks: true or false, multiple choice and sentence completion."]
   ];
   const skillName = k => (SKILLS.find(s => s[0] === k) || [k, k])[1];
@@ -52,7 +52,7 @@
       ["l4", "Listening Part 4", "Multiple choice", "Five short recordings – conversations and monologues – with one question each (3 options)."],
       ["l5", "Listening Part 5", "Matching", "A conversation: match five people or things to the right option from a list of eight (A–H)."]
     ] },
-    { id: "b1", name: "B1 Preliminary", level: 3, desc: "Cambridge English B1 Preliminary (PET): Reading in six parts, Writing in two and Listening in four.", parts: [
+    { id: "b1", name: "B1 Preliminary", level: 3, desc: "Cambridge English B1 Preliminary (PET): Reading in six parts, Writing in two, Listening in four and Speaking in four.", parts: [
       ["r1", "Reading Part 1", "Short texts", "Five short texts – notices, labels, messages, emails. For each one, choose what it says (3 options)."],
       ["r2", "Reading Part 2", "Matching", "Five people want something: read eight short texts and choose the best one for each person."],
       ["r3", "Reading Part 3", "Multiple choice", "A longer text with five questions (4 options) on details, opinions, feelings and the writer’s purpose."],
@@ -64,7 +64,11 @@
       ["l1", "Listening Part 1", "Multiple choice with pictures", "Seven short recordings: for each question, choose the correct picture (3 options)."],
       ["l2", "Listening Part 2", "Multiple choice", "Six short conversations with one question each (3 options) on feelings, opinions and agreement."],
       ["l3", "Listening Part 3", "Gap fill", "One speaker gives information: complete six notes with one or two words, a number, a date or a time."],
-      ["l4", "Listening Part 4", "Multiple choice", "An interview with six questions (3 options)."]
+      ["l4", "Listening Part 4", "Multiple choice", "An interview with six questions (3 options)."],
+      ["s1", "Speaking Part 1", "Interview", "Questions from the examiner about yourself: daily life, likes and dislikes, past and future."],
+      ["s2", "Speaking Part 2", "Photo description", "Describe one colour photograph on your own for about a minute."],
+      ["s3", "Speaking Part 3", "Collaborative task", "A situation and seven ideas: discuss them with your partner and choose the best one."],
+      ["s4", "Speaking Part 4", "General conversation", "Questions on the topic of Part 3: experiences, likes and opinions."]
     ] },
     { id: "b2", name: "B2 First", level: 4, desc: "Cambridge English B2 First (FCE): Reading and Use of English in seven parts, Writing in two and Listening in four.", parts: [
       ["u1", "Reading and Use of English Part 1", "Multiple-choice cloze", "A text with eight gaps: choose the word that fits each gap (4 options). Collocations, fixed phrases, phrasal verbs, linking words."],
@@ -198,7 +202,7 @@
     view().innerHTML = `
       <div class="vhead"><p>Practise the four skills tested in international English exams at levels A2, B1, B2 and C1. Every text and task is original, and every answer comes with an explanation.</p></div>
       ${window.Dojo.list([window.Dojo.row({ href: "#exams", badge: ICON.exam, title: "Cambridge Exams", sub: "A2 Key, B1 Preliminary, B2 First and C1 Advanced, part by part: the same task types as in the real exams.",
-        meta: EXAMS.map(x => `<i class="bdot" style="background:${B.get(x.level).color}"></i>${CEFR[x.level]} ${TASKS.filter(t => t.exam === x.id).length}`).join(" ") }), window.Dojo.row({ href: "#b2", badge: ICON.check, title: "B2 First: complete preparation", sub: "Mock examinations with timer and marks, practice for every part in three stages, Speaking tasks and strategies.",
+        meta: EXAMS.map(x => `<i class="bdot" style="background:${B.get(x.level).color}"></i>${CEFR[x.level]} ${TASKS.concat(window.SkillsB2.speaking).filter(t => t.exam === x.id).length}`).join(" ") }), window.Dojo.row({ href: "#b2", badge: ICON.check, title: "B2 First: complete preparation", sub: "Mock examinations with timer and marks, practice for every part in three stages, Speaking tasks and strategies.",
         meta: `<i class="bdot" style="background:${B.get(4).color}"></i>B2` })].concat(SKILLS.map(([k, name, desc]) => {
         const ts = tasksOf(k);
         return window.Dojo.row({ href: `#${k}`, badge: ICON[k], title: name, sub: desc, meta: LEVELS.map(l => `<i class="bdot" style="background:${B.get(l).color}"></i>${CEFR[l]} ${ts.filter(t => t.level === l).length}`).join(" ") });
@@ -224,7 +228,7 @@
     ? { href: t.href, title: esc(t.title), notr: true, sub: esc(t.type), meta: `<span class="sk-exam" translate="no">${esc(t.tag)}</span>${ICON.clock}${t.time} min` }
     : { href: `#t-${t.id}`, title: esc(t.title), notr: true, sub: `${esc(typeLabel(t))} · ${esc(t.topic)}`, meta: `${examTag(t)}${ICON.clock}${t.time} min` });
   function renderSkill(k) {
-    if (k === "speaking") window.SkillsB2.seen();
+    if (k === "speaking") window.SkillsB2.seen(true);
     const desc = (SKILLS.find(s => s[0] === k) || [])[2] || "";
     const draw = () => {
       const ts = tasksOf(k).filter(t => (filter.level === "all" || t.level === +filter.level));
@@ -241,13 +245,13 @@
   }
 
   /* ---------------- CAMBRIDGE EXAMS: the parts of A2 Key, B1 Preliminary, B2 First and C1 Advanced ---------------- */
-  const inPart = (x, p) => TASKS.filter(t => t.exam === x.id && t.part === p[0]);
+  const inPart = (x, p) => (p[0][0] === "s" ? window.SkillsB2.speaking : TASKS).filter(t => t.exam === x.id && t.part === p[0]);
   function renderExams() {
     const draw = () => {
       drawLevels();
       $("#skList").innerHTML = EXAMS.filter(x => filter.level === "all" || x.level === +filter.level).map(x => `<div class="lv-head">${chip(x.level)}</div>${x.id === "b2" ? window.Dojo.list([window.Dojo.row({ href: "#b2", badge: ICON.check, color: B.get(4).color, title: "B2 First: complete preparation", sub: "Mock examinations, practice in three stages, Speaking and strategies." })]) : ""}${window.Dojo.list(x.parts.map(p => {
         const n = inPart(x, p).length;
-        return window.Dojo.row({ href: `#p-${x.id}-${p[0]}`, badge: p[0].toUpperCase().replace(/^([A-Z])/, (m, c) => c === "W" || c === "L" ? c : "P"), color: B.get(x.level).color, title: `${p[1]} · ${p[2]}`, sub: p[3], meta: `${n} ${n === 1 ? "task" : "tasks"}` });
+        return window.Dojo.row({ href: `#p-${x.id}-${p[0]}`, badge: p[0].toUpperCase().replace(/^([A-Z])/, (m, c) => "WLS".includes(c) ? c : "P"), color: B.get(x.level).color, title: `${p[1]} · ${p[2]}`, sub: p[3], meta: `${n} ${n === 1 ? "task" : "tasks"}` });
       }), x.name)}`).join("");
     };
     view().innerHTML = `<div class="vhead"><h2>Cambridge Exams</h2><p>Practise every part of the Cambridge English exams A2 Key, B1 Preliminary, B2 First and C1 Advanced. All the texts and tasks are original, written in the format of the exam, and every answer comes with an explanation.</p></div>
@@ -257,9 +261,10 @@
   }
   function renderPart(x, p) {
     const ts = inPart(x, p);
+    if (p[0][0] === "s") window.SkillsB2.seen(false);
     view().innerHTML = `<a class="back" href="${x.id === "b2" ? "#b2" : "#exams"}">${ICON.back} ${x.id === "b2" ? "B2 First: complete preparation" : "Cambridge Exams"}</a>
       <div class="vhead"><div class="tk-chips">${chip(x.level)}<span class="tk-type">${esc(x.name)}</span></div><h2>${esc(p[1])} · ${esc(p[2])}</h2><p>${esc(p[3])}</p></div>
-      ${ts.length ? window.Dojo.list(ts.map(t => window.Dojo.row({ href: `#t-${t.id}`, title: esc(t.title), notr: true, sub: `${esc(typeLabel(t))} · ${esc(t.topic)}`, meta: `${ICON.clock}${t.time} min` }))) : `<div class="card empty"><h3>No tasks yet</h3>New tasks are added regularly.</div>`}`;
+      ${ts.length ? window.Dojo.list(ts.map(t => window.Dojo.row({ href: t.href || `#t-${t.id}`, title: esc(t.title), notr: true, sub: t.href ? esc(t.type) : `${esc(typeLabel(t))} · ${esc(t.topic)}`, meta: `${ICON.clock}${t.time} min` }))) : `<div class="card empty"><h3>No tasks yet</h3>New tasks are added regularly.</div>`}`;
   }
 
   /* ---------------- TASK page ---------------- */

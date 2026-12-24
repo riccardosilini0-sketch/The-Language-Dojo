@@ -149,7 +149,7 @@ window.DOJO_CATALOG = {
         { hash: "use", title: "Use of English", text: "Grammar and vocabulary in context: collocations, word formation and transformations." },
         { hash: "writing", title: "Writing", text: "Exam-style writing tasks with self-assessment checklists and annotated model answers." },
         { hash: "listening", title: "Listening", text: "Recordings in the format of the Cambridge exams: listen twice, answer, then read the transcript." },
-        { hash: "speaking", title: "Speaking", level: "B2", text: "Interview, long turn with photographs, collaborative task and discussion, with timers and sample answers." },
+        { hash: "speaking", title: "Speaking", level: "B1–B2", text: "Interview, photographs, tasks with a partner and discussion, with timers and sample answers." },
         { hash: "video", title: "Video Comprehension", text: "Short educational videos, each with three tasks: true or false, multiple choice and sentence completion." }
       ] },
     { id: "japanese-dojo", lang: "japanese", area: "writing-system", skill: "writing", status: "hidden",
