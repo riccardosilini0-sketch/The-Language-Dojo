@@ -1766,7 +1766,7 @@ window.DOJO_I18N = {
       "Find the silent letter and count the syllables.": "Trova la lettera muta e conta le sillabe.",
       "Record yourself, listen to your voice next to the model and see if the computer understands you.": "Registrati, ascolta la tua voce accanto al modello e scopri se il computer ti capisce.",
       "Tip: use headphones. You can replay every recording, and the Slower button plays it at a lower speed.": "Consiglio: usa le cuffie. Puoi riascoltare ogni registrazione, e il pulsante Più lento la riproduce a velocità ridotta.",
-      "Tap a word to hear it. The phonetic transcription and a short tip show what makes it tricky.": "Tocca una parola per ascoltarla. La trascrizione fonetica e un breve consiglio mostrano che cosa la rende difficile.",
+      "Tap a word to hear it and compare its spelling with the phonetic transcription.": "Tocca una parola per ascoltarla e confronta come si scrive con la trascrizione fonetica.",
       "Letters that are written but not pronounced.": "Lettere che si scrivono ma non si pronunciano.",
       "In these words a vowel disappears in normal speech.": "In queste parole una vocale scompare nel parlato normale.",
       "Words that Italian speakers often stress on the wrong syllable.": "Parole che chi parla italiano accentua spesso sulla sillaba sbagliata.",

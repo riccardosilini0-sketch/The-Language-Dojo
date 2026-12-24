@@ -346,8 +346,8 @@
     ["m", 4, "desert /ˈdezət/ or dessert /dɪˈzɜːt/? “I’d like ice cream for ___.”", ["dessert /dɪˈzɜːt/", "desert /ˈdezət/"], "dessert = sweet food at the end of a meal; desert = a dry region."]
   ]);
   P.addExercises("l-s-brega", [
-    ["choice", 3, "garage: where is the stress in SSBE?", ["first syllable: GA-rage", "second syllable: ga-RAGE"], 0, "SSBE /ˈɡærɑːʒ/ or /ˈɡærɪdʒ/; GA [ɡəˈrɑʒ]."],
-    ["choice", 3, "ballet: where is the stress in GA?", ["first syllable: BAL-let", "second syllable: bal-LET"], 1, "SSBE /ˈbæleɪ/; GA [bæˈleɪ]."],
+    ["choice", 3, "garage: where is the stress in SSBE?", ["first syllable: /ˈɡærɑːʒ/", "second syllable: /ɡəˈrɑːʒ/"], 0, "SSBE /ˈɡærɑːʒ/ or /ˈɡærɪdʒ/; GA [ɡəˈrɑʒ]."],
+    ["choice", 3, "ballet: where is the stress in GA?", ["first syllable: [ˈbæleɪ]", "second syllable: [bæˈleɪ]"], 1, "SSBE /ˈbæleɪ/; GA [bæˈleɪ]."],
     ["m", 4, "Which is the SSBE pronunciation of advertisement?", ["/ədˈvɜːtɪsmənt/", "[ˌædvɚˈtaɪzmənt]", "/ˈædvətaɪzmənt/", "/ədvəˈtaɪzmənt/"], "SSBE stresses the second syllable; GA stresses -tise-."],
     ["m", 4, "Which is the SSBE pronunciation of laboratory?", ["/ləˈbɒrətri/", "[ˈlæbrəˌtɔri]", "/ˈlæbərətəri/", "/læˈbɔːrətri/"], "SSBE /ləˈbɒrətri/; GA [ˈlæbrəˌtɔri]."]
   ]);

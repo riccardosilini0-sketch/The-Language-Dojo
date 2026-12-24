@@ -185,9 +185,9 @@
   /* ---------- Tricky words: tap to hear ---------- */
   views.words = () => {
     const box = $("#view-words");
-    box.innerHTML = `<div class="vhead"><h2>Tricky words</h2><p>Tap a word to hear it. The phonetic transcription and a short tip show what makes it tricky.</p></div>
+    box.innerHTML = `<div class="vhead"><h2>Tricky words</h2><p>Tap a word to hear it and compare its spelling with the phonetic transcription.</p></div>
       ${levelBar()}${(shown(D.tricky).length ? "" : `<p class="note">There are no word lists at this level yet. Choose another level.</p>`)}${shown(D.tricky).map(g => `<section class="tw-group"><div class="tw-head"><h3 translate="no">${esc(g.title)}</h3>${beltChip(g.belt)}</div><p class="tw-intro">${esc(g.intro)}</p>
-        <div class="tw-grid">${g.words.map(([w, ipa, tip]) => `<button type="button" class="tw" data-say="${esc(w)}" aria-label="Listen: ${esc(w)}"><span class="tw-w" translate="no">${esc(w)}</span><span class="tw-ipa">${esc(ipa)}</span><span class="tw-tip" translate="no">${esc(tip)}</span><span class="tw-spk">${ICON.sound}</span></button>`).join("")}</div></section>`).join("")}`;
+        <div class="tw-grid">${g.words.map(([w, ipa]) => `<button type="button" class="tw" data-say="${esc(w)}" aria-label="Listen: ${esc(w)}"><span class="tw-w" translate="no">${esc(w)}</span><span class="tw-ipa">${esc(ipa)}</span><span class="tw-spk">${ICON.sound}</span></button>`).join("")}</div></section>`).join("")}`;
   };
 
   /* ---------- Minimal pairs: hear one, choose ---------- */
