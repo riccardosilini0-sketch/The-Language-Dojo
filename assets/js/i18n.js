@@ -2189,6 +2189,8 @@ window.DOJO_I18N = {
       "Books": "Libri",
       "Objects and memories": "Oggetti e ricordi",
       "Food and education": "Cibo e istruzione",
+      "Speaking – interview": "Produzione orale – colloquio", "Speaking – long turn": "Produzione orale – intervento individuale",
+      "Speaking – collaborative task": "Produzione orale – compito in coppia", "Speaking – discussion": "Produzione orale – discussione",
       "Interview": "Colloquio",
       "Long turn": "Intervento individuale",
       "Collaborative task": "Compito in coppia",

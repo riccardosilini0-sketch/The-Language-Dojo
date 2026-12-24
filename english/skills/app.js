@@ -200,8 +200,8 @@
       ${window.Dojo.list([window.Dojo.row({ href: "#exams", badge: ICON.exam, title: "Cambridge Exams", sub: "A2 Key, B1 Preliminary, B2 First and C1 Advanced, part by part: the same task types as in the real exams.",
         meta: EXAMS.map(x => `<i class="bdot" style="background:${B.get(x.level).color}"></i>${CEFR[x.level]} ${TASKS.filter(t => t.exam === x.id).length}`).join(" ") }), window.Dojo.row({ href: "#b2", badge: ICON.check, title: "B2 First: complete preparation", sub: "Mock examinations with timer and marks, practice for every part in three stages, Speaking tasks and strategies.",
         meta: `<i class="bdot" style="background:${B.get(4).color}"></i>B2` })].concat(SKILLS.map(([k, name, desc]) => {
-        const ts = TASKS.filter(t => t.skill === k);
-        return window.Dojo.row({ href: `#${k}`, badge: ICON[k], title: name, sub: desc, meta: k === "speaking" ? `<i class="bdot" style="background:${B.get(4).color}"></i>B2 ${window.SkillsB2.speaking}` : LEVELS.map(l => `<i class="bdot" style="background:${B.get(l).color}"></i>${CEFR[l]} ${ts.filter(t => t.level === l).length}`).join(" ") });
+        const ts = tasksOf(k);
+        return window.Dojo.row({ href: `#${k}`, badge: ICON[k], title: name, sub: desc, meta: LEVELS.map(l => `<i class="bdot" style="background:${B.get(l).color}"></i>${CEFR[l]} ${ts.filter(t => t.level === l).length}`).join(" ") });
       })))}
       <div class="card sk-note"><h3>How it works</h3><ul>
         <li>Choose a skill and a level, then a task.</li>
@@ -218,14 +218,20 @@
   const LEVEL_BAR = `<div class="seg lv-filter" id="skLevels" role="group" aria-label="Level"></div><div id="skList"></div>`;
   const drawLevels = () => { $("#skLevels").innerHTML = [["all", "All levels"], ...LEVELS.map(l => [String(l), CEFR[l]])].map(([v, l]) => `<button type="button" data-level="${v}" class="${filter.level === v ? "on" : ""}">${v !== "all" ? `<i class="bdot" style="background:${B.get(+v).color}"></i>` : ""}${l}</button>`).join(""); };
   const onLevel = draw => $("#skLevels").addEventListener("click", e => { const b = e.target.closest("[data-level]"); if (b) { filter.level = b.dataset.level; draw(); } });
+  // the Speaking tasks are built by b2.js, which gives them ready for the lists: { level, href, title, type, tag, time }
+  const tasksOf = k => k === "speaking" ? window.SkillsB2.speaking : TASKS.filter(t => t.skill === k);
+  const skillRow = t => window.Dojo.row(t.href
+    ? { href: t.href, title: esc(t.title), notr: true, sub: esc(t.type), meta: `<span class="sk-exam" translate="no">${esc(t.tag)}</span>${ICON.clock}${t.time} min` }
+    : { href: `#t-${t.id}`, title: esc(t.title), notr: true, sub: `${esc(typeLabel(t))} · ${esc(t.topic)}`, meta: `${examTag(t)}${ICON.clock}${t.time} min` });
   function renderSkill(k) {
+    if (k === "speaking") window.SkillsB2.seen();
     const desc = (SKILLS.find(s => s[0] === k) || [])[2] || "";
     const draw = () => {
-      const ts = TASKS.filter(t => t.skill === k && (filter.level === "all" || t.level === +filter.level));
+      const ts = tasksOf(k).filter(t => (filter.level === "all" || t.level === +filter.level));
       drawLevels();
       $("#skList").innerHTML = LEVELS.filter(l => ts.some(t => t.level === l)).map(l => `
         <div class="lv-head">${chip(l)}</div>
-        ${window.Dojo.list(ts.filter(t => t.level === l).map(t => window.Dojo.row({ href: `#t-${t.id}`, title: esc(t.title), notr: true, sub: `${esc(typeLabel(t))} · ${esc(t.topic)}`, meta: `${examTag(t)}${ICON.clock}${t.time} min` })))}`).join("")
+        ${window.Dojo.list(ts.filter(t => t.level === l).map(skillRow))}`).join("")
         || `<div class="card empty"><h3>No tasks at this level yet</h3>New tasks are added regularly.</div>`;
     };
     view().innerHTML = `<div class="vhead"><h2>${skillName(k)}</h2><p>${desc}</p></div>

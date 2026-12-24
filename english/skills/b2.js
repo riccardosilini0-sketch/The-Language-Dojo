@@ -2,7 +2,6 @@
    Skill Development — B2 First: complete preparation (addresses that start with #b2)
      #b2                    the six areas, the exam at a glance
      #b2-mocks              complete mock examinations         #b2-m4  one examination   #b2-m4-rue | -w | -l | -s  one paper
-     #speaking                                               the Speaking section of Skill Development (same page as #b2-speaking)
      #b2-reading, -use, -writing, -listening, -speaking        practice by part, in three stages
      #b2-s-<set>-<1…4>      one part of a Speaking set
    Content: data/b2-exam.js (stages, mock examinations), data/b2-speaking.js, data/b2-guides.js.
@@ -74,21 +73,21 @@
     typeof r === "string" ? `<p>${A.esc(r)}</p>` : r.length === 3 ? `<p class="kt-fix"><s>${A.esc(r[0])}</s> <b>${A.esc(r[1])}</b><span>${A.esc(r[2])}</span></p>` : `<h4>${A.esc(r[0])}</h4><ul>${r[1].map(x => `<li>${A.esc(x)}</li>`).join("")}</ul>`).join("")}</div></details>`).join("")}</div>`;
   const stageBar = () => `<div class="seg lv-filter" id="b2Stage" role="group" aria-label="Stage">${[["all", "All stages"], ["1", STAGE[1]], ["2", STAGE[2]], ["3", STAGE[3]]].map(([v, l]) => `<button type="button" data-stage="${v}" class="${stage === v ? "on" : ""}" aria-pressed="${stage === v}">${l}</button>`).join("")}</div>`;
   const inStage = s => stage === "all" || +stage === s;
-  function practice(area, own) { // own = the page is the Speaking section of Skill Development (#speaking)
+  function practice(area) {
     const [k, name, desc, , ps] = area;
     const body = k === "speaking" ? [1, 2, 3, 4].map(n => {
       const ss = speaking.filter(s => inStage(s.stage)).sort((a, b) => a.stage - b.stage);
       return `<h3 class="idx-h">${`Part ${n}`} · ${SPEAK[n][0]}</h3><p class="b2-desc">${SPEAK[n][2]}</p>${strategy("s" + n)}
-        ${ss.length ? window.Dojo.list(ss.map(s => window.Dojo.row({ href: `#b2-s-${s.id}-${n}`, title: A.esc(n === 1 ? s.part1.map(x => x[0]).join(", ") : n === 2 ? s.part2.title : n === 3 ? s.part3.title : s.part4.title), notr: true, sub: STAGE[s.stage], meta: `${tag("s:" + s.id)}${A.ICON.clock}${SPEAK[n][1]} min` }))) : none}`;
+        ${ss.length ? window.Dojo.list(ss.map(s => window.Dojo.row({ href: `#b2-s-${s.id}-${n}`, title: A.esc(speakTitle(s, n)), notr: true, sub: STAGE[s.stage], meta: `${tag("s:" + s.id)}${A.ICON.clock}${SPEAK[n][1]} min` }))) : none}`;
     }).join("") : ps.map(p => {
       const ts = tasksIn(p).filter(t => inStage(stageOf(t))).sort((a, b) => stageOf(a) - stageOf(b));
       return `<h3 class="idx-h">${shortPart(p)} · ${part(p)[2]}</h3><p class="b2-desc">${part(p)[3]}</p>${strategy(p)}
         ${ts.length ? window.Dojo.list(ts.map(t => window.Dojo.row({ href: `#t-${t.id}`, title: A.esc(t.title), notr: true, sub: `${STAGE[stageOf(t)]} · ${p === "w2" ? A.typeLabel(t) + " · " : ""}${A.esc(t.topic)}`, meta: `${tag(t.id)}${A.ICON.clock}${t.time} min` }))) : none}`;
     }).join("");
-    V.innerHTML = `${own ? "" : back("#b2", "B2 First: complete preparation")}<div class="vhead">${own ? `<div class="tk-chips">${A.chip(4)}</div>` : ""}<h2>${own ? "Speaking" : name}</h2><p>${desc}</p></div>
+    V.innerHTML = `${back("#b2", "B2 First: complete preparation")}<div class="vhead"><h2>${name}</h2><p>${desc}</p></div>
       ${k === "writing" ? `<h3 class="idx-h">Writing guide</h3>${toolkit(guides.writing)}` : k === "speaking" ? `<h3 class="idx-h">Useful language and strategies</h3>${toolkit(guides.speaking)}` : ""}
       ${stageBar()}${body}`;
-    $("#b2Stage").onclick = e => { const b = e.target.closest("[data-stage]"); if (!b) return; stage = b.dataset.stage; const y = scrollY; practice(area, own); scrollTo(0, y); };
+    $("#b2Stage").onclick = e => { const b = e.target.closest("[data-stage]"); if (!b) return; stage = b.dataset.stage; const y = scrollY; practice(area); scrollTo(0, y); };
   }
   const none = `<div class="card empty"><h3>No tasks at this stage yet</h3></div>`;
 
@@ -271,10 +270,14 @@
       after(); window.Dojo.toView();
     };
   }
+  const speakTitle = (s, n) => n === 1 ? s.part1.map(x => x[0]).join(", ") : s["part" + n].title;
+  const speakType = n => `Speaking – ${SPEAK[n][0].toLowerCase()}`;
+  // the page the student came from: the Speaking section of Skill Development or Speaking Practice in the B2 First pages
+  let from = "#speaking";
   function speakingTask(s, n) {
-    V.innerHTML = `${back("#speaking", "Speaking")}<div class="tk-head"><div class="tk-chips">${A.chip(4)}<span class="tk-type">Part ${n} · ${SPEAK[n][0]}</span><span class="tk-exam">${STAGE[s.stage]}</span><span class="tk-time">${A.ICON.clock}${SPEAK[n][1]} min</span></div>
-      <h2 translate="no">${A.esc(n === 1 ? s.part1.map(x => x[0]).join(", ") : n === 2 ? s.part2.title : n === 3 ? s.part3.title : s.part4.title)}</h2><p class="tk-intro">${SPEAK[n][2]}</p></div>${speakHTML(s, n)}
-      <div class="b2-steps"><span></span>${n < 4 ? `<a class="btn" href="#b2-s-${s.id}-${n + 1}">Next part ${A.ICON.arrow}</a>` : ""}</div>`;
+    V.innerHTML = `${back(from, from === "#speaking" ? "Speaking" : "Speaking Practice")}<div class="tk-head"><div class="tk-chips">${A.chip(4)}<span class="tk-exam">B2 First · Speaking Part ${n}</span><span class="tk-type">${speakType(n)}</span><span class="tk-time">${A.ICON.clock}${SPEAK[n][1]} min</span></div>
+      <h2 translate="no">${A.esc(speakTitle(s, n))}</h2><p class="tk-intro">${SPEAK[n][2]}</p></div>${speakHTML(s, n)}
+      ${n === 3 ? `<div class="b2-steps"><span></span><a class="btn" href="#b2-s-${s.id}-4">Next part ${A.ICON.arrow}</a></div>` : ""}`; // Part 4 is about the topic of Part 3
   }
   /* timers and recorder: one listener for all the Speaking pages */
   let count = null;
@@ -301,9 +304,11 @@
   const RE = /^b2(?:$|-(mocks|reading|use|writing|listening|speaking)$|-m(\d+)(?:-(rue|w|l|s))?$|-s-([a-z0-9-]+)-([1-4])$)/;
   window.addEventListener("beforeunload", e => { if (run && run.on) { e.preventDefault(); e.returnValue = ""; } });
   window.SkillsB2 = {
-    owns: h => h === "speaking" || RE.test(h),
-    tab: h => /^(speaking$|b2-speaking$|b2-s-)/.test(h) ? "speaking" : "exams",
-    speaking: speaking.length * 4,
+    owns: h => RE.test(h),
+    tab: h => h.startsWith("b2-s-") && from === "#speaking" ? "speaking" : "exams",
+    // the Speaking tasks for the lists of Skill Development, in the order of the parts; seen() = the student is on that list
+    speaking: [1, 2, 3, 4].flatMap(n => [...speaking].sort((a, b) => a.stage - b.stage).map(s => ({ level: 4, href: `#b2-s-${s.id}-${n}`, title: speakTitle(s, n), type: speakType(n), tag: `B2 First · Speaking Part ${n}`, time: SPEAK[n][1] }))),
+    seen() { from = "#speaking"; },
     // called before every change of page: false = stay on the paper that is under way
     leave() {
       if (run && run.on) {
@@ -315,9 +320,9 @@
     },
     render(h, view, api) {
       A = api; if (V !== view) { V = view; V.addEventListener("click", onClick); }
-      if (h === "speaking") return practice(AREAS.find(a => a[0] === h), true);
       const [, area, mn, pap, sid, sn] = RE.exec(h), m = mn && mocks.find(x => x.n === +mn), s = sid && speaking.find(x => x.id === sid);
       if (area === "mocks") return mockList();
+      if (area === "speaking") from = "#b2-speaking";
       if (area) return practice(AREAS.find(a => a[0] === area));
       if (m) return pap ? paper(m, pap) : mockPage(m);
       if (s) return speakingTask(s, +sn);
