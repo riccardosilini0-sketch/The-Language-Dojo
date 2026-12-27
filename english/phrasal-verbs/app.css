@@ -341,3 +341,8 @@ td.c-it{color:var(--stone);font-size:16px}
   .finish{padding:32px 24px}
   .slots{gap:18px}
 }
+
+/* word order: the words sit side by side and wrap */
+.tiles { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.tiles .opt.tile { width: auto; flex: 0 0 auto; padding: 8px 14px; min-height: 0; }
+.tiles .opt.tile:disabled { opacity: .35; }

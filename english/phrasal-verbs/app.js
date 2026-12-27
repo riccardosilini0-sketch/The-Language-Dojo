@@ -376,15 +376,16 @@
   /* ================= PRACTICE ================= */
   const EX = window.DojoEx;
   const MODES = {
-    mix: { kind: EX.TYPE.mixed, desc: "Answer questions of every type: meanings, particles, sentences and translation.", ex: "All question types" },
     mean: { kind: EX.TYPE.mc, desc: "Choose the Italian meaning of each phrasal verb.", ex: "give up → smettere, rinunciare" },
     pv: { kind: EX.TYPE.mc, desc: "Choose the English phrasal verb for each Italian meaning.", ex: "prendersi cura di → look after" },
     part: { kind: EX.TYPE.mc, desc: "Choose the missing particle in each sentence.", ex: "My dad gave ___ smoking. → up" },
     ctx: { kind: EX.TYPE.gaps, desc: "Complete each sentence with the correct form of the phrasal verb in brackets.", ex: "We ______ (set off) at six in the morning." },
-    ita: { kind: EX.TYPE.translation, desc: "Write the English phrasal verb for each Italian meaning.", ex: "sbrigarsi → hurry up" }
+    ita: { kind: EX.TYPE.translation, desc: "Write the English phrasal verb for each Italian meaning.", ex: "sbrigarsi → hurry up" },
+    sep: { kind: EX.TYPE.sorting, desc: "Decide where the object goes: can it go between the verb and the particle?", ex: "turn the light off → separable" },
+    order: { kind: EX.TYPE.wordOrder, desc: "Put the words in the correct order to make a sentence with the phrasal verb.", ex: "up / I / at seven / get → I get up at seven." }
   };
   // each exercise has its own name (no numbers: see assets/js/exercises.js)
-  Object.entries({ mix: "Phrasal Verbs: mixed practice", mean: "What does it mean?", pv: "Which phrasal verb?", part: "The missing particle", ctx: "Phrasal Verbs in context", ita: "From Italian to English" }).forEach(([k, t]) => { MODES[k].name = t; });
+  Object.entries({ sep: "Separable or not?", order: "Phrasal Verbs: word order", mean: "What does it mean?", pv: "Which phrasal verb?", part: "The missing particle", ctx: "Phrasal Verbs in context", ita: "From Italian to English" }).forEach(([k, t]) => { MODES[k].name = t; });
   // two meanings are "the same" when one starts with the other (tornare / tornare (indietro), scendere / scendere (da un mezzo pubblico)):
   // such phrasal verbs never appear together as options, and either is accepted in the translation exercise
   const closeTo = (m, n) => m === n || m.startsWith(n + " ") || n.startsWith(m + " ");
@@ -400,7 +401,16 @@
     const pool = shuffle(PARTICLES.filter(p => !bad.has(p) && p.includes(" ") === multi));
     return shuffle([v.particle, ...pool.slice(0, 3)]);
   }
+  const SEP = { s: "separable", i: "not separable", n: "no object" };
+  // word order: the words of an example sentence (the phrasal verb in it stays as one tile when it is not separated)
+  function orderQ(v) {
+    const ex = pick(v.ex)[0], plain = ex.replace(/[\[\]]/g, "");
+    const end = (plain.match(/[.?!]$/) || [""])[0], body = plain.slice(0, plain.length - end.length);
+    return { type: "order", v, plain, end, it: (v.ex.find(e => e[0] === ex) || [])[1] || "", tiles: shuffle(body.split(/\s+/)) };
+  }
   function makeQ(v, type) {
+    if (type === "sep") return { type, v, options: ["s", "i", "n"] };
+    if (type === "order") return orderQ(v);
     const blocks = oneBlock(v);
     if ((type === "part" || type === "ctx") && !blocks.length) type = "mean";
     if (type === "mean" || type === "pv") return { type, v, options: meaningOptions(v) };
@@ -416,9 +426,9 @@
     if (!src.length) return [];
     const list = [];
     while (list.length < n) for (const v of shuffle(src)) { if (src.length > 1 && list.length && list[list.length - 1] === v) continue; list.push(v); if (list.length >= n) break; }
-    return list.map(v => makeQ(v, mode === "mix" ? pick(["mean", "pv", "part", "ctx", "ita"]) : mode));
+    return list.map(v => makeQ(v, mode));
   }
-  const qz = { phase: "menu", mode: "mix", src: "all", ids: null, qs: [], i: 0, score: 0, answered: false, results: [] };
+  const qz = { phase: "menu", mode: "mean", src: "all", ids: null, qs: [], i: 0, score: 0, answered: false, results: [] };
   views.practice = {
     init() {
       const root = $("#view-practice");
@@ -429,6 +439,7 @@
         else if (a === "len") { Store.data.len = +b.dataset.n; this.render(); }
         else if (a === "src") { qz.src = b.dataset.s; this.render(); }
         else if (a === "opt") this.answerMC(+b.dataset.i);
+        else if (a === "tile") { const x = $(".slot input", root); if (x && !qz.answered) { x.value = (x.value.trim() + " " + b.textContent).trim(); b.disabled = true; } }
         else if (a === "check") this.answerWritten(false);
         else if (a === "skip") this.answerWritten(true);
         else if (a === "next") this.next();
@@ -449,6 +460,7 @@
     },
     show(p) { if (p && p.mode) { this.start(p.mode, p.src || "all"); return; } this.render(); },
     start(mode, src, ids) {
+      if (!MODES[mode]) mode = "mean"; // links saved before the mixed practice was removed
       qz.mode = mode; qz.src = src; qz.ids = ids || null;
       const pool = src === "ids" ? ids.map(i => PV[i]) : src === "practise" ? tricky() : POOL();
       qz.qs = buildQs(mode, pool, Math.min(Store.data.len, Math.max(pool.length * 2, 5)));
@@ -460,21 +472,23 @@
     record(q, ok, given) { qz.answered = true; if (ok) qz.score++; Store.data.quiz.answered++; if (ok) Store.data.quiz.correct++; qz.results.push({ q, ok, v: q.v, given }); recordAnswer(q.v, ok); },
     answerMC(i) {
       if (qz.answered) return; const q = qz.qs[qz.i], c = q.options[i]; if (c === undefined) return;
-      const right = q.type === "part" ? q.v.particle : q.v.id, val = o => q.type === "part" ? o : o.id, ok = val(c) === right;
+      const right = q.type === "part" ? q.v.particle : q.type === "sep" ? q.v.t : q.v.id, val = o => q.type === "part" || q.type === "sep" ? o : o.id, ok = val(c) === right;
       $$(".opt").forEach((b, j) => { b.disabled = true; if (val(q.options[j]) === right) b.classList.add("right"); else if (j === i) b.classList.add("wrong"); });
-      this.record(q, ok, q.type === "part" ? c : q.type === "mean" ? c.it : c.pv); this.feedback(q, ok);
+      this.record(q, ok, q.type === "part" ? c : q.type === "sep" ? SEP[c] : q.type === "mean" ? c.it : c.pv); this.feedback(q, ok);
     },
     answerWritten(skip) {
       if (qz.answered) return; const q = qz.qs[qz.i], v = q.v, el = $(".slot input"), given = skip ? "" : el.value;
       let ok, alt = null;
       if (q.type === "ctx") ok = norm(given) === norm(q.inside);
+      else if (q.type === "order") ok = norm(given.replace(/[.?!]\s*$/, "")) === norm(q.plain.replace(/[.?!]$/, ""));
       else {
         const g = norm(given).replace(/^to /, "");
         const hit = PV.find(x => norm(x.pv) === g && (x === v || sameMeaning(x, v)));
         ok = !!hit; if (hit && hit !== v) alt = hit;
       }
       el.disabled = true; el.classList.add(ok ? "right" : "wrong");
-      if (!ok) { const d = document.createElement("div"); d.className = "fix"; d.innerHTML = ICON.check + esc(q.type === "ctx" ? q.inside : v.pv); el.after(d); }
+      if (!ok) { const d = document.createElement("div"); d.className = "fix"; d.innerHTML = ICON.check + esc(q.type === "ctx" ? q.inside : q.type === "order" ? q.plain : v.pv); el.after(d); }
+      $$(".tile").forEach(t => { t.disabled = true; });
       this.record(q, ok, given.trim() || "—"); this.feedback(q, ok, alt);
     },
     feedback(q, ok, alt) {
@@ -530,6 +544,9 @@
         const [pre, post] = q.en.split(/\[[^\]]+\]/);
         body = `<p class="q-ask">Choose the missing particle.</p><div class="ctx-s" translate="no">${esc(pre)}${esc(q.verbPart)} <span class="blank">___</span>${esc(post)}</div><p class="ctx-it" translate="no">${esc(q.it)}</p>${opts(q.options)}`;
       }
+      else if (q.type === "sep") body = `<p class="q-ask">Can the object go between the verb and the particle?</p><div class="q-big pv">${esc(v.pv)} ${spk(v.pv, "lg")}</div><p class="ctx-it" translate="no">${esc(v.it)}</p>${opts(q.options.map(o => SEP[o]))}`;
+      else if (q.type === "order") body = `<div class="tiles" translate="no">${q.tiles.map(w => `<button type="button" class="opt tile" data-q="tile">${esc(w)}</button>`).join("")}</div>
+          <div class="slots" style="margin-top:10px"><div class="slot"><small>Sentence</small><input type="text" ${inp} aria-label="The sentence"></div></div><p class="ctx-it" translate="no">${esc(q.it)}</p>`;
       else if (q.type === "ctx") {
         const [pre, post] = q.en.split(/\[[^\]]+\]/);
         body = `<p class="q-ask">Write the correct form of the phrasal verb in brackets.</p>
@@ -537,7 +554,7 @@
           <p class="ctx-it">${esc(q.it)}</p>`;
       }
       else body = `<p class="q-ask">Write the English phrasal verb.</p><div class="q-big it">${esc(v.it)}</div><div class="slots" style="margin-top:0"><div class="slot"><small>Phrasal verb</small><input type="text" ${inp} aria-label="Phrasal verb" placeholder="Type here"></div></div>`;
-      const written = q.type === "ctx" || q.type === "ita";
+      const written = q.type === "ctx" || q.type === "ita" || q.type === "order";
       root.innerHTML = `<div class="q">
         <div class="q-top"><span class="sc">${qz.i + 1} / ${n}</span><div class="bar"><span style="width:${qz.i / n * 100}%;background:var(--shu)"></span></div><span class="sc">Score <b id="qscore">${qz.score}</b></span></div>
         <div class="card q-card">
