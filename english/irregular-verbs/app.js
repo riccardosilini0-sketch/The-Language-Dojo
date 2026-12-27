@@ -329,16 +329,16 @@
   /* Exercise headers (shared vocabulary in assets/js/exercises.js): TYPE (kind) · Title (name) · Instruction (desc) */
   const EX = window.DojoEx;
   const MODES = {
-    mix: { letter: "E", kind: EX.TYPE.mixed, desc: "Answer questions of every type: choose, complete and translate the verb forms.", ex: "All question types" },
     mc: { letter: "A", kind: EX.TYPE.mc, desc: "Choose the correct past simple or past participle of each verb.", ex: "go → went · goed · gone · goes" },
     gap: { letter: "B", kind: EX.TYPE.gaps, desc: "Write the missing form of each verb.", ex: "go – ______ – gone" },
     three: { letter: "C", kind: EX.TYPE.gaps, desc: "Write the two missing forms of each verb.", ex: "______ – went – ______" },
     ita: { letter: "D", kind: EX.TYPE.translation, desc: "Translate each Italian verb into English and write its three forms.", ex: "andare → go – went – gone" },
+    sort: { letter: "E", kind: EX.TYPE.sorting, desc: "Decide which pattern the three forms of each verb follow.", ex: "buy – bought – bought → A–B–B" },
     ctx: { letter: "F", kind: EX.TYPE.gaps, desc: "Complete each sentence with the past simple or the past participle of the verb in brackets.", ex: "We ______ (go) to the beach last Sunday." }
   };
   // "Irregular Verbs – 1" … in the order in which the exercises are listed
   // each exercise has its own name (no numbers: see assets/js/exercises.js)
-  Object.entries({ mix: "Irregular Verbs: mixed practice", mc: "Choose the right form", gap: "The missing form", three: "The two missing forms", ita: "From Italian to English", ctx: "Irregular Verbs in context" }).forEach(([k, t]) => { MODES[k].name = t; });
+  Object.entries({ sort: "Verb patterns", mc: "Choose the right form", gap: "The missing form", three: "The two missing forms", ita: "From Italian to English", ctx: "Irregular Verbs in context" }).forEach(([k, t]) => { MODES[k].name = t; });
   const NO_REGULAR = new Set(["be", "burn", "dream", "learn", "smell", "broadcast", "hang", "kneel", "light", "quit", "bet", "shine", "forecast", "show", "dig", "wind", "string", "wake", "speed", "cast"]);
   const regularize = b => /e$/.test(b) ? b + "d" : /[^aeiou]y$/.test(b) ? b.slice(0, -1) + "ied" : /^[^aeiou]*[aeiou][bdgklmnprt]$/.test(b) ? b + b.slice(-1) + "ed" : b + "ed";
   function buildOptions(v, target) {
@@ -373,7 +373,11 @@
     }[k];
     return d ? Object.assign({}, m, { desc: d[0], ex: d[1] }) : m;
   }
+  // the pattern of the three forms (first accepted form of each): cut–cut–cut, buy–bought–bought, go–went–gone, come–came–come
+  const PATTERNS = ["A–A–A (cut – cut – cut)", "A–B–B (buy – bought – bought)", "A–B–C (go – went – gone)", "A–B–A (come – came – come)"];
+  const patternOf = v => { const [a, b, c] = ["base", "past", "pp"].map(f => norm(String(v[f]).split("/")[0])); return a === b && b === c ? 0 : b === c ? 1 : a === c ? 3 : 2; };
   function makeQ(v, type) {
+    if (type === "sort") return { type, v, target: "pattern", options: PATTERNS };
     const F = FM(), one = F !== "all";
     if (type === "mc") { const target = one ? F : pick(["past", "pp"]); return { type, v, target, options: buildOptions(v, target) }; }
     if (type === "gap" || (type === "three" && one)) return one ? { type: "gap", v, missing: F, only: ["base", F] } : { type, v, missing: pick(FORMS) };
@@ -386,9 +390,9 @@
     const list = [];
     while (list.length < n) for (const v of shuffle(src)) { if (src.length > 1 && list.length && list[list.length - 1] === v) continue; list.push(v); if (list.length >= n) break; }
     const types = v => (FM() === "all" ? ["mc", "gap", "three", "ita"] : ["mc", "gap", "ita"]).concat(v.ex.length > (FM() === "pp" ? 1 : 0) ? ["ctx"] : []);
-    return list.map(v => makeQ(v, mode === "mix" ? pick(types(v)) : mode === "ctx" && !types(v).includes("ctx") ? "gap" : mode));
+    return list.map(v => makeQ(v, mode === "ctx" && !types(v).includes("ctx") ? "gap" : mode));
   }
-  const qz = { phase: "menu", mode: "mix", src: "all", ids: null, qs: [], i: 0, score: 0, answered: false, results: [] };
+  const qz = { phase: "menu", mode: "mc", src: "all", ids: null, qs: [], i: 0, score: 0, answered: false, results: [] };
   views.practice = {
     init() {
       const root = $("#view-practice");
@@ -422,6 +426,7 @@
     },
     show(p) { if (p && p.mode) { this.start(p.mode, p.src || "all"); return; } this.render(); },
     start(mode, src, ids) {
+      if (!MODES[mode]) mode = "mc"; // links saved before the mixed practice was removed
       qz.mode = mode; qz.src = src; qz.ids = ids || null;
       const pool = src === "ids" ? ids.map(i => VERBS[i]) : src === "practise" ? tricky() : POOL();
       const n = src === "all" ? Math.min(Store.data.len, Math.max(pool.length * 2, 5)) : Math.min(Store.data.len, Math.max(pool.length * 2, 5));
@@ -443,7 +448,7 @@
     },
     answerMC(i) {
       if (qz.answered) return; const q = qz.qs[qz.i], c = q.options[i]; if (c === undefined) return;
-      const right = norm(q.v[q.target]), ok = norm(c) === right;
+      const right = q.type === "sort" ? norm(PATTERNS[patternOf(q.v)]) : norm(q.v[q.target]), ok = norm(c) === right;
       $$(".opt").forEach((b, j) => { b.disabled = true; if (norm(q.options[j]) === right) b.classList.add("right"); else if (j === i) b.classList.add("wrong"); });
       this.record(q, ok, q.v, c); this.feedback(q, ok);
     },
@@ -510,7 +515,8 @@
       const inp = `autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"`;
       const slot = (f, given) => `<div class="slot"><small>${LABEL[f]}</small>${given ? `<div class="given">${esc(v[f])} ${spkForm(v, f, "sm")}</div>` : `<input type="text" data-f="${f}" ${inp} aria-label="${LABEL[f]}" placeholder="Type here">`}</div>`;
       let body;
-      if (q.type === "mc") body = `<p class="q-ask">What is the <b>${LABEL[q.target].toLowerCase()}</b> of this verb?</p><div class="q-big">${esc(v.base)} ${spkForm(v, "base", "lg")}</div>
+      if (q.type === "sort") body = `<div class="q-big">${esc(v.base)} – ${esc(v.past)} – ${esc(v.pp)} ${spkForm(v, "base", "lg")}</div><div class="opts">${q.options.map((o, i) => `<button type="button" class="opt" data-q="opt" data-i="${i}">${esc(o)}</button>`).join("")}</div>`;
+      else if (q.type === "mc") body = `<p class="q-ask">What is the <b>${LABEL[q.target].toLowerCase()}</b> of this verb?</p><div class="q-big">${esc(v.base)} ${spkForm(v, "base", "lg")}</div>
         <div class="opts">${q.options.map((o, i) => `<button type="button" class="opt" data-q="opt" data-i="${i}">${esc(o)}</button>`).join("")}</div>`;
       else if (q.type === "gap") body = `<p class="q-ask">Write the <b>${q.only ? LABEL[q.missing].toLowerCase() : "missing form"}</b>.</p><div class="slots">${(q.only || FORMS).map(f => slot(f, f !== q.missing)).join("")}</div>`;
       else if (q.type === "three") body = `<p class="q-ask">Here is the <b>${LABEL[q.given].toLowerCase()}</b>. Write the other two forms.</p><div class="slots">${FORMS.map(f => slot(f, f === q.given)).join("")}</div>`;
