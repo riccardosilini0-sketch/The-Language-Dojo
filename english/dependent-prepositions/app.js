@@ -45,7 +45,11 @@
   };
   const TOPIC_OF = {
     "w-verbs-mc": "verbs", "y-verbs-gap": "verbs", "w-adjectives-gap": "adjectives", "y-feelings-mc": "adjectives",
-    "y-nouns-mc": "nouns", "o-nouns-gap": "nouns", "w-which-one": "confused", "pack-confused": "confused"
+    "y-nouns-mc": "nouns", "o-nouns-gap": "nouns", "w-which-one": "confused", "pack-confused": "confused",
+    "y-errors": "verbs", "o-transform": "verbs", "w-halves": "verbs", "verb-translate": "verbs",
+    "adj-errors": "adjectives", "adj-transform": "adjectives", "adj-halves": "adjectives", "adj-translate": "adjectives",
+    "noun-errors": "nouns", "noun-transform": "nouns", "noun-halves": "nouns", "noun-translate": "nouns",
+    "conf-gap": "confused", "conf-errors": "confused"
   };
   const TEXT_TITLE = { "o-cloze": "My first summer job", "pack-cloze": "A new life in Dublin" };
   const SPECIFIC = { "pack-combo": "Complete the sentences with the words in brackets: add the correct preposition and use the right form of the second word." };

@@ -38,15 +38,7 @@ window.DepPrep.batteries = (window.DepPrep.batteries || []).concat([
       ["Are you ready ___ the test?", [["for"]], "ready for"],
       ["Mum is worried ___ Grandma because she’s ill.", [["about"]], "worried about sb"]
     ] },
-  { id: "w-halves", source: "dojo", type: "halves", belt: 1,
-    title: "Everyday combinations", goal: "Match each beginning with its ending.",
-    left: ["Thank you", "My little brother is scared", "We arrived", "I share a bedroom", "This jacket belongs",
-      "Sofia is very good", "Don’t worry", "I’m really excited", "Could you look", "Everyone smiled"],
-    right: ["about the test – it’s easy.", "after the baby for an hour?", "at me when I walked in.", "at playing the piano.", "about the party tomorrow!",
-      "for your help.", "in Paris at midnight.", "of thunderstorms.", "to my sister.", "with my brother."],
-    answers: ["f", "h", "g", "j", "i", "d", "a", "e", "b", "c"],
-    why: ["thank sb for sth", "scared of", "arrive in a city", "share sth with sb", "belong to", "good at + -ing", "worry about", "excited about", "look after", "smile at sb"] },
-  { id: "w-which-one", source: "dojo", type: "mc", belt: 1,
+    { id: "w-which-one", source: "dojo", type: "mc", belt: 1,
     title: "Which one?", goal: "Two possible prepositions: only one is correct.",
     items: [
       ["Swimming is good ___ your back.", ["for", "at"], 0, "good for = beneficial"],
@@ -96,21 +88,7 @@ window.DepPrep.batteries = (window.DepPrep.batteries || []).concat([
       ["Do you believe ___ ghosts?", [["in"]], "believe in"],
       ["I can’t choose ___ pizza and pasta – they both look amazing!", [["between"]], "choose between A and B"]
     ] },
-  { id: "y-errors", source: "dojo", type: "correct", belt: 2,
-    title: "Spot the mistake", goal: "Find the wrong preposition and write the correct sentence.",
-    items: [
-      ["I’m very interested on science fiction.", ["I'm very interested in science fiction."], "interested in"],
-      ["She’s married with a famous actor.", ["She's married to a famous actor."], "married to"],
-      ["We arrived to Milan at nine o’clock.", ["We arrived in Milan at nine o'clock."], "arrive in a city (never ‘arrive to’)"],
-      ["I’m not very good in maths.", ["I'm not very good at maths."], "good at"],
-      ["This book is different of the film.", ["This book is different from the film.", "This book is different to the film."], "different from"],
-      ["Can you explain me the difference of these two words?", ["Can you explain the difference between these two words?", "Can you explain to me the difference between these two words?"], "the difference between A and B; explain sth to sb (never ‘explain me’)"],
-      ["My parents are very proud for me.", ["My parents are very proud of me."], "proud of"],
-      ["He’s always complaining for the food.", ["He's always complaining about the food."], "complain about"],
-      ["Thank you about the lovely present.", ["Thank you for the lovely present."], "thank sb for sth"],
-      ["I spend a lot of time in social media.", ["I spend a lot of time on social media."], "spend time on sth (here: on social media)"]
-    ] },
-  { id: "y-nouns-mc", source: "dojo", type: "mc", belt: 2,
+    { id: "y-nouns-mc", source: "dojo", type: "mc", belt: 2,
     title: "Nouns: first steps", goal: "Common nouns that are followed by a preposition.",
     items: [
       ["What’s the reason ___ your decision?", ["for", "of", "to", "about"], 0, "reason for"],
@@ -154,34 +132,4 @@ window.DepPrep.batteries = (window.DepPrep.batteries || []).concat([
       [["with"], "deal with"], [["for"], "responsible for + -ing"], [["about"], "complain about"], [["to"], "kind to sb"],
       [["on"], "congratulate sb on sth"], [["with"], "relationship with sb"], [["with"], "share sth with sb"], [["of"], "proud of"]
     ] },
-  { id: "o-errors", source: "dojo", type: "correct", belt: 3,
-    title: "Advanced error correction", goal: "Less frequent but very useful combinations: find and correct the mistake.",
-    items: [
-      ["My uncle insisted to pay for everyone’s dinner.", ["My uncle insisted on paying for everyone's dinner."], "insist on + -ing"],
-      ["She has suffered of migraines since she was a teenager.", ["She has suffered from migraines since she was a teenager."], "suffer from"],
-      ["The course consists in five modules and a final project.", ["The course consists of five modules and a final project."], "consist of"],
-      ["Who is going to deal about the complaints?", ["Who is going to deal with the complaints?"], "deal with"],
-      ["Most people aren’t aware about the risks.", ["Most people aren't aware of the risks."], "aware of"],
-      ["I don’t think he’s capable to lie.", ["I don't think he's capable of lying."], "capable of + -ing"],
-      ["The police accused him for stealing the car.", ["The police accused him of stealing the car."], "accuse sb of + -ing"],
-      ["We congratulated them for their engagement.", ["We congratulated them on their engagement."], "congratulate sb on sth"],
-      ["Many parents object against the new timetable.", ["Many parents object to the new timetable."], "object to"],
-      ["The storm resulted to power cuts across the city.", ["The storm resulted in power cuts across the city."], "result in"],
-      ["This shop specialises on handmade jewellery.", ["This shop specialises in handmade jewellery.", "This shop specializes in handmade jewelry.", "This shop specializes in handmade jewellery."], "specialise in"],
-      ["It took her months to recover of the accident.", ["It took her months to recover from the accident."], "recover from"]
-    ] },
-  { id: "o-transform", source: "dojo", type: "transform", belt: 3,
-    title: "Say it another way", goal: "Rewrite each sentence with a dependent preposition, using the word given.",
-    items: [
-      ["Paola is the person who looks after the finances.", "RESPONSIBLE", "Paola", "the finances.", ["is responsible for"], "be responsible for"],
-      ["I know about the problem.", "AWARE", "I", "the problem.", ["am aware of", "'m aware of"], "be aware of"],
-      ["He always wants to drive, whatever we say.", "INSISTS", "He always", "driving, whatever we say.", ["insists on"], "insist on + -ing"],
-      ["My grandmother has back problems.", "SUFFERS", "My grandmother", "back problems.", ["suffers from"], "suffer from"],
-      ["I really want to see you again soon.", "FORWARD", "I’m really", "you again soon.", ["looking forward to seeing"], "look forward to + -ing"],
-      ["The team has twelve players.", "CONSISTS", "The team", "twelve players.", ["consists of"], "consist of"],
-      ["Getting up early isn’t a problem for me any more.", "USED", "I’m", "up early now.", ["used to getting"], "be used to + -ing"],
-      ["Why did the train stop?", "REASON", "What was the", "the train stopping?", ["reason for"], "reason for"],
-      ["She managed to pass the exam at her first attempt.", "SUCCEEDED", "She", "the exam at her first attempt.", ["succeeded in passing"], "succeed in + -ing"],
-      ["The people of the two towns don’t get on well.", "RELATIONSHIP", "The", "the two towns is not good.", ["relationship between"], "relationship between A and B"]
-    ] }
-]);
+    ]);
