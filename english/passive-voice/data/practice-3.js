@@ -27,7 +27,8 @@ P({ id: "hd-mc", lesson: "have-done", type: "mc", belt: 4, items: [
   ["Has Sam ___ his motorcycle repaired recently?", ["had", "have", "having"], 0, "Present perfect: [has had … repaired]."],
   ["I ___ my teeth cleaned every six months.", ["have", "make", "do"], 0, "Have something done (routine): [have my teeth cleaned]."],
   ["She cut her hair ___.", ["herself", "by the hairdresser", "at the hairdresser's done"], 0, "Active: she did it herself. If someone else did it: She had her hair cut."],
-  ["Would you have your next party ___ by professionals?", ["organised", "organise", "organising"], 0, "Have + object + past participle: [organised]."]
+  ["Would you have your next party ___ by professionals?", ["organised", "organise", "organising"], 0, "Have + object + past participle: [organised]."],
+  ["I'm ___ my car serviced tomorrow.", ["having", "making", "doing"], 0, "Have something done: [having my car serviced]."]
 ] });
 P({ id: "hd-transform", lesson: "have-done", type: "transform", belt: 4, items: [
   ["A mechanic is repairing my car.", "HAVING", "I", "repaired.", ["am having my car", "'m having my car"], "Present continuous: [am having my car repaired]."],
@@ -69,7 +70,8 @@ P({ id: "rep-rewrite", lesson: "reporting", type: "rewrite", belt: 5, instr: "Re
   ["People believe that the fire started in the kitchen.", ["The fire is believed to have started in the kitchen."], "Earlier action: [is believed to have started].", "The fire"],
   ["It is thought that the prisoner escaped last night.", ["The prisoner is thought to have escaped last night."], "Earlier action: [is thought to have escaped].", "The prisoner"],
   ["It is known that she speaks six languages.", ["She is known to speak six languages.", "She's known to speak six languages."], "[is known to speak].", "She"],
-  ["It was reported that the minister had resigned.", ["The minister was reported to have resigned."], "Earlier than the report: [was reported to have resigned].", "The minister"]
+  ["It was reported that the minister had resigned.", ["The minister was reported to have resigned."], "Earlier than the report: [was reported to have resigned].", "The minister"],
+  ["People say that the house is haunted.", ["The house is said to be haunted.", "It is said that the house is haunted."], "Reporting verb: [is said to be].", "The house"]
 ] });
 P({ id: "rep-supposed", lesson: "reporting", type: "rewrite", belt: 5, instr: "Turn the rules and instructions into sentences with be (not) supposed to, using the verb in brackets and the subject given.", items: [
   ["No cheating during the tests. (not suppose) – You", ["You're not supposed to cheat during the tests.", "You are not supposed to cheat during the tests.", "You aren't supposed to cheat during the tests."], "[are not supposed to] + base form.", "You"],
@@ -97,7 +99,9 @@ P({ id: "adv-mc", lesson: "advanced", type: "mc", belt: 5, items: [
   ["My grandmother's flat ___ broken into while she was on holiday.", ["got", "had", "did"], 0, "Get-passive for an unwelcome event: [got broken into]."],
   ["What is this sauce made ___?", ["of", "by", "at"], 0, "Material: [made of]."],
   ["The new employee was laughed ___ when he arrived in a suit.", ["at", "about", "to"], 0, "Laugh at sb → [was laughed at]."],
-  ["The old man ___ to have been seen near the station.", ["was reported", "reported", "was reporting"], 0, "Reporting verb in the passive: [was reported to have been seen]."]
+  ["The old man ___ to have been seen near the station.", ["was reported", "reported", "was reporting"], 0, "Reporting verb in the passive: [was reported to have been seen]."],
+  ["The children ___ to stay up late on Saturdays.", ["are allowed", "are let", "let"], 0, "Let has no passive: [are allowed to]."],
+  ["My phone ___ stolen at the station, so I couldn't call you.", ["got", "had", "made"], 0, "Get-passive: [got stolen]."]
 ] });
 P({ id: "adv-errors", lesson: "advanced", type: "correct", belt: 5, items: [
   ["The children were looked by a babysitter.", ["The children were looked after by a babysitter."], "Look after: keep the preposition: [were looked after]."],
@@ -113,7 +117,7 @@ P({ id: "adv-errors", lesson: "advanced", type: "correct", belt: 5, items: [
 ] });
 
 /* ---------- mixed review ---------- */
-P({ id: "review-yellow", lesson: "review", type: "text", belt: 3, title: "The story of chocolate",
+P({ id: "review-yellow", lesson: "all-tenses", type: "text", belt: 3, title: "The story of chocolate", instr: "Read the whole text first, then complete each gap with the correct form of the verb in brackets: active or passive, in the right tense.",
   parts: [
     ["", "Chocolate {1} (make) from the seeds of the cacao tree, which {2} (grow) only in hot, humid regions near the equator. The Maya and the Aztecs {3} (drink) chocolate thousands of years ago, but their drink was bitter and spicy."],
     ["", "Cacao beans {4} (bring) to Europe in the sixteenth century, and soon sugar {5} (add) to make the drink sweeter. For a long time chocolate {6} (consider) a luxury, and it {7} (enjoy) only by the rich."],
@@ -133,7 +137,7 @@ P({ id: "review-yellow", lesson: "review", type: "text", belt: 3, title: "The st
     [["are eaten"], "Present fact, passive: [are eaten]."],
     [["are being invented", "are invented"], "In progress around now: [are being invented]."]
   ] });
-P({ id: "review-green", lesson: "review", type: "text", belt: 4, title: "A museum robbery",
+P({ id: "review-green", lesson: "all-tenses", type: "text", belt: 4, title: "A museum robbery", instr: "Read the whole text first, then complete each gap with the correct form of the verb in brackets: active or passive, in the right tense.",
   parts: [
     ["", "A valuable painting {1} (steal) from the City Museum last night. The theft {2} (discover) at six o'clock this morning, when a cleaner {3} (notice) that the frame was empty."],
     ["", "According to the police, the thieves {4} (enter) the building through a window on the first floor, which {5} (leave) open. The alarm system {6} (repair) at the time, so it {7} (not / go off)."],
@@ -153,31 +157,3 @@ P({ id: "review-green", lesson: "review", type: "text", belt: 4, title: "A museu
     [["have been examined", "are being examined"], "Present perfect passive: [have been examined]."],
     [["will be closed", "has been closed", "is closed", "is going to be closed"], "Until further notice: [will be closed] / has been closed."]
   ] });
-P({ id: "review-blue", lesson: "review", type: "mc", belt: 5, items: [
-  ["The suspect ___ to have left the country.", ["is believed", "believes", "is believing"], 0, "Personal construction: [is believed to have left]."],
-  ["I'm ___ my car serviced tomorrow.", ["having", "making", "doing"], 0, "Have something done: [having my car serviced]."],
-  ["She ___ a scholarship to study in Boston.", ["has been awarded", "has awarded", "has been awarded to"], 0, "Two objects, personal construction: [has been awarded]."],
-  ["The children ___ to stay up late on Saturdays.", ["are allowed", "are let", "let"], 0, "Let has no passive: [are allowed to]."],
-  ["Nothing ___ since the new manager arrived.", ["has been done", "has done", "was doing"], 0, "Present perfect passive: [has been done]."],
-  ["The documents should ___ yesterday.", ["have been sent", "be sent", "have sent"], 0, "Past modal passive: [should have been sent]."],
-  ["I can't stand ___ what to do.", ["being told", "to tell", "be told"], 0, "Can't stand + passive -ing: [being told]."],
-  ["It ___ that the economy will grow next year.", ["is expected", "expects", "is expecting"], 0, "Impersonal construction: [It is expected that…]"],
-  ["The old factory ___ into a museum at the moment.", ["is being turned", "is turning", "has turned"], 0, "In progress: present continuous passive."],
-  ["By the time we arrived, all the cake ___.", ["had been eaten", "has been eaten", "was eating"], 0, "Before a past moment: past perfect passive."],
-  ["The new rules ___ to all the staff last week.", ["were explained", "were explained them", "explained"], 0, "Explain: thing as subject + to."],
-  ["My phone ___ stolen at the station, so I couldn't call you.", ["got", "had", "made"], 0, "Get-passive: [got stolen]."]
-] });
-P({ id: "review-rewrite", lesson: "review", type: "rewrite", belt: 4, instr: "Rewrite the sentences in the passive. Pay attention to the tense and to verbs with two objects. Use by + agent only when it is important.", items: [
-  ["The shop on the corner doesn't sell the latest gadgets.", ["The latest gadgets aren't sold in the shop on the corner.", "The latest gadgets are not sold in the shop on the corner.", "The latest gadgets aren't sold by the shop on the corner.", "The latest gadgets are not sold by the shop on the corner."], "Present simple passive, negative.", "The latest gadgets"],
-  ["Technology makes our working life much easier.", ["Our working life is made much easier by technology."], "Present simple passive; the agent (technology) is important.", "Our working life"],
-  ["Has the doctor asked you to fit an app to help you regulate your eating habits?", ["Have you been asked by the doctor to fit an app to help you regulate your eating habits?", "Have you been asked to fit an app to help you regulate your eating habits?"], "Present perfect passive question: [Have you been asked…?]", "Have you"],
-  ["The parents sent an email to the headmaster.", ["The headmaster was sent an email by the parents.", "An email was sent to the headmaster by the parents.", "The headmaster was sent an email.", "An email was sent to the headmaster."], "Two objects: personal or impersonal construction.", "The headmaster"],
-  ["They will show an interesting documentary to the students.", ["The students will be shown an interesting documentary.", "An interesting documentary will be shown to the students."], "Future passive, two objects.", "The students"],
-  ["Someone was following me.", ["I was being followed."], "Past continuous passive.", "I"],
-  ["They had already sold all the tickets.", ["All the tickets had already been sold."], "Past perfect passive.", "All the tickets"],
-  ["You must keep this medicine in the fridge.", ["This medicine must be kept in the fridge."], "Modal passive: [must be kept].", "This medicine"],
-  ["Green plants produce carbohydrates in the presence of light.", ["Carbohydrates are produced by green plants in the presence of light."], "Process with an important agent.", "Carbohydrates"],
-  ["They first published Freud's ‘Interpretation of Dreams’ in 1899.", ["Freud's ‘Interpretation of Dreams’ was first published in 1899."], "Historical event, past simple passive.", "Freud's ‘Interpretation of Dreams’"],
-  ["Someone has heated the solution to 90 °C.", ["The solution has been heated to 90 °C."], "Present perfect passive, process.", "The solution"],
-  ["People say that the house is haunted.", ["The house is said to be haunted.", "It is said that the house is haunted."], "Reporting verb: [is said to be].", "The house"]
-] });

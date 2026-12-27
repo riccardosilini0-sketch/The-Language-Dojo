@@ -87,7 +87,11 @@ P({ id: "cp-rewrite", lesson: "continuous-perfect", type: "rewrite", belt: 3, it
   ["Someone had stolen the money before the guards arrived.", ["The money had been stolen before the guards arrived."], "Past perfect passive.", "The money"],
   ["They are building a new stadium.", ["A new stadium is being built."], "Present continuous passive.", "A new stadium"],
   ["Nobody has used this room for years.", ["This room hasn't been used for years.", "This room has not been used for years."], "Negative present perfect passive.", "This room"],
-  ["They were keeping the honeybees in a humid room.", ["The honeybees were being kept in a humid room."], "Past continuous passive: [were being kept].", "The honeybees"]
+  ["They were keeping the honeybees in a humid room.", ["The honeybees were being kept in a humid room."], "Past continuous passive: [were being kept].", "The honeybees"],
+  ["Has the doctor asked you to fit an app to help you regulate your eating habits?", ["Have you been asked by the doctor to fit an app to help you regulate your eating habits?", "Have you been asked to fit an app to help you regulate your eating habits?"], "Present perfect passive question: [Have you been asked…?]", "Have you"],
+  ["Someone was following me.", ["I was being followed."], "Past continuous passive.", "I"],
+  ["They had already sold all the tickets.", ["All the tickets had already been sold."], "Past perfect passive.", "All the tickets"],
+  ["Someone has heated the solution to 90 °C.", ["The solution has been heated to 90 °C."], "Present perfect passive, process.", "The solution"]
 ] });
 P({ id: "cp-mc", lesson: "continuous-perfect", type: "mc", belt: 3, items: [
   ["The road is closed because it ___.", ["is being repaired", "has being repaired", "is been repaired"], 0, "In progress: [is being repaired]."],
@@ -101,7 +105,10 @@ P({ id: "cp-mc", lesson: "continuous-perfect", type: "mc", belt: 3, items: [
   ["The patients ___ by a new doctor this week.", ["are being treated", "are treating", "have treated"], 0, "Temporary, in progress: [are being treated]."],
   ["Yesterday the documents ___ because the computer broke down.", ["weren't prepared", "haven't been prepared", "aren't being prepared"], 0, "Finished past time (yesterday): past simple passive."],
   ["Two people ___ in the accident so far.", ["have been injured", "are injuring", "had injured"], 0, "So far + present perfect passive."],
-  ["The suspect ___ when the journalists arrived.", ["was being interviewed", "has been interviewed", "is interviewed"], 0, "In progress at a past moment: [was being interviewed]."]
+  ["The suspect ___ when the journalists arrived.", ["was being interviewed", "has been interviewed", "is interviewed"], 0, "In progress at a past moment: [was being interviewed]."],
+  ["Nothing ___ since the new manager arrived.", ["has been done", "has done", "was doing"], 0, "Present perfect passive: [has been done]."],
+  ["The old factory ___ into a museum at the moment.", ["is being turned", "is turning", "has turned"], 0, "In progress: present continuous passive."],
+  ["By the time we arrived, all the cake ___.", ["had been eaten", "has been eaten", "was eating"], 0, "Before a past moment: past perfect passive."]
 ] });
 
 /* ---------- every tense ---------- */
@@ -130,7 +137,10 @@ P({ id: "at-rewrite", lesson: "all-tenses", type: "rewrite", belt: 4, items: [
   ["They would publish the article if it were true.", ["The article would be published if it were true."], "Conditional passive.", "The article"],
   ["They will deliver your sofa next week.", ["Your sofa will be delivered next week."], "Future passive.", "Your sofa"],
   ["Someone would have found the mistake if they had checked.", ["The mistake would have been found if they had checked."], "Past conditional passive.", "The mistake"],
-  ["They are going to open a new shopping centre.", ["A new shopping centre is going to be opened."], "Going to + be + past participle.", "A new shopping centre"]
+  ["They are going to open a new shopping centre.", ["A new shopping centre is going to be opened."], "Going to + be + past participle.", "A new shopping centre"],
+  ["The shop on the corner doesn't sell the latest gadgets.", ["The latest gadgets aren't sold in the shop on the corner.", "The latest gadgets are not sold in the shop on the corner.", "The latest gadgets aren't sold by the shop on the corner.", "The latest gadgets are not sold by the shop on the corner."], "Present simple passive, negative.", "The latest gadgets"],
+  ["Technology makes our working life much easier.", ["Our working life is made much easier by technology."], "Present simple passive; the agent (technology) is important.", "Our working life"],
+  ["They first published Freud's ‘Interpretation of Dreams’ in 1899.", ["Freud's ‘Interpretation of Dreams’ was first published in 1899."], "Historical event, past simple passive.", "Freud's ‘Interpretation of Dreams’"]
 ] });
 P({ id: "at-mc", lesson: "all-tenses", type: "mc", belt: 4, items: [
   ["The bridge ___ by the end of next year.", ["will have been finished", "will be finishing", "has been finished"], 0, "Completed before a future time: future perfect passive."],

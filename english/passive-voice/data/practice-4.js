@@ -27,7 +27,8 @@ P({ id: "mod-mc", lesson: "modals", type: "mc", belt: 3, items: [
   ["The money can't ___: the safe was still locked.", ["have been stolen", "be stolen", "have stolen"], 0, "Negative past deduction: [can't have been stolen]."],
   ["The tickets have to ___ in advance.", ["be booked", "book", "booked"], 0, "Semi-modal + passive: [have to be booked]."],
   ["The new road will ___ by next summer.", ["have been finished", "be finishing", "have finished"], 0, "Future perfect passive: [will have been finished]."],
-  ["Something must ___ about the noise.", ["be done", "do", "been done"], 0, "[must be done]."]
+  ["Something must ___ about the noise.", ["be done", "do", "been done"], 0, "[must be done]."],
+  ["The documents should ___ yesterday.", ["have been sent", "be sent", "have sent"], 0, "Past modal passive: [should have been sent]."]
 ] });
 
 P({ id: "ig-rewrite", lesson: "infinitive-gerund", type: "rewrite", belt: 5, instr: "Rewrite each sentence using a passive infinitive or a passive -ing form, starting as shown.", items: [
@@ -68,7 +69,9 @@ P({ id: "rep-mc", lesson: "reporting", type: "mc", belt: 5, items: [
   ["The painting is believed ___ in the 15th century.", ["to have been painted", "to paint", "to have painted"], 0, "Earlier, passive: [to have been painted]."],
   ["They were supposed ___ an hour ago. Where are they?", ["to arrive", "arriving", "that they arrive"], 0, "Expectation not fulfilled: [were supposed to arrive]."],
   ["The company is reported ___ millions last year.", ["to have lost", "to lose", "losing"], 0, "Earlier action: [to have lost]."],
-  ["It ___ that over a hundred people were injured.", ["was reported", "reported", "was reporting"], 0, "Impersonal construction, past: [It was reported that…]"]
+  ["It ___ that over a hundred people were injured.", ["was reported", "reported", "was reporting"], 0, "Impersonal construction, past: [It was reported that…]"],
+  ["The suspect ___ to have left the country.", ["is believed", "believes", "is believing"], 0, "Personal construction: [is believed to have left]."],
+  ["It ___ that the economy will grow next year.", ["is expected", "expects", "is expecting"], 0, "Impersonal construction: [It is expected that…]"]
 ] });
 
 P({ id: "cp-text", lesson: "continuous-perfect", type: "text", belt: 4, title: "Our school is changing",

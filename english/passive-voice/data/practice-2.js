@@ -27,7 +27,8 @@ P({ id: "mod-rewrite", lesson: "modals", type: "rewrite", belt: 4, items: [
   ["They could have prevented the accident.", ["The accident could have been prevented."], "[could have been prevented].", "The accident"],
   ["Someone must have broken the lock.", ["The lock must have been broken."], "[must have been broken].", "The lock"],
   ["You need to print the tickets before you go.", ["The tickets need to be printed before you go."], "[need to be printed].", "The tickets"],
-  ["They may not finish the new road before the summer.", ["The new road may not be finished before the summer."], "[may not be finished].", "The new road"]
+  ["They may not finish the new road before the summer.", ["The new road may not be finished before the summer."], "[may not be finished].", "The new road"],
+  ["You must keep this medicine in the fridge.", ["This medicine must be kept in the fridge."], "Modal passive: [must be kept].", "This medicine"]
 ] });
 
 /* ---------- infinitives and gerunds ---------- */
@@ -43,7 +44,8 @@ P({ id: "ig-mc", lesson: "infinitive-gerund", type: "mc", belt: 4, items: [
   ["I expect ___ on time.", ["to be paid", "being paid", "to pay by"], 0, "Expect + passive infinitive: [to be paid]."],
   ["I remember ___ to the zoo when I was little.", ["being taken", "to be taken", "taking"], 0, "Remember (a past experience) + passive -ing: [being taken]."],
   ["The children enjoyed ___ stories by their grandfather.", ["being told", "to be told", "telling"], 0, "Enjoy + passive -ing: [being told]."],
-  ["She hopes ___ for the national team.", ["to be selected", "being selected", "to select"], 0, "Hope + passive infinitive: [to be selected]."]
+  ["She hopes ___ for the national team.", ["to be selected", "being selected", "to select"], 0, "Hope + passive infinitive: [to be selected]."],
+  ["I can't stand ___ what to do.", ["being told", "to tell", "be told"], 0, "Can't stand + passive -ing: [being told]."]
 ] });
 P({ id: "ig-gap", lesson: "infinitive-gerund", type: "gap", belt: 4, instr: "Complete the sentences with the passive infinitive (to be done / to have been done) or the passive -ing form (being done / having been done) of the verbs in brackets.", items: [
   ["I'd love ___ (invite) to their wedding.", [["to be invited"]], "Would love + [to be invited]."],
@@ -87,7 +89,8 @@ P({ id: "by-rewrite", lesson: "by-agent", type: "rewrite", belt: 3, instr: "Rewr
   ["Thousands of fans welcomed the team at the airport.", ["The team was welcomed at the airport by thousands of fans.", "The team were welcomed at the airport by thousands of fans.", "The team was welcomed by thousands of fans at the airport.", "The team were welcomed by thousands of fans at the airport."], "Important agent: keep it.", "The team"],
   ["You can't do this exercise without a calculator.", ["This exercise can't be done without a calculator.", "This exercise cannot be done without a calculator."], "General you: leave it out.", "This exercise"],
   ["Lightning struck the tree.", ["The tree was struck by lightning."], "The agent explains what happened: keep it.", "The tree"],
-  ["Nobody has cleaned this room for weeks.", ["This room hasn't been cleaned for weeks.", "This room has not been cleaned for weeks."], "Nobody: negative passive without agent.", "This room"]
+  ["Nobody has cleaned this room for weeks.", ["This room hasn't been cleaned for weeks.", "This room has not been cleaned for weeks."], "Nobody: negative passive without agent.", "This room"],
+  ["Green plants produce carbohydrates in the presence of light.", ["Carbohydrates are produced by green plants in the presence of light."], "Process with an important agent.", "Carbohydrates"]
 ] });
 
 /* ---------- two objects ---------- */
@@ -103,7 +106,9 @@ P({ id: "two-rewrite", lesson: "two-objects", type: "rewrite", belt: 4, instr: "
   ["They promised me a pay rise.", ["I was promised a pay rise."], "[was promised].", "I"],
   ["Someone told the students the exam date.", ["The students were told the exam date."], "[were told].", "The students"],
   ["Mrs Rossi teaches us English.", ["We are taught English by Mrs Rossi."], "Present simple: [are taught]; the teacher is important.", "We"],
-  ["They have offered my brother a scholarship.", ["My brother has been offered a scholarship."], "[has been offered].", "My brother"]
+  ["They have offered my brother a scholarship.", ["My brother has been offered a scholarship."], "[has been offered].", "My brother"],
+  ["The parents sent an email to the headmaster.", ["The headmaster was sent an email by the parents.", "An email was sent to the headmaster by the parents.", "The headmaster was sent an email.", "An email was sent to the headmaster."], "Two objects: personal or impersonal construction.", "The headmaster"],
+  ["They will show an interesting documentary to the students.", ["The students will be shown an interesting documentary.", "An interesting documentary will be shown to the students."], "Future passive, two objects.", "The students"]
 ] });
 P({ id: "two-mc", lesson: "two-objects", type: "mc", belt: 4, items: [
   ["___ a tablet to use as an e-book.", ["Students are given", "To students are given", "Students are giving"], 0, "Personal construction: [Students are given]."],
@@ -117,5 +122,7 @@ P({ id: "two-mc", lesson: "two-objects", type: "mc", belt: 4, items: [
   ["The truth ___ to the jury.", ["was finally revealed", "was finally revealed it", "finally revealed"], 0, "Reveal: thing as subject."],
   ["We ___ how to use the new software.", ["were shown", "were showing", "showed to"], 0, "[were shown]."],
   ["When she studied in England, she ___ some money by the government.", ["was lent", "lent", "was lending"], 0, "[was lent]."],
-  ["___ John ___ a contract if he's hired?", ["Will … be given", "Will … give", "Is … giving"], 0, "Future passive question: [Will John be given…?]"]
+  ["___ John ___ a contract if he's hired?", ["Will … be given", "Will … give", "Is … giving"], 0, "Future passive question: [Will John be given…?]"],
+  ["She ___ a scholarship to study in Boston.", ["has been awarded", "has awarded", "has been awarded to"], 0, "Two objects, personal construction: [has been awarded]."],
+  ["The new rules ___ to all the staff last week.", ["were explained", "were explained them", "explained"], 0, "Explain: thing as subject + to."]
 ] });
