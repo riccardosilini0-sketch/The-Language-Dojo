@@ -46,7 +46,8 @@ P({ id: "rq-translate", lesson: "questions", type: "translate", belt: 4, items: 
   T("Gli ho chiesto se era pronto.", "", ["I asked him if he was ready.", "I asked him whether he was ready."], "[if he was ready]."),
   T("Ci hanno chiesto cosa avevamo comprato.", "", ["They asked us what we had bought.", "They asked what we had bought.", "They asked us what we'd bought."], "[what we had bought]."),
   T("Mi ha chiesto perché ero in ritardo.", "lui", ["He asked me why I was late.", "He asked why I was late."], "[why I was late]."),
-  T("Le ho chiesto se poteva aiutarmi.", "", ["I asked her if she could help me.", "I asked her whether she could help me."], "[if she could help me].")
+  T("Le ho chiesto se poteva aiutarmi.", "", ["I asked her if she could help me.", "I asked her whether she could help me."], "[if she could help me]."),
+  T("Mi ha chiesto se avevo finito.", "lei", ["She asked me if I had finished.", "She asked me whether I had finished.", "She asked if I had finished."], "[if I had finished].")
 ] });
 
 /* ---------- orders and verbs ---------- */
@@ -114,11 +115,3 @@ P({ id: "vc-rewrite", lesson: "verbs-c1", type: "rewrite", belt: 5, instr: "Repo
 ] });
 
 /* ---------- review ---------- */
-P({ id: "rev-translate", lesson: "review", type: "translate", belt: 4, title: "Reported speech – Translation", items: [
-  T("Ha detto che non poteva venire.", "lui", ["He said he couldn't come.", "He said that he couldn't come.", "He said he could not come."], "can → [could]."),
-  T("Mi ha chiesto se avevo finito.", "lei", ["She asked me if I had finished.", "She asked me whether I had finished.", "She asked if I had finished."], "[if I had finished]."),
-  T("Ci ha detto di non fare rumore.", "lui", ["He told us not to make any noise.", "He told us not to make noise.", "He told us not to make a noise."], "[told us not to]."),
-  T("Si è scusata per il ritardo.", "", ["She apologised for being late.", "She apologized for being late.", "She apologised for the delay."], "[apologise for]."),
-  T("Ha negato di aver preso i soldi.", "lui", ["He denied taking the money.", "He denied having taken the money.", "He denied that he had taken the money."], "[deny] + -ing."),
-  T("Mi ha consigliato di studiare di più.", "lei", ["She advised me to study more.", "She advised me to study harder."], "[advise sb to].")
-] });

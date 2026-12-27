@@ -35,7 +35,8 @@ P({ id: "st-time", lesson: "say-tell", type: "mc", belt: 3, instr: "The conversa
   ["‘I'm leaving now.’ → She said she was leaving ___.", ["then", "now", "later"], 0, "now → [then]."],
   ["‘Come here!’ → He told me to go ___.", ["there", "here", "then"], 0, "here → [there]."],
   ["‘I had a party last week.’ → She said she had had a party ___.", ["the week before", "last week", "the following week"], 0, "last week → [the week before]."],
-  ["‘We're meeting tonight.’ → They said they were meeting ___.", ["that night", "tonight", "the night before"], 0, "tonight → [that night]."]
+  ["‘We're meeting tonight.’ → They said they were meeting ___.", ["that night", "tonight", "the night before"], 0, "tonight → [that night]."],
+  ["“We had a party yesterday,” I told her. → I told her that we had had a party ___.", ["the day before", "yesterday before", "the next day"], 0, "yesterday → [the day before] (or the previous day)."]
 ] });
 P({ id: "st-errors", lesson: "say-tell", type: "correct", belt: 3, items: [
   ["She said me that she was tired.", V("She told me that she was tired.", "She said to me that she was tired.", "She said that she was tired."), "Tell + person, or say to + person."],
@@ -57,7 +58,9 @@ P({ id: "st-check", lesson: "say-tell", type: "mc", belt: 3, title: "Say and tel
   ["Can you ___ me where the station is?", ["tell", "say", "say to"], 0, "Tell + person."],
   ["He said ___ that he was sorry.", ["to me", "me", "to"], 0, "Say [to] + person."],
   ["‘I'll come tomorrow.’ (reported a week later) → She said she would come ___.", ["the next day", "tomorrow", "yesterday"], 0, "tomorrow → [the next day]."],
-  ["She ___ us to be quiet.", ["told", "said", "said to"], 0, "Tell + person + to (an order)."]
+  ["She ___ us to be quiet.", ["told", "said", "said to"], 0, "Tell + person + to (an order)."],
+  ["Yesterday my grandma phoned. She ___ me that she was feeling much better.", ["told", "said", "spoke"], 0, "tell + person: [told me]."],
+  ["Mum ___ that she would pick Grandma up at the station.", ["said", "told", "asked"], 0, "No person after the verb: [said]."]
 ] });
 
 /* ---------- tense changes ---------- */
@@ -133,7 +136,7 @@ P({ id: "rq-errors", lesson: "questions", type: "correct", belt: 4, items: [
   ["He asked me where did I live.", ["He asked me where I lived."], "Statement order, no did."],
   ["She asked me what was my name.", ["She asked me what my name was."], "Subject + verb."],
   ["He asked me do I like football.", ["He asked me if I liked football.", "He asked me whether I liked football."], "if + statement order."],
-  ["She asked if I was ready?", ["She asked if I was ready."], "No question mark."],
+  ["She asked if was I ready?", ["She asked if I was ready."], "Reported questions have statement order and no question mark: [if I was ready]."],
   ["Can you tell me where is the station?", ["Can you tell me where the station is?"], "Statement order."],
   ["They asked us what time does the film start.", ["They asked us what time the film started."], "No does; backshift."],
   ["I don't know what does this word mean.", ["I don't know what this word means."], "Statement order, no does."],
@@ -149,7 +152,8 @@ P({ id: "rq-check", lesson: "questions", type: "mc", belt: 4, title: "Reported q
   ["He asked me why I ___ so late.", ["was", "am I", "was I"], 0, "Statement order, backshift."],
   ["I wonder if she ___ the email.", ["has read", "did read", "has she read"], 0, "Statement order."],
   ["The officer asked us where we ___ from.", ["were", "are we", "were we"], 0, "Statement order."],
-  ["She asked if I ___ help her.", ["could", "can I", "could I"], 0, "can → could, statement order."]
+  ["She asked if I ___ help her.", ["could", "can I", "could I"], 0, "can → could, statement order."],
+  ["“Are you studying hard?” → She asked me ___ I was studying hard.", ["if", "that", "what"], 0, "Yes / no question: [if] or whether."]
 ] });
 
 /* ---------- orders, requests and reporting verbs ---------- */
@@ -207,29 +211,13 @@ P({ id: "ov-check", lesson: "orders-verbs", type: "mc", belt: 4, title: "Orders 
   ["She admitted ___ the vase.", ["breaking", "to break", "break"], 0, "admit + [-ing]."],
   ["He ___ me to call my grandmother.", ["reminded", "remembered", "suggested"], 0, "remind + person + to."],
   ["She asked ___ she could borrow my bike.", ["if", "to", "that"], 0, "A question: [asked if]."],
-  ["She asked me ___ her my bike.", ["to lend", "if lend", "lending"], 0, "A request: [asked me to]."]
+  ["She asked me ___ her my bike.", ["to lend", "if lend", "lending"], 0, "A request: [asked me to]."],
+  ["“Can you give the phone to your mum?” → She asked me ___ the phone to my mum.", ["to give", "give", "giving"], 0, "Request: asked me [to give]."],
+  ["“Don't worry!” → Grandma told her not ___ worry.", ["to", "for", "that"], 0, "Negative order: told her [not to] worry."],
+  ["“Send me the photos!” → Grandma reminded me ___ her the photos.", ["to send", "sending", "that send"], 0, "[remind sb to]."]
 ] });
 
 /* ---------- review ---------- */
-P({ id: "review-text", lesson: "review", type: "text", belt: 4, title: "A phone call from Grandma", instr: "Read the whole text first, then complete the gaps with one word in each gap.",
-  parts: [
-    ["#", "A phone call from Grandma"],
-    ["", "Yesterday my grandma phoned. She {1} me that she was feeling much better and that she {2} come to visit us the following weekend."],
-    ["", "She asked me {3} I was studying hard, and she wanted to know what I {4} done for my birthday. I told her that we {5} had a party at home the day {6}."],
-    ["", "Then she asked me {7} give the phone to my mum. Mum {8} that she would pick Grandma up at the station, and Grandma told her not {9} worry. Before she hung up, Grandma reminded me {10} send her the photos of the party."]
-  ],
-  gaps: [
-    [["told"], "Tell + person: [told me]."],
-    [["would"], "will → [would]."],
-    [["if", "whether"], "Yes / no question: [if / whether]."],
-    [["had"], "Past perfect: what I [had] done."],
-    [["had"], "Past perfect: we [had] had a party."],
-    [["before"], "yesterday → [the day before]."],
-    [["to"], "Request: asked me [to] give."],
-    [["said", "promised"], "No person after the verb: [said]."],
-    [["to"], "Negative order: told her not [to] worry."],
-    [["to"], "remind + person + [to]."]
-  ] });
 P({ id: "review-test", lesson: "review", type: "mc", belt: 4, test: true, title: "Reported Speech – Final test",
   instr: "20 questions, 5 points each: 100 points in all. The pass mark is 60 / 100 (6 / 10); the mark is the score divided by ten, rounded to the nearest half.", items: [
   ["She ___ me she was tired.", ["told", "said", "said to"], 0, "Tell + person."],
