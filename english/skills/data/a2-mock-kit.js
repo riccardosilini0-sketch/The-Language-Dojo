@@ -7,8 +7,8 @@
      r3  { voice, title, topic, intro, text: [paragraphs], questions: [[question, [right, wrong, wrong], why] ×5] }
      r4  { title, topic, text: [paragraphs with {1}…{6}], gaps: [[[right, wrong, wrong], why] ×6] }     r5  { title, topic, text, gaps: [[[accepted], why] ×6] }
      w6  { title, topic, to, prompt, notes ×3, checklist (what this email needs), language, model }
-     w7  { title, topic, pictures: [what each picture shows ×3], language, model }      photographs: img/writing/a2-m<n>-w7-1.jpg …; until they are added the
-          page leaves a white space with the description
+     w7  { title, topic, pictures: [what each picture shows ×3], language, model }      photographs from Wikimedia Commons: img/writing/a2-m<n>-w7-1.jpg …
+          (credits in b2-photo-credits.js); if a file is missing, the page leaves a white space with the description
      l1  { title, topic, items: [[question, [picture ×3], index of the right one, why, quote, [[speaker, line]…]] ×5] }
      l2  { title, topic, about, speaker: [name, voice], notes, lines, gaps: [[before, after, [accepted], why, quote] ×5] }
      l3  { title, topic, about, speakers: { name: voice ×2 }, lines, questions: [[question, [right, wrong, wrong], why, quote] ×5] }

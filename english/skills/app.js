@@ -671,7 +671,7 @@
   const writingTask = t => `<div class="wr-task card"><div translate="no">${t.prompt.map(p => `<p>${esc(p)}</p>`).join("")}</div>
         ${t.input ? `<div class="wr-input" translate="no"><span class="wl">${esc(t.input.title)}</span>${t.input.lines.map(l => `<p>${esc(l)}</p>`).join("")}</div>` : ""}
         ${t.notes ? `<div class="wr-notes"><b>${esc(t.notesLabel || "Write about:")}</b><ol translate="no">${t.notes.map(n => `<li>${esc(n)}</li>`).join("")}</ol></div>` : ""}
-        ${t.pictures ? `<div class="wr-pics">${t.pictures.map(([src, alt], i) => `<figure><span class="wr-scene" translate="no" aria-hidden="true">${esc(alt)}</span><img src="${esc(src)}" alt="${esc(alt)}" width="360" height="270" loading="lazy" onerror="this.previousElementSibling.removeAttribute('aria-hidden');this.remove()"><figcaption>${i + 1}</figcaption></figure>`).join("")}</div>` : ""}
+        ${t.pictures ? `<div class="wr-pics">${t.pictures.map(([src, alt], i) => `<figure><span class="wr-scene" translate="no" aria-hidden="true">${esc(alt)}</span><img src="${esc(src)}" alt="${esc(alt)}" width="360" height="270" loading="lazy" onerror="this.previousElementSibling.removeAttribute('aria-hidden');this.remove()"><figcaption>${i + 1}</figcaption></figure>`).join("")}</div>${(window.Skills.creditsHTML || (() => ""))(t.pictures)}` : ""}
         <p class="wr-words">${ICON.writing}<span translate="no">${esc(t.words)}</span></p></div>`;
   function buildWriting(t, box) {
     // in Today's activities, when the teacher collects the results, the text can be sent to the teacher's sheet;
