@@ -3,7 +3,7 @@
      #b2                    the six areas, the exam at a glance
      #b2-mocks              complete mock examinations         #b2-m4  one examination   #b2-m4-rue | -w | -l | -s  one paper
      #b2-reading, -use, -writing, -listening, -speaking        practice by part, in three stages
-     #b2-s-<set>-<1…4>      one part of a Speaking set (B1 Preliminary: #b1-s-<set>-<1…4>, data/b1-speaking.js)
+     #b2-s-<set>-<1…4>      one part of a Speaking set (B1 Preliminary: #b1-s-<set>-<1…4>, data/b1-speaking.js; C1 Advanced: #c1-s-…, data/c1-speaking.js)
    Content: data/b2-exam.js (stages, mock examinations), data/b2-speaking.js, data/b2-guides.js.
    The tasks themselves are those of app.js: here they are mounted together as a paper, with a timer and marks.
    Nothing is saved: results stay on the page until it is closed.
@@ -246,18 +246,28 @@
     const [title, by, lic, url, page] = c, link = (h, t, x) => `<a href="${A.esc(h)}" target="_blank" rel="noopener"${x ? ` title="${A.esc(x)}"` : ""}>${A.esc(t)}</a>`;
     return `<span translate="no">${i < 0 ? "" : `${i + 1}. `}${link(page, by, title)}, ${url ? link(url, lic) : A.esc(lic)}</span>`; };
   const photos = ps => { const cr = ps.map((p, i) => credit(p, ps.length > 1 ? i : -1)).filter(Boolean).join(" · ");
-    return `<div class="b2-photos${ps.length > 1 ? "" : " one"}">${ps.map(([src, alt], i) => `<figure><img src="${A.esc(src)}" alt="${A.esc(alt)}" onerror="this.remove()">${ps.length > 1 ? `<figcaption translate="no">${i + 1}</figcaption>` : ""}</figure>`).join("")}</div>${cr ? `<p class="b2-credits"><span>${ps.length > 1 ? "Photographs (cropped), from Wikimedia Commons:" : "Photograph (cropped), from Wikimedia Commons:"}</span> ${cr}</p>` : ""}`; };
+    return `<div class="b2-photos${ps.length > 2 ? " three" : ps.length > 1 ? "" : " one"}">${ps.map(([src, alt], i) => `<figure><img src="${A.esc(src)}" alt="${A.esc(alt)}" onerror="this.remove()">${ps.length > 1 ? `<figcaption translate="no">${i + 1}</figcaption>` : ""}</figure>`).join("")}</div>${cr ? `<p class="b2-credits"><span>${ps.length > 1 ? "Photographs (cropped), from Wikimedia Commons:" : "Photograph (cropped), from Wikimedia Commons:"}</span> ${cr}</p>` : ""}`; };
   const canRec = () => !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder);
   const recorder = () => canRec() ? `<div class="b2-rec"><button type="button" class="btn soft" data-rec>${A.ICON.mic} <span>Record yourself</span></button><audio controls hidden></audio><small>The recording stays on your device.</small></div>` : "";
-  function speakHTML(s, n) {
-    if (n === 1) return s.part1.map(([topic, qs]) => `<h3 class="idx-h" translate="no">${A.esc(topic)}</h3>${qs.map(says).join("")}`).join("") + `<div class="b2-tools">${timer(120, "Two minutes for both candidates")}</div>` + recorder() + sample(s.samples[1]);
+  /* C1 Advanced: the same four parts as B2, but in Part 2 each candidate has THREE photographs, chooses two and answers two questions,
+     Part 4 lasts five minutes and its questions are more abstract */
+  const SPEAK5 = {
+    1: ["Interview", 2, "Short questions from the examiner about you, your interests, your experiences and your plans. Add a reason or an example to every answer."],
+    2: ["Long turn", 4, "Each candidate has three photographs, compares two of them and answers two questions for one minute; the other candidate then answers a short question."],
+    3: ["Collaborative task", 4, "Look at the task for 15 seconds, discuss the ideas with your partner for two minutes, then take one minute to answer a different question together."],
+    4: ["Discussion", 5, "Questions on the topic of Part 3, more and more abstract. Develop your ideas and respond to your partner’s."]
+  };
+  const speaking5 = window.Skills.c1Speaking || [];
+  function speakHTML(s, n, c1) {
+    const lv = c1 ? "C1" : "B2", last = c1 ? timer(300, "Five minutes for both candidates") : timer(240, "Four minutes for both candidates");
+    if (n === 1) return s.part1.map(([topic, qs]) => `<h3 class="idx-h" translate="no">${A.esc(topic)}</h3>${qs.map(says).join("")}`).join("") + `<div class="b2-tools">${timer(120, "Two minutes for both candidates")}</div>` + recorder() + sample(s.samples[1], `Sample answer (${lv})`);
     if (n === 2) return ["A", "B"].map(c => { const x = s.part2[c], other = c === "A" ? "B" : "A"; return `<h3 class="idx-h">Candidate ${c}</h3>${says(x.say)}
-        <p class="b2-q" translate="no">${A.esc(x.question)}</p>${photos(x.photos)}<div class="b2-tools">${timer(60, `Candidate ${c}: one minute`)}</div>
-        ${says(x.follow)}<div class="b2-tools">${timer(30, `Candidate ${other}: 30 seconds`)}</div>${sample(x.sample)}`; }).join("") + recorder();
+        ${[].concat(x.question).map(q => `<p class="b2-q" translate="no">${A.esc(q)}</p>`).join("")}${photos(x.photos)}<div class="b2-tools">${timer(60, `Candidate ${c}: one minute`)}</div>
+        ${says(x.follow)}<div class="b2-tools">${timer(30, `Candidate ${other}: 30 seconds`)}</div>${sample(x.sample, `Sample answer (${lv})`)}`; }).join("") + recorder();
     if (n === 3) { const x = s.part3; return `${says(x.say)}<div class="b2-map" translate="no"><p class="b2-q">${A.esc(x.question)}</p><ul>${x.prompts.map(p => `<li>${A.esc(p)}</li>`).join("")}</ul></div>
         <div class="b2-tools">${timer(15, "Look at the task")}${timer(120, "Discuss")}</div>${says(x.decide)}<div class="b2-tools">${timer(60, "Decide")}</div>
-        <p class="b2-desc">Alone? Give your opinion on each idea, imagine what a partner could answer and react to it.</p>${recorder()}${sample(s.samples[3], "Sample dialogue (B2)")}`; }
-    return s.part4.questions.map(says).join("") + `<div class="b2-tools">${timer(240, "Four minutes for both candidates")}</div>` + recorder() + sample(s.samples[4]);
+        <p class="b2-desc">Alone? Give your opinion on each idea, imagine what a partner could answer and react to it.</p>${recorder()}${sample(s.samples[3], `Sample dialogue (${lv})`)}`; }
+    return s.part4.questions.map(says).join("") + `<div class="b2-tools">${last}</div>` + recorder() + sample(s.samples[4], `Sample answer (${lv})`);
   }
   /* B1 Preliminary: a different test, not an easier B2 one. Part 1: every question has a simpler one the examiner can use; Part 2: ONE photograph for each
      candidate, only described, without a question for the partner; Part 3: a situation with seven ideas; Part 4: questions on the same topic */
@@ -293,10 +303,16 @@
   const speakType = (n, P = SPEAK) => `Speaking – ${P[n][0].toLowerCase()}`;
   // the student came from the Speaking section of Skill Development (true) or from the pages of the exam (false)
   let bySkill = true;
-  function speakingTask1(s, n) {
-    V.innerHTML = `${bySkill ? back("#speaking", "Speaking") : back(`#p-b1-s${n}`, `B1 Preliminary · Speaking Part ${n}`)}<div class="tk-head"><div class="tk-chips">${A.chip(3)}<span class="tk-exam">B1 Preliminary · Speaking Part ${n}</span><span class="tk-type">${speakType(n, SPEAK1)}</span><span class="tk-time">${A.ICON.clock}${SPEAK1[n][1]} min</span></div>
-      <h2 translate="no">${A.esc(speakTitle(s, n))}</h2><p class="tk-intro">${SPEAK1[n][2]}</p></div>${speakHTML1(s, n)}
-      ${n === 3 ? `<div class="b2-steps"><span></span><a class="btn" href="#b1-s-${s.id}-4">Next part ${A.ICON.arrow}</a></div>` : ""}`;
+  // B1 Preliminary and C1 Advanced: only separate parts, without a course and without complete papers
+  const SETS = {
+    b1: { name: "B1 Preliminary", level: 3, info: SPEAK1, sets: speaking1, html: speakHTML1 },
+    c1: { name: "C1 Advanced", level: 5, info: SPEAK5, sets: speaking5, html: (s, n) => speakHTML(s, n, true) }
+  };
+  function speakingSet(id, s, n) {
+    const { name, level, info, html } = SETS[id], tag = `${name} · Speaking Part ${n}`;
+    V.innerHTML = `${bySkill ? back("#speaking", "Speaking") : back(`#p-${id}-s${n}`, tag)}<div class="tk-head"><div class="tk-chips">${A.chip(level)}<span class="tk-exam">${tag}</span><span class="tk-type">${speakType(n, info)}</span><span class="tk-time">${A.ICON.clock}${info[n][1]} min</span></div>
+      <h2 translate="no">${A.esc(speakTitle(s, n))}</h2><p class="tk-intro">${info[n][2]}</p></div>${html(s, n)}
+      ${n === 3 ? `<div class="b2-steps"><span></span><a class="btn" href="#${id}-s-${s.id}-4">Next part ${A.ICON.arrow}</a></div>` : ""}`;
   }
   function speakingTask(s, n) {
     V.innerHTML = `${bySkill ? back("#speaking", "Speaking") : back("#b2-speaking", "Speaking Practice")}<div class="tk-head"><div class="tk-chips">${A.chip(4)}<span class="tk-exam">B2 First · Speaking Part ${n}</span><span class="tk-type">${speakType(n)}</span><span class="tk-time">${A.ICON.clock}${SPEAK[n][1]} min</span></div>
@@ -326,13 +342,14 @@
 
   /* ---------- addresses ---------- */
   const RE = /^b2(?:$|-(mocks|reading|use|writing|listening|speaking)$|-m(\d+)(?:-(rue|w|l|s))?$|-s-([a-z0-9-]+)-([1-4])$)/;
-  const RE1 = /^b1-s-([a-z]+)-([1-4])$/;
+  const RE1 = /^(b1|c1)-s-([a-z]+)-([1-4])$/;
   window.addEventListener("beforeunload", e => { if (run && run.on) { e.preventDefault(); e.returnValue = ""; } });
   window.SkillsB2 = {
     owns: h => RE.test(h) || RE1.test(h),
-    tab: h => /^b[12]-s-/.test(h) && bySkill ? "speaking" : "exams",
+    tab: h => /^(b1|b2|c1)-s-/.test(h) && bySkill ? "speaking" : "exams",
     // the Speaking tasks for the lists of Skill Development, in the order of the parts; seen() = the student is on that list
-    speaking: [1, 2, 3, 4].flatMap(n => speaking1.map(s => ({ level: 3, exam: "b1", part: `s${n}`, href: `#b1-s-${s.id}-${n}`, title: speakTitle(s, n), type: speakType(n, SPEAK1), tag: `B1 Preliminary · Speaking Part ${n}`, time: SPEAK1[n][1] }))).concat([1, 2, 3, 4].flatMap(n => [...speaking].sort((a, b) => a.stage - b.stage).map(s => ({ level: 4, exam: "b2", part: `s${n}`, href: `#b2-s-${s.id}-${n}`, title: speakTitle(s, n), type: speakType(n), tag: `B2 First · Speaking Part ${n}`, time: SPEAK[n][1] })))),
+    speaking: [["b1", speaking1, SPEAK1, "B1 Preliminary", 3], ["b2", [...speaking].sort((a, b) => a.stage - b.stage), SPEAK, "B2 First", 4], ["c1", speaking5, SPEAK5, "C1 Advanced", 5]].flatMap(([id, sets, info, name, level]) =>
+      [1, 2, 3, 4].flatMap(n => sets.map(s => ({ level, exam: id, part: `s${n}`, href: `#${id}-s-${s.id}-${n}`, title: speakTitle(s, n), type: speakType(n, info), tag: `${name} · Speaking Part ${n}`, time: info[n][1] })))),
     seen(skill) { bySkill = skill; },
     // called before every change of page: false = stay on the paper that is under way
     leave() {
@@ -345,8 +362,8 @@
     },
     render(h, view, api) {
       A = api; if (V !== view) { V = view; V.addEventListener("click", onClick); }
-      const one = RE1.exec(h), s1 = one && speaking1.find(x => x.id === one[1]);
-      if (one) { if (s1) return speakingTask1(s1, +one[2]); location.replace("#speaking"); return; }
+      const one = RE1.exec(h), s1 = one && SETS[one[1]].sets.find(x => x.id === one[2]);
+      if (one) { if (s1) return speakingSet(one[1], s1, +one[3]); location.replace("#speaking"); return; }
       const [, area, mn, pap, sid, sn] = RE.exec(h), m = mn && mocks.find(x => x.n === +mn), s = sid && speaking.find(x => x.id === sid);
       if (area === "mocks") return mockList();
       if (area === "speaking") bySkill = false;

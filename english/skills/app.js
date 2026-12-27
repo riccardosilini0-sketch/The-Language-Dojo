@@ -85,7 +85,7 @@
       ["l3", "Listening Part 3", "Multiple matching", "Five short monologues on one theme: for each speaker, choose the right option from a list of eight (A–H)."],
       ["l4", "Listening Part 4", "Multiple choice", "An interview or conversation with seven questions (3 options) on opinions, attitudes and details."]
     ] },
-    { id: "c1", name: "C1 Advanced", level: 5, desc: "Cambridge English C1 Advanced (CAE): Reading and Use of English in eight parts, Writing in two and Listening in four.", parts: [
+    { id: "c1", name: "C1 Advanced", level: 5, desc: "Cambridge English C1 Advanced (CAE): Reading and Use of English in eight parts, Writing in two, Listening in four and Speaking in four.", parts: [
       ["u1", "Reading and Use of English Part 1", "Multiple-choice cloze", "A text with eight gaps: choose the word that fits each gap (4 options). Collocations, fixed phrases, idioms and fine differences of meaning."],
       ["u2", "Reading and Use of English Part 2", "Open cloze", "A text with eight gaps: write one word in each gap. Grammar, fixed phrases, linking words and phrasal verbs."],
       ["u3", "Reading and Use of English Part 3", "Word formation", "A text with eight gaps: change the word in capitals to make the word that fits. Often two changes: a prefix and a suffix, or a change inside the word."],
@@ -99,7 +99,11 @@
       ["l1", "Listening Part 1", "Multiple choice", "Three short conversations with two questions each (3 options): opinion, attitude, agreement, purpose."],
       ["l2", "Listening Part 2", "Sentence completion", "A talk by one speaker: complete eight sentences with the words you hear."],
       ["l3", "Listening Part 3", "Multiple choice", "An interview or discussion with six questions (4 options) on opinions, attitudes and details."],
-      ["l4", "Listening Part 4", "Multiple matching", "Five short monologues on one theme and two tasks: for each speaker, choose the right option from two lists of eight."]
+      ["l4", "Listening Part 4", "Multiple matching", "Five short monologues on one theme and two tasks: for each speaker, choose the right option from two lists of eight."],
+      ["s1", "Speaking Part 1", "Interview", "Questions from the examiner about you, your interests, your experiences and your plans."],
+      ["s2", "Speaking Part 2", "Long turn", "Three photographs: compare two of them and answer two questions in one minute. Then a short question about your partner’s photographs."],
+      ["s3", "Speaking Part 3", "Collaborative task", "A question with five ideas to discuss with your partner, then a different question on which to reach a decision."],
+      ["s4", "Speaking Part 4", "Discussion", "Questions on the topic of Part 3, more and more abstract: develop, justify and compare opinions."]
     ] }
   ];
   const examById = Object.fromEntries(EXAMS.map(x => [x.id, x]));
