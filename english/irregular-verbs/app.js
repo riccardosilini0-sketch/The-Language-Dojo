@@ -563,8 +563,8 @@
           <p>Verbs you got wrong or marked “Still learning”. Answer one correctly ${MASTER} times in a row and it moves to Learnt.</p>
           ${t.length ? `<div class="tricky-acts">
             <button class="btn" type="button" data-go="cards" data-params='{"deck":"practise"}'>${ICON.cards} Flashcards</button>
-            <button class="btn" type="button" data-go="practice" data-params='{"mode":"mc","src":"practise"}'>${ICON.practice} Multiple choice</button>
-            <button class="btn" type="button" data-go="practice" data-params='{"mode":"gap","src":"practise"}'>${ICON.pen} Fill in the gaps</button></div>
+            <button class="btn" type="button" data-go="practice" data-params='{"mode":"mc","src":"practise"}'>${ICON.practice} ${EX.TYPE.mc}</button>
+            <button class="btn" type="button" data-go="practice" data-params='{"mode":"gap","src":"practise"}'>${ICON.pen} ${EX.TYPE.gaps}</button></div>
             <div class="tchips">${t.map(v => { const r = rec(v); return `<span class="tchip" title="${esc(v.base + " – " + v.past + " – " + v.pp)} · ${r.st}/${MASTER} correct in a row">${esc(v.base)}<span class="dots">${Array.from({ length: MASTER }, (_, i) => `<i class="${i < r.st ? "on" : ""}"></i>`).join("")}</span>${spkAll(v)}</span>`; }).join("")}</div>`
           : `<div class="empty" style="padding:24px"><h3>Nothing to review</h3>Mistakes will appear here so you can train them.</div>`}
         </div>

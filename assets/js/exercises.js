@@ -5,14 +5,18 @@
      2. Title        the topic (no number: the order on the page changes with filters and levels)
                      (or the title of the text, when the exercise is built on a text)
      3. Instruction  what the student has to do, in one or two short sentences
-   The same activity always has the same name, in every section of the site.
+   The same activity always has the same name, in every section of the site: TYPE below is the only list of
+   names, and every section takes its labels from here (DojoEx.TYPE[key]); never write a type name in a section.
    ===================================================================== */
 window.DojoEx = (function () {
   const TYPE = {
     mc: "Multiple choice",
-    gaps: "Fill in the gaps",
-    gapText: "Gap fill – text",
-    gapDialogue: "Gap fill – dialogue",
+    gaps: "Gap fill",
+    gapText: "Text completion",
+    gapDialogue: "Dialogue completion",
+    openCloze: "Open cloze",
+    wordOrder: "Word order",
+    rewriting: "Sentence rewriting",
     errors: "Error correction",
     transform: "Sentence transformation",
     translation: "Translation",
@@ -28,7 +32,7 @@ window.DojoEx = (function () {
     flashcards: "Flashcards",
     strokes: "Stroke order",
     charWriting: "Character writing",
-    mixed: "Mixed practice",
+    mixed: "Mixed question types",
     test: "Level test",
     readingMC: "Reading – multiple choice",
     readingShort: "Reading – short texts",
