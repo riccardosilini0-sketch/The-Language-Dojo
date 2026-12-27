@@ -28,7 +28,10 @@ P({ id: "ing-mc", lesson: "ing", type: "mc", belt: 2, items: [
   ["Paolo suggested ___ a taxi.", ["taking", "to take", "take"], 0, "suggest + [-ing]."],
   ["I can't stand ___ rude people.", ["meeting", "to meeting", "meet"], 0, "can't stand + [-ing]."],
   ["Stop ___ about it! It's over.", ["worrying", "to worry", "worry"], 0, "stop (end an action) + [-ing]."],
-  ["Do you feel like ___ a film tonight?", ["watching", "to watch", "watch"], 0, "feel like + [-ing]."]
+  ["Do you feel like ___ a film tonight?", ["watching", "to watch", "watch"], 0, "feel like + [-ing]."],
+  ["I was nervous and I kept ___ mistakes.", ["making", "to make", "make"], 0, "keep + [-ing]."],
+  ["I really enjoyed ___ the city at the weekend.", ["exploring", "to explore", "explore"], 0, "enjoy + [-ing]."],
+  ["Now I'm back home, and I miss ___ along the river with my friends.", ["walking", "to walk", "walk"], 0, "miss + [-ing]."]
 ] });
 P({ id: "ing-errors", lesson: "ing", type: "correct", belt: 2, items: [
   ["I enjoy to read detective stories.", ["I enjoy reading detective stories."], "enjoy + [-ing]."],
@@ -85,7 +88,9 @@ P({ id: "to-mc", lesson: "to-inf", type: "mc", belt: 2, items: [
   ["Tom has learnt ___ the guitar.", ["to play", "playing", "play"], 0, "learn + [to]."],
   ["I enjoy ___ new places.", ["visiting", "to visit", "visit"], 0, "enjoy + [-ing]."],
   ["We expect ___ by six.", ["to arrive", "arriving", "arrive"], 0, "expect + [to]."],
-  ["She managed ___ the last train.", ["to catch", "catching", "catch"], 0, "manage + [to]."]
+  ["She managed ___ the last train.", ["to catch", "catching", "catch"], 0, "manage + [to]."],
+  ["Last year I decided ___ a year at a school in Dublin.", ["to spend", "spending", "spend"], 0, "decide + [to] + infinitive."],
+  ["I've promised ___ my host family in July.", ["to visit", "visiting", "visit"], 0, "promise + [to] + infinitive."]
 ] });
 P({ id: "to-check", lesson: "to-inf", type: "mc", belt: 3, title: "Verbs followed by to + infinitive – Check yourself", instr: "Choose the correct option. Then read the explanations of the answers you got wrong.", items: [
   ["I'd love ___ to New York.", ["to go", "going", "go"], 0, "would love + [to]."],
@@ -175,7 +180,8 @@ P({ id: "mc-mc", lesson: "meaning-change", type: "mc", belt: 4, items: [
   ["Don't forget ___ the plants while I'm away.", ["to water", "watering", "water"], 0, "A duty: forget + [to]."],
   ["We regret ___ you that the flight is cancelled.", ["to inform", "informing", "inform"], 0, "Formal bad news: regret + [to]."],
   ["After a short break, the teacher went on ___ the next exercise.", ["to explain", "explaining", "explain"], 0, "Something new: go on + [to]."],
-  ["I'll never forget ___ you for the first time.", ["meeting", "to meet", "meet"], 0, "A memory: forget + [-ing]."]
+  ["I'll never forget ___ you for the first time.", ["meeting", "to meet", "meet"], 0, "A memory: forget + [-ing]."],
+  ["I remember ___ very nervous on my first day at the new school.", ["feeling", "to feel", "feel"], 0, "A memory of the past: remember + [-ing]."]
 ] });
 P({ id: "mc-check", lesson: "meaning-change", type: "mc", belt: 4, title: "Remember, stop, try – Check yourself", instr: "Choose the correct option. Then read the explanations of the answers you got wrong.", items: [
   ["I don't remember ___ my keys here. Who moved them?", ["leaving", "to leave", "leave"], 0, "A memory: remember + [-ing]."],
@@ -227,7 +233,8 @@ P({ id: "prep-check", lesson: "prep-ing", type: "mc", belt: 3, title: "Prepositi
   ["After ___ lunch, we went for a walk.", ["having", "to have", "have"], 0, "after + [-ing]."],
   ["She's afraid of ___ alone at night.", ["walking", "to walk", "walk"], 0, "afraid of + [-ing]."],
   ["I was sorry ___ about your accident.", ["to hear", "hearing", "hear"], 0, "Adjective + [to]."],
-  ["Why don't you call him instead of ___ a message?", ["sending", "send", "to send"], 0, "instead of + [-ing]."]
+  ["Why don't you call him instead of ___ a message?", ["sending", "send", "to send"], 0, "instead of + [-ing]."],
+  ["I'm looking forward to ___ my friends again next summer.", ["seeing", "see", "saw"], 0, "look forward to + [-ing]: to is a preposition."]
 ] });
 
 /* ---------- used to ---------- */
@@ -249,7 +256,8 @@ P({ id: "ut-mc", lesson: "used-to", type: "mc", belt: 4, items: [
   ["Did you ___ wear glasses?", ["use to", "used to", "using to"], 0, "After did: [use to]."],
   ["I can't ___ the noise in this city.", ["get used to", "use to", "used to"], 0, "Become accustomed: [get used to]."],
   ["She ___ working long hours. It's normal for her.", ["is used to", "used to", "uses to"], 0, "Accustomed: [is used to] + -ing."],
-  ["I didn't ___ like coffee.", ["use to", "used to", "using to"], 0, "After didn't: [use to]."]
+  ["I didn't ___ like coffee.", ["use to", "used to", "using to"], 0, "After didn't: [use to]."],
+  ["At first I wasn't used to ___ English all the time.", ["speaking", "speak", "spoke"], 0, "be used to + [-ing]: to is a preposition here."]
 ] });
 P({ id: "ut-check", lesson: "used-to", type: "mc", belt: 4, title: "Used to – Check yourself", instr: "Choose the correct option. Then read the explanations of the answers you got wrong.", items: [
   ["When I was little, I ___ afraid of dogs.", ["used to be", "was used to be", "used to being"], 0, "A past state: [used to be]."],
@@ -263,27 +271,6 @@ P({ id: "ut-check", lesson: "used-to", type: "mc", belt: 4, title: "Used to – 
 ] });
 
 /* ---------- review ---------- */
-P({ id: "review-text", lesson: "review", type: "text", belt: 3, title: "A year in Dublin", instr: "Read the whole text first, then complete the gaps with the correct form of the verbs in brackets: -ing, to + infinitive or the base form.",
-  parts: [
-    ["#", "A year in Dublin"],
-    ["", "Last year I decided {1} (spend) a year at a school in Dublin. At first my parents didn't want me {2} (go) so far away, but in the end they let me {3} (try)."],
-    ["", "I remember {4} (feel) very nervous on my first day. I wasn't used to {5} (speak) English all the time, and I kept {6} (make) mistakes. But my host family was great: they encouraged me {7} (talk) as much as possible, and they never made me {8} (feel) stupid."],
-    ["", "I really enjoyed {9} (explore) the city at the weekend. Now I'm back home, and I miss {10} (walk) along the river with my Irish friends. I'm looking forward to {11} (see) them again next summer – I've promised {12} (visit) them in July!"]
-  ],
-  gaps: [
-    [["to spend"], "decide + [to]."],
-    [["to go"], "want + object + [to]."],
-    [["try"], "let + object + base form."],
-    [["feeling"], "A memory: remember + [-ing]."],
-    [["speaking"], "be used to + [-ing]."],
-    [["making"], "keep + [-ing]."],
-    [["to talk"], "encourage + object + [to]."],
-    [["feel"], "make + object + base form."],
-    [["exploring"], "enjoy + [-ing]."],
-    [["walking"], "miss + [-ing]."],
-    [["seeing"], "look forward to + [-ing]."],
-    [["to visit"], "promise + [to]."]
-  ] });
 P({ id: "review-test", lesson: "review", type: "mc", belt: 4, test: true, title: "Verb Patterns – Final test",
   instr: "20 questions, 5 points each: 100 points in all. The pass mark is 60 / 100 (6 / 10); the mark is the score divided by ten, rounded to the nearest half.", items: [
   ["I enjoy ___ with my friends.", ["going out", "to go out", "go out"], 0, "enjoy + -ing."],

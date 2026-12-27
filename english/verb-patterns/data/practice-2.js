@@ -64,17 +64,11 @@ P({ id: "ie-check", lesson: "ing-expressions", type: "mc", belt: 4, title: "Fixe
   ["He had trouble ___ the instructions.", ["understanding", "to understand", "understand"], 0, "[have trouble] + -ing."],
   ["I wasted the whole morning ___ for the plumber.", ["waiting", "to wait", "wait"], 0, "[waste time] + -ing."],
   ["It's a waste of money ___ bottled water.", ["buying", "buy", "bought"], 0, "[It's a waste of money] + -ing."],
-  ["They were busy ___ for the exam.", ["revising", "to revise", "revise"], 0, "[be busy] + -ing."]
+  ["They were busy ___ for the exam.", ["revising", "to revise", "revise"], 0, "[be busy] + -ing."],
+  ["I was alone at home, and I couldn't help ___ a bit nervous.", ["feeling", "to feel", "feel"], 0, "can't help + [-ing]."],
+  ["It was no use ___ the police: by then, whoever it was had gone.", ["calling", "to call", "call"], 0, "It's no use + [-ing]."],
+  ["So, was it worth ___ a night's sleep? Probably not.", ["losing", "to lose", "lose"], 0, "worth + [-ing]."],
+  ["I'll spend this evening ___ every window in the house.", ["checking", "to check", "check"], 0, "spend time + [-ing]."]
 ] });
 
 /* ---------- review ---------- */
-P({ id: "vp2-text", lesson: "review", type: "text", belt: 4, title: "The night of the noises", instr: "Read the whole text first, then complete the gaps with the correct form of the verbs in brackets.",
-  parts: [
-    ["#", "The night of the noises"],
-    ["", "Last night I couldn't help {1} (feel) a bit nervous. I was alone at home, and at about midnight I heard something {2} (move) in the kitchen. I went downstairs and saw a shadow {3} (run) across the room, then I heard the back door {4} (close) with a bang."],
-    ["", "It was no use {5} (call) the police: by then, whoever it was had gone. This morning I found the cat {6} (sleep) on the kitchen table, next to an empty packet of biscuits. So, was it worth {7} (lose) a night's sleep? Probably not. But I'll spend this evening {8} (check) every window."]
-  ],
-  gaps: [
-    [["feeling"], "[can't help] + -ing."], [["moving"], "In progress: [moving]."], [["run", "running"], "Base form or -ing."], [["close"], "A short, complete action: [close]."],
-    [["calling"], "[It was no use] + -ing."], [["sleeping"], "[find] + object + -ing."], [["losing"], "[worth] + -ing."], [["checking"], "[spend time] + -ing."]
-  ] });
