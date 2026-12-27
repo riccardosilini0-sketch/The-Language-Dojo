@@ -12,7 +12,10 @@ P({ id: "edi-mc", lesson: "ed-ing", type: "mc", belt: 2, items: [
   ["These instructions are very ___. I don't understand them.", ["confusing", "confused"], 0, "The instructions cause confusion: [confusing]."],
   ["The children are ___ because tomorrow is their birthday party.", ["excited", "exciting"], 0, "How they feel: [excited]."],
   ["Our holiday was a bit ___: it rained every day.", ["disappointing", "disappointed"], 0, "The holiday causes disappointment: [disappointing]."],
-  ["After a hot bath I always feel very ___.", ["relaxed", "relaxing"], 0, "How I feel: [relaxed]."]
+  ["After a hot bath I always feel very ___.", ["relaxed", "relaxing"], 0, "How I feel: [relaxed]."],
+  ["We were really ___ about the camping trip.", ["excited", "exciting"], 0, "How we felt: [excited] about."],
+  ["The weekend was quite ___: it rained all the time.", ["disappointing", "disappointed"], 0, "The weekend caused the feeling: [disappointing]."],
+  ["The walk to the lake was very ___.", ["tiring", "tired"], 0, "The walk made us tired: [tiring]."]
 ] });
 P({ id: "edi-gap", lesson: "ed-ing", type: "gap", belt: 2, instr: "Complete the sentences with the -ed or the -ing adjective of the verb in brackets.", items: [
   ["I'm ___ (bore). There's nothing to do here.", [["bored"]], "How I feel: [bored]."],
@@ -108,7 +111,9 @@ P({ id: "la-gap", lesson: "like-as", type: "gap", belt: 3, instr: "Complete the 
   ["Your trainers are the same ___ mine.", [["as"]], "[the same as]."],
   ["She looks just ___ her mother.", [["like"]], "[look like] + person."],
   ["___ your doctor, I advise you to rest.", [["As"]], "In my role: [As] your doctor."],
-  ["Do it exactly ___ I showed you.", [["as"]], "Before a clause: [as] I showed you."]
+  ["Do it exactly ___ I showed you.", [["as"]], "Before a clause: [as] I showed you."],
+  ["Marco, who works ___ a mountain guide, has promised to come with us.", [["as"]], "His real job: [as] a guide."],
+  ["He knows the mountains ___ the back of his hand.", [["like"]], "A comparison: [like] the back of his hand."]
 ] });
 P({ id: "la-errors", lesson: "like-as", type: "correct", belt: 3, items: [
   ["He worked like a waiter last summer.", ["He worked as a waiter last summer."], "His real job: [as] a waiter."],
@@ -150,17 +155,8 @@ P({ id: "ap-check", lesson: "adverb-position", type: "mc", belt: 3, title: "Adve
   ["Which sentence is correct?", ["We visit our grandparents once a month.", "We once a month visit our grandparents.", "We visit once a month our grandparents."], 0, "Frequency expressions at the end."],
   ["Which sentence is correct?", ["He also speaks French.", "He speaks also French.", "Also he speaks French."], 0, "[also] before the main verb."],
   ["Which sentence is correct?", ["She sang beautifully at the concert last night.", "She sang at the concert beautifully last night.", "She sang last night beautifully at the concert."], 0, "Manner → place → time."],
-  ["Which sentence is correct?", ["You should never lie to your friends.", "You never should lie to your friends.", "You should lie never to your friends."], 0, "After the modal: [should never lie]."]
+  ["Which sentence is correct?", ["You should never lie to your friends.", "You never should lie to your friends.", "You should lie never to your friends."], 0, "After the modal: [should never lie]."],
+  ["Which sentence is correct?", ["Next time we'll always check the weather forecast.", "Next time we'll check always the weather forecast.", "Next time always we'll check the weather forecast."], 0, "After will, before the main verb: will [always] check."]
 ] });
 
 /* ---------- review ---------- */
-P({ id: "aa-text", lesson: "review", type: "text", belt: 3, title: "A disappointing weekend", instr: "Read the whole text first, then complete the gaps with one word in each gap.",
-  parts: [
-    ["#", "A disappointing weekend"],
-    ["", "Last weekend my friends and I went camping. We were really {1} (excite) about it, but the weekend was quite {2} (disappoint). On Saturday it was {3} cold that we couldn't sleep: our sleeping bags weren't warm {4}. On Sunday it rained, and the walk to the lake was very {5} (tire)."],
-    ["", "Still, it was {6} a funny experience that we want to try again. Next time we'll {7} check the weather forecast before we leave, and we'll take bigger tents: ours were {8} small for four people. Marco, who works {9} a mountain guide, has promised to come with us. He knows the mountains {10} the back of his hand."]
-  ],
-  gaps: [
-    [["excited"], "How we felt: [excited]."], [["disappointing"], "The weekend: [disappointing]."], [["so"], "[so] cold that."], [["enough"], "[warm enough]."], [["tiring"], "The walk: [tiring]."],
-    [["such"], "[such a] funny experience."], [["always", "definitely", "first"], "An adverb before the main verb: [always] check."], [["too"], "[too] small for four people."], [["as"], "His real job: [as] a guide."], [["like"], "A comparison: [like] the back of his hand."]
-  ] });

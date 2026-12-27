@@ -29,7 +29,8 @@ P({ id: "cmp-mc", lesson: "comparatives", type: "mc", belt: 1, items: [
   ["My headache is ___ today.", ["worse", "badder", "more bad"], 0, "bad → [worse]."],
   ["Summer days are ___ than winter days.", ["longer", "more long", "longest"], 0, "One syllable: [longer]."],
   ["Tom is taller than ___.", ["me", "my", "mine"], 0, "After than in everyday English: object pronoun [me]."],
-  ["This sofa is ___ than the old one.", ["more comfortable", "comfortabler", "most comfortable"], 0, "Long adjective: [more comfortable]."]
+  ["This sofa is ___ than the old one.", ["more comfortable", "comfortabler", "most comfortable"], 0, "Long adjective: [more comfortable]."],
+  ["Milan is ___ than Brescia.", ["bigger", "more big", "biger"], 0, "One syllable ending in vowel + consonant: double it, [bigger]."]
 ] });
 P({ id: "cmp-errors", lesson: "comparatives", type: "correct", belt: 1, items: [
   ["My sister is more tall than me.", ["My sister is taller than me.", "My sister is taller than I am."], "Short adjective: [taller]."],
@@ -41,7 +42,8 @@ P({ id: "cmp-errors", lesson: "comparatives", type: "correct", belt: 1, items: [
   ["My bag is biger than yours.", ["My bag is bigger than yours."], "Double the consonant: [bigger]."],
   ["English is more easy than German.", ["English is easier than German."], "-y → [-ier]."],
   ["She's more young than her husband.", ["She's younger than her husband.", "She is younger than her husband."], "One syllable: [younger]."],
-  ["This exercise is difficulter than the first.", ["This exercise is more difficult than the first.", "This exercise is more difficult than the first one."], "Long adjective: [more difficult]."]
+  ["This exercise is difficulter than the first.", ["This exercise is more difficult than the first.", "This exercise is more difficult than the first one."], "Long adjective: [more difficult]."],
+  ["Today is a bit more cold.", ["Today is a bit colder.", "It's a bit colder today.", "Today is a little colder.", "It's a little colder today."], "One syllable: [colder]."]
 ] });
 P({ id: "cmp-check", lesson: "comparatives", type: "mc", belt: 2, title: "Comparative adjectives – Check yourself", instr: "Choose the correct option. Then read the explanations of the answers you got wrong.", items: [
   ["Cars are ___ than bikes.", ["more expensive", "expensiver", "the most expensive"], 0, "Long adjective: [more expensive]."],
@@ -81,7 +83,12 @@ P({ id: "sup-mc", lesson: "superlatives", type: "mc", belt: 2, items: [
   ["Who's the best singer ___ all time?", ["of", "in", "from"], 0, "A period: [of all time]."],
   ["It's the ___ book I've ever read.", ["most boring", "boringest", "more boring"], 0, "Long adjective: [most boring]."],
   ["Anna is the oldest ___ the three sisters.", ["of", "in", "than"], 0, "A number of people: [of]."],
-  ["This is the ___ pizza in town.", ["best", "goodest", "better"], 0, "good → [best]."]
+  ["This is the ___ pizza in town.", ["best", "goodest", "better"], 0, "good → [best]."],
+  ["It's the ___ pizza in town.", ["best", "better", "goodest"], 0, "Irregular: good → better → [the best]."],
+  ["It's the ___ difficult exercise in the book.", ["least", "less", "fewest"], 0, "The lowest degree: [the least]."],
+  ["Rome is one of the oldest ___ in Europe.", ["cities", "city", "city's"], 0, "one of the + superlative + plural noun: [cities]."],
+  ["Matteo is the ___ intelligent person in our family.", ["most", "more", "much"], 0, "Long adjective: [the most]."],
+  ["Matteo is the ___ organised of the three of us: his room is the tidiest in the house.", ["most", "more", "best"], 0, "Long adjective, three people: [the most] organised."]
 ] });
 P({ id: "sup-sort", lesson: "superlatives", type: "sort", belt: 2, instr: "How do these adjectives form the comparative and the superlative?", cats: ["-er / -est", "double consonant", "-ier / -iest", "more / most", "irregular"], items: [
   ["small", 0, "small → smaller → the smallest."], ["fat", 1, "fat → fatter → the fattest."], ["pretty", 2, "pretty → prettier → the prettiest."], ["famous", 3, "famous → more famous → the most famous."], ["good", 4, "good → better → the best."],
@@ -114,43 +121,6 @@ P({ id: "as-gap", lesson: "inferiority", type: "gap", belt: 2, instr: "Complete 
   ["Your phone and my phone cost the same. → Your phone is ___ mine.", [["as expensive as", "as cheap as"]], "Equal: [as expensive as]."],
   ["My brother is taller than my dad. → My dad isn't ___ my brother.", [["as tall as", "so tall as"]], "Less: [not as tall as]."]
 ] });
-P({ id: "as-mc", lesson: "review", type: "mc", belt: 3, items: [
-  ["It's ___ colder today than yesterday.", ["much", "very", "more"], 0, "Before a comparative: [much]."],
-  ["My phone is the same ___ yours.", ["as", "of", "than"], 0, "[the same as]."],
-  ["She's as clever ___ her sister.", ["as", "than", "like"], 0, "[as … as]."],
-  ["Spanish is a bit ___ from Italian.", ["different", "same", "similar"], 0, "[different from]."],
-  ["The more you read, ___ you learn.", ["the more", "more", "the most"], 0, "[the more …, the more …]."],
-  ["This hotel is ___ expensive than the other one.", ["less", "fewer", "as"], 0, "[less] + adjective + than."],
-  ["Can you speak ___ more slowly, please?", ["a bit", "very", "too"], 0, "A small difference: [a bit] + comparative."],
-  ["My new school is ___ bigger than my old one.", ["far", "very", "too"], 0, "A big difference: [far] + comparative."],
-  ["Your jacket is similar ___ mine.", ["to", "as", "than"], 0, "[similar to]."],
-  ["The film wasn't ___ good as the book.", ["as", "more", "than"], 0, "[not as … as]."]
-] });
-P({ id: "as-errors", lesson: "review", type: "correct", belt: 3, items: [
-  ["She's tall as her mother.", ["She's as tall as her mother.", "She is as tall as her mother."], "Two [as]."],
-  ["He's as tall than me.", ["He's as tall as me.", "He is as tall as me."], "As … [as]."],
-  ["It's very more expensive.", ["It's much more expensive.", "It's far more expensive.", "It's a lot more expensive."], "[much / far / a lot] + comparative."],
-  ["My bike is the same of yours.", ["My bike is the same as yours."], "[the same as]."],
-  ["More you study, more you learn.", ["The more you study, the more you learn."], "[The more …, the more …]."],
-  ["Your shoes are similar of mine.", ["Your shoes are similar to mine."], "[similar to]."],
-  ["This test isn't as easy like the last one.", ["This test isn't as easy as the last one."], "As … [as]."],
-  ["Today is a bit more cold.", ["Today is a bit colder.", "It's a bit colder today.", "Today is a little colder.", "It's a little colder today."], "One syllable: [colder]."],
-  ["This phone is less cheaper than that one.", ["This phone is less expensive than that one.", "This phone is cheaper than that one."], "Less + base adjective, or just the comparative."],
-  ["Bigger it is, better it is.", ["The bigger it is, the better it is.", "The bigger, the better."], "[The …-er, the …-er]."]
-] });
-P({ id: "as-translate", lesson: "review", type: "translate", belt: 3, items: [
-  T("Sono alto come mio padre.", "", ["I'm as tall as my father.", "I'm as tall as my dad.", "I am as tall as my father.", "I am as tall as my dad."], "[as … as]."),
-  T("Il film non è bello come il libro.", "", ["The film isn't as good as the book.", "The film is not as good as the book.", "The movie isn't as good as the book.", "The film isn't so good as the book."], "[not as … as]."),
-  T("Oggi fa molto più freddo.", "", ["It's much colder today.", "Today it's much colder.", "It's a lot colder today.", "It's far colder today."], "[much] + comparative."),
-  T("Il mio telefono è uguale al tuo.", "", ["My phone is the same as yours.", "My mobile is the same as yours."], "[the same as]."),
-  T("Puoi parlare un po' più piano?", "più lentamente", ["Can you speak a bit more slowly?", "Can you speak a little more slowly?", "Could you speak a bit more slowly?", "Could you speak a little more slowly?"], "[a bit] + comparative."),
-  T("Più studi, più impari.", "", ["The more you study, the more you learn."], "[The more …, the more …]."),
-  T("Questo hotel è meno caro.", "", ["This hotel is less expensive.", "This hotel is cheaper."], "[less] + adjective, or cheaper."),
-  T("Il tedesco è diverso dall'inglese.", "", ["German is different from English.", "German is different to English."], "[different from]."),
-  T("Mia sorella è intelligente come me.", "", ["My sister is as clever as me.", "My sister is as intelligent as me.", "My sister is as clever as I am.", "My sister is as intelligent as I am."], "[as … as]."),
-  T("Il treno è molto più veloce dell'autobus.", "", ["The train is much faster than the bus.", "The train is far faster than the bus.", "The train is a lot faster than the bus."], "[much] + comparative + than.")
-] });
-
 /* ---------- review ---------- */
 P({ id: "review-test", lesson: "review", type: "mc", belt: 3, test: true, title: "Comparatives and Superlatives – Final test",
   instr: "20 questions, 5 points each: 100 points in all. The pass mark is 60 / 100 (6 / 10); the mark is the score divided by ten, rounded to the nearest half.", items: [
