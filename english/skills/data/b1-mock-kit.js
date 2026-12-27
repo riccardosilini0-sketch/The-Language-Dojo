@@ -39,6 +39,7 @@
     if (!ALT[k]) throw new Error("picture " + k); return ALT[k]; };
   const cast = script => Object.fromEntries([["Narrator", V.ryan], ...[...new Set(script.map(l => l[0]))].filter(s => s !== "Narrator").map(s => { if (!CAST[s]) throw new Error("speaker " + s); return [s, CAST[s]]; })]);
   const pause = (lines, sec, last) => lines.map((l, i) => i === lines.length - 1 && !last ? [l[0], `${l[1]} [pause ${sec}]`] : l);
+  Skills.mockTools = { cast, pause, alt }; // also used by a2-mock-kit.js and c1-mock-kit.js
   const words = "about 100 words";
 
   const ORDER = [[4, 5, 1, 0, 6, 3, 7, 2], [2, 6, 4, 0, 5, 7, 3, 1], [5, 3, 0, 4, 7, 1, 2, 6], [1, 4, 7, 2, 5, 0, 6, 3], [6, 2, 3, 5, 0, 7, 1, 4], [3, 0, 5, 6, 2, 4, 7, 1], [7, 1, 6, 4, 3, 2, 5, 0]];

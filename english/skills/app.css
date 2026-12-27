@@ -170,7 +170,9 @@
 /* A2 Key Part 7: the three pictures of the story */
 .wr-pics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0 4px}
 .wr-pics figure{margin:0;position:relative}
-.wr-pics img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:var(--r);background:#fff}
+.wr-scene{position:absolute;inset:0;display:grid;place-items:center;padding:36px 16px 16px;text-align:center;font:400 16px/1.45 var(--serif);color:var(--stone)}
+.wr-pics figure:not(:has(img)){aspect-ratio:4/3;min-height:190px;border:1px solid var(--line);border-radius:var(--r);background:#fff}
+.wr-pics img{position:relative;display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:var(--r);background:#fff}
 .wr-pics figcaption{position:absolute;top:8px;left:8px;width:26px;height:26px;border-radius:50%;background:var(--sumi);color:#fff;font:700 14px/26px var(--sans);text-align:center}
 @media (max-width:640px){ .wr-pics{grid-template-columns:1fr} }
 
