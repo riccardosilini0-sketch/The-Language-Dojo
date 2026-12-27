@@ -30,11 +30,6 @@
    ===================================================================== */
 window.TenseDojo = {
   topics: [],
-  TYPES: {
-    gap: "Fill in the gaps", mc: "Multiple choice", comp: "Sentence completion", trans: "Sentence transformation",
-    error: "Error correction", tense: "Choose the correct tense", ita: "Translation", context: "In context",
-    build: "Write the sentence", order: "Word order", judge: "Right or wrong?", dialogue: "Dialogue", halves: "Match the halves"
-  },
   /* Lowest CEFR level at which each topic is normally taught (1 = A1 … 6 = C2).
      An exercise is never labelled below the level of its tense, nor above its CEIL. */
   FLOOR: {

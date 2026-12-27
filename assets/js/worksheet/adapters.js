@@ -86,11 +86,12 @@
     if (b.type === "gap") parts.push({ k: "q", items: b.items.map(it => ({ t: "gap", text: strip(it[0]).replace(/_{3,}/g, "___"), ans: it[1].map(g => g[0]), key: it[1].map(g => g.join(" / ")).join("  ·  "), why: strip(it[2]) })) });
     if (b.type === "correct") parts.push({ k: "q", items: b.items.map(it => ({ t: "write", text: it[0], lines: 1, key: it[1][0], why: strip(it[2]) })) });
     if (b.type === "transform") parts.push({ k: "q", items: b.items.map(it => ({ t: "transform", first: it[0], kw: it[1], start: it[2], end: it[3], ans: it[4][0], key: `${it[2]} ${it[4][0]} ${it[3]}`.replace(/\s+/g, " ").trim(), why: strip(it[5]) })) });
+    if (b.type === "build") parts.push({ k: "q", items: b.items.map(it => ({ t: "write", text: it[0], lines: 1, key: it[1][0], why: strip(it[2]) })) });
     if (b.type === "rewrite") parts.push({ k: "q", items: b.items.map(it => ({ t: "write", text: it[0], cue: it[3] || "", lines: 1, key: it[1][0], why: strip(it[2]) })) });
     if (b.type === "sort") parts.push({ k: "q", items: b.items.map(it => mc(it[0], b.cats, it[1], it[2], null)) });
     if (b.type === "order") parts.push({ k: "q", items: b.items.map(it => ({ t: "write", text: it[0], lines: 1, key: it[1][0], why: strip(it[2]) })) });
     if (b.type === "translate") parts.push({ k: "q", items: b.items.map(it => ({ t: "write", text: `${it[0]}  (${it[1]})`, lines: 1, key: it[3], why: strip(it[4]) })) });
-    if (b.type === "text" || b.type === "dialogue") {
+    if (b.type === "text" || b.type === "cloze" || b.type === "dialogue") {
       const paras = b.parts.filter(p => p[0] !== "#").map(([sp, line]) => (sp ? sp + ":  " : "") + line), heading = b.parts.find(p => p[0] === "#");
       parts.push({ k: "passage", title: heading ? heading[1] : "", numbered: true, keyed: true, paras, answers: b.gaps.map(g => g[0].join(" / ")), whys: b.gaps.map(g => strip(g[1])) });
     }

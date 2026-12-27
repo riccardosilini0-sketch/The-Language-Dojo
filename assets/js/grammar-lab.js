@@ -35,8 +35,8 @@
   };
 
   /* ---------------- exercise headers ---------------- */
-  const KEY = { wf: "wordForm", wftext: "useWF", mc: "mc", gap: "gaps", correct: "errors", transform: "transform", rewrite: "transform", text: "gapText", dialogue: "gapDialogue", halves: "matching", order: "building", translate: "translation", sort: "sorting" };
-  const TYPE_ORDER = ["wordForm", "useWF", "mc", "gaps", "transform", "errors", "building", "translation", "sorting", "matching", "gapDialogue", "gapText"];
+  const KEY = { wf: "wordForm", wftext: "useWF", mc: "mc", gap: "gaps", correct: "errors", transform: "transform", rewrite: "rewriting", build: "building", text: "gapText", cloze: "openCloze", dialogue: "gapDialogue", halves: "matching", order: "wordOrder", translate: "translation", sort: "sorting" };
+  const TYPE_ORDER = ["wordForm", "useWF", "mc", "gaps", "transform", "rewriting", "errors", "wordOrder", "building", "translation", "sorting", "matching", "gapDialogue", "gapText", "openCloze"];
   const DEFAULT_INSTR = {
     mc: "Choose the correct option to complete each sentence.",
     gap: "Complete the sentences with the correct form.",
@@ -44,6 +44,8 @@
     transform: "Complete the second sentence so that it has a similar meaning to the first. Use the word given, where there is one.",
     rewrite: "Rewrite each sentence as shown in the instruction.",
     text: "Read the whole text first, then complete the gaps.",
+    cloze: "Read the whole text first, then write one word in each gap.",
+    build: "Write a complete sentence with the words given. Add the words you need and use the correct forms.",
     dialogue: "Read the whole dialogue first, then complete the gaps.",
     halves: "Match the beginnings of the sentences with the correct endings.",
     order: "Put the words in the correct order to make sentences. Click the words or type the sentence.",
@@ -53,7 +55,7 @@
     wftext: "Read the text. Use the word given in capitals to form a word that fits in each gap."
   };
   // batteries built on a text: the count is in gaps, and the title is the title of the text
-  const isText = b => b.type === "text" || b.type === "dialogue" || b.type === "wftext";
+  const isText = b => b.type === "text" || b.type === "cloze" || b.type === "dialogue" || b.type === "wftext";
   BATS.forEach(b => {
     if (b.type === "text" && b.parts.some(p => p[0] && p[0] !== "#")) b.type = "dialogue";
     b.typeKey = KEY[b.type];
@@ -281,7 +283,7 @@
       <div class="bt-head"><div class="bt-chips">${beltChip(b.belt)}<span class="bt-type">${EX.TYPE[b.typeKey]}</span><span class="bt-n">${b.n} ${isText(b) ? "gaps" : "questions"}</span></div>
         <h2${isText(b) ? ' translate="no"' : ""}>${esc(b.title)}</h2><p class="bt-goal">${b.instr}</p></div>
       ${b.img ? `<figure class="bt-img card"><img src="${esc(b.img[0])}" alt="${esc(b.img[1])}"></figure>` : ""}<div id="btBody"></div><div class="bt-foot" id="btFoot"></div><div id="btResult" aria-live="polite"></div>`;
-    ({ wf: buildWF, wftext: buildWFText, mc: buildMC, gap: buildGap, correct: buildCorrect, transform: buildTransform, rewrite: buildRewrite, order: buildOrder, translate: buildTranslate, sort: buildSort, text: buildText, dialogue: buildText, halves: buildHalves })[b.type](b, $("#btBody"));
+    ({ wf: buildWF, wftext: buildWFText, mc: buildMC, gap: buildGap, correct: buildCorrect, transform: buildTransform, rewrite: buildRewrite, build: buildRewrite, order: buildOrder, translate: buildTranslate, sort: buildSort, text: buildText, cloze: buildText, dialogue: buildText, halves: buildHalves })[b.type](b, $("#btBody"));
     drawFoot();
   }
   const nextBat = b => { const i = ORDERED.indexOf(b); return ORDERED.slice(i + 1).find(x => x.lesson === b.lesson); };

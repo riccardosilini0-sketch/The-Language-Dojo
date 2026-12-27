@@ -100,8 +100,8 @@
   const FAM_ORDER = ["choice", "gaps", "write", "errors", "dialogue", "mixed", "passage"];
   /* Exercise headers (shared vocabulary in assets/js/exercises.js): TYPE · Title · Instruction */
   const EX = window.DojoEx;
-  const ITEM_TYPE = { mc: "mc", tense: "mc", gap: "gaps", comp: "gaps", context: "gaps", trans: "transform", ita: "translation", build: "building", order: "building", error: "errors", judge: "errors", dialogue: "gapDialogue", halves: "matching", passage: "gapText" };
-  const TYPE_ORDER = ["mc", "gaps", "transform", "translation", "building", "errors", "gapDialogue", "matching", "mixed", "gapText", "test"];
+  const ITEM_TYPE = { mc: "mc", tense: "mc", gap: "gaps", comp: "gaps", context: "gaps", trans: "transform", ita: "translation", build: "building", order: "wordOrder", error: "errors", judge: "errors", dialogue: "gapDialogue", halves: "matching", passage: "gapText" };
+  const TYPE_ORDER = ["mc", "gaps", "transform", "translation", "wordOrder", "building", "errors", "gapDialogue", "matching", "mixed", "gapText", "test"];
   const VT_INSTR = {
     mc: "Choose the correct option to complete each sentence.",
     gaps: "Complete the sentences with the correct form of the verbs in brackets.",
@@ -252,7 +252,7 @@
       seeded(gpool, 53 * L + 7).forEach(q => (gby[q.topic] = gby[q.topic] || []).push(q));
       const gorder = []; let gmore = true; const gkeys = seeded(Object.keys(gby), L * 17);
       while (gmore && gorder.length < 15) { gmore = false; gkeys.forEach(k => { const q = gby[k].shift(); if (q && gorder.length < 15) { gorder.push(q); gmore = true; } }); }
-      if (gorder.length >= 10) TESTS.push(addBat({ id: `test-${L}-gaps`, fam: "test", belt: L, items: gorder, title: `${B.get(L).name} (${CEFR[L]}) – Fill in the gaps`, back: "#exam", backLabel: "Tests", test: true }));
+      if (gorder.length >= 10) TESTS.push(addBat({ id: `test-${L}-gaps`, fam: "test", belt: L, items: gorder, title: `${B.get(L).name} (${CEFR[L]}) – ${EX.TYPE.gaps}`, back: "#exam", backLabel: "Tests", test: true }));
       // text tests: the passages written for the mixed area at this level
       QUESTIONS.filter(q => q.type === "passage" && q.belt === L && areaKey(byId[q.topic]) === "mixed").forEach((q, k) =>
         TESTS.push(addBat({ id: `test-${L}-text-${k + 1}`, fam: "textTest", belt: L, items: [q], title: q.title, back: "#exam", backLabel: "Tests", test: true })));

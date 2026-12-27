@@ -354,7 +354,7 @@ window.DOJO_I18N = {
       "Show transcript": "Mostra la trascrizione", "Hide transcript": "Nascondi la trascrizione",
       "Cambridge Exams": "Esami Cambridge",
       "Short conversations": "Brevi conversazioni",
-      "Gap fill": "Completamento di spazi",
+      "Gap fill": "Completamento di spazi", "Dialogue completion": "Completamento di dialoghi", "Sentence rewriting": "Riformulazione di frasi", "Mixed question types": "Tipologie miste",
       "Multiple choice with pictures": "Scelta multipla con immagini",
       "Five short conversations: for each question, choose the correct picture (3 options).": "Cinque brevi conversazioni: per ogni domanda scegli l’immagine giusta (3 opzioni).",
       "One speaker gives information: complete five notes with a word, a number, a date or a time.": "Una persona dà delle informazioni: completa cinque appunti con una parola, un numero, una data o un orario.",
