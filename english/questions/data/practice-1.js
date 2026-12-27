@@ -221,25 +221,6 @@ P({ id: "ind-rewrite", lesson: "indirect", type: "rewrite", belt: 4, instr: "Mak
 ] });
 
 /* ---------- review ---------- */
-P({ id: "rev-dialogue", lesson: "review", type: "text", belt: 3, title: "At the tourist office", instr: "Read the whole dialogue first, then complete the gaps with one word in each gap.",
-  parts: [
-    ["#", "At the tourist office"],
-    ["", "TOURIST: Good morning. Could you tell me where the castle {1}? ASSISTANT: Of course. It's on the hill. Have you got a map? TOURIST: No, I {2}. ASSISTANT: Here you are. It's not far, {3} it? About fifteen minutes on foot."],
-    ["", "TOURIST: Great. And do you know {4} it's open on Mondays? ASSISTANT: I think {5}. Let me check… yes, from ten to six. TOURIST: How much {6} the ticket cost? ASSISTANT: Eight euros, or five for students. Are you a student? TOURIST: Yes, I {7}."],
-    ["", "ASSISTANT: {8} did you hear about our town, by the way? TOURIST: A friend told me. She came here last year. ASSISTANT: {9} she? I hope she liked it! TOURIST: She loved it. Who {10} the castle, do you know? ASSISTANT: A local family, in the twelfth century."]
-  ],
-  gaps: [
-    [["is"], "Indirect question: [where the castle is]."],
-    [["haven't"], "Short answer: [I haven't]."],
-    [["is"], "Negative sentence → positive tag: [is it]."],
-    [["if", "whether"], "[if] + statement order."],
-    [["so"], "[I think so]."],
-    [["does"], "[How much does] … cost?"],
-    [["am"], "Short answer: [I am]."],
-    [["How", "Where"], "[How] did you hear…?"],
-    [["Did"], "Echo question: [Did she]?"],
-    [["built"], "Subject question: [Who built]…?"]
-  ] });
 P({ id: "rev-test", lesson: "review", type: "mc", belt: 3, test: true, title: "Questions – Final test",
   instr: "20 questions, 5 points each: 100 points in all. The pass mark is 60 / 100 (6 / 10); the mark is the score divided by ten, rounded to the nearest half.", items: [
   ["___ you like pizza?", ["Do", "Are", "Have"], 0, "[Do you] like…?"],
