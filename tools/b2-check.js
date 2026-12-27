@@ -94,9 +94,10 @@ for (const s of a2s) {
   const err = x => errors.push(`A2 speaking ${s.id}: ${x}`);
   if (s.part1.length !== 2 || s.part1.some((t, i) => t.questions.map(q => q[0]).join("") !== (i ? "BBAA" : "AABB") || t.questions.some(q => !/\?$/.test(q[1]) || !/\?$/.test(q[2])) || t.tell[2].length !== 3)) err("Part 1: two topics, two short questions for each candidate, one longer answer");
   if (s.part2.pictures.length !== 5 || s.part2.pictures.some(p => p.length !== 4) || s.part2.more.length !== 2) err("Part 2: five pictures and two more questions");
+  for (const [f] of s.part2.pictures) if (fs.existsSync(path.join(ROOT, dir, f)) && !(b2.photoCredits || {})[path.basename(f, ".jpg")]) notes.push(`speaking: no credit for ${f}`);
   draw += s.part2.pictures.filter(p => !fs.existsSync(path.join(ROOT, dir, p[0]))).length;
 }
-console.log(`${a2s.length} A2 Speaking sets (${draw} drawings still to add: --drawings)`);
+console.log(`${a2s.length} A2 Speaking sets (${draw} pictures missing: --drawings)`);
 console.log(`${b1s.length} B1 and ${c1s.length} C1 Speaking sets, ${ts.length} tasks, ${b2.mocks.length} mock examinations, ${b2.speaking.length} Speaking sets; ${missing.length} photographs still to add (list: --photos)`);
 if (notes.length) console.log("\nNotes\n" + notes.map(x => "  " + x).join("\n"));
 if (errors.length) { console.log("\nERRORS\n" + errors.map(x => "  " + x).join("\n")); process.exit(1); }

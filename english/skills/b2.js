@@ -245,8 +245,10 @@
   const credit = ([src], i) => { const c = (X.photoCredits || {})[src.replace(/^.*\/|\.jpg$/g, "")]; if (!c) return "";
     const [title, by, lic, url, page] = c, link = (h, t, x) => `<a href="${A.esc(h)}" target="_blank" rel="noopener"${x ? ` title="${A.esc(x)}"` : ""}>${A.esc(t)}</a>`;
     return `<span translate="no">${i < 0 ? "" : `${i + 1}. `}${link(page, by, title)}, ${url ? link(url, lic) : A.esc(lic)}</span>`; };
-  const photos = ps => { const cr = ps.map((p, i) => credit(p, ps.length > 1 ? i : -1)).filter(Boolean).join(" · ");
-    return `<div class="b2-photos${ps.length > 2 ? " three" : ps.length > 1 ? "" : " one"}">${ps.map(([src, alt], i) => `<figure><img src="${A.esc(src)}" alt="${A.esc(alt)}" onerror="this.remove()">${ps.length > 1 ? `<figcaption translate="no">${i + 1}</figcaption>` : ""}</figure>`).join("")}</div>${cr ? `<p class="b2-credits"><span>${ps.length > 1 ? "Photographs (cropped), from Wikimedia Commons:" : "Photograph (cropped), from Wikimedia Commons:"}</span> ${cr}</p>` : ""}`; };
+  const credits = ps => { const cr = ps.map((p, i) => credit(p, ps.length > 1 ? i : -1)).filter(Boolean).join(" · ");
+    return cr ? `<p class="b2-credits"><span>${ps.length > 1 ? "Photographs (cropped), from Wikimedia Commons:" : "Photograph (cropped), from Wikimedia Commons:"}</span> ${cr}</p>` : ""; };
+  const photos = ps => {
+    return `<div class="b2-photos${ps.length > 2 ? " three" : ps.length > 1 ? "" : " one"}">${ps.map(([src, alt], i) => `<figure><img src="${A.esc(src)}" alt="${A.esc(alt)}" onerror="this.remove()">${ps.length > 1 ? `<figcaption translate="no">${i + 1}</figcaption>` : ""}</figure>`).join("")}</div>${credits(ps)}`; };
   const canRec = () => !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder);
   const recorder = () => canRec() ? `<div class="b2-rec"><button type="button" class="btn soft" data-rec>${A.ICON.mic} <span>Record yourself</span></button><audio controls hidden></audio><small>The recording stays on your device.</small></div>` : "";
   /* C1 Advanced: the same four parts as B2, but in Part 2 each candidate has THREE photographs, chooses two and answers two questions,
@@ -317,7 +319,7 @@
       <div class="b2-tools">${timer(240, "Four minutes for both candidates")}</div>${recorder()}${sample(s.samples[1], "Sample answer (A2)")}`;
     const x = s.part2;
     return `${says(`Now, in this part of the test you’re going to talk together. Here are some pictures that show different ${x.things}. Do you like these different ${x.things}? Say why or why not.`)}
-      <div class="b2-draw" translate="no">${x.pictures.map(([src, label]) => `<figure><span>${A.esc(label)}</span><img src="${A.esc(src)}" alt="${A.esc(label)}" onerror="this.remove()"></figure>`).join("")}</div>
+      <div class="b2-draw" translate="no">${x.pictures.map(([src, label, alt]) => `<figure><span>${A.esc(label)}</span><img src="${A.esc(src)}" alt="${A.esc(alt)}" onerror="this.remove()"></figure>`).join("")}</div>${credits(x.pictures)}
       <div class="b2-tools">${timer(120, "Talk together: up to two minutes")}</div>
       <details class="b2-guide"><summary>Useful language</summary><ul translate="no"><li>Do you like …? What about you? What do you think about …?</li><li>I like … because … / I don’t like … because … / I prefer …</li><li>Me too. / I agree. / I don’t agree. / That’s true.</li><li>Sorry, can you say that again, please?</li></ul></details>
       <h3 class="idx-h">Questions about the pictures</h3>${x.pictures.map(p => asks(p[3])).join("")}${asks(`Which of these ${x.things} do you like best?`)}

@@ -17,7 +17,7 @@ Checked in December 2026 against the documents that Cambridge English publishes 
 
 ## Choices made for the site
 - Ten sets (`english/skills/data/a2-speaking.js`), all the texts original. No score is given.
-- **Drawings**: 50, to be added by the owner of the site. `node tools/b2-check.js --drawings` prints the names of the files and what each one shows. Until then each space is white with a short label, so the task already works. In the exam the pictures have no words: the drawing covers the label.
+- **Pictures**: the exam uses drawings; the site has 50 real photographs from Wikimedia Commons, with credits. To use drawings, save them in `english/skills/img/speaking/` with the same names (`a2-one-1.jpg` …) and correct the credits. As in the exam, the pictures have no words.
 
 ## Sources (cambridgeenglish.org)
 - A2 Key, handbook for teachers: /Images/610842-a2-key-handbook-for-teachers.pdf
