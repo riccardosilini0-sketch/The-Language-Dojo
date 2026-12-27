@@ -123,20 +123,6 @@ P({ id: "no-sort", lesson: "nominalisation", type: "sort", belt: 6, instr: "Is e
 ] });
 
 /* ---------- review ---------- */
-P({ id: "fs-text", lesson: "review", type: "text", belt: 6, title: "A letter of complaint", instr: "Read the whole letter first, then complete the gaps with one word in each gap.",
-  parts: [
-    ["#", "A letter of complaint"],
-    ["", "Dear Sir or Madam,"],
-    ["", "I am writing to complain about the service I received at your hotel last weekend. Not {1} was my room not ready when I arrived, but it had not been cleaned. No sooner {2} I unpacked than the air conditioning stopped working. {3} I found most unacceptable, however, was the attitude of the staff."],
-    ["", "{4} told that the manager was unavailable, I asked to speak to someone else. At no time {5} anyone offer an apology. It was only when I threatened to post a review {6} the receptionist agreed to help me."],
-    ["", "I would therefore request that the cost of the room {7} refunded in full. I suggest that your staff {8} given further training. {9} I not receive a reply within fourteen days, I shall take the matter further."],
-    ["", "Yours faithfully,", ],
-    ["", "Anna Rossi"]
-  ],
-  gaps: [
-    [["only"], "[Not only was] … but."], [["had"], "[No sooner had I unpacked] … than."], [["What"], "wh-cleft: [What] I found most unacceptable."], [["Having"], "Participle clause: [Having been] told."],
-    [["did"], "[At no time did anyone] offer."], [["that"], "it-cleft: [It was only when … that]."], [["be"], "Subjunctive: [be] refunded."], [["be"], "Subjunctive: [be] given."], [["Should"], "Formal conditional: [Should] I not receive."]
-  ] });
 P({ id: "fs-final", lesson: "review", type: "mc", belt: 6, test: true, title: "Emphasis and Style – Final test", instr: "Choose the correct option. The result shows your score out of 100.", items: [
   ["Rarely ___ such a talented young player.", ["have I seen", "I have seen", "I saw"], 0, "[Rarely have I seen]."],
   ["Hardly had we arrived ___ the party ended.", ["when", "than", "then"], 0, "[Hardly … when]."],

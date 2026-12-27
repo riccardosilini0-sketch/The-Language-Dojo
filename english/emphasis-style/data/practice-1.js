@@ -15,7 +15,9 @@ P({ id: "ni-mc", lesson: "negative-inversion", type: "mc", belt: 5, items: [
   ["Under no circumstances ___ the emergency exit.", ["should you block", "you should block", "block you"], 0, "[should you block]."],
   ["Not until the next morning ___ what had happened.", ["did we discover", "we discovered", "had discovered we"], 0, "[Not until …] + inversion."],
   ["Seldom ___ a student work so hard.", ["have I met", "I have met", "met I"], 0, "[Seldom have I met]."],
-  ["At no time ___ in any danger.", ["were the passengers", "the passengers were", "the passengers have"], 0, "be: [were the passengers]."]
+  ["At no time ___ in any danger.", ["were the passengers", "the passengers were", "the passengers have"], 0, "be: [were the passengers]."],
+  ["Not once ___ thank me for my help.", ["did she", "she did", "she"], 0, "[Not once did she]."],
+  ["___ had the plane landed when the passengers stood up.", ["Hardly", "No sooner", "Only"], 0, "[Hardly … when]."]
 ] });
 P({ id: "ni-transform", lesson: "negative-inversion", type: "transform", belt: 5, items: [
   ["I have never eaten such delicious pasta.", "NEVER", "", "such delicious pasta.", ["Never have I eaten"], "[Never have I eaten]."],
@@ -47,7 +49,11 @@ P({ id: "oi-mc", lesson: "other-inversion", type: "mc", belt: 6, items: [
   ["On the top of the hill ___ an ancient castle.", ["stood", "did stand", "was standing it"], 0, "Place + main verb + subject: [stood an ancient castle]."],
   ["Only by working hard ___ succeed.", ["will you", "you will", "you can"], 0, "[Only by … will you]."],
   ["So quickly ___ that we couldn't follow him.", ["did he speak", "he spoke", "spoke he"], 0, "[So + adverb + did he speak]."],
-  ["Only after the guests had left ___ relax.", ["could she", "she could", "she can"], 0, "[could she relax]."]
+  ["Only after the guests had left ___ relax.", ["could she", "she could", "she can"], 0, "[could she relax]."],
+  ["So tired ___ that I fell asleep on the bus.", ["was I", "I was", "I am"], 0, "[So tired was I]."],
+  ["Only by asking ___ the truth.", ["will you find out", "you will find out", "you find out"], 0, "[Only by … will you]."],
+  ["In the corner of the room ___.", ["sat an old woman", "an old woman did sit", "did sit an old woman"], 0, "Place + main verb + noun subject."],
+  ["___ I not receive a reply within fourteen days, I shall take the matter further.", ["Should", "Would", "Had"], 0, "Formal conditional with inversion: [Should I not receive] = If I do not receive."]
 ] });
 P({ id: "oi-transform", lesson: "other-inversion", type: "transform", belt: 6, items: [
   ["I understood what he meant only later.", "LATER", "Only", "what he meant.", ["later did I understand"], "[Only later did I understand]."],
@@ -69,7 +75,9 @@ P({ id: "cl-mc", lesson: "cleft", type: "mc", belt: 5, items: [
   ["___ surprised me most was her calm.", ["What", "It", "That"], 0, "[What surprised me]."],
   ["It's not the money ___ matters, it's the principle.", ["that", "what", "who"], 0, "[that] matters."],
   ["The place ___ we first met is now a supermarket.", ["where", "what", "which"], 0, "[The place where]."],
-  ["That's exactly ___ I wanted to say.", ["what", "that", "which"], 0, "Reversed cleft: [That's what]."]
+  ["That's exactly ___ I wanted to say.", ["what", "that", "which"], 0, "Reversed cleft: [That's what]."],
+  ["It's the details ___ make the difference.", ["that", "what", "which it"], 0, "it-cleft: [that]."],
+  ["What I'd like ___ a cup of tea.", ["is", "it is", "are"], 0, "[What I'd like is]."]
 ] });
 P({ id: "cl-transform", lesson: "cleft", type: "transform", belt: 5, items: [
   ["Luca broke the vase, not Sara.", "IT", "", "broke the vase, not Sara.", ["It was Luca who", "It was Luca that"], "[It was Luca who] broke."],
@@ -113,13 +121,3 @@ P({ id: "em-transform", lesson: "emphasis", type: "transform", belt: 5, items: [
 ] });
 
 /* ---------- check yourself ---------- */
-P({ id: "fs-check1", lesson: "review", type: "mc", belt: 5, title: "Inversion and emphasis – Check yourself", instr: "Choose the correct option. Then read the explanations of the answers you got wrong.", items: [
-  ["Not once ___ thank me for my help.", ["did she", "she did", "she"], 0, "[Not once did she]."],
-  ["___ had the plane landed when the passengers stood up.", ["Hardly", "No sooner", "Only"], 0, "[Hardly … when]."],
-  ["It's the details ___ make the difference.", ["that", "what", "which it"], 0, "it-cleft: [that]."],
-  ["What I'd like ___ a cup of tea.", ["is", "it is", "are"], 0, "[What I'd like is]."],
-  ["So tired ___ that I fell asleep on the bus.", ["was I", "I was", "I am"], 0, "[So tired was I]."],
-  ["I ___ tell you! You weren't listening.", ["did", "do", "was"], 0, "Emphatic past: [did tell]."],
-  ["Only by asking ___ the truth.", ["will you find out", "you will find out", "you find out"], 0, "[Only by … will you]."],
-  ["In the corner of the room ___.", ["sat an old woman", "an old woman did sit", "did sit an old woman"], 0, "Place + main verb + noun subject."]
-] });
