@@ -4,17 +4,15 @@
      #b2-mocks              complete mock examinations         #b2-m4  one examination   #b2-m4-rue | -w | -l | -s  one paper
      #b2-reading, -use, -writing, -listening, -speaking        practice by part, in three stages
      #b2-s-<set>-<1…4>      one part of a Speaking set (A2 Key: #a2-s-<set>-<1|2>, data/a2-speaking.js; B1 Preliminary: #b1-s-<set>-<1…4>, data/b1-speaking.js; C1 Advanced: #c1-s-…, data/c1-speaking.js)
-   Content: data/b2-exam.js (stages, mock examinations), data/b2-speaking.js, data/b2-guides.js.
+     #a2-mocks, #b1-mocks, #c1-mocks      the mock examinations of the other levels   #b1-m2  one examination   #b1-m2-r  one paper
+   Content: data/b2-exam.js (stages, mock examinations), data/b2-speaking.js, data/b2-guides.js; data/exam-mocks.js (A2, B1, C1).
    The tasks themselves are those of app.js: here they are mounted together as a paper, with a timer and marks.
    Nothing is saved: results stay on the page until it is closed.
    ===================================================================== */
 (function () {
   "use strict";
-  const X = window.Skills.b2, { stages, mocks, guides, speaking } = X;
+  const ALL = window.Skills.mocks || {}, X = window.Skills.b2, { stages, mocks, guides, speaking } = X;
   const STAGE = { 1: "Foundation", 2: "Intermediate", 3: "Advanced" };
-  const PARTS = { rue: ["u1", "u2", "u3", "u4", "u5", "u6", "u7"], l: ["l1", "l2", "l3", "l4"] };
-  const SIZE = { u1: 8, u2: 8, u3: 8, u4: 6, u5: 6, u6: 6, u7: 10, l1: 8, l2: 10, l3: 5, l4: 7 };   // questions
-  const WORTH = { u4: 2, u5: 2, u6: 2 };                                                            // marks for each question (1 in the other parts)
   const PAPERS = [
     ["rue", "Reading and Use of English", "7 parts · 52 questions", 75, "75 minutes"],
     ["w", "Writing", "2 parts · 140–190 words each", 80, "80 minutes"],
@@ -27,17 +25,69 @@
     s: [["Grammar and Vocabulary", "Did you use some complex structures and precise words, mostly correctly?"], ["Discourse Management", "Were your answers long enough, relevant and well connected?"],
       ["Pronunciation", "Is the recording easy to understand, with clear stress and sounds?"], ["Interactive Communication", "Did you start and answer, react to your partner and move towards a decision?"]]
   };
-  const results = {};           // "4-rue" → {marks, total, parts}
+  /* The four examinations. parts: the parts of each paper with questions (w6 and w7 of A2 are texts inside the Reading and Writing paper);
+     size: questions; worth: marks for each question (1 in the other parts); words: limits of the texts; read: how the marks of the first paper are grouped */
+  const LIS = n => [`There are ${n} parts and you hear everything twice.`, "Use the pauses before each recording to read the questions.", "One mark for each correct answer. You can use headphones."];
+  const EX = {
+    b2: { id: "b2", name: "B2 First", level: 4, mocks, papers: PAPERS, crit: CRITERIA, words: { w: [140, 190] }, notes: {},
+      parts: { rue: ["u1", "u2", "u3", "u4", "u5", "u6", "u7"], l: ["l1", "l2", "l3", "l4"] },
+      size: { u1: 8, u2: 8, u3: 8, u4: 6, u5: 6, u6: 6, u7: 10, l1: 8, l2: 10, l3: 5, l4: 7 }, worth: { u4: 2, u5: 2, u6: 2 },
+      read: { rue: [["Reading", ["u1", "u5", "u6", "u7"]], ["Use of English", ["u2", "u3", "u4"]]] },
+      intro: "Each examination has the four papers of B2 First. You can sit them in one session or one at a time.",
+      cover: {
+        rue: ["You have 75 minutes for the seven parts, in the order you prefer.", "Parts 1, 2, 3 and 7: one mark for each correct answer. Part 4: up to two marks. Parts 5 and 6: two marks.", "Spelling must be correct in Parts 2, 3 and 4."],
+        w: ["You have 80 minutes for two texts of 140–190 words each.", "Part 1 is compulsory. In Part 2, choose one of the three tasks.", "The two parts carry equal marks."],
+        l: LIS("four"),
+        s: ["You need about 14 minutes. The best way is with a partner; alone, you can record yourself.", "Part 2: each candidate speaks for one minute about two photographs.", "Part 3: two minutes of discussion, then one minute to decide."] } },
+    a2: { id: "a2", name: "A2 Key", level: 2, mocks: ALL.a2 || [], words: { w6: [25], w7: [35] }, notes: {},
+      papers: [["rw", "Reading and Writing", "7 parts · 32 questions", 60, "60 minutes"], ["l", "Listening", "5 parts · 25 questions", 30, "about 30 minutes"], ["s", "Speaking", "2 parts", 10, "about 10 minutes"]],
+      crit: { w: [CRITERIA.w[0], ["Organisation", "Are the ideas in a clear order, with simple links such as and, but and because?"], ["Language", "Are the words and the grammar clear enough to understand, even with some mistakes?"]],
+        s: [["Grammar and Vocabulary", "Did you use simple sentences and everyday words correctly most of the time?"], CRITERIA.s[2], ["Interactive Communication", "Did you answer without long pauses, ask your partner questions and react?"]] },
+      parts: { rw: ["r1", "r2", "r3", "r4", "r5", "w6", "w7"], l: ["l1", "l2", "l3", "l4", "l5"] },
+      size: { r1: 6, r2: 7, r3: 5, r4: 6, r5: 6, w6: 1, w7: 1, l1: 5, l2: 5, l3: 5, l4: 5, l5: 5 }, worth: {}, read: { rw: [["Reading", ["r1", "r2", "r3", "r4", "r5"]]] },
+      intro: "Each examination has the three papers of A2 Key. You can sit them in one session or one at a time.",
+      cover: {
+        rw: ["You have 60 minutes for the seven parts, in the order you prefer.", "Parts 1 to 5: one mark for each correct answer. Parts 6 and 7: up to 15 marks for each text.", "Write at least 25 words in Part 6 and at least 35 words in Part 7."],
+        l: LIS("five"),
+        s: ["You need about 10 minutes. The best way is with a partner; alone, you can record yourself.", "Part 1: give full answers, not only one word.", "Part 2: talk about all the pictures and ask your partner questions."] } },
+    b1: { id: "b1", name: "B1 Preliminary", level: 3, mocks: ALL.b1 || [], words: { w: [80, 130] }, notes: { w: "Your text is far from 100 words: too short may leave out content, too long may lose the reader." },
+      papers: [["r", "Reading", "6 parts · 32 questions", 45, "45 minutes"], ["w", "Writing", "2 parts · about 100 words each", 45, "45 minutes"], ["l", "Listening", "4 parts · 25 questions", 30, "about 30 minutes"], ["s", "Speaking", "4 parts", 12, "about 12 minutes"]],
+      crit: { w: CRITERIA.w, s: [["Grammar and Vocabulary", "Did you use a range of everyday words and simple structures, and try some complex ones?"], CRITERIA.s[1], CRITERIA.s[2], ["Interactive Communication", "Did you start and answer, react to your partner and talk about all the ideas before deciding?"]] },
+      parts: { r: ["r1", "r2", "r3", "r4", "r5", "r6"], l: ["l1", "l2", "l3", "l4"] },
+      size: { r1: 5, r2: 5, r3: 5, r4: 5, r5: 6, r6: 6, l1: 7, l2: 6, l3: 6, l4: 6 }, worth: {}, read: {},
+      intro: "Each examination has the four papers of B1 Preliminary. You can sit them in one session or one at a time.",
+      cover: {
+        r: ["You have 45 minutes for the six parts, in the order you prefer.", "One mark for each correct answer.", "Spelling must be correct in Part 6."],
+        w: ["You have 45 minutes for two texts of about 100 words each.", "Part 1 is compulsory: answer the email using all the notes. In Part 2, choose the article or the story.", "The two parts carry equal marks."],
+        l: LIS("four"),
+        s: ["You need about 12 minutes. The best way is with a partner; alone, you can record yourself.", "Part 2: each candidate describes one photograph for about a minute.", "Part 3: talk about all the ideas before you choose the best one."] } },
+    c1: { id: "c1", name: "C1 Advanced", level: 5, mocks: ALL.c1 || [], words: { w: [220, 260] }, notes: {},
+      papers: [["rue", "Reading and Use of English", "8 parts · 56 questions", 90, "90 minutes"], ["w", "Writing", "2 parts · 220–260 words each", 90, "90 minutes"], ["l", "Listening", "4 parts · 30 questions", 40, "about 40 minutes"], ["s", "Speaking", "4 parts", 15, "about 15 minutes"]],
+      crit: { w: CRITERIA.w, s: [["Grammatical Resource", "Did you use a wide range of structures, simple and complex, with good control?"], ["Lexical Resource", "Did you find precise words, also for abstract or unfamiliar topics?"], CRITERIA.s[1], CRITERIA.s[2], ["Interactive Communication", "Did you link your ideas to your partner’s, add something new and move towards a decision?"]] },
+      parts: { rue: ["u1", "u2", "u3", "u4", "u5", "u6", "u7", "u8"], l: ["l1", "l2", "l3", "l4"] },
+      size: { u1: 8, u2: 8, u3: 8, u4: 6, u5: 6, u6: 4, u7: 6, u8: 10, l1: 6, l2: 8, l3: 6, l4: 10 }, worth: { u4: 2, u5: 2, u6: 2, u7: 2 },
+      read: { rue: [["Reading", ["u1", "u5", "u6", "u7", "u8"]], ["Use of English", ["u2", "u3", "u4"]]] },
+      intro: "Each examination has the four papers of C1 Advanced. You can sit them in one session or one at a time.",
+      cover: {
+        rue: ["You have 90 minutes for the eight parts, in the order you prefer.", "Parts 1, 2, 3 and 8: one mark for each correct answer. Part 4: up to two marks. Parts 5, 6 and 7: two marks.", "Spelling must be correct in Parts 2, 3 and 4."],
+        w: ["You have 90 minutes for two texts of 220–260 words each.", "Part 1 is compulsory. In Part 2, choose one of the three tasks.", "The two parts carry equal marks."],
+        l: LIS("four"),
+        s: ["You need about 15 minutes. The best way is with a partner; alone, you can record yourself.", "Part 2: choose two of your three photographs, compare them and answer both questions.", "Part 3: two minutes of discussion, then one minute to decide."] } }
+  };
+  let E = EX.b2;                // the examination on the page
+  const PAPER_ICON = { rue: "reading", rw: "reading", r: "reading", w: "writing", l: "listening", s: "speaking" };
+  const results = {};           // "b2-4-rue" → {marks, total, parts, w: the texts inside a paper}
   let A = null, V = null, run = null, media = null;
   const $ = (s, r = V) => r.querySelector(s), $$ = (s, r = V) => [...r.querySelectorAll(s)];
   const no = t => `<span translate="no">${A.esc(t)}</span>`;
-  const part = p => A.EXAMS.find(x => x.id === "b2").parts.find(q => q[0] === p);
-  const shortPart = p => part(p)[1].replace(/^Reading and Use of English |^Writing |^Listening /, "");
+  const part = p => A.EXAMS.find(x => x.id === E.id).parts.find(q => q[0] === p);
+  const shortPart = p => part(p)[1].replace(/^(Reading and Use of English|Reading and Writing|Reading|Writing|Listening) /, "");
   const back = (href, label) => `<a class="back" href="${href}">${A.ICON.back} ${label}</a>`;
   const clock = s => `${s < 0 ? "+" : ""}${Math.floor(Math.abs(s) / 60)}:${String(Math.abs(s) % 60).padStart(2, "0")}`;
   const pct = (a, b) => Math.round(a / b * 100);
   // the examination that uses a task (shown in the practice lists, so that a teacher can keep an exam unseen)
   const examOf = {}; mocks.forEach(m => [...Object.values(m.parts), m.w1, ...m.w2, "s:" + m.s].forEach(id => { examOf[id] = m.n; }));
+  ["a2", "b1", "c1"].forEach(x => EX[x].mocks.forEach(m => [...Object.values(m.parts), m.w1, ...(m.w2 || []), `${x}:${m.s}`].forEach(id => { if (id) examOf[id] = m.n; })));
   const tag = id => examOf[id] ? `<span class="sk-exam">Mock ${examOf[id]}</span>` : "";
   const stageOf = t => t.stage || stages[t.id] || 2;
 
@@ -92,45 +142,41 @@
   const none = `<div class="card empty"><h3>No tasks at this stage yet</h3></div>`;
 
   /* ---------- mock examinations ---------- */
-  const done = m => PAPERS.filter(p => results[`${m.n}-${p[0]}`]).length;
+  const done = m => E.papers.filter(p => results[`${E.id}-${m.n}-${p[0]}`]).length;
   function mockList() {
-    V.innerHTML = `${back("#b2", "B2 First: complete preparation")}<div class="vhead"><h2>Complete Mock Examinations</h2><p>Each examination has the four papers of B2 First. You can sit them in one session or one at a time.</p></div>
-      ${window.Dojo.list(mocks.map(m => window.Dojo.row({ href: `#b2-m${m.n}`, badge: m.n, color: A.B.get(4).color, title: `Mock Examination ${m.n}`, sub: no(m.topics), meta: done(m) ? `${done(m)} of 4 papers done` : "4 papers" })))}
+    const n = E.papers.length;
+    V.innerHTML = `${E.id === "b2" ? back("#b2", "B2 First: complete preparation") : back("#exams", "Cambridge Exams")}<div class="vhead">${E.id === "b2" ? "" : `<div class="tk-chips">${A.chip(E.level)}<span class="tk-type">${E.name}</span></div>`}<h2>Complete Mock Examinations</h2><p>${E.intro}</p></div>
+      ${window.Dojo.list(E.mocks.map(m => window.Dojo.row({ href: `#${E.id}-m${m.n}`, badge: m.n, color: A.B.get(E.level).color, title: `Mock Examination ${m.n}`, sub: no(m.topics), meta: done(m) ? `${done(m)} of ${n} papers done` : `${n} papers` })))}
       <div class="card sk-note"><h3>How it works</h3><ul>
         <li>The timer starts when you press Start. You can move freely between the parts of a paper.</li>
         <li>Answers, explanations and transcripts appear only when you finish the paper.</li>
-        <li>In Writing and Speaking you assess yourself with the four official criteria.</li>
+        <li>${E.id === "b2" ? "In Writing and Speaking you assess yourself with the four official criteria." : "In Writing and Speaking you assess yourself with the official criteria."}</li>
+        ${E.id === "b2" ? "" : "<li>Every task of an examination is also in the practice lists of its part, with the label Mock: leave those tasks out if you want to sit the examination without having seen its texts.</li>"}
         <li>Results are not saved: write them down before you close the page.</li></ul></div>`;
   }
   function mockPage(m) {
-    const R = k => results[`${m.n}-${k}`], rue = R("rue");
+    const R = k => results[`${E.id}-${m.n}-${k}`];
     const sum = (r, ps, i) => ps.reduce((n, p) => n + r.parts[p][i], 0);
     const lines = [];
-    // the handbook counts Parts 1, 5, 6 and 7 as Reading and Parts 2, 3 and 4 as Use of English
-    if (rue) { const a = ["u1", "u5", "u6", "u7"], b = ["u2", "u3", "u4"]; lines.push(["Reading", sum(rue, a, 0), sum(rue, a, 1)], ["Use of English", sum(rue, b, 0), sum(rue, b, 1)]); }
-    if (R("w")) lines.push(["Writing (your own assessment)", R("w").marks, R("w").total]);
-    if (R("l")) lines.push(["Listening", R("l").marks, R("l").total]);
-    if (R("s")) lines.push(["Speaking (your own assessment)", R("s").marks, R("s").total]);
-    V.innerHTML = `${back("#b2-mocks", "Complete Mock Examinations")}<div class="vhead"><div class="tk-chips">${A.chip(4)}</div><h2>Mock Examination ${m.n}</h2><p translate="no">${A.esc(m.topics)}</p></div>
-      ${window.Dojo.list(PAPERS.map(([k, n, c, , t]) => window.Dojo.row({ href: `#b2-m${m.n}-${k}`, badge: R(k) ? A.ICON.check : A.ICON[{ rue: "reading", w: "writing", l: "listening", s: "speaking" }[k]], title: n, sub: c, meta: R(k) ? `${R(k).marks} / ${R(k).total}` : `${A.ICON.clock}${t}` })))}
-      ${lines.length ? `<h3 class="idx-h">Your results</h3>${table(lines)}<p class="b2-desc">In the real exam the four skills and Use of English have the same weight. These marks are a guide for your study, not an official Cambridge score.</p>` : ""}`;
+    // the handbooks count some parts of the first paper as Reading and the others as Use of English
+    E.papers.forEach(([k, name]) => { const r = R(k); if (!r) return;
+      if (E.read[k]) E.read[k].forEach(([n, ps]) => lines.push([n, sum(r, ps, 0), sum(r, ps, 1)]));
+      else lines.push([{ w: "Writing (your own assessment)", s: "Speaking (your own assessment)" }[k] || name, r.marks, r.total]);
+      if (r.w) lines.push(["Writing (your own assessment)", r.w.marks, r.w.total]); });
+    V.innerHTML = `${back(`#${E.id}-mocks`, "Complete Mock Examinations")}<div class="vhead"><div class="tk-chips">${A.chip(E.level)}${E.id === "b2" ? "" : `<span class="tk-type">${E.name}</span>`}</div><h2>Mock Examination ${m.n}</h2><p translate="no">${A.esc(m.topics)}</p></div>
+      ${window.Dojo.list(E.papers.map(([k, n, c, , t]) => window.Dojo.row({ href: `#${E.id}-m${m.n}-${k}`, badge: R(k) ? A.ICON.check : A.ICON[PAPER_ICON[k]], title: n, sub: c, meta: R(k) ? `${R(k).marks + (R(k).w ? R(k).w.marks : 0)} / ${R(k).total + (R(k).w ? R(k).w.total : 0)}` : `${A.ICON.clock}${t}` })))}
+      ${lines.length ? `<h3 class="idx-h">Your results</h3>${table(lines)}<p class="b2-desc">${E.level > 3 ? "In the real exam the four skills and Use of English have the same weight. These marks are a guide for your study, not an official Cambridge score." : "In the real exam the four skills have the same weight. These marks are a guide for your study, not an official Cambridge score."}</p>` : ""}`;
   }
   const table = rows => `<div class="b2-table"><table><thead><tr><th></th><th>Marks</th><th></th></tr></thead><tbody>${rows.map(([n, a, b]) => `<tr><th>${n}</th><td>${a} / ${b}</td><td class="b2-bar"><span class="bar"><span style="width:${pct(a, b)}%;background:var(--app)"></span></span> ${pct(a, b)}%</td></tr>`).join("")}</tbody></table></div>`;
 
   /* ---------- a paper ---------- */
-  const COVER = {
-    rue: ["You have 75 minutes for the seven parts, in the order you prefer.", "Parts 1, 2, 3 and 7: one mark for each correct answer. Part 4: up to two marks. Parts 5 and 6: two marks.", "Spelling must be correct in Parts 2, 3 and 4."],
-    w: ["You have 80 minutes for two texts of 140–190 words each.", "Part 1 is compulsory. In Part 2, choose one of the three tasks.", "The two parts carry equal marks."],
-    l: ["There are four parts and you hear everything twice.", "Use the pauses before each recording to read the questions.", "One mark for each correct answer. You can use headphones."],
-    s: ["You need about 14 minutes. The best way is with a partner; alone, you can record yourself.", "Part 2: each candidate speaks for one minute about two photographs.", "Part 3: two minutes of discussion, then one minute to decide."]
-  };
   function paper(m, k) {
-    const P = PAPERS.find(p => p[0] === k), here = `b2-m${m.n}-${k}`;
-    V.innerHTML = `${back(`#b2-m${m.n}`, `Mock Examination ${m.n}`)}<div class="vhead"><h2>${P[1]}</h2><p>${P[2]} · ${P[4]}</p></div>
-      <div class="card b2-cover"><h3>Before you start</h3><ul>${COVER[k].map(x => `<li>${x}</li>`).join("")}</ul><button class="btn ink lg" type="button" id="b2Go">Start</button></div>`;
+    const P = E.papers.find(p => p[0] === k), here = `${E.id}-m${m.n}-${k}`;
+    V.innerHTML = `${back(`#${E.id}-m${m.n}`, E.id === "b2" ? `Mock Examination ${m.n}` : `${E.name} · Mock Examination ${m.n}`)}<div class="vhead"><h2>${P[1]}</h2><p>${P[2]} · ${P[4]}</p></div>
+      <div class="card b2-cover"><h3>Before you start</h3><ul>${E.cover[k].map(x => `<li>${x}</li>`).join("")}</ul><button class="btn ink lg" type="button" id="b2Go">Start</button></div>`;
     $("#b2Go").onclick = () => {
       run = { m, k, P, hash: here, left: P[3] * 60, on: true, ctx: {} };
-      ({ rue: objective, l: objective, w: writing, s: speakingPaper })[k]();
+      (E.parts[k] ? objective : k === "w" ? writing : speakingPaper)();
       run.tick = setInterval(() => {
         if (!run || !run.on) return;
         run.left--; const c = $("#b2Clock"); if (!c) return;
@@ -146,7 +192,7 @@
     run.i = i; $$("audio").forEach(a => a.pause());
     $$(".b2-part").forEach((b, j) => { b.hidden = j !== i; });
     $$(".b2-nav button").forEach((b, j) => { b.classList.toggle("on", j === i); b.setAttribute("aria-pressed", j === i); });
-    if (run.list) A.focus(run.list[i].c);
+    if (run.list && run.list[i].c) A.focus(run.list[i].c);
   }
   const nav = n => { $(".b2-nav").onclick = e => { const b = e.target.closest("[data-i]"); if (!b) return; show(+b.dataset.i); const s = $("#b2Sum"); if (s.getBoundingClientRect().bottom < 0) s.scrollIntoView({ block: "end", behavior: "instant" }); };
     V.querySelectorAll("[data-go]").forEach(b => { b.onclick = () => { show(+b.dataset.go); window.Dojo.toView(); }; }); };
@@ -155,15 +201,18 @@
   // Reading and Use of English, Listening: every part is on the page, one shown at a time
   const answered = box => $$(".qitem", box).filter(x => x.querySelector(".on")).length + $$("input[type=text], .cg select, .gslot select", box).filter(x => x.value.trim()).length;
   function objective() {
-    const ps = PARTS[run.k]; let off = 0;
+    const ps = E.parts[run.k], SIZE = E.size, isText = p => p[0] === "w"; let off = 0;
     V.innerHTML = bar(ps.map(shortPart)) + `<div id="b2Sum" aria-live="polite"></div>` + ps.map((p, i) => {
       const t = A.byId[run.m.parts[p]], from = off + 1; off += SIZE[p];
-      return `<section class="b2-part" hidden><div class="tk-head"><div class="tk-chips"><span class="tk-type">${shortPart(p)} · ${part(p)[2]}</span><span class="tk-time">Questions ${from}–${off}</span></div>
-        <h2 translate="no">${A.esc(t.title)}</h2><p class="tk-intro">${A.instruction(t)}</p></div>${t.intro && p === "u7" ? `<p class="tk-context" translate="no">${A.esc(t.intro)}</p>` : ""}<div class="b2-body"></div>${steps(i, ps.length)}</section>`;
+      return `<section class="b2-part" hidden><div class="tk-head"><div class="tk-chips"><span class="tk-type">${shortPart(p)} · ${part(p)[2]}</span><span class="tk-time">${from === off ? `Question ${from}` : `Questions ${from}–${off}`}</span></div>
+        <h2 translate="no">${A.esc(t.title)}</h2><p class="tk-intro">${A.instruction(t)}</p></div>${t.intro && (E.id === "b2" ? p === "u7" : !/^For each question/.test(t.intro)) ? `<p class="tk-context" translate="no">${A.esc(t.intro)}</p>` : ""}<div class="b2-body"></div>${steps(i, ps.length)}</section>`;
     }).join("");
-    let o = 0; run.list = ps.map((p, i) => { const box = $$(".b2-body")[i], c = A.mount(A.byId[run.m.parts[p]], box, o); o += SIZE[p]; return { p, box, c }; });
+    let o = 0; run.list = ps.map((p, i) => { const box = $$(".b2-body")[i], id = run.m.parts[p], out = (run.m.skip || {})[p]; let c = null;
+      const t = out ? { ...A.byId[id], statements: A.byId[id].statements.filter((x, j) => !out.includes(j)) } : A.byId[id];
+      if (isText(p)) box.innerHTML = `${A.writingTask(t)}${area(i)}<div data-review></div>`; else c = A.mount(t, box, o);
+      o += SIZE[p]; return { p, box, c, t }; });
     const total = o, count = () => {
-      const ns = run.list.map(x => answered(x.box));
+      const ns = run.list.map(x => { if (x.c) return answered(x.box); const w = A.countWords($("textarea", x.box).value); $("[data-count]", x.box).textContent = `${w} words`; return w >= 5 ? 1 : 0; });
       $("#b2Count").innerHTML = `<b>${ns.reduce((a, b) => a + b, 0)}</b> of ${total} answered`;
       $$(".b2-nav button").forEach((b, i) => b.classList.toggle("full", ns[i] >= SIZE[ps[i]]));
       return ns.reduce((a, b) => a + b, 0);
@@ -173,11 +222,17 @@
     $("#b2End").onclick = () => {
       const n = count(); if (n < total && !confirm(tr(`You have answered ${n} of ${total} questions. Finish the paper?`))) return;
       stop(); $$("audio").forEach(a => a.pause());
-      const parts = {}; run.list.forEach(x => { parts[x.p] = A.grade(x.c); if (WORTH[x.p] && x.p !== "u4") parts[x.p] = parts[x.p].map(v => v * WORTH[x.p]); });
-      const marks = ps.reduce((a, p) => a + parts[p][0], 0), tot = ps.reduce((a, p) => a + parts[p][1], 0);
+      const parts = {}, qs = ps.filter(p => !isText(p)), texts = run.list.filter(x => !x.c);
+      run.list.filter(x => x.c).forEach(x => { parts[x.p] = A.grade(x.c); if (E.worth[x.p] && x.p !== "u4") parts[x.p] = parts[x.p].map(v => v * E.worth[x.p]); });
+      const marks = qs.reduce((a, p) => a + parts[p][0], 0), tot = qs.reduce((a, p) => a + parts[p][1], 0);
       save(marks, tot, parts);
+      // the texts inside the paper (A2 Key, Parts 6 and 7): own assessment, added to the page of the examination
+      const own = [], res = results[`${E.id}-${run.m.n}-${run.k}`];
+      texts.forEach((x, i) => { const ta = $("textarea", x.box); ta.readOnly = true;
+        review($("[data-review]", x.box), x.t, A.countWords(ta.value), E.words[x.p], v => { own[i] = v; if (texts.every((y, j) => own[j] != null)) { res.w = { marks: own.reduce((a, b) => a + b, 0), total: texts.length * E.crit.w.length * 5 }; A.toast("Your assessment is on the page of the examination."); } }); });
       $("#b2Sum").innerHTML = `<div class="card tk-result"><div class="score">${marks}<span> / ${tot}</span></div><p><b>${pct(marks, tot) >= 80 ? "Excellent work." : pct(marks, tot) >= 60 ? "Good progress." : "Keep training."}</b> <span>Open each part to read the explanations.</span></p></div>
-        ${table(ps.map(p => [`${shortPart(p)} · ${part(p)[2]}`, ...parts[p]]))}
+        ${table(qs.map(p => [`${shortPart(p)} · ${part(p)[2]}`, ...parts[p]]))}
+        ${texts.length ? `<p class="tk-context">These are the marks of the questions. Open Parts 6 and 7 to assess your two texts and compare them with the model answers.</p>` : ""}
         <p class="b2-desc">These marks are a guide for your study, not an official Cambridge score.</p>
         <label class="b2-only"><input type="checkbox" id="b2Only"> <span>Show only the questions to review</span></label>`;
       $("#b2Only").onchange = e => V.classList.toggle("only-wrong", e.target.checked);
@@ -186,45 +241,50 @@
   }
   function stop() { run.on = false; clearInterval(run.tick); }
   function save(marks, total, parts) {
-    results[`${run.m.n}-${run.k}`] = { marks, total, parts };
-    if (window.Dojo.result) window.Dojo.result({ title: `B2 First · Mock Examination ${run.m.n}`, type: run.P[1], score: marks, total });
+    results[`${E.id}-${run.m.n}-${run.k}`] = { marks, total, parts };
+    if (window.Dojo.result) window.Dojo.result({ title: `${E.name} · Mock Examination ${run.m.n}`, type: run.P[1], score: marks, total });
   }
-  function after() { $(".b2-top").innerHTML = `<span>${run.P[1]}: finished</span><a class="btn ink sm" href="#b2-m${run.m.n}">Back to the examination</a>`; $(".b2-run").classList.add("done"); }
+  function after() { $(".b2-top").innerHTML = `<span>${run.P[1]}: finished</span><a class="btn ink sm" href="#${E.id}-m${run.m.n}">Back to the examination</a>`; $(".b2-run").classList.add("done"); }
   const tr = s => window.Dojo.t ? window.Dojo.t(s) || s : s;
 
-  /* own assessment with the four criteria, 0–5 each */
-  const assess = (k, name) => `<div class="card b2-assess"><h3>${name}</h3>${CRITERIA[k].map(([c, q], i) => `<div class="b2-crit"><div><b>${c}</b><span>${q}</span></div>
+  /* own assessment with the criteria of the exam, 0–5 each */
+  const assess = (k, name) => `<div class="card b2-assess"><h3>${name}</h3>${E.crit[k].map(([c, q], i) => `<div class="b2-crit"><div><b>${c}</b><span>${q}</span></div>
       <div class="ml" role="group" aria-label="${c}">${[0, 1, 2, 3, 4, 5].map(v => `<button type="button" class="mlb" data-c="${i}" data-v="${v}">${v}</button>`).join("")}</div></div>`).join("")}
-      <p class="b2-desc">5 = strong B2 or better, 3 = solid B2, 1 = not yet B2. This is your own estimate, not an official mark.</p></div>`;
+      <p class="b2-desc">5 = strong ${CEFR[E.level]} or better, 3 = solid ${CEFR[E.level]}, 1 = not yet ${CEFR[E.level]}. This is your own estimate, not an official mark.</p></div>`;
+  const CEFR = { 2: "A2", 3: "B1", 4: "B2", 5: "C1" };
   function assessed(root, cb) {
-    const v = []; root.addEventListener("click", e => { const b = e.target.closest(".b2-crit .mlb"); if (!b) return;
-      $$(".mlb", b.parentElement).forEach(x => x.classList.toggle("on", x === b)); v[+b.dataset.c] = +b.dataset.v; if ([0, 1, 2, 3].every(i => v[i] != null)) cb(v.reduce((a, x) => a + x, 0)); });
+    const v = [], n = $$(".b2-crit", root).length; root.addEventListener("click", e => { const b = e.target.closest(".b2-crit .mlb"); if (!b) return;
+      $$(".mlb", b.parentElement).forEach(x => x.classList.toggle("on", x === b)); v[+b.dataset.c] = +b.dataset.v; if (Array.from({ length: n }, (x, i) => v[i]).every(x => x != null)) cb(v.reduce((a, x) => a + x, 0)); });
   }
 
   // Writing
+  const area = i => `<div class="wr-main"><label class="wl" for="b2T${i}">Your text</label><textarea id="b2T${i}" rows="${E.id === "a2" ? 8 : 14}" spellcheck="false" translate="no"></textarea><div class="wr-bar"><span data-count>0 words</span></div></div>`;
+  // checklist, own assessment and model answer under a finished text; cb receives the marks
+  function review(box, t, w, [lo, hi], cb) {
+    const len = hi ? (w < lo || w > hi) && (E.notes.w || `Your text is outside ${lo}–${hi} words: too short may leave out content, too long may lose the reader.`) : w < lo && `Your text has fewer than ${lo} words: you may have left out part of the task.`;
+    box.innerHTML = `${len ? `<div class="why bad"><b>Length.</b> <span>${len}</span></div>` : ""}
+          <div class="card wr-check"><h3>Check your writing</h3><ul translate="no">${t.checklist.map(c => `<li><label><input type="checkbox"><span>${A.esc(c)}</span></label></li>`).join("")}</ul></div>${assess("w", "Assess your text")}
+          <div class="card wr-model"><h3>Model answer</h3><p class="wr-sub">Compare it with your text: the comments explain what each part does.</p>${t.model.map(([p, c]) => `<div class="md-row"><div class="md-p" translate="no">${A.esc(p).replace(/\n/g, "<br>")}</div><div class="md-c" translate="no">${A.esc(c)}</div></div>`).join("")}</div>`;
+    assessed(box, cb);
+  }
   function writing() {
-    const one = A.byId[run.m.w1], opts = run.m.w2.map(id => A.byId[id]);
-    const area = i => `<div class="wr-main"><label class="wl" for="b2T${i}">Your text</label><textarea id="b2T${i}" rows="14" spellcheck="false" translate="no"></textarea><div class="wr-bar"><span data-count>0 words</span></div></div>`;
+    const one = A.byId[run.m.w1], opts = run.m.w2.map(id => A.byId[id]), lim = E.words.w, lo = lim[0];
     V.innerHTML = bar(["Part 1", "Part 2"]) + `<div id="b2Sum"></div>
-      <section class="b2-part" hidden><div class="tk-head"><div class="tk-chips"><span class="tk-type">Part 1 · Essay</span></div><p class="tk-intro">You must answer this question.</p></div>${A.writingTask(one)}${area(0)}<div data-review></div>${steps(0, 2)}</section>
+      <section class="b2-part" hidden><div class="tk-head"><div class="tk-chips"><span class="tk-type">Part 1 · ${A.esc(one.genre)}</span></div><p class="tk-intro">You must answer this question.</p></div>${A.writingTask(one)}${area(0)}<div data-review></div>${steps(0, 2)}</section>
       <section class="b2-part" hidden><div class="tk-head"><div class="tk-chips"><span class="tk-type">Part 2</span></div><p class="tk-intro">Write an answer to one of these questions.</p></div>
         <div class="seg b2-choice" role="group" aria-label="Question">${opts.map((t, i) => `<button type="button" data-o="${i}">${`Question ${i + 2}`} · ${A.esc(t.genre)}</button>`).join("")}</div>${opts.map(t => `<div class="b2-opt" hidden>${A.writingTask(t)}</div>`).join("")}${area(1)}<div data-review></div>${steps(1, 2)}</section>`;
     let pick = 0; const choose = i => { pick = i; $$(".b2-opt").forEach((x, j) => { x.hidden = j !== i; }); $$(".b2-choice button").forEach((x, j) => { x.classList.toggle("on", j === i); x.setAttribute("aria-pressed", j === i); }); };
     $(".b2-choice").onclick = e => { const b = e.target.closest("[data-o]"); if (b && run.on) choose(+b.dataset.o); }; choose(0);
     const words = () => $$("textarea").map(t => A.countWords(t.value));
-    const count = () => { const w = words(); $$("[data-count]").forEach((c, i) => { c.textContent = `${w[i]} words`; }); $("#b2Count").innerHTML = `Part 1: ${w[0]} · Part 2: ${w[1]}`; $$(".b2-nav button").forEach((b, i) => b.classList.toggle("full", w[i] >= 140)); return w; };
+    const count = () => { const w = words(); $$("[data-count]").forEach((c, i) => { c.textContent = `${w[i]} words`; }); $("#b2Count").innerHTML = `Part 1: ${w[0]} · Part 2: ${w[1]}`; $$(".b2-nav button").forEach((b, i) => b.classList.toggle("full", w[i] >= lo)); return w; };
     V.addEventListener("input", count); run.off = () => V.removeEventListener("input", count);
     nav(); count(); show(0);
     $("#b2End").onclick = () => {
-      const w = count(); if (w.some(n => n < 140) && !confirm(tr("At least one text has fewer than 140 words. Finish the paper?"))) return;
+      const w = count(); if (w.some(n => n < lo) && !confirm(tr(`At least one text has fewer than ${lo} words. Finish the paper?`))) return;
       stop(); $$("textarea").forEach(t => { t.readOnly = true; });
       const marks = [];
       $$("[data-review]").forEach((box, i) => {
-        const t = i ? opts[pick] : one;
-        box.innerHTML = `${w[i] < 140 || w[i] > 190 ? `<div class="why bad"><b>Length.</b> <span>Your text is outside 140–190 words: too short may leave out content, too long may lose the reader.</span></div>` : ""}
-          <div class="card wr-check"><h3>Check your writing</h3><ul translate="no">${t.checklist.map(c => `<li><label><input type="checkbox"><span>${A.esc(c)}</span></label></li>`).join("")}</ul></div>${assess("w", "Assess your text")}
-          <div class="card wr-model"><h3>Model answer</h3><p class="wr-sub">Compare it with your text: the comments explain what each part does.</p>${t.model.map(([p, c]) => `<div class="md-row"><div class="md-p" translate="no">${A.esc(p).replace(/\n/g, "<br>")}</div><div class="md-c" translate="no">${A.esc(c)}</div></div>`).join("")}</div>`;
-        assessed(box, v => { marks[i] = v; if (marks[0] != null && marks[1] != null) { save(marks[0] + marks[1], 40, null); A.toast("Your assessment is on the page of the examination."); } });
+        review(box, i ? opts[pick] : one, w[i], lim, v => { marks[i] = v; if (marks[0] != null && marks[1] != null) { save(marks[0] + marks[1], 40, null); A.toast("Your assessment is on the page of the examination."); } });
       });
       $("#b2Sum").innerHTML = `<p class="tk-context">Check and assess the two texts, then compare them with the model answers. Copy your texts if you want to keep them: nothing is saved.</p>`;
       after(); show(0); window.Dojo.toView();
@@ -291,13 +351,13 @@
     return s.part4.questions.map(says).join("") + `<p class="b2-desc">Listen to your partner’s answers too: the examiner can ask you “How about you?”, “Do you agree?” or “What do you think?”.</p><div class="b2-tools">${timer(180, "Three minutes for both candidates")}</div>` + recorder() + sample(s.samples[4], "Sample answer (B1)");
   }
   function speakingPaper() {
-    const s = speaking.find(x => x.id === run.m.s);
-    V.innerHTML = bar(["Part 1", "Part 2", "Part 3", "Part 4"]) + `<div id="b2Sum"></div>` + [1, 2, 3, 4].map((n, i) => `<section class="b2-part" hidden><div class="tk-head"><div class="tk-chips"><span class="tk-type">Part ${n} · ${SPEAK[n][0]}</span></div><p class="tk-intro">${SPEAK[n][2]}</p></div>${speakHTML(s, n)}${steps(i, 4)}</section>`).join("");
+    const { info, sets, html } = E.id === "b2" ? { info: SPEAK, sets: speaking, html: speakHTML } : SETS[E.id], s = sets.find(x => x.id === run.m.s), ns = Object.keys(info).map(Number);
+    V.innerHTML = bar(ns.map(n => `Part ${n}`)) + `<div id="b2Sum"></div>` + ns.map((n, i) => `<section class="b2-part" hidden><div class="tk-head"><div class="tk-chips"><span class="tk-type">Part ${n} · ${info[n][0]}</span></div><p class="tk-intro">${info[n][2]}</p></div>${html(s, n)}${steps(i, ns.length)}</section>`).join("");
     $$("details").forEach(d => { d.hidden = true; });
     nav(); show(0);
     $("#b2End").onclick = () => {
       stop(); $$("details").forEach(d => { d.hidden = false; });
-      $("#b2Sum").innerHTML = assess("s", "Assess your speaking"); assessed($("#b2Sum"), v => { save(v, 20, null); A.toast("Your assessment is on the page of the examination."); });
+      $("#b2Sum").innerHTML = assess("s", "Assess your speaking"); assessed($("#b2Sum"), v => { save(v, E.crit.s.length * 5, null); A.toast("Your assessment is on the page of the examination."); });
       after(); window.Dojo.toView();
     };
   }
@@ -368,9 +428,12 @@
   /* ---------- addresses ---------- */
   const RE = /^b2(?:$|-(mocks|reading|use|writing|listening|speaking)$|-m(\d+)(?:-(rue|w|l|s))?$|-s-([a-z0-9-]+)-([1-4])$)/;
   const RE1 = /^(?:(b1|c1)-s-([a-z]+)-([1-4])|(a2)-s-([a-z]+)-([12]))$/;
+  const REM = /^(a2|b1|c1)-(?:mocks|m(\d+)(?:-(rw|rue|r|w|l|s))?)$/;
   window.addEventListener("beforeunload", e => { if (run && run.on) { e.preventDefault(); e.returnValue = ""; } });
   window.SkillsB2 = {
-    owns: h => RE.test(h) || RE1.test(h),
+    owns: h => RE.test(h) || RE1.test(h) || REM.test(h),
+    mocks: id => EX[id].mocks.length,
+    tag: t => tag(t.href ? (t.exam === "b2" ? "s:" : t.exam + ":") + t.href.split("-s-")[1].replace(/-\d$/, "") : t.id),
     tab: h => /^(a2|b1|b2|c1)-s-/.test(h) && bySkill ? "speaking" : "exams",
     // the Speaking tasks for the lists of Skill Development, in the order of the parts; seen() = the student is on that list
     speaking: [["a2", speaking2, SPEAK2, "A2 Key", 2], ["b1", speaking1, SPEAK1, "B1 Preliminary", 3], ["b2", [...speaking].sort((a, b) => a.stage - b.stage), SPEAK, "B2 First", 4], ["c1", speaking5, SPEAK5, "C1 Advanced", 5]].flatMap(([id, sets, info, name, level]) =>
@@ -389,6 +452,12 @@
       A = api; if (V !== view) { V = view; V.addEventListener("click", onClick); }
       const m1 = RE1.exec(h), one = m1 && (m1[4] ? m1.slice(3) : m1), s1 = one && SETS[one[1]].sets.find(x => x.id === one[2]);
       if (one) { if (s1) return speakingSet(one[1], s1, +one[3]); location.replace("#speaking"); return; }
+      const mk = REM.exec(h);
+      if (mk) {
+        E = EX[mk[1]]; const m = mk[2] && E.mocks.find(x => x.n === +mk[2]);
+        return !m ? mockList() : mk[3] && E.papers.some(p => p[0] === mk[3]) ? paper(m, mk[3]) : mockPage(m);
+      }
+      E = EX.b2;
       const [, area, mn, pap, sid, sn] = RE.exec(h), m = mn && mocks.find(x => x.n === +mn), s = sid && speaking.find(x => x.id === sid);
       if (area === "mocks") return mockList();
       if (area === "speaking") bySkill = false;

@@ -207,7 +207,7 @@
   function renderHome() {
     view().innerHTML = `
       <div class="vhead"><p>Practise the four skills tested in international English exams at levels A2, B1, B2 and C1. Every text and task is original, and every answer comes with an explanation.</p></div>
-      ${window.Dojo.list([window.Dojo.row({ href: "#exams", badge: ICON.exam, title: "Cambridge Exams", sub: "A2 Key, B1 Preliminary, B2 First and C1 Advanced, part by part: the same task types as in the real exams.",
+      ${window.Dojo.list([window.Dojo.row({ href: "#exams", badge: ICON.exam, title: "Cambridge Exams", sub: "A2 Key, B1 Preliminary, B2 First and C1 Advanced, part by part and as complete mock examinations.",
         meta: EXAMS.map(x => `<i class="bdot" style="background:${B.get(x.level).color}"></i>${CEFR[x.level]} ${TASKS.concat(window.SkillsB2.speaking).filter(t => t.exam === x.id).length}`).join(" ") }), window.Dojo.row({ href: "#b2", badge: ICON.check, title: "B2 First: complete preparation", sub: "Mock examinations with timer and marks, practice for every part in three stages, Speaking tasks and strategies.",
         meta: `<i class="bdot" style="background:${B.get(4).color}"></i>B2` })].concat(SKILLS.map(([k, name, desc]) => {
         const ts = tasksOf(k);
@@ -255,7 +255,8 @@
   function renderExams() {
     const draw = () => {
       drawLevels();
-      $("#skList").innerHTML = EXAMS.filter(x => filter.level === "all" || x.level === +filter.level).map(x => `<div class="lv-head">${chip(x.level)}</div>${x.id === "b2" ? window.Dojo.list([window.Dojo.row({ href: "#b2", badge: ICON.check, color: B.get(4).color, title: "B2 First: complete preparation", sub: "Mock examinations, practice in three stages, Speaking and strategies." })]) : ""}${window.Dojo.list(x.parts.map(p => {
+      $("#skList").innerHTML = EXAMS.filter(x => filter.level === "all" || x.level === +filter.level).map(x => `<div class="lv-head">${chip(x.level)}</div>${window.Dojo.list([x.id === "b2" ? window.Dojo.row({ href: "#b2", badge: ICON.check, color: B.get(4).color, title: "B2 First: complete preparation", sub: "Mock examinations, practice in three stages, Speaking and strategies." })
+        : window.Dojo.row({ href: `#${x.id}-mocks`, badge: ICON.check, color: B.get(x.level).color, title: "Complete Mock Examinations", sub: "Whole papers in exam conditions: timer, marks for every part and review of your mistakes.", meta: `${window.SkillsB2.mocks(x.id)} exams` })])}${window.Dojo.list(x.parts.map(p => {
         const n = inPart(x, p).length;
         return window.Dojo.row({ href: `#p-${x.id}-${p[0]}`, badge: p[0].toUpperCase().replace(/^([A-Z])/, (m, c) => "WLS".includes(c) ? c : "P"), color: B.get(x.level).color, title: `${p[1]} · ${p[2]}`, sub: p[3], meta: `${n} ${n === 1 ? "task" : "tasks"}` });
       }), x.name)}`).join("");
@@ -270,7 +271,7 @@
     if (p[0][0] === "s") window.SkillsB2.seen(false);
     view().innerHTML = `<a class="back" href="${x.id === "b2" ? "#b2" : "#exams"}">${ICON.back} ${x.id === "b2" ? "B2 First: complete preparation" : "Cambridge Exams"}</a>
       <div class="vhead"><div class="tk-chips">${chip(x.level)}<span class="tk-type">${esc(x.name)}</span></div><h2>${esc(p[1])} · ${esc(p[2])}</h2><p>${esc(p[3])}</p></div>
-      ${ts.length ? window.Dojo.list(ts.map(t => window.Dojo.row({ href: t.href || `#t-${t.id}`, title: esc(t.title), notr: true, sub: t.href ? esc(t.type) : `${esc(typeLabel(t))} · ${esc(t.topic)}`, meta: `${ICON.clock}${t.time} min` }))) : `<div class="card empty"><h3>No tasks yet</h3>New tasks are added regularly.</div>`}`;
+      ${ts.length ? window.Dojo.list(ts.map(t => window.Dojo.row({ href: t.href || `#t-${t.id}`, title: esc(t.title), notr: true, sub: t.href ? esc(t.type) : `${esc(typeLabel(t))} · ${esc(t.topic)}`, meta: `${window.SkillsB2.tag(t)}${ICON.clock}${t.time} min` }))) : `<div class="card empty"><h3>No tasks yet</h3>New tasks are added regularly.</div>`}`;
   }
 
   /* ---------------- TASK page ---------------- */
@@ -288,7 +289,7 @@
   }
   const BUILD = () => ({ notices: buildNotices, rmc: buildChoice, lmc: buildChoice, lpic: buildPictures, lmatch: buildListenMatch, gapped: buildGapped, match: buildMatch, cross: buildMatch, mcc: buildCloze, open: buildCloze, wf: buildCloze, kwt: buildKwt, complete: buildComplete, write: buildWriting,
       vmc: buildChoice, vtf: buildTrueFalse, vmatch: buildVideoMatch, vcomplete: buildComplete, vsentences: buildComplete });
-  /* what the B2 First pages (b2.js) use: mount(task, box, off) builds a task without header and buttons and returns its state;
+  /* what the pages of the examinations (b2.js) use: mount(task, box, off) builds a task without header and buttons and returns its state;
      focus(state) makes it the active one; grade(state) checks it and returns [marks, total] */
   const API = {
     B, ICON, EXAMS, TASKS, byId, esc, toast, chip, typeLabel, instruction, countWords: s => countWords(s), writingTask: t => writingTask(t),
@@ -572,8 +573,8 @@
   /* ----- key word transformations ----- */
   // marks as in the exam: 2 for the whole answer, 1 when only one of its two halves is right (last field: [[first halves], [second halves]]);
   // no marks without the key word, or with fewer than two or more than five words (contractions count as two words, can't as one)
-  function kwtMarks([, key, , , ans, , halves], given) {
-    const g = variants(given).filter(v => { const n = v.split(" ").length; return n >= 2 && n <= 5 && variants(key).some(k => (" " + v + " ").includes(" " + k + " ")); });
+  function kwtMarks([, key, , , ans, , halves], given, max = 5) {
+    const g = variants(given).filter(v => { const n = v.split(" ").length; return n >= 2 && n <= max && variants(key).some(k => (" " + v + " ").includes(" " + k + " ")); });
     if (!g.length) return 0;
     if (accepts(ans, given)) return 2;
     const has = (list, test) => (list || []).some(x => variants(x).some(h => g.some(v => test(v, h))));
@@ -593,7 +594,7 @@
         const kn = x => " " + String(x || "").toLowerCase().replace(/[’‘`´ʼ′]/g, "'").replace(/[^a-z' ]+/g, " ").replace(/\s+/g, " ").trim() + " ";
         const good = accepts(ans, given) && kn(given).includes(" " + kn(key).trim() + " "); if (good) ok++;
         inp.disabled = true; inp.classList.add(good ? "right" : "wrong");
-        const m = cur.exam ? kwtMarks(t.items[i], given) : 0; marks += m;
+        const m = cur.exam ? kwtMarks(t.items[i], given, +t.words.split("–")[1]) : 0; marks += m;
         $(`.kw[data-q="${i}"] .exp`, box).innerHTML = `${cur.exam ? `<p class="kwm">${["0 marks", "1 mark", "2 marks"][m]}</p>` : ""}<p class="kwans" translate="no">${ans.slice(0, 1).map(esc).join("")}</p>` + why(w, good);
       });
       if (cur.exam) showResult(marks, t.items.length * 2); else showResult(ok, t.items.length);

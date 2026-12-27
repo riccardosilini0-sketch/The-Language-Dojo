@@ -97,6 +97,19 @@ for (const s of a2s) {
   for (const [f] of s.part2.pictures) if (fs.existsSync(path.join(ROOT, dir, f)) && !(b2.photoCredits || {})[path.basename(f, ".jpg")]) notes.push(`speaking: no credit for ${f}`);
   draw += s.part2.pictures.filter(p => !fs.existsSync(path.join(ROOT, dir, p[0]))).length;
 }
+// mock examinations of A2 Key, B1 Preliminary and C1 Advanced: every part once, the right number of questions, no task in two examinations
+const SHAPE = { a2: { r1: 6, r2: 7, r3: 5, r4: 6, r5: 6, w6: 0, w7: 0, l1: 5, l2: 5, l3: 5, l4: 5, l5: 5 }, b1: { r1: 5, r2: 5, r3: 5, r4: 5, r5: 6, r6: 6, l1: 7, l2: 6, l3: 6, l4: 6 },
+  c1: { u1: 8, u2: 8, u3: 8, u4: 6, u5: 6, u6: 4, u7: 6, u8: 10, l1: 6, l2: 8, l3: 6, l4: 10 } };
+const seenIn = {}, sets = { a2: ctx.Skills.a2Speaking, b1: ctx.Skills.b1Speaking, c1: ctx.Skills.c1Speaking };
+for (const [x, list] of Object.entries(ctx.Skills.mocks || {})) for (const m of list) {
+  const err = y => errors.push(`${x} mock ${m.n}: ${y}`), use = (id, part) => { const t = tasks.find(t => t.id === id); if (!t) { err(`no task ${id}`); return null; } if (t.exam !== x || t.part !== part) err(`${id} is not ${x} ${part}`); if (seenIn[id]) err(`${id} is also in ${seenIn[id]}`); seenIn[id] = `${x} mock ${m.n}`; return t; };
+  for (const [p, n] of Object.entries(SHAPE[x])) { const t = use(m.parts[p], p); if (!t || !n) continue;
+    const have = ((t.statements || t.items || t.questions || {}).length) - ((m.skip || {})[p] || []).length; if (have && have !== n && !["complete", "lmatch"].includes(t.type)) err(`${p}: ${have} questions, ${n} in the exam`);
+    if (p === "u4" && t.items.some(i => !i[6])) err(`${t.id}: halves of the answers`); }
+  if (x !== "a2") { use(m.w1, "w1"); if (m.w2.length !== (x === "b1" ? 2 : 3)) err("options of Writing Part 2"); m.w2.forEach(id => use(id, "w2")); }
+  if (!(sets[x] || []).some(s => s.id === m.s)) err(`no Speaking set ${m.s}`);
+}
+console.log(`${Object.entries(ctx.Skills.mocks || {}).map(([x, l]) => `${l.length} ${x.toUpperCase()}`).join(", ")} mock examinations (data/exam-mocks.js)`);
 console.log(`${a2s.length} A2 Speaking sets (${draw} pictures missing: --drawings)`);
 console.log(`${b1s.length} B1 and ${c1s.length} C1 Speaking sets, ${ts.length} tasks, ${b2.mocks.length} mock examinations, ${b2.speaking.length} Speaking sets; ${missing.length} photographs still to add (list: --photos)`);
 if (notes.length) console.log("\nNotes\n" + notes.map(x => "  " + x).join("\n"));
