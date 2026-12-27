@@ -2301,6 +2301,7 @@ window.DOJO_I18N = {
       "Did you find precise words, also for abstract or unfamiliar topics?": "Hai trovato parole precise, anche per temi astratti o poco familiari?",
       "Did you link your ideas to your partner’s, add something new and move towards a decision?": "Hai collegato le tue idee a quelle del compagno, aggiunto qualcosa di nuovo e lavorato per arrivare a una decisione?",
       "Each examination has the four papers of B2 First. You can sit them in one session or one at a time.": "Ogni simulazione comprende le quattro prove del B2 First. Puoi farle in un’unica sessione o una alla volta.",
+      "Daily life": "Vita quotidiana", "Books and reading": "Libri e lettura", "Sport and adventure": "Sport e avventura", "Everyday objects": "Oggetti di tutti i giorni", "House and home": "Casa", "Family and friends": "Famiglia e amici", "Friends and family": "Amici e famiglia", "Hobbies": "Hobby", "The natural world": "Il mondo naturale", "Shopping and money": "Acquisti e denaro", "People": "Persone", "Arts and entertainment": "Arte e spettacolo", "Places and buildings": "Luoghi ed edifici", "Transport": "Trasporti", "Travel and holidays": "Viaggi e vacanze", "Music": "Musica", "Media": "Media",
       "Mock Examination {0}": "Simulazione {0}",
       "{0} of {1} papers done": "{0} prove su {1} completate",
       "Mock {0}": "Simulazione {0}",
