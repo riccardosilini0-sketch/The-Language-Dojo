@@ -21,7 +21,10 @@ P({ id: "md-gap", lesson: "make-do", type: "gap", belt: 3, instr: "Complete the 
   ["You're ___ great progress with your English!", [["making"]], "[make] progress."],
   ["Who's going to ___ the shopping this week?", [["do"]], "[do] the shopping."],
   ["___ sure you lock the door.", [["Make"]], "[make] sure."],
-  ["The storm ___ a lot of damage to the roof.", [["did"]], "[do] damage."]
+  ["The storm ___ a lot of damage to the roof.", [["did"]], "[do] damage."],
+  ["I ___ a lot of mistakes at first in my new job.", [["made"]], "[make] mistakes."],
+  ["My boss told me not to worry and to ___ my best.", [["do"]], "[do] your best."],
+  ["I ___ friends with a girl from Poland.", [["made"]], "[make] friends."]
 ] });
 P({ id: "md-errors", lesson: "make-do", type: "correct", belt: 3, items: [
   ["I did a mistake in my essay.", ["I made a mistake in my essay."], "[make] a mistake."],
@@ -79,7 +82,8 @@ P({ id: "pp-gap", lesson: "prep-phrases", type: "gap", belt: 3, instr: "Complete
   ["Sorry, I can't stop: I'm ___ a hurry.", [["in"]], "[in a hurry]."],
   ["The lift is ___ of order. Take the stairs.", [["out"]], "[out of order]."],
   ["It'll take ___ least two hours to get there.", [["at"]], "[at least]."],
-  ["I met him ___ chance at the airport.", [["by"]], "[by chance]."]
+  ["I met him ___ chance at the airport.", [["by"]], "[by chance]."],
+  ["Once I sent a guest to the wrong room ___ mistake!", [["by"]], "[by] mistake."]
 ] });
 P({ id: "pp-mc", lesson: "prep-phrases", type: "mc", belt: 4, items: [
   ["She always arrives ___ time: never early, never late.", ["on", "in", "at"], 0, "[on time] = puntuale."],
@@ -132,7 +136,8 @@ P({ id: "vn-gap", lesson: "verb-noun", type: "gap", belt: 4, instr: "Complete th
   ["Let's ___ in touch after the course.", [["keep", "stay"]], "[keep] in touch."],
   ["She ___ the world record by two seconds.", [["broke"]], "[break] a record."],
   ["Can you ___ a secret?", [["keep"]], "[keep] a secret."],
-  ["Don't ___ lies to me!", [["tell"]], "[tell] lies."]
+  ["Don't ___ lies to me!", [["tell"]], "[tell] lies."],
+  ["I still ___ in touch with my Polish friend.", [["keep"]], "[keep] in touch."]
 ] });
 P({ id: "vn-mc", lesson: "verb-noun", type: "mc", belt: 4, items: [
   ["___ attention to the road!", ["Pay", "Make", "Do"], 0, "[pay] attention."],
@@ -223,7 +228,8 @@ P({ id: "id1-gap", lesson: "idioms-1", type: "gap", belt: 4, instr: "Complete th
   ["It was a surprise party, but Tom let the cat out of the ___.", [["bag"]], "[let the cat out of the bag]."],
   ["Jazz isn't really my cup of ___.", [["tea"]], "[not my cup of tea]."],
   ["We got to the airport in the nick of ___.", [["time"]], "[in the nick of time]."],
-  ["Nobody was talking, so I told a joke to break the ___.", [["ice"]], "[break the ice]."]
+  ["Nobody was talking, so I told a joke to break the ___.", [["ice"]], "[break the ice]."],
+  ["My Polish friend and I got on like a house on ___.", [["fire"]], "[get on like a house on fire]."]
 ] });
 
 /* ---------- idioms 2 ---------- */
@@ -251,27 +257,6 @@ P({ id: "id2-gap", lesson: "idioms-2", type: "gap", belt: 5, instr: "Complete th
 ] });
 
 /* ---------- review ---------- */
-P({ id: "rev-text", lesson: "review", type: "text", belt: 4, title: "My first week at work", instr: "Read the whole text first, then complete the gaps with one word in each gap.",
-  parts: [
-    ["#", "My first week at work"],
-    ["", "Last summer I {1} a job in a hotel in Edinburgh. On my first day I was so nervous that I had butterflies in my {2}. I {3} a lot of mistakes at first, and once I sent a guest to the wrong room by {4}!"],
-    ["", "Luckily my boss was very {5}: she told me not to worry and to {6} my best. My colleagues helped me learn the {7}, and I {8} friends with a girl from Poland. We got on like a house on {9}."],
-    ["", "The hours were long and I often had to {10} the midnight oil, but at the end of the summer I was over the {11}: I had saved enough money for a trip, and I had learnt more English than in three years of school. I still {12} in touch with my Polish friend."]
-  ],
-  gaps: [
-    [["got", "found", "had"], "[get] a job."],
-    [["stomach", "tummy"], "[butterflies in my stomach]."],
-    [["made"], "[make] mistakes."],
-    [["mistake"], "[by mistake]."],
-    [["understanding", "sympathetic", "kind", "nice", "patient", "friendly", "supportive", "helpful", "good"], "Comprensiva = [understanding]."],
-    [["do"], "[do] my best."],
-    [["ropes"], "[learn the ropes]."],
-    [["made"], "[make] friends."],
-    [["fire"], "[like a house on fire]."],
-    [["burn"], "[burn the midnight oil]."],
-    [["moon"], "[over the moon]."],
-    [["keep", "stay"], "[keep in touch]."]
-  ] });
 P({ id: "rev-test", lesson: "review", type: "mc", belt: 4, test: true, title: "Collocations and Idioms – Final test",
   instr: "20 questions, 5 points each: 100 points in all. The pass mark is 60 / 100 (6 / 10); the mark is the score divided by ten, rounded to the nearest half.", items: [
   ["I ___ a terrible mistake.", ["made", "did", "had"], 0, "[make] a mistake."],
