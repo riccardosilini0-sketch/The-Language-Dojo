@@ -21,7 +21,10 @@ P({ id: "aa-mc", lesson: "adj-adv", type: "mc", belt: 2, items: [
   ["I ___ know him: we've only met once.", ["hardly", "hard", "hardy"], 0, "[hardly] = quasi per niente."],
   ["She speaks ___.", ["English well", "well English", "English good"], 0, "Verb + object + adverb."],
   ["The team played ___ and lost 4–0.", ["badly", "bad", "worse"], 0, "Adverb: [badly]."],
-  ["It's an ___ exercise.", ["easy", "easily", "easiest"], 0, "Before a noun: adjective."]
+  ["It's an ___ exercise.", ["easy", "easily", "easiest"], 0, "Before a noun: adjective."],
+  ["We left ___ – at six in the morning.", ["early", "earlily", "earliness"], 0, "early is both an adjective and an adverb: left [early]."],
+  ["My brother walks very ___.", ["fast", "fastly", "rapid"], 0, "fast is also the adverb: walks [fast] (fastly doesn't exist)."],
+  ["My brother is fast, so I had to walk ___ to stay with him.", ["quickly", "quick", "quickness"], 0, "How I walked: the adverb [quickly]."]
 ] });
 P({ id: "aa-errors", lesson: "adj-adv", type: "correct", belt: 3, items: [
   ["She sings very good.", ["She sings very well."], "[well]."],

@@ -27,7 +27,9 @@ P({ id: "yn-short", lesson: "yes-no", type: "mc", belt: 1, title: "Short answers
   ["Does it work? – No, it ___.", ["doesn't", "isn't", "don't"], 0, "[it doesn't]."],
   ["Will you be home? – Yes, I ___.", ["will", "'ll", "am"], 0, "[I will]."],
   ["Has she called? – No, she ___.", ["hasn't", "didn't", "isn't"], 0, "[she hasn't]."],
-  ["Were they late? – Yes, they ___.", ["were", "did", "was"], 0, "[they were]."]
+  ["Were they late? – Yes, they ___.", ["were", "did", "was"], 0, "[they were]."],
+  ["Have you got a map? – No, I ___.", ["haven't", "don't", "haven't got"], 0, "Short answer: No, I [haven't] – no got."],
+  ["Are you a student? – Yes, I ___.", ["am", "'m", "do"], 0, "Positive short answers aren't contracted: Yes, I [am]."]
 ] });
 P({ id: "yn-errors", lesson: "yes-no", type: "correct", belt: 2, items: [
   ["You like pizza?", ["Do you like pizza?"], "[Do you] like…?"],
@@ -95,7 +97,8 @@ P({ id: "so-mc", lesson: "subject-object", type: "mc", belt: 3, items: [
   ["What ___ this word mean?", ["does", "is", "do"], 0, "Object question: [does … mean]."],
   ["Who ___ you that? – Paolo told me.", ["told", "did tell", "did you tell"], 0, "Subject: [told]."],
   ["Who ___ to the party? – I invited everyone!", ["did you invite", "invited you", "you invited"], 0, "Object: [did you invite]."],
-  ["How many people ___ to the concert?", ["came", "did come", "did they come"], 0, "Subject: [came]."]
+  ["How many people ___ to the concert?", ["came", "did come", "did they come"], 0, "Subject: [came]."],
+  ["Who ___ the castle? – A local family, in the twelfth century.", ["built", "did build", "did they build"], 0, "Someone built it: subject question, [built] (no did)."]
 ] });
 P({ id: "so-gap", lesson: "subject-object", type: "gap", belt: 3, instr: "Write the question for the answer. The words in capitals are the answer.", items: [
   ["___ (who / invent) the telephone? – BELL invented the telephone.", [["Who invented"]], "Subject: [Who invented]."],
@@ -155,7 +158,8 @@ P({ id: "tag-mc", lesson: "tags", type: "mc", belt: 3, items: [
   ["Paolo and Sara are married, ___?", ["aren't they", "isn't it", "aren't you"], 0, "[aren't they]."],
   ["You should apologise, ___?", ["shouldn't you", "don't you", "should you"], 0, "[shouldn't you]."],
   ["It rained a lot last week, ___?", ["didn't it", "wasn't it", "hasn't it"], 0, "[didn't it]."],
-  ["There's no milk left, ___?", ["is there", "isn't there", "isn't it"], 0, "No = negative → [is there]."]
+  ["There's no milk left, ___?", ["is there", "isn't there", "isn't it"], 0, "No = negative → [is there]."],
+  ["The castle isn't far, ___?", ["is it", "isn't it", "does it"], 0, "Negative → positive tag: [is it]?"]
 ] });
 P({ id: "tag-errors", lesson: "tags", type: "correct", belt: 4, items: [
   ["You're from Rome, no?", ["You're from Rome, aren't you?", "You are from Rome, aren't you?"], "[aren't you]."],
@@ -177,7 +181,9 @@ P({ id: "rp-mc", lesson: "replies", type: "mc", belt: 3, items: [
   ["Is it going to rain? – I hope ___.", ["not", "no", "don't"], 0, "[I hope not]."],
   ["Will the bus be on time? – I hope ___.", ["so", "yes", "it"], 0, "[I hope so]."],
   ["I've got a new puppy! – ___? What's its name?", ["Have you", "Do you", "Are you"], 0, "Echo: [Have you]?"],
-  ["Did we fail the test? – I'm afraid ___.", ["so", "yes", "it"], 0, "[I'm afraid so]."]
+  ["Did we fail the test? – I'm afraid ___.", ["so", "yes", "it"], 0, "[I'm afraid so]."],
+  ["Is the castle open on Mondays? – I think ___. Let me check.", ["so", "yes", "it"], 0, "A positive answer: I think [so]."],
+  ["A friend told me about your town. She came here last year. – ___? I hope she liked it!", ["Did she", "Was she", "Does she"], 0, "Echo question, past simple: [Did she]?"]
 ] });
 P({ id: "rp-gap", lesson: "replies", type: "gap", belt: 3, instr: "Agree with each sentence. Use So or Neither.", items: [
   ["I like reading. – ___.", [["So do I"]], "[So do I]."],

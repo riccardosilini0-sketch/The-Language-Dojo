@@ -40,7 +40,8 @@ P({ id: "art-errors", lesson: "articles", type: "correct", belt: 1, items: [
   ["The Spain is a big country.", ["Spain is a big country."], "Most countries: no article."],
   ["Where's remote control?", ["Where's the remote control?", "Where is the remote control?"], "A specific thing: [the]."],
   ["The football is my favourite sport.", ["Football is my favourite sport."], "Sports: no article."],
-  ["It's a hour from here.", ["It's an hour from here.", "It is an hour from here."], "Silent h: [an] hour."]
+  ["It's a hour from here.", ["It's an hour from here.", "It is an hour from here."], "Silent h: [an] hour."],
+  ["My mother is teacher.", ["My mother is a teacher.", "My mother's a teacher."], "Jobs: [a / an] + job."]
 ] });
 P({ id: "art-translate", lesson: "articles", type: "translate", belt: 2, items: [
   T("Mio padre è avvocato.", "", ["My father is a lawyer.", "My dad is a lawyer.", "My father's a lawyer.", "My dad's a lawyer."], "Jobs: [a / an]."),
@@ -110,7 +111,8 @@ P({ id: "pl-errors", lesson: "plurals", type: "correct", belt: 2, items: [
   ["The ladys are in the garden.", ["The ladies are in the garden."], "Consonant + y → [-ies]."],
   ["My glasses is on the table.", ["My glasses are on the table."], "Glasses is plural."],
   ["Your advices are very useful.", ["Your advice is very useful."], "Advice is uncountable."],
-  ["The informations are on the website.", ["The information is on the website."], "Information is uncountable."]
+  ["The informations are on the website.", ["The information is on the website."], "Information is uncountable."],
+  ["The peoples in my town are friendly.", ["The people in my town are friendly."], "[people] is already plural."]
 ] });
 P({ id: "pl-check", lesson: "plurals", type: "mc", belt: 2, title: "Plural nouns – Check yourself", instr: "Choose the correct option. Then read the explanations of the answers you got wrong.", items: [
   ["The ___ are in the garden.", ["children", "childs", "childrens"], 0, "child → [children]."],
@@ -174,7 +176,8 @@ P({ id: "dem-errors", lesson: "demonstratives", type: "correct", belt: 2, items:
   ["That are my friends over there.", ["Those are my friends over there."], "Plural, far: [those are]."],
   ["These pizza is delicious.", ["This pizza is delicious."], "Singular: [this]."],
   ["This people are very nice.", ["These people are very nice."], "People is plural: [these]."],
-  ["Those childrens are my cousins.", ["Those children are my cousins."], "child → [children], no -s."]
+  ["Those childrens are my cousins.", ["Those children are my cousins."], "child → [children], no -s."],
+  ["This shoes are dirty.", ["These shoes are dirty."], "Plural: [these] shoes."]
 ] });
 P({ id: "dem-check", lesson: "demonstratives", type: "mc", belt: 2, title: "This, that, these, those – Check yourself", instr: "Choose the correct option. Then read the explanations of the answers you got wrong.", items: [
   ["___ is my sister, Maria.", ["This", "These", "Those"], 0, "Introducing one person: [this is]."],
@@ -186,7 +189,8 @@ P({ id: "dem-check", lesson: "demonstratives", type: "mc", belt: 2, title: "This
   ["Hello, ___ is Luca. Is Anna there?", ["this", "that", "these"], 0, "On the phone, the speaker: [this is]."],
   ["___ jeans I'm wearing are too big.", ["These", "This", "That"], 0, "Jeans is plural; near: [these]."],
   ["Look at ___ beautiful sunset!", ["that", "those", "these"], 0, "Singular, far: [that]."],
-  ["___ apple is red, but these ones are green.", ["This", "These", "Those"], 0, "Singular, near: [this]."]
+  ["___ apple is red, but these ones are green.", ["This", "These", "Those"], 0, "Singular, near: [this]."],
+  ["Look, ___ is a photo of my brothers. (It's in my hand.)", ["this", "these", "those"], 0, "Near, singular: [this]."]
 ] });
 
 /* ---------- there is / there are ---------- */

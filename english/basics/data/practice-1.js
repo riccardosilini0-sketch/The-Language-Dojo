@@ -161,7 +161,8 @@ P({ id: "be-errors", lesson: "to-be", type: "correct", belt: 2, items: [
   ["Giulia has cold. Close the window, please.", ["Giulia is cold. Close the window, please."], "‘Ha freddo’ = she [is] cold."],
   ["I'm agree with you.", ["I agree with you."], "Agree is a verb: no be. ‘Sono d'accordo’ = [I agree]."],
   ["You have right!", ["You're right!", "You are right!"], "‘Hai ragione’ = you [are] right."],
-  ["My brother and I am at home.", ["My brother and I are at home."], "My brother and I = we: [are]."]
+  ["My brother and I am at home.", ["My brother and I are at home."], "My brother and I = we: [are]."],
+  ["I have thirteen years.", ["I'm thirteen.", "I am thirteen.", "I'm thirteen years old.", "I am thirteen years old."], "Age: [be] + number, not have."]
 ] });
 P({ id: "be-translate", lesson: "to-be", type: "translate", belt: 2, items: [
   T("Ho freddo.", "", ["I'm cold.", "I am cold."], "‘Avere freddo’ = [be] cold."),
@@ -186,5 +187,6 @@ P({ id: "be-check", lesson: "to-be", type: "mc", belt: 2, title: "The verb be �
   ["Mr Neri is ___ engineer.", ["an", "a", "the"], 0, "Jobs: [a / an]; engineer begins with a vowel sound: [an]."],
   ["___ cold today. Wear a jumper.", ["It's", "Is", "It"], 0, "The subject is necessary: [It's] cold."],
   ["Are you and Marta friends? – Yes, ___.", ["we are", "we're", "you are"], 0, "You and Marta = we. Short answer: Yes, [we are]."],
-  ["How old ___ your grandparents?", ["are", "is", "have"], 0, "Age with a plural subject: How old [are]…?"]
+  ["How old ___ your grandparents?", ["are", "is", "have"], 0, "Age with a plural subject: How old [are]…?"],
+  ["___ you new here? – Yes, I'm from Glasgow.", ["Are", "Is", "Do"], 0, "Question with be: [Are] you …?"]
 ] });

@@ -455,7 +455,10 @@ P({ id: "rf-mc", lesson: "reflexive", type: "mc", belt: 3, items: [
   ["The door closes by ___.", ["itself", "himself", "it"], 0, "A thing: [itself]."],
   ["Did you hurt ___ when you fell, Max?", ["yourself", "you", "himself"], 0, "[yourself]."],
   ["Jack and I don't like ___ much: we argue all the time.", ["each other", "ourselves", "us"], 0, "[each other]."],
-  ["I'm going to have a bath and ___.", ["relax", "relax myself", "relaxing myself"], 0, "[relax] is not reflexive in English (rilassarsi = relax)."]
+  ["I'm going to have a bath and ___.", ["relax", "relax myself", "relaxing myself"], 0, "[relax] is not reflexive in English (rilassarsi = relax)."],
+  ["My brother and I went for a walk in the mountains by ___.", ["ourselves", "us", "ourself"], 0, "Alone, without other people: by [ourselves]."],
+  ["At the top we sat down and looked at ___: we were tired but happy.", ["each other", "other", "each"], 0, "One looked at the other: [each other]."],
+  ["It was a long walk, but we really enjoyed ___!", ["ourselves", "us", "each other"], 0, "enjoy [ourselves]: enjoy needs an object."]
 ] });
 P({ id: "rf-order", lesson: "reflexive", type: "order", belt: 3, items: [
   ["herself / she / hurt", ["She hurt herself."], "[herself]."],
@@ -521,7 +524,9 @@ P({ id: "ao-mc", lesson: "adj-order", type: "mc", belt: 3, items: [
   ["My grandma has got a ___ cat.", ["big old black", "old big black", "black big old"], 0, "Size, age, colour: [big old black]."],
   ["Which cake do you want? – The chocolate ___, please.", ["one", "ones", "it"], 0, "Singular: the chocolate [one]."],
   ["I need some ___ boots for the mountains.", ["strong brown leather", "brown strong leather", "leather strong brown"], 0, "Quality, colour, material: [strong brown leather]."],
-  ["There's a ___ restaurant near the station.", ["small Chinese", "Chinese small", "small and Chinese"], 0, "Size before origin: [small Chinese]."]
+  ["There's a ___ restaurant near the station.", ["small Chinese", "Chinese small", "small and Chinese"], 0, "Size before origin: [small Chinese]."],
+  ["On the way back we stopped at a ___ mountain hut.", ["lovely old", "old lovely", "lovely and old"], 0, "Opinion before age: [lovely old]."],
+  ["We had some ___ chocolate. It was the best I've ever had.", ["delicious hot", "hot delicious", "delicious and hot"], 0, "Opinion first: [delicious] hot chocolate (hot chocolate is the name of the drink)."]
 ] });
 P({ id: "ao-translate", lesson: "adj-order", type: "translate", belt: 3, items: [
   T("Ha una bella casa vecchia.", "mio zio", ["He's got a beautiful old house.", "He has got a beautiful old house.", "He has a beautiful old house.", "He's got a lovely old house.", "He has got a lovely old house.", "He has a lovely old house."], "Opinion + age: [beautiful old]."),

@@ -115,7 +115,8 @@ P({ id: "pos-errors", lesson: "possessives", type: "correct", belt: 2, items: [
   ["These bags are their.", ["These bags are theirs."], "Alone: [theirs]."],
   ["Ours teacher is from London.", ["Our teacher is from London."], "Before a noun: [our]."],
   ["Is this pen her's?", ["Is this pen hers?"], "No apostrophe: [hers]."],
-  ["Mines is the red one.", ["Mine is the red one."], "The pronoun is [mine], without -s."]
+  ["Mines is the red one.", ["Mine is the red one."], "The pronoun is [mine], without -s."],
+  ["Anna is with his brother.", ["Anna is with her brother."], "The owner is Anna, a woman: [her] brother."]
 ] });
 P({ id: "pos-check", lesson: "possessives", type: "mc", belt: 2, title: "Possessives – Check yourself", instr: "Choose the correct option. Then read the explanations of the answers you got wrong.", items: [
   ["Tom is with ___ cousin Anna.", ["his", "her", "its"], 0, "The owner is Tom: [his]."],
@@ -127,7 +128,9 @@ P({ id: "pos-check", lesson: "possessives", type: "mc", belt: 2, title: "Possess
   ["The tree is losing ___ leaves.", ["its", "it's", "his"], 0, "A thing: [its]."],
   ["That isn't my coat. ___ is grey.", ["Mine", "My", "Me"], 0, "Alone: [mine]."],
   ["These are my grandparents and this is ___ dog.", ["their", "theirs", "they're"], 0, "Before a noun: [their]."],
-  ["Is that ___ phone, Marco?", ["your", "yours", "you're"], 0, "Before a noun: [your]."]
+  ["Is that ___ phone, Marco?", ["your", "yours", "you're"], 0, "Before a noun: [your]."],
+  ["Hi! ___ name's Mia. What's yours?", ["My", "Me", "I"], 0, "Before a noun, a possessive adjective: [My] name."],
+  ["I've got two brothers. ___ names are Rory and Finn.", ["Their", "There", "They're"], 0, "Rory and Finn → [their] names (there = a place; they're = they are)."]
 ] });
 
 /* ---------- the possessive 's ---------- */
@@ -179,7 +182,8 @@ P({ id: "sax-errors", lesson: "saxon", type: "correct", belt: 2, items: [
   ["Is this the bike of your brother?", ["Is this your brother's bike?"], "People: [’s]."],
   ["The students books are on the desk.", ["The students' books are on the desk."], "Plural in -s: [students']."],
   ["Mr Smiths' car is new.", ["Mr Smith's car is new."], "One person: [Smith's]."],
-  ["My sister's are both doctors.", ["My sisters are both doctors."], "A simple plural has no apostrophe: [sisters]."]
+  ["My sister's are both doctors.", ["My sisters are both doctors."], "A simple plural has no apostrophe: [sisters]."],
+  ["The car of my dad is black.", ["My dad's car is black.", "My father's car is black."], "People own things with [’s]: my dad’s car."]
 ] });
 P({ id: "sax-check", lesson: "saxon", type: "mc", belt: 2, title: "The possessive 's – Check yourself", instr: "Choose the correct option. Then read the explanations of the answers you got wrong.", items: [
   ["This is ___ bike.", ["my brother's", "my brothers's", "the my brother's"], 0, "One brother: [brother's]."],

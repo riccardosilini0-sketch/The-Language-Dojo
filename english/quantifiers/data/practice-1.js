@@ -61,7 +61,8 @@ P({ id: "qf-mc", lesson: "quantifiers", type: "mc", belt: 2, items: [
   ["I'm not ___ to drive. I'm only sixteen.", ["old enough", "enough old", "too old"], 0, "Adjective + [enough]."],
   ["We haven't got ___ chairs for everyone.", ["enough", "too many", "a little"], 0, "[enough] + noun."],
   ["This coffee is ___ hot. I can't drink it.", ["too", "too much", "enough"], 0, "[too] + adjective."],
-  ["You eat ___ sugar. It's bad for your teeth.", ["too much", "too many", "a few"], 0, "Uncountable, more than right: [too much]."]
+  ["You eat ___ sugar. It's bad for your teeth.", ["too much", "too many", "a few"], 0, "Uncountable, more than right: [too much]."],
+  ["About thirty people are coming, so we need ___ chairs: we've only got twenty.", ["more", "much", "few"], 0, "A bigger number than we have: [more] chairs."]
 ] });
 P({ id: "qf-gap", lesson: "quantifiers", type: "gap", belt: 2, instr: "Complete the sentences with much, many, a few, a little, too or enough.", items: [
   ["How ___ brothers have you got?", [["many"]], "Countable: [many]."],
@@ -111,7 +112,10 @@ P({ id: "an-mc", lesson: "all-none", type: "mc", belt: 3, items: [
   ["There's ___ milk left. Let's buy some.", ["no", "none", "any"], 0, "No + noun."],
   ["___ Anna and Marta are coming.", ["Both", "Either", "All"], 0, "[Both … and]."],
   ["We can go ___ today or tomorrow.", ["either", "neither", "both"], 0, "[either … or]."],
-  ["___ Tom nor Ben was at school today.", ["Neither", "Either", "Both"], 0, "[neither … nor]."]
+  ["___ Tom nor Ben was at school today.", ["Neither", "Either", "Both"], 0, "[neither … nor]."],
+  ["___ student in the class has a job for the party.", ["Every", "All", "Both"], 0, "Singular noun + singular verb: [Every] student."],
+  ["Marta and Luca are doing the music – ___ of them have got great speakers.", ["both", "all", "either"], 0, "Two people, positive: [both] of them."],
+  ["___ of us wanted a boring party, so we decided to try the gym.", ["None", "Nobody", "No"], 0, "Zero of a group: [None] of us (nobody and no can't take of)."]
 ] });
 P({ id: "an-errors", lesson: "all-none", type: "correct", belt: 3, items: [
   ["Every students have a book.", ["Every student has a book."], "Every + singular."],
@@ -164,7 +168,9 @@ P({ id: "cp-mc", lesson: "compounds", type: "mc", belt: 2, items: [
   ["There's ___ in the box. It's empty.", ["nothing", "anything", "something"], 0, "Positive verb + [nothing]."],
   ["You can sit ___ you like.", ["anywhere", "nowhere", "somewhere"], 0, "It doesn't matter where: [anywhere]."],
   ["Is there anybody ___ who wants pizza?", ["else", "other", "more"], 0, "[anybody else]."],
-  ["I've got ___ new to tell you!", ["something", "anything", "nothing"], 0, "[something new]."]
+  ["I've got ___ new to tell you!", ["something", "anything", "nothing"], 0, "[something new]."],
+  ["Everyone has to bring ___ from home: a cake, some sandwiches or a drink.", ["something", "anything", "nothing"], 0, "Positive sentence, one thing we don't specify: [something]."],
+  ["Is there ___ else we need? – No, I think we've got everything.", ["anything", "something", "nothing"], 0, "A real question: [anything] else."]
 ] });
 P({ id: "cp-errors", lesson: "compounds", type: "correct", belt: 3, items: [
   ["I didn't see nobody.", ["I didn't see anybody.", "I didn't see anyone.", "I saw nobody.", "I saw no one."], "One negative only."],
@@ -270,27 +276,6 @@ P({ id: "zr-text", lesson: "zero", type: "text", belt: 3, title: "A year in Edin
   ] });
 
 /* ---------- review ---------- */
-P({ id: "review-text", lesson: "review", type: "text", belt: 2, title: "Getting ready for the class party", instr: "Read the whole text first, then complete the gaps with one word in each gap.",
-  parts: [
-    ["#", "Getting ready for the class party"],
-    ["", "Our class party is on Friday, and there's still a lot {1} work to do. We haven't got {2} money – only forty euros – so we can't buy {3} food. Everyone has to bring {4} from home: a cake, some sandwiches or a drink."],
-    ["", "How {5} people are coming? About thirty, so we need {6} chairs: we've only got twenty! {7} student has a job. Marta and Luca are doing the music – {8} of them have got great speakers."],
-    ["", "The classroom is quite small. Maybe thirty people are {9} many for that room, but there isn't {10} space in the gym either. {11} of us want a boring party, so we're going to try. Is there {12} else we need? I hope not!"]
-  ],
-  gaps: [
-    [["of"], "[a lot of] work."],
-    [["much"], "Uncountable, negative: [much] money."],
-    [["much", "any"], "Uncountable, negative: [much] food."],
-    [["something"], "Positive sentence: [something]."],
-    [["many"], "Countable: [How many]."],
-    [["more"], "[more] chairs."],
-    [["Every", "Each"], "Singular noun: [Every] student."],
-    [["both"], "Two people: [both] of them."],
-    [["too"], "More than the right amount: [too] many."],
-    [["enough", "much", "any"], "[enough] space."],
-    [["None"], "Zero people: [None] of us."],
-    [["anything"], "Question: [anything] else."]
-  ] });
 P({ id: "review-test", lesson: "review", type: "mc", belt: 3, test: true, title: "Quantifiers – Final test",
   instr: "20 questions, 5 points each: 100 points in all. The pass mark is 60 / 100 (6 / 10); the mark is the score divided by ten, rounded to the nearest half.", items: [
   ["Can you give me ___ advice?", ["some", "an", "many"], 0, "Advice is uncountable."],

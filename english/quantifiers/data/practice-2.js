@@ -54,7 +54,11 @@ P({ id: "nf-mc", lesson: "noun-forms", type: "mc", belt: 3, items: [
   ["Can you pass me ___, please?", ["the scissors", "the scissor", "a scissors"], 0, "[scissors] is plural (or a pair of scissors)."],
   ["The government ___ announced new taxes.", ["has", "have", "Both are possible"], 2, "Group noun: singular or plural verb in British English."],
   ["I'd like ___, please.", ["a cup of tea", "a tea cup of", "a cup tea"], 0, "The cup with tea in it: [a cup of tea]."],
-  ["We should do more to help ___.", ["the homeless", "the homelesses", "homeless"], 0, "[the homeless] = homeless people."]
+  ["We should do more to help ___.", ["the homeless", "the homelesses", "homeless"], 0, "[the homeless] = homeless people."],
+  ["Last month our class went on a three-___ trip to London.", ["day", "days", "day's"], 0, "Number + noun before another noun: singular, a [three-day] trip."],
+  ["We took the train to the city centre: it was a forty-___ journey.", ["minute", "minutes", "minute's"], 0, "Number + noun before another noun: a [forty-minute] journey."],
+  ["The news ___ that the weather would be terrible, but it was sunny!", ["was", "were", "are"], 0, "news is uncountable: singular verb, [was]."],
+  ["My jeans ___ too thin for the cold evenings.", ["were", "was", "is"], 0, "Things in pairs are plural: [were]."]
 ] });
 P({ id: "nf-errors", lesson: "noun-forms", type: "correct", belt: 4, items: [
   ["The police is investigating the case.", ["The police are investigating the case."], "[the police are]."],
@@ -68,13 +72,3 @@ P({ id: "nf-errors", lesson: "noun-forms", type: "correct", belt: 4, items: [
 ] });
 
 /* ---------- review ---------- */
-P({ id: "np-text", lesson: "review", type: "text", belt: 3, title: "Our school trip", instr: "Read the whole text first, then complete the gaps with one word in each gap.",
-  parts: [
-    ["#", "Our school trip"],
-    ["", "Last month our class went on a three-{1} trip to London. On the first day we took the train from the airport to the city centre: it was a forty-{2} journey. Some students wanted to visit the museums; {3} preferred to go shopping, so the teachers split us into two groups."],
-    ["", "One group went to the British Museum and the {4} group went to Oxford Street. On the second day we saw {5} museum, the Science Museum. The news {6} that the weather would be terrible, but it was sunny! The only problem was that my jeans {7} too thin for the cold evenings, so I had to buy {8} pair."]
-  ],
-  gaps: [
-    [["day"], "Number + singular noun: [three-day] trip."], [["minute"], "[forty-minute] journey."], [["others"], "Pronoun: [others]."], [["other"], "The second of two: [the other] group."],
-    [["another"], "One more: [another] museum."], [["was"], "[news] is singular."], [["were"], "[jeans] is plural."], [["another"], "[another] pair."]
-  ] });

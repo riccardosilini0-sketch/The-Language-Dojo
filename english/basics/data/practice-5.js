@@ -64,7 +64,9 @@ P({ id: "place-check", lesson: "place", type: "mc", belt: 2, title: "Preposition
   ["Your shoes are ___ the bed.", ["under", "below of", "under of"], 0, "[under], without of."],
   ["Sit ___ me, please.", ["next to", "next", "next of"], 0, "[next to]."],
   ["My cousins are ___ Paris.", ["in", "at", "on"], 0, "Cities: [in]."],
-  ["The clock is on the wall, ___ the door.", ["above", "on", "in"], 0, "Higher, not touching: [above]."]
+  ["The clock is on the wall, ___ the door.", ["above", "on", "in"], 0, "Higher, not touching: [above]."],
+  ["I'm from Glasgow, ___ Scotland.", ["in", "on", "at"], 0, "Countries: [in] Scotland."],
+  ["We walked along a narrow path ___ the river.", ["beside", "between", "under"], 0, "Next to: [beside] the river (between needs two things)."]
 ] });
 
 /* ---------- prepositions of time ---------- */
@@ -110,7 +112,8 @@ P({ id: "time-errors", lesson: "time", type: "correct", belt: 2, items: [
   ["It's cold at winter.", ["It's cold in winter.", "It is cold in winter."], "Seasons: [in]."],
   ["The concert is on the evening.", ["The concert is in the evening."], "[in] the evening."],
   ["We're free in the weekend.", ["We're free at the weekend.", "We're free on the weekend.", "We are free at the weekend."], "[at] the weekend (British) or on the weekend (American)."],
-  ["The party is at Friday.", ["The party is on Friday."], "Days: [on]."]
+  ["The party is at Friday.", ["The party is on Friday."], "Days: [on]."],
+  ["My birthday is in 4th July.", ["My birthday is on 4th July.", "My birthday is on 4 July.", "My birthday is on July 4th.", "My birthday is on the 4th of July.", "My birthday is on July 4."], "Dates: [on]."]
 ] });
 P({ id: "time-check", lesson: "time", type: "mc", belt: 2, title: "Prepositions of time – Check yourself", instr: "Choose the correct option. Then read the explanations of the answers you got wrong.", items: [
   ["The lesson finishes ___ one o'clock.", ["at", "on", "in"], 0, "Clock times: [at]."],
@@ -122,5 +125,6 @@ P({ id: "time-check", lesson: "time", type: "mc", belt: 2, title: "Prepositions 
   ["Owls hunt ___ night.", ["at", "in", "on"], 0, "[at] night."],
   ["The library is closed ___ the afternoon.", ["in", "on", "at"], 0, "Parts of the day: [in] the afternoon."],
   ["Picasso was born ___ 1881.", ["in", "on", "at"], 0, "Years: [in]."],
-  ["I've got English ___ Monday and Thursday.", ["on", "in", "at"], 0, "Days: [on]."]
+  ["I've got English ___ Monday and Thursday.", ["on", "in", "at"], 0, "Days: [on]."],
+  ["Let's play together ___ Saturday!", ["on", "in", "at"], 0, "Days: [on] Saturday."]
 ] });

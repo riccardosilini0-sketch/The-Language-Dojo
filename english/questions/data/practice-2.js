@@ -57,7 +57,9 @@ P({ id: "wh-mc", lesson: "wh", type: "mc", belt: 2, items: [
   ["There are two buses. ___ one goes to the centre?", ["Which", "What", "Who"], 0, "A choice between a few: [Which]."],
   ["___ were you doing at eight last night?", ["What", "Which", "Who"], 0, "[What] + past continuous."],
   ["___ hasn't he called? – His phone is broken.", ["Why", "How", "When"], 0, "Reason: [Why]."],
-  ["___ are you going to stay? – At my cousin's.", ["Where", "When", "Who"], 0, "Place: [Where]."]
+  ["___ are you going to stay? – At my cousin's.", ["Where", "When", "Who"], 0, "Place: [Where]."],
+  ["How much ___ the ticket cost? – Eight euros.", ["does", "is", "do"], 0, "Present simple, the ticket = it: How much [does] … cost?"],
+  ["___ did you hear about our town? – A friend told me.", ["How", "What", "Which"], 0, "The way: [How] did you hear …?"]
 ] });
 P({ id: "wh-dialogue", lesson: "wh", type: "text", belt: 2, title: "An interview with a young chef", instr: "Read the whole interview first, then complete each gap with one or two words: a question word or expression.",
   parts: [

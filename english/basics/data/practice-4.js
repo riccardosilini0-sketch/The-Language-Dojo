@@ -43,7 +43,8 @@ P({ id: "hg-errors", lesson: "have-got", type: "correct", belt: 2, items: [
   ["Has got your brother a phone?", ["Has your brother got a phone?"], "Has + subject + got."],
   ["We have got hungry.", ["We are hungry.", "We're hungry."], "Hungry: [be]."],
   ["My dad has got the black hair.", ["My dad has got black hair.", "My dad's got black hair.", "My dad has black hair."], "No article with physical features."],
-  ["They haven't a garden.", ["They haven't got a garden.", "They don't have a garden."], "[haven't got] or [don't have]."]
+  ["They haven't a garden.", ["They haven't got a garden.", "They don't have a garden."], "[haven't got] or [don't have]."],
+  ["Do you have got a bike?", ["Have you got a bike?", "Do you have a bike?"], "[Have you got] …? or [Do you have] …? – not both."]
 ] });
 P({ id: "hg-check", lesson: "have-got", type: "mc", belt: 2, title: "Have got – Check yourself", instr: "Choose the correct option. Then read the explanations of the answers you got wrong.", items: [
   ["My cousin ___ red hair.", ["has got", "have got", "is"], 0, "He / she: [has got]."],
@@ -55,7 +56,9 @@ P({ id: "hg-check", lesson: "have-got", type: "mc", belt: 2, title: "Have got �
   ["How many cousins ___ got?", ["have you", "you have", "has you"], 0, "Question order: [have you] got?"],
   ["Our dog's got ___ long tail.", ["a", "the", "— (no article)"], 0, "One tail: [a] long tail."],
   ["___ fifteen and he's got a girlfriend.", ["He's", "He's got", "He has"], 0, "Age: [He's] (= he is) fifteen."],
-  ["Have they got a car? – No, they ___.", ["haven't", "haven't got", "don't"], 0, "Short answer: No, they [haven't]."]
+  ["Have they got a car? – No, they ___.", ["haven't", "haven't got", "don't"], 0, "Short answer: No, they [haven't]."],
+  ["___ you got any brothers or sisters?", ["Have", "Has", "Do"], 0, "Question: [Have] you got …?"],
+  ["I've got a sister, but I haven't got ___ brothers.", ["any", "some", "a"], 0, "Negative + plural: [any]."]
 ] });
 
 /* ---------- can ---------- */
@@ -118,7 +121,9 @@ P({ id: "can-check", lesson: "can", type: "mc", belt: 2, title: "Can – Check y
   ["Sorry, we ___ come to the party.", ["can't", "can't to", "don't can"], 0, "Negative: [can't] + verb."],
   ["He can ___ three languages.", ["speak", "speaks", "to speak"], 0, "Can + base form."],
   ["Where ___ buy a bus ticket?", ["can I", "I can", "can I to"], 0, "Question word + [can I] + verb."],
-  ["Newborn babies ___ walk.", ["can't", "can", "cans"], 0, "Not able: [can't]."]
+  ["Newborn babies ___ walk.", ["can't", "can", "cans"], 0, "Not able: [can't]."],
+  ["There's a guitar in your bag. ___ you play it?", ["Can", "Do", "Are"], 0, "Ability: [Can] you …?"],
+  ["Can you play the guitar? – Yes, I ___.", ["can", "play", "do"], 0, "Short answer: Yes, I [can]."]
 ] });
 
 /* ---------- question words ---------- */
@@ -240,5 +245,6 @@ P({ id: "imp-check", lesson: "imperative", type: "mc", belt: 2, title: "The impe
   ["Please ___ quiet in the library.", ["be", "are", "being"], 0, "Imperative of be: [be]."],
   ["___ this cake – it's delicious!", ["Try", "Tries", "To try"], 0, "Base form: [Try]."],
   ["Don't ___, everything is fine.", ["worry", "worries", "to worry"], 0, "Don't + base form."],
-  ["___ the window, please. It's hot.", ["Open", "Opens", "Opening"], 0, "Base form: [Open]."]
+  ["___ the window, please. It's hot.", ["Open", "Opens", "Opening"], 0, "Base form: [Open]."],
+  ["Great idea! ___ forget!", ["Don't", "Not", "No"], 0, "Negative imperative: [Don't] + base form."]
 ] });
