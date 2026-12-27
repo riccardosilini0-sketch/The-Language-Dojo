@@ -160,12 +160,12 @@
           if (!verbsOf(qa).some(v => ca[v] > 1)) return;
           for (const B of bats) {
             if (B === A || B.fam !== A.fam) continue;
-            const ib = B.items.findIndex(qb => qb.belt === qa.belt && weight(qb) === weight(qa) && qb.type !== "passage");
+            const ib = B.items.findIndex(qb => qb.belt === qa.belt && weight(qb) === weight(qa) && qb.type !== "passage" && ITEM_TYPE[qb.type] === ITEM_TYPE[qa.type]);
             if (ib < 0) continue;
             // try every candidate of the same level and weight in B, keep the first swap that lowers the total
             for (let j = 0; j < B.items.length; j++) {
               const qb = B.items[j];
-              if (qb.belt !== qa.belt || weight(qb) !== weight(qa)) continue;
+              if (qb.belt !== qa.belt || weight(qb) !== weight(qa) || ITEM_TYPE[qb.type] !== ITEM_TYPE[qa.type]) continue;
               const before = cost(A) + cost(B);
               A.items[ia] = qb; B.items[j] = qa;
               if (cost(A) + cost(B) < before) { changed = true; return; }
@@ -182,38 +182,24 @@
   function buildTopicBatteries(t) {
     const out = [];
     const byBelt = (a, b) => a.belt - b.belt;
-    let pool = [];
+    /* Every battery practises one kind of exercise: items are grouped by family and, inside the family, by
+       exercise type (a word-order battery never contains translations). A group too small for a battery of
+       its own joins a battery of the same type, or forms a shorter battery: types are never mixed. */
+    const KEYS = [...new Set(Object.values(ITEM_TYPE))];
     FAM_ORDER.filter(f => f !== "mixed" && f !== "passage").forEach(f => {
-      const items = t.q.filter(q => FAM[q.type] === f).sort(byBelt);
-      // fill-in-the-gaps: one battery (or more) for every level, never mixed across levels
-      const groups = f === "gaps" ? [...new Set(items.map(q => q.belt))].map(L => items.filter(q => q.belt === L)) : [items];
-      let rest = [];
-      groups.forEach(g => { const r = partition(g); r.chunks.forEach(ch => out.push({ fam: f, items: ch })); rest = rest.concat(r.rest); });
-      if (f === "gaps" && rest.length) { const r = partition(rest.sort(byBelt)); r.chunks.forEach(ch => out.push({ fam: f, items: ch })); rest = r.rest; }
-      pool = pool.concat(rest);
+      KEYS.forEach(key => {
+        const items = t.q.filter(q => FAM[q.type] === f && ITEM_TYPE[q.type] === key).sort(byBelt);
+        if (!items.length) return;
+        // fill-in-the-gaps: one battery (or more) for every level, never mixed across levels
+        const groups = f === "gaps" ? [...new Set(items.map(q => q.belt))].map(L => items.filter(q => q.belt === L)) : [items];
+        let rest = [];
+        groups.forEach(g => { const r = partition(g); r.chunks.forEach(ch => out.push({ fam: f, key, items: ch })); rest = rest.concat(r.rest); });
+        if (rest.length) { const r = partition(rest.sort(byBelt)); r.chunks.forEach(ch => out.push({ fam: f, key, items: ch })); rest = r.rest; }
+        if (!rest.length) return;
+        const host = out.filter(b => b.key === key && wsum(b.items) + wsum(rest) <= 20).sort((a, b) => wsum(a.items) - wsum(b.items))[0];
+        if (host) host.items.push(...rest); else out.push({ fam: f, key, items: rest });
+      });
     });
-    pool.sort(byBelt);
-    const { chunks, rest } = partition(pool);
-    chunks.forEach(ch => out.push({ fam: "mixed", items: ch }));
-    if (rest.length) {
-      // the last few items join the smallest battery that still has room, otherwise they form a short review
-      let left = [];
-      rest.forEach(q => { const cand = out.filter(b => (b.fam === "mixed" || b.fam === FAM[q.type]) && wsum(b.items) + weight(q) <= 15).sort((a, b) => wsum(a.items) - wsum(b.items))[0]; if (cand) cand.items.push(q); else left.push(q); });
-      if (left.length) {
-        // borrow the hardest item from the largest batteries until the review reaches 10 questions
-        while (wsum(left) < 10) {
-          const donor = out.filter(b => b.fam !== "passage" && wsum(b.items) - weight(b.items[b.items.length - 1]) >= 10).sort((a, b) => wsum(b.items) - wsum(a.items))[0];
-          if (!donor) break;
-          left.push(donor.items.pop());
-        }
-        if (wsum(left) >= 10) out.push({ fam: "mixed", items: left });
-        else left.forEach(q => {
-          // last resort: spread the items over the batteries that still have room
-          const host = out.filter(b => b.fam !== "passage").sort((a, b) => wsum(a.items) - wsum(b.items))[0];
-          host.items.push(q); if (FAM[q.type] !== host.fam) host.fam = "mixed";
-        });
-      }
-    }
     spreadVerbs(out);
     t.q.filter(q => q.type === "passage").sort(byBelt).forEach(q => out.push({ fam: "passage", items: [q], title: q.title }));
     const count = {};
