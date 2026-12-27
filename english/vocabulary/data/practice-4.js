@@ -19,7 +19,8 @@ P({ id: "rel-mc", lesson: "relationships", type: "mc", belt: 3, items: [
   ["I've ___ him since primary school.", ["known", "know", "knew"], 0, "Present perfect + since: [have known]."],
   ["He ___ her out for dinner.", ["asked", "invited at", "called"], 0, "[ask someone out]."],
   ["Can I ___ you? You won't tell anyone?", ["trust", "believe in to", "confide"], 0, "[trust] = fidarsi di."],
-  ["They went on their ___ to the Maldives.", ["honeymoon", "honey moon trip", "wedding travel"], 0, "[honeymoon]."]
+  ["They went on their ___ to the Maldives.", ["honeymoon", "honey moon trip", "wedding travel"], 0, "[honeymoon]."],
+  ["My new neighbour is really ___.", ["nice", "sympathetic", "simpatic"], 0, "Simpatico = [nice]."]
 ] });
 P({ id: "rel-correct", lesson: "relationships", type: "correct", belt: 4, items: [
   ["She is married with a doctor.", ["She is married to a doctor.", "She's married to a doctor."], "[married to]."],
@@ -126,7 +127,8 @@ P({ id: "clo-mc", lesson: "clothes", type: "mc", belt: 2, items: [
   ["Can I ___ these trainers, please?", ["try on", "prove", "test on"], 0, "[try on]."],
   ["___ your coat – it's cold.", ["Put on", "Wear on", "Dress"], 0, "Action: [put on]."],
   ["My jumper ___ in the washing machine.", ["shrank", "shrinked", "reduced"], 0, "shrink – [shrank] – shrunk."],
-  ["I need a new ___ of trousers.", ["pair", "couple", "piece"], 0, "[a pair of] trousers."]
+  ["I need a new ___ of trousers.", ["pair", "couple", "piece"], 0, "[a pair of] trousers."],
+  ["I went shopping, but none of the jeans ___ me.", ["fitted", "suited", "matched"], 0, "The right size: [fit] (suit = look good on)."]
 ] });
 P({ id: "clo-sort", lesson: "clothes", type: "sort", belt: 2, instr: "Pattern, material or part of a piece of clothing?", cats: ["pattern", "material", "part"], items: [
   ["striped", 0, "Pattern."], ["checked", 0, "Pattern."], ["flowery", 0, "Pattern."], ["polka-dot", 0, "Pattern."],
@@ -315,7 +317,8 @@ P({ id: "comp-mc", lesson: "computers", type: "mc", belt: 3, items: [
   ["___ the computer and wait a minute.", ["Restart", "Reopen", "Return"], 0, "[restart]."],
   ["I ___ a new app last night.", ["downloaded", "uploaded", "unloaded"], 0, "From the internet: [download]."],
   ["She ___ a video of the concert to YouTube.", ["uploaded", "downloaded", "upped"], 0, "To the internet: [upload]."],
-  ["I've got two ___ calls from my mum.", ["missed", "lost", "left"], 0, "[missed call]."]
+  ["I've got two ___ calls from my mum.", ["missed", "lost", "left"], 0, "[missed call]."],
+  ["My laptop ___ and I lost my essay.", ["crashed", "fell", "broke up"], 0, "Bloccarsi (computer) = [crash]."]
 ] });
 P({ id: "comp-gap", lesson: "computers", type: "gap", belt: 3, instr: "Complete with a word about computers and phones.", items: [
   ["Type your username and ___ to log in.", [["password"]], "[password]."],

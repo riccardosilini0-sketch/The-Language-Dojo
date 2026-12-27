@@ -24,7 +24,8 @@ P({ id: "town-mc", lesson: "town", type: "mc", belt: 2, items: [
   ["This area used to be beautiful, but now it's ___.", ["run-down", "run-out", "run-over"], 0, "[run-down] = degradato."],
   ["My grandparents live in a small house in the ___.", ["countryside", "campaign", "country side"], 0, "[the countryside] = la campagna."],
   ["They live in the ___, about twenty minutes from the centre.", ["suburbs", "outsides", "surroundings"], 0, "[the suburbs] = periferia residenziale."],
-  ["The ___ is where the mayor works.", ["town hall", "town house", "city house"], 0, "[town hall] = municipio."]
+  ["The ___ is where the mayor works.", ["town hall", "town house", "city house"], 0, "[town hall] = municipio."],
+  ["I missed the bus, so I had to go to school on ___.", ["foot", "feet", "walk"], 0, "A piedi = [on foot]."]
 ] });
 P({ id: "town-correct", lesson: "town", type: "correct", belt: 3, items: [
   ["There is too much traffics in my city.", ["There is too much traffic in my city."], "[traffic] is uncountable."],
@@ -58,7 +59,8 @@ P({ id: "money-mc", lesson: "money", type: "mc", belt: 3, items: [
   ["I want to ___ 200 euros from my account.", ["withdraw", "withdrawal", "take off"], 0, "[withdraw] = prelevare."],
   ["We need to cut ___ on eating out.", ["back", "down", "off"], 0, "[cut back on] = ridurre le spese di."],
   ["She lent me the money, and I paid her ___ last week.", ["back", "again", "return"], 0, "[pay back] = restituire."],
-  ["The museum is ___: you don't need a ticket.", ["free", "freely", "for free of"], 0, "[free] = gratis."]
+  ["The museum is ___: you don't need a ticket.", ["free", "freely", "for free of"], 0, "[free] = gratis."],
+  ["I'd like to ___ more money.", ["earn", "win", "gain of"], 0, "Guadagnare = [earn]."]
 ] });
 P({ id: "money-translate", lesson: "money", type: "translate", belt: 3, items: [
   T("Mi presti la bici?", "", ["Can you lend me your bike?", "Could you lend me your bike?", "Will you lend me your bike?", "Can I borrow your bike?", "Could I borrow your bike?"], "[lend me] / [borrow]."),

@@ -27,7 +27,8 @@ P({ id: "fam-mc", lesson: "family", type: "mc", belt: 1, items: [
   ["My uncle has a ___ – he doesn't shave.", ["beard", "bird", "beer"], 0, "[beard] = barba."],
   ["What's your brother ___? – He's funny and kind.", ["like", "look like", "likes"], 0, "Character: [What is he like?]"],
   ["My parents got ___ in 2005.", ["married", "marry", "marriage"], 0, "[get married]."],
-  ["Are you ___ or married?", ["single", "alone", "only"], 0, "[single] = non sposato."]
+  ["Are you ___ or married?", ["single", "alone", "only"], 0, "[single] = non sposato."],
+  ["All my ___ came to the wedding: aunts, uncles and cousins.", ["relatives", "parents", "familiars"], 0, "Parenti = [relatives]."]
 ] });
 P({ id: "fam-errors", lesson: "family", type: "correct", belt: 2, items: [
   ["She has long blond hairs.", ["She has long blond hair.", "She's got long blond hair."], "[hair] is uncountable."],
@@ -132,7 +133,10 @@ P({ id: "rt-mc", lesson: "routine", type: "mc", belt: 2, items: [
   ["What do you do in your ___ time?", ["spare", "free of", "empty"], 0, "[spare time]."],
   ["I always ___ the 7.40 bus.", ["catch", "take up", "get on to"], 0, "[catch the bus]."],
   ["Hurry up and ___ dressed!", ["get", "make", "do"], 0, "[get dressed]."],
-  ["On Friday nights I ___ with my friends.", ["go out", "go off", "go away"], 0, "[go out] = uscire."]
+  ["On Friday nights I ___ with my friends.", ["go out", "go off", "go away"], 0, "[go out] = uscire."],
+  ["On Monday I ___ up late, so I had to run to school.", ["woke", "got", "stood"], 0, "Mi sono svegliato = [woke up] (got up = mi sono alzato)."],
+  ["On Sunday I ___ in all day and watched a series.", ["stayed", "rested", "kept"], 0, "Restare a casa = [stay in]."],
+  ["After a quiet Sunday I finally felt more ___.", ["relaxed", "relaxing", "rested of"], 0, "How I felt: [relaxed]."]
 ] });
 
 /* ---------- school ---------- */
@@ -156,7 +160,9 @@ P({ id: "sch-mc", lesson: "school", type: "mc", belt: 2, items: [
   ["We do PE in the ___.", ["gym", "library", "playground"], 0, "[gym] = palestra."],
   ["She was ___ yesterday because she was ill.", ["absent", "missing of", "away of"], 0, "[absent] = assente."],
   ["Our English ___ is very nice.", ["teacher", "professor", "master"], 0, "At school: [teacher]."],
-  ["I got my school ___ today: all good marks!", ["report", "pagella", "card"], 0, "Pagella = [report]."]
+  ["I got my school ___ today: all good marks!", ["report", "pagella", "card"], 0, "Pagella = [report]."],
+  ["I'm ___ my driving test tomorrow.", ["taking", "passing", "giving"], 0, "Sostenere = [take]."],
+  ["I need to ___ for the history test.", ["revise", "repeat", "review of"], 0, "Ripassare = [revise]."]
 ] });
 P({ id: "sch-errors", lesson: "school", type: "correct", belt: 3, items: [
   ["I passed the exam tomorrow morning.", ["I'm taking the exam tomorrow morning.", "I'm doing the exam tomorrow morning.", "I am taking the exam tomorrow morning."], "Sostenere = [take]."],
@@ -186,7 +192,8 @@ P({ id: "shop-mc", lesson: "shopping", type: "mc", belt: 2, items: [
   ["I'm going to the ___ to buy some medicine.", ["chemist's", "drugstore's", "pharmacist"], 0, "British English: [the chemist's]."],
   ["Everything is 50% off: it's ___ sale.", ["on", "in", "at"], 0, "[on sale] = in saldo (also in the sales)."],
   ["You need ___ in winter to keep your hands warm.", ["gloves", "socks", "belts"], 0, "[gloves] = guanti."],
-  ["The newspaper shop is called a ___.", ["newsagent's", "newspaperer", "journalist's"], 0, "Edicola = [newsagent's]."]
+  ["The newspaper shop is called a ___.", ["newsagent's", "newspaperer", "journalist's"], 0, "Edicola = [newsagent's]."],
+  ["Keep the ___: you'll need it to get a refund.", ["receipt", "recipe", "ticket of"], 0, "Scontrino = [receipt]."]
 ] });
 
 /* ---------- travel ---------- */
@@ -212,7 +219,8 @@ P({ id: "tr-mc", lesson: "travel", type: "mc", belt: 3, items: [
   ["I love ___: I want to see the whole world.", ["travelling", "trips", "journeys"], 0, "The activity: [travelling]."],
   ["The hotel was full, so we had to find other ___.", ["accommodation", "accommodations of", "lodges"], 0, "Alloggio = [accommodation]."],
   ["Have you ___ your suitcase yet?", ["packed", "filled up", "made"], 0, "Fare la valigia = [pack]."],
-  ["Show your ___ pass at the gate.", ["boarding", "boarded", "board"], 0, "[boarding pass] = carta d'imbarco."]
+  ["Show your ___ pass at the gate.", ["boarding", "boarded", "board"], 0, "[boarding pass] = carta d'imbarco."],
+  ["I ___ the bus, so I was late for school.", ["missed", "lost", "left"], 0, "Perdere un mezzo = [miss]."]
 ] });
 P({ id: "tr-errors", lesson: "travel", type: "correct", belt: 3, items: [
   ["We lost the bus and arrived late.", ["We missed the bus and arrived late."], "[miss]."],
@@ -246,7 +254,9 @@ P({ id: "hl-mc", lesson: "health", type: "mc", belt: 3, items: [
   ["He was badly ___ in a car accident.", ["injured", "hurt himself of", "wounded of"], 0, "Ferito in un incidente = [injured]."],
   ["I feel ___: I think I'm going to be sick.", ["ill", "illness", "illed"], 0, "[feel ill]."],
   ["Your ___ is in the middle of your leg.", ["knee", "neck", "nail"], 0, "[knee] = ginocchio."],
-  ["I've got a ___ on my arm: it's blue and purple.", ["bruise", "cut", "cough"], 0, "Livido = [bruise]."]
+  ["I've got a ___ on my arm: it's blue and purple.", ["bruise", "cut", "cough"], 0, "Livido = [bruise]."],
+  ["The doctor wrote me a ___.", ["prescription", "recipe", "receipt"], 0, "Ricetta medica = [prescription]."],
+  ["I ___ my ankle in PE and the doctor told me to rest.", ["sprained", "broke up", "hurted"], 0, "Slogarsi = [sprain]."]
 ] });
 P({ id: "hl-translate", lesson: "health", type: "translate", belt: 3, items: [
   T("Mi fa male la testa.", "", ["I've got a headache.", "I have a headache.", "My head hurts."], "[headache] / [my head hurts]."),
@@ -311,7 +321,9 @@ P({ id: "fe-mc", lesson: "feelings", type: "mc", belt: 3, items: [
   ["That's a ___ decision. Well done.", ["sensible", "sensitive", "sensational"], 0, "Giudiziosa = [sensible]."],
   ["He was ___ when his best friend moved away.", ["upset", "upside", "set up"], 0, "[upset] = dispiaciuto."],
   ["What a ___ day! I'm exhausted.", ["tiring", "tired", "tire"], 0, "What causes it: [tiring]."],
-  ["My dad is very ___: nothing worries him.", ["easy-going", "easy-coming", "going-easy"], 0, "[easy-going] = tranquillo."]
+  ["My dad is very ___: nothing worries him.", ["easy-going", "easy-coming", "going-easy"], 0, "[easy-going] = tranquillo."],
+  ["She's very ___: she always thinks before she acts.", ["sensible", "sensitive", "sensational"], 0, "Giudiziosa = [sensible]."],
+  ["I was so ___ when the teacher asked me for my essay in front of everyone!", ["embarrassed", "embarrassing", "pregnant"], 0, "Imbarazzato = [embarrassed] (embarazada is Spanish!)."]
 ] });
 P({ id: "fe-errors", lesson: "feelings", type: "correct", belt: 4, items: [
   ["My sister is very sensible: she cries at every sad film.", ["My sister is very sensitive: she cries at every sad film."], "Sensibile = [sensitive]."],
@@ -343,7 +355,8 @@ P({ id: "env-mc", lesson: "environment", type: "mc", belt: 4, items: [
   ["Electric cars are more environmentally ___.", ["friendly", "friend", "friendship"], 0, "[environmentally friendly]."],
   ["Please don't ___ away your old phone: recycle it.", ["throw", "through", "threw"], 0, "[throw away]."],
   ["The river is so ___ that the fish are dying.", ["polluted", "pollution", "polluting"], 0, "Adjective: [polluted]."],
-  ["We need more ___ transport, like trains and buses.", ["public", "common", "popular"], 0, "Mezzi pubblici = [public transport]."]
+  ["We need more ___ transport, like trains and buses.", ["public", "common", "popular"], 0, "Mezzi pubblici = [public transport]."],
+  ["Pollution is bad for the ___.", ["environment", "ambient", "ambience"], 0, "Ambiente = [environment]."]
 ] });
 P({ id: "env-text", lesson: "environment", type: "text", belt: 4, title: "A greener school", instr: "Read the whole text first, then complete the gaps with one word in each gap.",
   parts: [
@@ -383,7 +396,8 @@ P({ id: "md-mc", lesson: "media", type: "mc", belt: 4, items: [
   ["She ___ a photo of her lunch every day.", ["posts", "mails", "sends up"], 0, "[post]."],
   ["Click here to ___ the app for free.", ["download", "downcharge", "unload"], 0, "Scaricare = [download]."],
   ["I spend too much time ___ through social media.", ["scrolling", "rolling", "scrawling"], 0, "[scroll]."],
-  ["She's a ___ for the BBC: she reports from Africa.", ["journalist", "journal", "newsman of"], 0, "[journalist]."]
+  ["She's a ___ for the BBC: she reports from Africa.", ["journalist", "journal", "newsman of"], 0, "[journalist]."],
+  ["I read it in the ___.", ["newspaper", "journal", "periodic"], 0, "Giornale = [newspaper]."]
 ] });
 P({ id: "md-errors", lesson: "media", type: "correct", belt: 4, items: [
   ["The news are terrible today.", ["The news is terrible today."], "Singular verb."],
@@ -395,41 +409,6 @@ P({ id: "md-errors", lesson: "media", type: "correct", belt: 4, items: [
 ] });
 
 /* ---------- review ---------- */
-P({ id: "rev-falsefriends", lesson: "review", type: "mc", belt: 3, title: "False friends from every topic", instr: "Each sentence has a word that Italian speakers often get wrong. Choose the correct English word.", items: [
-  ["All my ___ came to the wedding: aunts, uncles and cousins.", ["relatives", "parents", "familiars"], 0, "Parenti = [relatives]."],
-  ["Can we have the ___, please?", ["bill", "account", "count"], 0, "Il conto = [bill]."],
-  ["The doctor wrote me a ___.", ["prescription", "recipe", "receipt"], 0, "Ricetta medica = [prescription]."],
-  ["I'm ___ my driving test tomorrow.", ["taking", "passing", "giving"], 0, "Sostenere = [take]."],
-  ["She's very ___: she always thinks before she acts.", ["sensible", "sensitive", "sensational"], 0, "Giudiziosa = [sensible]."],
-  ["I ___ the bus, so I was late for school.", ["missed", "lost", "left"], 0, "Perdere un mezzo = [miss]."],
-  ["I'd like to ___ more money.", ["earn", "win", "gain of"], 0, "Guadagnare = [earn]."],
-  ["Pollution is bad for the ___.", ["environment", "ambient", "ambience"], 0, "Ambiente = [environment]."],
-  ["I read it in the ___.", ["newspaper", "journal", "periodic"], 0, "Giornale = [newspaper]."],
-  ["Keep the ___: you'll need it to get a refund.", ["receipt", "recipe", "ticket of"], 0, "Scontrino = [receipt]."],
-  ["My new neighbour is really ___.", ["nice", "sympathetic", "simpatic"], 0, "Simpatico = [nice]."],
-  ["I need to ___ for the history test.", ["revise", "repeat", "review of"], 0, "Ripassare = [revise]."]
-] });
-P({ id: "rev-text", lesson: "review", type: "text", belt: 3, title: "A week to forget", instr: "Read the whole text first, then complete the gaps with one word in each gap.",
-  parts: [
-    ["#", "A week to forget"],
-    ["", "Last week was a disaster. On Monday I {1} up late, so I {2} the bus and had to go to school on {3}. When I arrived, I remembered we had a history test. I hadn't {4} at all, and I'm sure I {5} it."],
-    ["", "On Wednesday I {6} my ankle in PE and the doctor told me to rest. On Thursday my laptop {7} and I lost my English essay, so I couldn't hand it {8} on time. I was so {9} when the teacher asked me for it in front of everyone!"],
-    ["", "Then on Saturday I went shopping, but none of the jeans {10} me. At least on Sunday I {11} in, watched a series and finally felt a bit more {12}."]
-  ],
-  gaps: [
-    [["woke", "got"], "[woke up] = mi sono svegliato."],
-    [["missed"], "[missed] the bus."],
-    [["foot"], "[on foot]."],
-    [["revised", "studied"], "[revised] = ripassato."],
-    [["failed"], "[failed] = non superato."],
-    [["sprained", "twisted", "hurt", "broke"], "[sprained] my ankle."],
-    [["crashed", "froze"], "[crashed]."],
-    [["in"], "[hand in]."],
-    [["embarrassed"], "[embarrassed]."],
-    [["fitted", "fit"], "Size: [fitted]."],
-    [["stayed"], "[stayed in]."],
-    [["relaxed"], "[relaxed]."]
-  ] });
 P({ id: "rev-test", lesson: "review", type: "mc", belt: 3, test: true, title: "Topic Vocabulary – Final test",
   instr: "20 questions, 5 points each: 100 points in all. The pass mark is 60 / 100 (6 / 10); the mark is the score divided by ten, rounded to the nearest half.", items: [
   ["My mum's sister is my ___.", ["aunt", "niece", "cousin"], 0, "[aunt]."],
