@@ -15,7 +15,10 @@ P({ id: "zf-gap", lesson: "zero-first", type: "gap", belt: 2, instr: "Complete t
   ["If you ___ (eat) all that cake, you ___ (feel) sick.", [["eat"], ["'ll feel", "will feel"]], "A warning: if + present, will."],
   ["They ___ (not / come) if it ___ (snow).", [["won't come", "will not come"], ["snows"]], "[won't] + verb, if + present."],
   ["If I ___ (see) Marco, I ___ (tell) him the news.", [["see"], ["'ll tell", "will tell"]], "if + present, will + verb."],
-  ["When I ___ (get) home, I ___ (send) you the photos.", [["get"], ["'ll send", "will send"]], "when + present, will + verb."]
+  ["When I ___ (get) home, I ___ (send) you the photos.", [["get"], ["'ll send", "will send"]], "when + present, will + verb."],
+  ["If it's sunny tomorrow, we ___ (have) a picnic.", [["'ll have", "will have", "are going to have", "'re going to have"]], "First."],
+  ["My teacher said: “If you ___ (arrive) late again, I'll call your parents.”", [["arrive"]], "First conditional: if + present simple [arrive]."],
+  ["“If you arrive late again, I ___ (call) your parents,” my teacher said.", [["'ll call", "will call"]], "First conditional: [will call]."]
 ] });
 P({ id: "zf-zero", lesson: "zero-first", type: "halves", belt: 2, instr: "Match the beginnings and the endings of these zero conditional sentences.",
   left: ["If you heat ice,", "If you mix blue and yellow,", "If plants don't get water,", "If I drink coffee in the evening,", "If you press this button,", "If my cat is hungry,", "If you don't use a password,", "If it's sunny on Sunday,"],
@@ -70,7 +73,13 @@ P({ id: "sc-gap", lesson: "second", type: "gap", belt: 3, instr: "Complete the s
   ["If I ___ (know) the answer, I ___ (tell) you.", [["knew"], ["'d tell", "would tell"]], "if + past simple, would + verb."],
   ["If it ___ (not / be) so cold, we ___ (swim).", [["wasn't", "weren't", "was not", "were not"], ["'d swim", "would swim", "could swim"]], "Imaginary present."],
   ["I ___ (travel) around the world if I ___ (win) the lottery.", [["'d travel", "would travel"], ["won"]], "Unlikely future: would + verb, if + past."],
-  ["If you ___ (ask) him, he ___ (help) you.", [["asked"], ["'d help", "would help", "might help"]], "if + past simple, would / might."]
+  ["If you ___ (ask) him, he ___ (help) you.", [["asked"], ["'d help", "would help", "might help"]], "if + past simple, would / might."],
+  ["If I ___ (have) a million euros, I'd buy an island.", [["had"]], "Second."],
+  ["If I ___ (be) you, I'd take the job.", [["were", "was"]], "[If I were you]."],
+  ["My mum says that if I ___ (go) to bed earlier, I wouldn't be so tired in the morning.", [["went"]], "Second conditional: if + past simple [went]."],
+  ["If I went to bed earlier, I ___ (not / be) so tired in the morning.", [["wouldn't be", "would not be"]], "Second conditional: [wouldn't be]."],
+  ["“If I ___ (be) you, I'd put the phone in the kitchen at night,” she says.", [["were", "was"]], "Advice: If I [were] you."],
+  ["“If I were you, I ___ (put) the phone in the kitchen at night,” she says.", [["would put", "'d put"]], "Advice: [I'd put]."]
 ] });
 P({ id: "sc-rewrite", lesson: "second", type: "rewrite", belt: 3, instr: "Read the situation and write a second conditional sentence. Start as shown.", items: [
   ["I haven't got a car, so I can't drive you home.", ["If I had a car, I could drive you home.", "If I had a car, I would drive you home."], "Imaginary present: if + past, could / would.", "If I"],
@@ -126,7 +135,8 @@ P({ id: "tc-gap", lesson: "third", type: "gap", belt: 4, instr: "Complete the th
   ["If you ___ (tell) me, I ___ (help) you.", [["had told", "'d told"], ["would have helped", "'d have helped", "could have helped"]], "Regret: would / could have."],
   ["If he ___ (not / drive) so fast, he ___ (not / have) an accident.", [["hadn't driven", "had not driven"], ["wouldn't have had", "would not have had"]], "Two negatives."],
   ["What ___ you ___ (do) if you had lost your passport?", [["would"], ["have done"]], "Question: would you have done."],
-  ["If I ___ (know) it was your birthday, I ___ (buy) you a present.", [["had known", "'d known"], ["would have bought", "'d have bought"]], "if + past perfect, would have + participle."]
+  ["If I ___ (know) it was your birthday, I ___ (buy) you a present.", [["had known", "'d known"], ["would have bought", "'d have bought"]], "if + past perfect, would have + participle."],
+  ["If she ___ (study), she would have passed.", [["had studied", "'d studied"]], "Third."]
 ] });
 P({ id: "tc-rewrite", lesson: "third", type: "rewrite", belt: 4, instr: "Read the situation and write a third conditional sentence. Start as shown.", items: [
   ["I didn't set the alarm, so I was late.", ["If I had set the alarm, I wouldn't have been late.", "If I'd set the alarm, I wouldn't have been late.", "If I had set the alarm, I would not have been late."], "if + past perfect, wouldn't have + participle.", "If I"],
@@ -180,7 +190,8 @@ P({ id: "mx-gap", lesson: "mixed", type: "gap", belt: 4, instr: "Complete the mi
   ["If we ___ (win) the lottery last year, we wouldn't work now.", [["had won", "'d won"]], "Past condition: past perfect."],
   ["If you had told me the truth, I ___ (not / be) so angry now.", [["wouldn't be", "would not be"]], "Present result."],
   ["If I ___ (not / be) so shy, I would have spoken to her.", [["weren't", "wasn't", "were not", "was not"]], "Present fact: past simple."],
-  ["If they had left on time, they ___ (be) here by now.", [["would be", "'d be"]], "Present result (by now)."]
+  ["If they had left on time, they ___ (be) here by now.", [["would be", "'d be"]], "Present result (by now)."],
+  ["If I had gone to bed earlier, I ___ (not / be) so tired now.", [["wouldn't be", "would not be"]], "Mixed."]
 ] });
 P({ id: "mx-check", lesson: "mixed", type: "mc", belt: 4, title: "Mixed conditionals – Check yourself", instr: "Choose the correct option. Then read the explanations of the answers you got wrong.", items: [
   ["If I had saved more money, I ___ a car now.", ["would have", "would have had", "had"], 0, "Present result: would have (possession now)."],
@@ -240,25 +251,6 @@ P({ id: "uw-check", lesson: "unless-wish", type: "mc", belt: 4, title: "Unless, 
 ] });
 
 /* ---------- review ---------- */
-P({ id: "review-text", lesson: "review", type: "text", belt: 3, title: "The day everything went wrong", instr: "Read the whole text first, then complete the gaps with the correct form of the verbs in brackets.",
-  parts: [
-    ["#", "The day everything went wrong"],
-    ["", "Last Monday was a disaster. I forgot to set my alarm, and if I {1} (set) it, I wouldn't have woken up at 8.15. I ran to the bus stop, but the bus had just left. If I {2} (leave) five minutes earlier, I would have caught it."],
-    ["", "I arrived at school during the maths test. My teacher said, ‘If you {3} (arrive) late again, I {4} (call) your parents.’ I wish I {5} (be) a more organised person!"],
-    ["", "Now I have a new rule: I always prepare my bag the evening before, in case I {6} (be) late in the morning. My mum says that if I {7} (go) to bed earlier, I {8} (not / be) so tired in the morning. She's probably right. If I {9} (be) you, she says, I {10} (put) the phone in the kitchen at night."]
-  ],
-  gaps: [
-    [["had set", "'d set"], "Third conditional: if + past perfect."],
-    [["had left", "'d left"], "Third conditional: if + past perfect."],
-    [["arrive"], "First conditional: if + present simple."],
-    [["'ll call", "will call"], "First conditional: will + verb."],
-    [["were", "was"], "A wish about now: past simple."],
-    [["am", "'m"], "After in case: present simple."],
-    [["went"], "Second conditional: if + past simple."],
-    [["wouldn't be", "would not be"], "Second conditional: wouldn't + verb."],
-    [["were", "was"], "Advice: If I [were] you."],
-    [["would put", "'d put"], "Advice: I'd + verb."]
-  ] });
 P({ id: "review-test", lesson: "review", type: "mc", belt: 4, test: true, title: "Conditionals – Final test",
   instr: "20 questions, 5 points each: 100 points in all. The pass mark is 60 / 100 (6 / 10); the mark is the score divided by ten, rounded to the nearest half.", items: [
   ["If you heat chocolate, it ___.", ["melts", "will melt always", "would melt"], 0, "Zero conditional."],

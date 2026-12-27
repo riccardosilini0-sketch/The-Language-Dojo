@@ -76,7 +76,12 @@ P({ id: "uw-gap", lesson: "unless-wish", type: "gap", belt: 4, instr: "Complete 
   ["Take some money in case you ___ (need) it.", [["need"]], "[in case] + present."],
   ["You can borrow my car as long as you ___ (drive) carefully.", [["drive"]], "[as long as] + present."],
   ["I wish I ___ (can) speak Japanese.", [["could"]], "can → [could]."],
-  ["I wish the baby ___ (stop) crying. I need to sleep!", [["would stop"]], "[would stop]."]
+  ["I wish the baby ___ (stop) crying. I need to sleep!", [["would stop"]], "[would stop]."],
+  ["I wish I ___ (know) the answer.", [["knew"]], "Present wish."],
+  ["Unless you ___ (apologise), she won't speak to you.", [["apologise", "apologize"]], "[unless] + present."],
+  ["I wish I ___ (listen) to your advice.", [["had listened", "'d listened"]], "Past regret."],
+  ["I was late again today. I wish I ___ (be) a more organised person!", [["were", "was"]], "A wish about now: past simple, [were]."],
+  ["I always prepare my bag the evening before, in case I ___ (be) late in the morning.", [["am", "'m"]], "[in case] + present simple."]
 ] });
 
 /* ---------- first or second ---------- */
@@ -122,19 +127,8 @@ P({ id: "fm-mc", lesson: "formal", type: "mc", belt: 5, items: [
   ["Write it down, ___ you'll forget.", ["otherwise", "unless", "in case"], 0, "[otherwise]."],
   ["I'll finish this ___ it takes all night.", ["even if", "unless", "as long as"], 0, "[even if]."],
   ["___ I not seen the car, I would have been hit.", ["Had", "Should", "Were"], 0, "[Had I not]."],
-  ["If it ___ for the traffic, we'd be there by now.", ["weren't", "hadn't", "wouldn't be"], 0, "[If it weren't for]."]
+  ["If it ___ for the traffic, we'd be there by now.", ["weren't", "hadn't", "wouldn't be"], 0, "[If it weren't for]."],
+  ["___ you need anything, just ask.", ["Should", "Would", "Will"], 0, "Formal, with inversion: [Should] you need = if you need."]
 ] });
 
 /* ---------- review ---------- */
-P({ id: "rev-mixed", lesson: "review", type: "gap", belt: 4, title: "All the conditionals", instr: "Complete the sentences with the correct form of the verbs in brackets.", items: [
-  ["If you mix red and blue, you ___ (get) purple.", [["get"]], "Zero."],
-  ["If it's sunny tomorrow, we ___ (have) a picnic.", [["'ll have", "will have", "are going to have", "'re going to have"]], "First."],
-  ["If I ___ (have) a million euros, I'd buy an island.", [["had"]], "Second."],
-  ["If she ___ (study), she would have passed.", [["had studied", "'d studied"]], "Third."],
-  ["If I had gone to bed earlier, I ___ (not / be) so tired now.", [["wouldn't be", "would not be"]], "Mixed."],
-  ["I wish I ___ (know) the answer.", [["knew"]], "Present wish."],
-  ["Unless you ___ (apologise), she won't speak to you.", [["apologise", "apologize"]], "[unless] + present."],
-  ["I wish I ___ (listen) to your advice.", [["had listened", "'d listened"]], "Past regret."],
-  ["___ (should) you need anything, just ask.", [["Should"]], "Formal: [Should]."],
-  ["If I ___ (be) you, I'd take the job.", [["were", "was"]], "[If I were you]."]
-] });
