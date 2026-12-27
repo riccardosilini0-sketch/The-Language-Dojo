@@ -88,7 +88,7 @@ P({ id: "ct-errors", lesson: "contrast", type: "correct", belt: 4, items: [
   ["Despite it was raining, we played.", ["Although it was raining, we played.", "Despite the rain, we played.", "Even though it was raining, we played.", "Despite the fact that it was raining, we played.", "In spite of the rain, we played."], "[despite] + noun."],
   ["Despite of the noise, I slept well.", ["Despite the noise, I slept well.", "In spite of the noise, I slept well."], "[despite] without of."],
   ["In spite the problems, we finished.", ["In spite of the problems, we finished."], "[in spite of]."],
-  ["It was expensive, however I bought it.", ["It was expensive. However, I bought it.", "It was expensive; however, I bought it."], "[However] starts a new sentence."],
+  ["However it was expensive, I bought it.", ["Although it was expensive, I bought it.", "It was expensive. However, I bought it.", "Even though it was expensive, I bought it."], "[However] can't join two clauses like although: use Although, or start a new sentence with However."],
   ["Even if he was ill, he came to school.", ["Even though he was ill, he came to school.", "Although he was ill, he came to school.", "He came to school even though he was ill."], "A fact: [even though]."]
 ] });
 P({ id: "ct-translate", lesson: "contrast", type: "translate", belt: 4, items: [
@@ -160,7 +160,7 @@ P({ id: "ad-errors", lesson: "addition", type: "correct", belt: 3, items: [
   ["I play also volleyball.", ["I also play volleyball.", "I play volleyball too.", "I play volleyball as well."], "[also] before the verb."],
   ["I don't eat meat too.", ["I don't eat meat either."], "[either]."],
   ["She is too a teacher.", ["She is also a teacher.", "She is a teacher too.", "She's also a teacher."], "[also] after be."],
-  ["Moreover it saves time.", ["Moreover, it saves time."], "Comma after [Moreover]."],
+  ["Besides of that, it saves time.", ["Besides that, it saves time.", "Besides, it saves time.", "Moreover, it saves time."], "[Besides] + noun, without of (‘oltre a ciò’ = besides that / moreover)."],
   ["As well as work, he studies.", ["As well as working, he studies."], "[as well as] + -ing."]
 ] });
 
@@ -194,10 +194,6 @@ P({ id: "es-text", lesson: "essay", type: "text", belt: 4, title: "Should mobile
   ] });
 
 /* ---------- review ---------- */
-P({ id: "rev-sort", lesson: "review", type: "sort", belt: 3, instr: "What follows each linker: a clause (subject + verb), or a noun / -ing form?", cats: ["+ clause", "+ noun / -ing"], items: [
-  ["although", 0, "[although] + clause."], ["because", 0, "[because] + clause."], ["even though", 0, "[even though] + clause."], ["so that", 0, "[so that] + clause."], ["as soon as", 0, "[as soon as] + clause."], ["whereas", 0, "[whereas] + clause."],
-  ["despite", 1, "[despite] + noun / -ing."], ["in spite of", 1, "[in spite of] + noun / -ing."], ["because of", 1, "[because of] + noun."], ["due to", 1, "[due to] + noun."], ["as well as", 1, "[as well as] + noun / -ing."], ["such as", 1, "[such as] + noun."]
-] });
 P({ id: "rev-test", lesson: "review", type: "mc", belt: 3, test: true, title: "Linking Words – Final test",
   instr: "20 questions, 5 points each: 100 points in all. The pass mark is 60 / 100 (6 / 10); the mark is the score divided by ten, rounded to the nearest half.", items: [
   ["I was hungry, ___ I made a sandwich.", ["so", "because", "but"], 0, "[so]."],
