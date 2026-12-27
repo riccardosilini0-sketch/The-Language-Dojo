@@ -66,6 +66,7 @@ for (const s of b2.speaking) {
 }
 const missing = photos.filter(p => !fs.existsSync(path.join(ROOT, dir, p[0])));
 for (const p of photos) if (!missing.includes(p) && !(b2.photoCredits || {})[path.basename(p[0], ".jpg")]) notes.push(`speaking: no credit for ${path.basename(p[0])} (needed unless it is your own photograph)`);
+if (process.argv.includes("--drawings")) { for (const s of ctx.Skills.a2Speaking || []) { console.log(`\n${s.part2.title}`); for (const p of s.part2.pictures) if (!fs.existsSync(path.join(ROOT, dir, p[0]))) console.log(`${path.basename(p[0])}: ${p[2]}`); } process.exit(0); }
 if (process.argv.includes("--photos")) { missing.forEach(p => console.log(`${path.basename(p[0])}: ${p[1]}`)); process.exit(0); }
 // B1 Preliminary Speaking: one photograph for each candidate, seven ideas, five questions
 const b1s = ctx.Skills.b1Speaking || [];
@@ -87,6 +88,15 @@ for (const s of c1s) {
   if (s.part3.prompts.length !== 5) err("Part 3: five ideas"); if (s.part4.questions.length !== 6) err("Part 4: six questions");
   if (![1, 3, 4].every(n => s.samples[n] && s.samples[n].length)) err("sample answers");
 }
+// A2 Key Speaking: two parts, five pictures
+const a2s = ctx.Skills.a2Speaking || []; let draw = 0;
+for (const s of a2s) {
+  const err = x => errors.push(`A2 speaking ${s.id}: ${x}`);
+  if (s.part1.length !== 2 || s.part1.some((t, i) => t.questions.map(q => q[0]).join("") !== (i ? "BBAA" : "AABB") || t.questions.some(q => !/\?$/.test(q[1]) || !/\?$/.test(q[2])) || t.tell[2].length !== 3)) err("Part 1: two topics, two short questions for each candidate, one longer answer");
+  if (s.part2.pictures.length !== 5 || s.part2.pictures.some(p => p.length !== 4) || s.part2.more.length !== 2) err("Part 2: five pictures and two more questions");
+  draw += s.part2.pictures.filter(p => !fs.existsSync(path.join(ROOT, dir, p[0]))).length;
+}
+console.log(`${a2s.length} A2 Speaking sets (${draw} drawings still to add: --drawings)`);
 console.log(`${b1s.length} B1 and ${c1s.length} C1 Speaking sets, ${ts.length} tasks, ${b2.mocks.length} mock examinations, ${b2.speaking.length} Speaking sets; ${missing.length} photographs still to add (list: --photos)`);
 if (notes.length) console.log("\nNotes\n" + notes.map(x => "  " + x).join("\n"));
 if (errors.length) { console.log("\nERRORS\n" + errors.map(x => "  " + x).join("\n")); process.exit(1); }

@@ -38,7 +38,7 @@
   const skillName = k => (SKILLS.find(s => s[0] === k) || [k, k])[1];
   /* Cambridge English exams, part by part: every task with exam + part belongs to one part (data/exams.js) */
   const EXAMS = [
-    { id: "a2", name: "A2 Key", level: 2, desc: "Cambridge English A2 Key (KET): Reading and Writing in seven parts, Listening in five.", parts: [
+    { id: "a2", name: "A2 Key", level: 2, desc: "Cambridge English A2 Key (KET): Reading and Writing in seven parts, Listening in five and Speaking in two.", parts: [
       ["r1", "Reading and Writing Part 1", "Short texts", "Six short texts – signs, notices, messages, emails. For each one, choose what it says (3 options)."],
       ["r2", "Reading and Writing Part 2", "Multiple matching", "Three short texts by or about three people, and seven questions: choose the text (A, B or C) that answers each one."],
       ["r3", "Reading and Writing Part 3", "Multiple choice", "A longer text – an article or a story – with five questions (3 options)."],
@@ -50,7 +50,9 @@
       ["l2", "Listening Part 2", "Gap fill", "One speaker gives information: complete five notes with a word, a number, a date or a time."],
       ["l3", "Listening Part 3", "Multiple choice", "A longer conversation between two people, with five questions (3 options)."],
       ["l4", "Listening Part 4", "Multiple choice", "Five short recordings – conversations and monologues – with one question each (3 options)."],
-      ["l5", "Listening Part 5", "Matching", "A conversation: match five people or things to the right option from a list of eight (A–H)."]
+      ["l5", "Listening Part 5", "Matching", "A conversation: match five people or things to the right option from a list of eight (A–H)."],
+      ["s1", "Speaking Part 1", "Interview", "Easy questions about yourself and two topics, then a longer answer: “Tell me something about …”."],
+      ["s2", "Speaking Part 2", "Discussion with pictures", "Five pictures on one topic: talk about them with your partner, then answer the examiner’s questions."]
     ] },
     { id: "b1", name: "B1 Preliminary", level: 3, desc: "Cambridge English B1 Preliminary (PET): Reading in six parts, Writing in two, Listening in four and Speaking in four.", parts: [
       ["r1", "Reading Part 1", "Short texts", "Five short texts – notices, labels, messages, emails. For each one, choose what it says (3 options)."],
