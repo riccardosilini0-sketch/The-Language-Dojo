@@ -50,7 +50,8 @@ P({ id: "obj-errors", lesson: "object-pronouns", type: "correct", belt: 2, items
   ["Wait for we!", ["Wait for us!"], "After a preposition: [us]."],
   ["This song likes me.", ["I like this song."], "‘Mi piace’ = [I like]."],
   ["Look at they!", ["Look at them!"], "After a preposition: [them]."],
-  ["Us are late!", ["We are late!", "We're late!"], "Subject: [we]."]
+  ["Us are late!", ["We are late!", "We're late!"], "Subject: [we]."],
+  ["Can you help I with this box?", ["Can you help me with this box?"], "After the verb, the object form: help [me]."]
 ] });
 P({ id: "obj-check", lesson: "object-pronouns", type: "mc", belt: 2, title: "Object pronouns – Check yourself", instr: "Choose the correct option. Then read the explanations of the answers you got wrong.", items: [
   ["My friends are at the park. Let's go with ___.", ["them", "they", "their"], 0, "After a preposition: [them]."],

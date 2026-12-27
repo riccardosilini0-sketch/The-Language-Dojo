@@ -64,7 +64,9 @@
     b.instr = b.instr || CFG.instr && CFG.instr[b.type] || DEFAULT_INSTR[b.type];
     b.n = isText(b) ? b.gaps.length : b.type === "halves" ? b.left.length : b.items.length;
   });
-  const topicOf = b => b.lesson === "review" ? CFG.reviewTitle : (lessonById[b.lesson] || {}).title;
+  // the "review" topic: with mixed batteries it is the section's review; with only the final test it is called so
+  const REVIEW = BATS.filter(b => b.lesson === "review").every(b => b.test) ? "Final test" : CFG.reviewTitle;
+  const topicOf = b => b.lesson === "review" ? REVIEW : (lessonById[b.lesson] || {}).title;
   // the order of the batteries on each lesson page and in the practice list: by level, then as written
   const ORDERED = BELTS.flatMap(l => BATS.filter(b => b.belt === l));
   EX.numberAll(ORDERED.filter(b => !b.title), topicOf, (b, t) => { b.title = t; });
@@ -243,7 +245,7 @@
     const used = TYPE_ORDER.filter(k => BATS.some(b => b.typeKey === k));
     view().innerHTML = `<div class="vhead"><h2>Practice</h2><p>Choose a topic, answer all the questions, then check: you get your score and an explanation for every answer.</p></div>
       <div class="pr-bar">
-        <label class="pr-sel"><span>Topic</span><select id="plesson"><option value="all">All topics</option>${groups.map(g => `<optgroup label="${esc(grp[g] || g)}">${withBats.filter(l => l.group === g).map(l => `<option value="${l.id}">${esc(l.title)}</option>`).join("")}</optgroup>`).join("")}${BATS.some(b => b.lesson === "review") ? `<option value="review">${esc(CFG.reviewTitle)}</option>` : ""}</select></label>
+        <label class="pr-sel"><span>Topic</span><select id="plesson"><option value="all">All topics</option>${groups.map(g => `<optgroup label="${esc(grp[g] || g)}">${withBats.filter(l => l.group === g).map(l => `<option value="${l.id}">${esc(l.title)}</option>`).join("")}</optgroup>`).join("")}${BATS.some(b => b.lesson === "review") ? `<option value="review">${esc(REVIEW)}</option>` : ""}</select></label>
         ${used.length > 1 ? `<label class="pr-sel"><span>Type</span><select id="ptype"><option value="all">All types</option>${used.map(k => `<option value="${k}">${esc(EX.TYPE[k])}</option>`).join("")}</select></label>` : ""}
         ${BELTS.length > 1 ? `<div class="pr-lv"><span>Level</span><div class="seg" id="pbelt" role="group" aria-label="Level">${[["all", "All"], ...BELTS.map(l => [String(l), CEFR[l]])].map(([v, l]) => `<button type="button" data-v="${v}" class="${pf.belt === v ? "on" : ""}">${v !== "all" ? bdot(+v) : ""}${l}</button>`).join("")}</div></div>` : ""}
       </div>
@@ -267,7 +269,7 @@
     const open = ids.length <= 2 || pf.belt !== "all" || pf.type !== "all";
     $("#pcount").textContent = `${list.length} ${list.length === 1 ? "battery" : "batteries"}`;
     $("#plist").innerHTML = ids.map(id => {
-      const bs = list.filter(b => b.lesson === id), les = lessonById[id], title = les ? les.title : CFG.reviewTitle;
+      const bs = list.filter(b => b.lesson === id), les = lessonById[id], title = les ? les.title : REVIEW;
       const belts = [...new Set(bs.map(b => b.belt))].sort();
       return `<details class="pr-group" ${open ? "open" : ""}><summary><span class="pg-t">${esc(title)}</span><span class="pg-m">${belts.map(bdot).join("")}<span>${bs.length} ${bs.length === 1 ? "battery" : "batteries"}</span></span><span class="pg-c" aria-hidden="true">${ICON.chev}</span></summary>
         <div class="bat-rows">${bs.map(b => batRow(b, title)).join("")}</div></details>`;
@@ -333,7 +335,7 @@
   function buildWFText(b, box) {
     const sizeOf = n => Math.max(10, Math.max(...b.gaps[n - 1][0].map(a => a.length)) + 3);
     const fill = s => esc(s).replace(/\{(\d+)\}/g, (m, n) => `<span class="tg"><span class="gn">${n}</span>${input(`data-g="${n}" aria-label="Gap ${n}: form a word from ${esc(b.gaps[n - 1][1])}"`, sizeOf(+n))}${stem(b.gaps[n - 1][1])}</span>`);
-    box.innerHTML = `<div class="card textbox wf-text" translate="no">${b.parts.map(([sp, line]) => sp === "#" ? `<h4 class="dh">${esc(line)}</h4>` : `<p class="pl">${fill(line)}</p>`).join("")}</div><ol class="gexp" id="gexp"></ol>`;
+    box.innerHTML = `<div class="card textbox wf-text" translate="no">${b.parts.map(([sp, line]) => sp === "#" ? (line === b.title ? "" : `<h4 class="dh">${esc(line)}</h4>`) : `<p class="pl">${fill(line)}</p>`).join("")}</div><ol class="gexp" id="gexp"></ol>`;
     cur.check = () => {
       if ($$("input", box).some(x => !x.value.trim()) && incomplete()) return false;
       let ok = 0;
@@ -484,10 +486,11 @@
       showResult(ok, b.items.length); return true;
     };
   }
+  // a "#" heading that only repeats the battery title (already shown above the text) is not printed again
   function buildText(b, box) {
     const sizeOf = n => Math.max(6, Math.max(...b.gaps[n - 1][0].map(a => a.length)) + 2);
     const fill = s => esc(s).replace(/\{(\d+)\}/g, (m, n) => `<span class="tg"><span class="gn">${n}</span>${input(`data-g="${n}" aria-label="Gap ${n}"`, sizeOf(+n))}</span>`);
-    box.innerHTML = `<div class="card textbox" translate="no">${b.parts.map(([sp, line]) => sp === "#" ? `<h4 class="dh">${esc(line)}</h4>` : sp ? `<p class="dl"><b>${esc(sp)}:</b> ${fill(line)}</p>` : `<p class="pl">${fill(line)}</p>`).join("")}</div><ol class="gexp" id="gexp"></ol>`;
+    box.innerHTML = `<div class="card textbox" translate="no">${b.parts.map(([sp, line]) => sp === "#" ? (line === b.title ? "" : `<h4 class="dh">${esc(line)}</h4>`) : sp ? `<p class="dl"><b>${esc(sp)}:</b> ${fill(line)}</p>` : `<p class="pl">${fill(line)}</p>`).join("")}</div><ol class="gexp" id="gexp"></ol>`;
     cur.check = () => {
       if ($$("input", box).some(x => !x.value.trim()) && incomplete()) return false;
       let ok = 0;

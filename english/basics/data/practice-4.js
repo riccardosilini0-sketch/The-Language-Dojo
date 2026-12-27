@@ -35,7 +35,7 @@ P({ id: "hg-rewrite", lesson: "have-got", type: "rewrite", belt: 1, instr: "Rewr
 ] });
 P({ id: "hg-errors", lesson: "have-got", type: "correct", belt: 2, items: [
   ["My sister have got long hair.", ["My sister has got long hair.", "My sister's got long hair."], "She: [has got]."],
-  ["I've a new bike.", ["I've got a new bike.", "I have got a new bike.", "I have a new bike."], "Contracted form: [’ve got]."],
+  ["My parents has got a big car.", ["My parents have got a big car.", "My parents've got a big car."], "They: [have got]."],
   ["Do you have got a pen?", ["Have you got a pen?", "Do you have a pen?"], "[Have you got]…? or [Do you have]…?, never both."],
   ["She hasn't got some friends here.", ["She hasn't got any friends here.", "She doesn't have any friends here."], "Negative: [any]."],
   ["Have you got a car? – Yes, I've got.", ["Have you got a car? – Yes, I have."], "Short answer: Yes, I [have]."],
@@ -163,7 +163,8 @@ P({ id: "q-errors", lesson: "questions", type: "correct", belt: 2, items: [
   ["Who's is this jacket?", ["Whose is this jacket?", "Whose jacket is this?"], "The owner: [whose]."],
   ["Why you are angry?", ["Why are you angry?"], "Why + be + subject."],
   ["How many brothers you have got?", ["How many brothers have you got?", "How many brothers do you have?"], "Have before the subject."],
-  ["Where can I to buy a ticket?", ["Where can I buy a ticket?"], "No to after can."]
+  ["Where can I to buy a ticket?", ["Where can I buy a ticket?"], "No to after can."],
+  ["Where your parents are now?", ["Where are your parents now?"], "Question word + [be] + subject: Where are your parents?"]
 ] });
 P({ id: "q-check", lesson: "questions", type: "mc", belt: 2, title: "Question words – Check yourself", instr: "Choose the correct option. Then read the explanations of the answers you got wrong.", items: [
   ["___ is your best friend? – Marco.", ["Who", "What", "Whose"], 0, "A person: [Who]."],

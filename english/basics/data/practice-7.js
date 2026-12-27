@@ -114,15 +114,3 @@ P({ id: "ao-errors", lesson: "adj-order", type: "correct", belt: 3, items: [
 ] });
 
 /* ---------- bridge review ---------- */
-P({ id: "br-text", lesson: "review", type: "text", belt: 3, title: "A walk in the mountains", instr: "Read the whole text first, then complete the gaps with one word in each gap.",
-  parts: [
-    ["#", "A walk in the mountains"],
-    ["", "Last Sunday my brother and I went for a walk in the mountains by {1}. We left {2} – at six in the morning – and walked {3} a narrow path {4} the river. Then we went {5} a dark forest and {6} a small wooden bridge."],
-    ["", "My brother walks very {7}, so I had to walk {8} to stay with him. At the top we sat down and looked at {9} other: we were tired but happy. We really enjoyed {10}!"],
-    ["", "On the way back we stopped at a {11} old mountain hut and had some {12} hot chocolate. It was the best I've ever had."]
-  ],
-  gaps: [
-    [["ourselves"], "[by ourselves]."], [["early"], "[early]."], [["along", "up", "on", "down"], "[along] a path."], [["beside", "by", "near", "along"], "[beside] the river."],
-    [["through", "into"], "[through] a forest."], [["across", "over"], "[across] a bridge."], [["fast", "quickly"], "Adverb: [fast]."], [["quickly", "fast", "faster"], "Adverb: [quickly]."],
-    [["each"], "[each other]."], [["ourselves"], "[enjoyed ourselves]."], [["lovely", "nice", "beautiful", "small", "little", "charming"], "Opinion → age."], [["delicious", "lovely", "nice", "good"], "Opinion adjective."]
-  ] });

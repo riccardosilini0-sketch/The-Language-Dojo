@@ -45,7 +45,7 @@ P({ id: "pron-match", lesson: "pronouns", type: "halves", belt: 1, instr: "Match
   answers: ["d", "i", "f", "c", "b", "g", "a", "h", "e"],
   why: ["My brother → [he].", "My grandmother → [she].", "A house → [it].", "A cat → [it]; a house can't be on the roof.", "My friends and I → [we].", "The twins → [they].", "Speaking to one person → [you].", "Speaking to a group → [you] (all).", "Speaking about yourself → [I]."] });
 P({ id: "pron-errors", lesson: "pronouns", type: "correct", belt: 1, items: [
-  ["i am fourteen.", ["I am fourteen.", "I'm fourteen."], "[I] is always a capital letter."],
+  ["How are you? – Am fine, thanks.", ["How are you? – I'm fine, thanks.", "How are you? – I am fine, thanks."], "The subject is necessary: [I]'m fine."],
   ["My dad is a cook. Is very good.", ["My dad is a cook. He's very good.", "My dad is a cook. He is very good."], "The subject is necessary: [He]'s very good."],
   ["Where is the station? – She is on the left.", ["Where is the station? – It is on the left.", "Where is the station? – It's on the left."], "Places are [it]."],
   ["Luca and Matteo are here. He is in the kitchen.", ["Luca and Matteo are here. They are in the kitchen.", "Luca and Matteo are here. They're in the kitchen."], "Two people → [they]."],
@@ -158,7 +158,7 @@ P({ id: "be-errors", lesson: "to-be", type: "correct", belt: 2, items: [
   ["My friends is very nice.", ["My friends are very nice."], "Plural subject: [are]."],
   ["I amn't ready yet.", ["I'm not ready yet.", "I am not ready yet."], "Negative of I am: [I'm not]."],
   ["Where you are from?", ["Where are you from?"], "Questions: [be] before the subject."],
-  ["Giulia has cold. Close the window, please.", ["Giulia is cold. Close the window, please.", "Giulia's cold. Close the window, please."], "‘Ha freddo’ = she [is] cold."],
+  ["Giulia has cold. Close the window, please.", ["Giulia is cold. Close the window, please."], "‘Ha freddo’ = she [is] cold."],
   ["I'm agree with you.", ["I agree with you."], "Agree is a verb: no be. ‘Sono d'accordo’ = [I agree]."],
   ["You have right!", ["You're right!", "You are right!"], "‘Hai ragione’ = you [are] right."],
   ["My brother and I am at home.", ["My brother and I are at home."], "My brother and I = we: [are]."]
