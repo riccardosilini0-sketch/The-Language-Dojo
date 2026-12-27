@@ -13,7 +13,10 @@ P({ id: "should-mc", lesson: "should", type: "mc", belt: 2, items: [
   ["The film starts in ten minutes. We ___ leave now or we'll miss the beginning.", ["had better", "should to", "ought"], 0, "Urgent advice with a consequence: [had better]."],
   ["It's a simple test. You ___ have any problems.", ["shouldn't", "mustn't", "hadn't better"], 0, "Expectation, negative: [shouldn't] have problems."],
   ["We ___ to respect other people's opinions.", ["ought", "should", "had better"], 0, "Moral duty with to: [ought to]."],
-  ["You ___ wear a helmet on a motorbike: it's the law.", ["must", "should", "ought"], 0, "A legal obligation: [must]. Should is only advice."]
+  ["You ___ wear a helmet on a motorbike: it's the law.", ["must", "should", "ought"], 0, "A legal obligation: [must]. Should is only advice."],
+  ["You ___ see a dentist about that tooth.", ["should", "would", "may"], 0, "Advice: [should]."],
+  ["They ___ be arriving soon: their flight landed an hour ago.", ["should", "must to", "ought"], 0, "Expectation: [should be arriving]."],
+  ["I've got a terrible headache. – You ___ take an aspirin.", ["should", "must to", "would"], 0, "Advice: [should]."]
 ] });
 P({ id: "should-transform", lesson: "should", type: "transform", belt: 3, items: [
   ["It's a good idea for you to get more sleep.", "SHOULD", "You", "more sleep.", ["should get"], "Advice: [should] + base form."],
@@ -41,7 +44,10 @@ P({ id: "shall-mc", lesson: "shall", type: "mc", belt: 2, items: [
   ["The tenant ___ keep the property in good condition. (contract)", ["shall", "shall to", "should to"], 0, "Formal obligation in a contract: [shall]."],
   ["What time ___ we leave tomorrow?", ["shall", "do", "are"], 0, "Asking for a suggestion / plan: [What time shall we…?]"],
   ["___ we dance? – I'd love to.", ["Shall", "Will", "Must"], 0, "A suggestion / invitation: [Shall we…?]"],
-  ["I ___ never forget this day. (formal British)", ["shall", "shall to", "am"], 0, "Future with I in formal British English: [shall]."]
+  ["I ___ never forget this day. (formal British)", ["shall", "shall to", "am"], 0, "Future with I in formal British English: [shall]."],
+  ["___ I help you with your bags?", ["Shall", "Will", "Must"], 0, "An offer: [Shall I…?]"],
+  ["The tenant ___ not sublet the property without written consent.", ["shall", "would", "might"], 0, "Formal obligation / prohibition in a contract: [shall not]."],
+  ["It's cold in here. – ___ I close the window?", ["Shall", "Will", "Do"], 0, "An offer: [Shall I] …?"]
 ] });
 
 /* ---------- will / would ---------- */
@@ -57,7 +63,9 @@ P({ id: "will-would-mc", lesson: "will-would", type: "mc", belt: 3, items: [
   ["I ___ do that if I were you.", ["wouldn't", "won't", "don't"], 0, "Advice through hypothesis: [I wouldn't … if I were you]."],
   ["When I was little, we ___ a dog called Max.", ["had", "would have", "would"], 0, "A state in the past: past simple [had] (or used to have), not would."],
   ["I ___ always love you.", ["will", "would", "shall to"], 0, "A promise: [will]."],
-  ["You ___ get away with this!", ["won't", "wouldn't", "don't"], 0, "A threat: [won't]."]
+  ["You ___ get away with this!", ["won't", "wouldn't", "don't"], 0, "A threat: [won't]."],
+  ["___ you like to join us for dinner?", ["Would", "Will", "Do"], 0, "Invitation: [Would you like…?]"],
+  ["I ___ rather stay at home tonight, if you don't mind.", ["'d", "'ll", "should"], 0, "Preference: [would rather] + base form."]
 ] });
 P({ id: "will-would-gap", lesson: "will-would", type: "gap", belt: 3, instr: "Complete the sentences with will, won't, would or wouldn't and the verb in brackets.", items: [
   ["Don't worry about the dishes. I ___ (do) them later.", [["will do", "'ll do"]], "An offer / decision now: [will]."],
@@ -71,7 +79,8 @@ P({ id: "will-would-gap", lesson: "will-would", type: "gap", belt: 3, instr: "Co
   ["I asked her to dance, but she ___ (dance) with me.", [["wouldn't dance", "would not dance"]], "Refusal in the past: [wouldn't]."],
   ["Don't touch that! You ___ (hurt) yourself.", [["will hurt", "'ll hurt"]], "A warning / prediction: [will]."],
   ["___ (you / mind) closing the door, please?", [["Would you mind"]], "Polite request: [Would you mind…?]"],
-  ["I think it ___ (be) sunny tomorrow.", [["will be", "'ll be"]], "A prediction: [will]."]
+  ["I think it ___ (be) sunny tomorrow.", [["will be", "'ll be"]], "A prediction: [will]."],
+  ["I'm not sure about the price. I ___ (look) online later and let you know.", [["will look", "'ll look"]], "A decision made now: [I'll look]."]
 ] });
 
 /* ---------- deduction in the present ---------- */
@@ -87,7 +96,9 @@ P({ id: "deduction-mc", lesson: "deduction", type: "mc", belt: 3, items: [
   ["She speaks perfect Italian. She ___ have lived in Italy for years.", ["must", "can't", "mustn't"], 0, "Deduction about the past: [must have]."],
   ["He ___ be serious! Nobody would believe that story.", ["can't", "mustn't", "needn't"], 0, "Impossibility: [can't]."],
   ["That man ___ be Lucy's father: they look exactly alike.", ["must", "can't", "shouldn't"], 0, "Strong evidence (they look alike): [must]."],
-  ["Take an umbrella. It ___ rain later – the sky is grey.", ["might", "must", "can't"], 0, "Possibility, not certainty: [might]."]
+  ["Take an umbrella. It ___ rain later – the sky is grey.", ["might", "must", "can't"], 0, "Possibility, not certainty: [might]."],
+  ["The lights are off and nobody answers. They ___ be out.", ["must", "can't", "should"], 0, "Strong deduction: [must be]."],
+  ["That ___ be the right answer – let's check it again.", ["can't", "mustn't", "needn't"], 0, "Impossible: [can't be]."]
 ] });
 P({ id: "deduction-transform", lesson: "deduction", type: "transform", belt: 3, items: [
   ["I'm sure he's at work.", "MUST", "He", "at work.", ["must be"], "I'm sure it's true = [must be]."],
@@ -115,7 +126,13 @@ P({ id: "past-mc", lesson: "past-modals", type: "mc", belt: 4, items: [
   ["Look at his face! He ___ heard the bad news.", ["must have", "should have", "needn't have"], 0, "Strong evidence: [must have]."],
   ["We ___ won the match if our goalkeeper hadn't been injured.", ["could have", "must have", "should"], 0, "A possibility that didn't happen: [could have]."],
   ["He ___ stolen the money: he was with me all evening.", ["couldn't have", "mustn't have", "needn't have"], 0, "Impossible in the past: [couldn't have] / can't have."],
-  ["She ___ forgotten our appointment – or maybe she's just late.", ["may have", "must have", "should have"], 0, "A possibility among others: [may have]."]
+  ["She ___ forgotten our appointment – or maybe she's just late.", ["may have", "must have", "should have"], 0, "A possibility among others: [may have]."],
+  ["He ___ have been driving: he was at home with me all evening.", ["can't", "mustn't", "needn't"], 0, "Impossible: [can't have been + -ing]."],
+  ["She ___ have forgotten: I reminded her twice this morning.", ["can't", "mustn't", "shouldn't"], 0, "Impossible: [can't have forgotten]."],
+  ["If you had told me earlier, I ___ have helped you.", ["could", "can", "must"], 0, "Hypothetical past possibility: [could have helped]."],
+  ["He ___ have taken the wrong train – there are two trains at that time.", ["may", "must", "can't"], 0, "One possible explanation: [may have taken]."],
+  ["I failed my driving test. – You ___ have practised more.", ["should", "must", "can"], 0, "Criticism of the past: [should have practised]."],
+  ["She speaks Japanese perfectly. She ___ have lived in Japan.", ["must", "can't", "should"], 0, "Deduction about the past: [must have lived]."]
 ] });
 P({ id: "past-gap", lesson: "past-modals", type: "gap", belt: 4, instr: "Complete the sentences with must have, can't have, might have, should have, could have or needn't have and the correct form of the verb in brackets.", items: [
   ["The window is broken and the TV has gone. Someone ___ (break) in.", [["must have broken"]], "Strong evidence: [must have] + past participle."],
@@ -129,7 +146,9 @@ P({ id: "past-gap", lesson: "past-modals", type: "gap", belt: 4, instr: "Complet
   ["You ___ (tell) me you were coming! I'd have prepared something.", [["should have told", "could have told"]], "Criticism: [should have told]."],
   ["They're late. They ___ (get) lost – it's their first time here.", [["might have got", "may have got", "could have got", "might have gotten"]], "Possibility: [might have got]."],
   ["I ___ (worry) about the exam: it was really easy.", [["needn't have worried"]], "Unnecessary feeling / action: [needn't have worried]."],
-  ["It was a dangerous climb. You ___ (fall)!", [["could have fallen", "might have fallen"]], "A possible danger that didn't happen: [could have fallen]."]
+  ["It was a dangerous climb. You ___ (fall)!", [["could have fallen", "might have fallen"]], "A possible danger that didn't happen: [could have fallen]."],
+  ["Your sister went to Madrid last year? She ___ (tell) you about that hotel before!", [["could have told", "should have told", "might have told"]], "Criticism of the past: [could have told]."],
+  ["If she had told us, we ___ (save) a lot of time.", [["could have saved", "would have saved", "might have saved"]], "A past possibility that didn't happen: [could have saved]."]
 ] });
 P({ id: "past-transform", lesson: "past-modals", type: "transform", belt: 4, items: [
   ["I'm sure she forgot about the meeting.", "MUST", "She", "about the meeting.", ["must have forgotten"], "I'm sure it happened = [must have] + past participle."],
@@ -178,71 +197,3 @@ P({ id: "past-text", lesson: "past-modals", type: "text", belt: 5, title: "The m
   ] });
 
 /* ---------- mixed review ---------- */
-P({ id: "review-white", lesson: "review", type: "mc", belt: 2, items: [
-  ["I ___ ride a bike when I was four.", ["could", "can", "must"], 0, "Past ability: [could]."],
-  ["You ___ park here: it's a fire exit.", ["mustn't", "don't have to", "needn't"], 0, "Forbidden: [mustn't]."],
-  ["We ___ take a taxi: the station is just round the corner.", ["don't have to", "mustn't", "can't"], 0, "Not necessary: [don't have to]."],
-  ["___ I help you with your bags?", ["Shall", "Will", "Must"], 0, "An offer: [Shall I…?]"],
-  ["You ___ see a dentist about that tooth.", ["should", "would", "may"], 0, "Advice: [should]."],
-  ["Yesterday we ___ walk home because the buses were on strike.", ["had to", "must", "should"], 0, "Past obligation: [had to]."],
-  ["___ you open the window, please?", ["Could", "Should", "Must"], 0, "A polite request: [Could you…?]"],
-  ["Visitors ___ wear a helmet on the building site.", ["must", "may", "might"], 0, "A rule: [must]."],
-  ["I'm not sure, but it ___ snow tomorrow.", ["might", "must", "can't"], 0, "Possibility: [might]."],
-  ["___ you like to join us for dinner?", ["Would", "Will", "Do"], 0, "Invitation: [Would you like…?]"],
-  ["She ___ speak three languages fluently.", ["can", "cans", "can to"], 0, "Ability: [can] + base form."],
-  ["Does he ___ work at the weekend?", ["have to", "must", "has to"], 0, "After does: base form [have to]."]
-] });
-P({ id: "review-orange", lesson: "review", type: "gap", belt: 3, instr: "Complete the sentences with a suitable modal verb (can, could, may, might, must, mustn't, needn't, should, have to…) and the verb in brackets. Sometimes more than one answer is possible.", items: [
-  ["I've been trying to call her all day. She ___ (be) very busy.", [["must be"]], "A confident conclusion: [must be]."],
-  ["You ___ (pay) now: you can pay when you collect the tickets.", [["don't have to pay", "needn't pay", "don't need to pay", "do not have to pay"]], "Not necessary now: [don't have to / needn't]."],
-  ["That ___ (be) John's sister: John doesn't have a sister.", [["can't be", "cannot be"]], "Impossible: [can't be]."],
-  ["I ___ (go) to the gym tonight, but I haven't decided yet.", [["might go", "may go", "could go"]], "Uncertain plan: [might go]."],
-  ["Children ___ (cross) the road without an adult.", [["mustn't cross", "shouldn't cross", "must not cross"]], "Forbidden / bad idea: [mustn't cross]."],
-  ["After the course you ___ (speak) with more confidence.", [["will be able to speak", "'ll be able to speak", "should be able to speak"]], "Future ability: [will be able to speak]."],
-  ["You look terrible. You ___ (go) to bed early tonight.", [["should go", "ought to go", "had better go", "'d better go"]], "Advice: [should go]."],
-  ["When I was young I ___ (run) ten kilometres without stopping.", [["could run", "was able to run", "used to be able to run"]], "General past ability: [could run]."],
-  ["We ___ (hurry): the film doesn't start for another hour.", [["don't have to hurry", "needn't hurry", "don't need to hurry"]], "Not necessary: [needn't hurry]."],
-  ["The road was closed, but luckily we ___ (find) another way.", [["were able to find", "managed to find"]], "One specific success in the past: [were able to find]."],
-  ["Students ___ (use) dictionaries in the exam: it's allowed.", [["can use", "may use", "are allowed to use"]], "Permission: [can / may use]."],
-  ["It's late. I ___ (leave) now or I'll miss the last train.", [["must leave", "have to leave", "should leave", "had better leave", "'d better leave"]], "Necessity: [must / have to leave]."]
-] });
-P({ id: "review-green", lesson: "review", type: "dialogue", belt: 4, title: "Planning a holiday",
-  instr: "Read the whole dialogue first, then complete the gaps with a suitable modal form of the verb in brackets. Sometimes more than one answer is possible.",
-  parts: [
-    ["Jasmine", "There's an advert for weekend breaks in Madrid. We {1} (phone) and ask how much they are."],
-    ["Daniel", "Package trips {2} (be) very expensive. Couldn't we organise it ourselves?"],
-    ["Jasmine", "Yes, I suppose so. I {3} (look) online later. The flights {4} (cost) a lot less in May."],
-    ["Daniel", "Last year I {5} (pay) a fortune because I booked too late. We {6} (book) as soon as possible this time."],
-    ["Jasmine", "Look, there are some really cheap flights for the first weekend in June."],
-    ["Daniel", "Great! We {7} (book) them straight away – prices go up every day."],
-    ["Jasmine", "What about a hotel? We {8} (find) something cheap near the centre."],
-    ["Daniel", "My sister went to Madrid last year. She {9} (know) a good place. I'll ask her."],
-    ["Jasmine", "She {10} (tell) you about it before! We {11} (save) a lot of time."]
-  ],
-  gaps: [
-    [["could phone", "should phone", "can phone", "might phone"], "A suggestion: [could / should phone]."],
-    [["can be", "could be", "might be", "may be"], "General possibility: [can be] (or could / might be)."],
-    [["will look", "'ll look", "can look", "could look"], "A decision / offer: [I'll look]."],
-    [["might cost", "may cost", "could cost", "should cost"], "A possibility: [might cost]."],
-    [["had to pay"], "Past obligation: [had to pay]."],
-    [["should book", "must book", "had better book", "'d better book", "ought to book"], "Advice / necessity: [should book]."],
-    [["should book", "must book", "had better book", "'d better book"], "Urgent advice: [had better book] / should book."],
-    [["might find", "could find", "may find", "should find", "can find"], "A possibility: [might find]."],
-    [["might know", "may know", "could know", "will know"], "Possibility: [might know]."],
-    [["could have told", "should have told", "might have told"], "Reproach about the past: [could have told]."],
-    [["could have saved", "would have saved", "might have saved"], "A hypothetical past result: [could / would have saved]."]
-  ] });
-P({ id: "review-blue", lesson: "review", type: "mc", belt: 5, items: [
-  ["After hours of negotiations, they finally ___ reach an agreement.", ["were able to", "could", "can"], 0, "One specific success in the past: [were able to]."],
-  ["You ___ have bought me flowers – but they're lovely, thank you!", ["needn't", "mustn't", "couldn't"], 0, "Done, but unnecessary: [needn't have]."],
-  ["We ___ to leave the building: the fire alarm went off. (past obligation)", ["had", "must", "should"], 0, "Past obligation: [had to]."],
-  ["He ___ have been driving: he was at home with me all evening.", ["can't", "mustn't", "needn't"], 0, "Impossible: [can't have been + -ing]."],
-  ["I didn't ___ wait: the doctor saw me immediately.", ["need to", "needn't", "must"], 0, "Not necessary (and not done): [didn't need to]."],
-  ["She ___ have forgotten: I reminded her twice this morning.", ["can't", "mustn't", "shouldn't"], 0, "Impossible: [can't have forgotten]."],
-  ["You ___ want to read the contract carefully before you sign.", ["might", "must", "ought"], 0, "Polite suggestion: [might want to]."],
-  ["The tenant ___ not sublet the property without written consent.", ["shall", "would", "might"], 0, "Formal obligation / prohibition in a contract: [shall not]."],
-  ["If you had told me earlier, I ___ have helped you.", ["could", "can", "must"], 0, "Hypothetical past possibility: [could have helped]."],
-  ["They ___ be arriving soon: their flight landed an hour ago.", ["should", "must to", "ought"], 0, "Expectation: [should be arriving]."],
-  ["I ___ rather stay at home tonight, if you don't mind.", ["'d", "'ll", "should"], 0, "Preference: [would rather] + base form."],
-  ["He ___ have taken the wrong train – there are two trains at that time.", ["may", "must", "can't"], 0, "One possible explanation: [may have taken]."]
-] });

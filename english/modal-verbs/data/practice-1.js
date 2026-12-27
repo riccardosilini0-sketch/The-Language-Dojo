@@ -33,7 +33,8 @@ P({ id: "basics-mc", lesson: "basics", type: "mc", belt: 1, items: [
   ["It's hot in here. ___ I open the window?", ["Shall", "Will", "Do"], 0, "Offer with I: [Shall I…?]"],
   ["I'm sorry, I ___ come to your party on Saturday.", ["can't", "don't can", "not can"], 0, "Negative of can: [can't]."],
   ["Last year I ___ work every Saturday.", ["had to", "must", "musted"], 0, "Must has no past form: [had to]."],
-  ["You look tired. You ___ take a break.", ["should", "must to", "would to"], 0, "Advice: [should] + base form."]
+  ["You look tired. You ___ take a break.", ["should", "must to", "would to"], 0, "Advice: [should] + base form."],
+  ["She ___ speak three languages fluently.", ["can", "cans", "can to"], 0, "Ability: [can] + base form."]
 ] });
 
 /* ---------- can / could / be able to ---------- */
@@ -63,7 +64,10 @@ P({ id: "can-mc", lesson: "can-could", type: "mc", belt: 2, items: [
   ["Take your keys: I ___ be out when you get back.", ["could", "can", "am able to"], 0, "A specific possibility in the future: [could] (can is for general possibility)."],
   ["I'd love ___ play the piano.", ["to be able to", "can", "to can"], 0, "Can has no infinitive: [to be able to]."],
   ["We ___ go to the cinema tonight, if you like.", ["could", "can to", "are able"], 0, "A suggestion: [could]."],
-  ["I looked everywhere, but I ___ find my glasses.", ["couldn't", "wasn't able", "can't"], 0, "Negative past: couldn't is correct even for one occasion. Wasn't able needs to."]
+  ["I looked everywhere, but I ___ find my glasses.", ["couldn't", "wasn't able", "can't"], 0, "Negative past: couldn't is correct even for one occasion. Wasn't able needs to."],
+  ["I ___ ride a bike when I was four.", ["could", "can", "must"], 0, "Past ability: [could]."],
+  ["___ you open the window, please?", ["Could", "Should", "Must"], 0, "A polite request: [Could you…?]"],
+  ["After hours of negotiations, they finally ___ reach an agreement.", ["were able to", "could", "can"], 0, "One specific success in the past: [were able to]."]
 ] });
 P({ id: "can-transform", lesson: "can-could", type: "transform", belt: 2, items: [
   ["I don't know how to ski.", "CAN'T", "I", ".", ["can't ski"], "Not know how to = [can't]."],
@@ -103,7 +107,10 @@ P({ id: "may-mc", lesson: "may-might", type: "mc", belt: 3, items: [
   ["I ___ not have time to finish the report today.", ["may", "can", "must"], 0, "Perhaps not: [may not]."],
   ["Who's that man? – I don't know. He ___ be the new manager.", ["could", "must", "shall"], 0, "Possibility: [could] (or may / might)."],
   ["If we left now, we ___ catch the earlier train.", ["might", "may to", "must"], 0, "Possible result in a second conditional: [might]."],
-  ["I'm not sure if I'll come. I ___ stay at home.", ["might", "must", "can't"], 0, "Uncertain plan: [might]."]
+  ["I'm not sure if I'll come. I ___ stay at home.", ["might", "must", "can't"], 0, "Uncertain plan: [might]."],
+  ["I'm not sure, but it ___ snow tomorrow.", ["might", "must", "can't"], 0, "Possibility: [might]."],
+  ["You ___ want to read the contract carefully before you sign.", ["might", "must", "ought"], 0, "Polite suggestion: [might want to]."],
+  ["I'm not sure where my keys are. They ___ be in the car.", ["might", "must", "should"], 0, "Possibility: [might be]."]
 ] });
 P({ id: "may-transform", lesson: "may-might", type: "transform", belt: 3, items: [
   ["Perhaps she is at the gym.", "MIGHT", "She", "at the gym.", ["might be"], "Perhaps + present = [might be]."],
@@ -131,7 +138,8 @@ P({ id: "must-mc", lesson: "must", type: "mc", belt: 2, items: [
   ["If the train doesn't come, we'll ___ take a taxi.", ["have to", "must", "had to"], 0, "Future obligation depending on circumstances: [will have to]."],
   ["Children ___ play with matches.", ["mustn't", "don't have to", "must"], 0, "Something dangerous and forbidden: [mustn't]."],
   ["___ you leave so soon? Stay a bit longer.", ["Must", "Do you must", "Have you"], 0, "Questions with must: [Must you…?] (formal; Do you have to…? is also common)."],
-  ["The doctor said I ___ rest for a week.", ["had to", "must to", "musted"], 0, "Reported obligation in the past: [had to] (must is also possible in reported speech, but not musted)."]
+  ["The doctor said I ___ rest for a week.", ["had to", "must to", "musted"], 0, "Reported obligation in the past: [had to] (must is also possible in reported speech, but not musted)."],
+  ["Visitors ___ wear a helmet on the building site.", ["must", "may", "might"], 0, "A rule: [must]."]
 ] });
 
 /* ---------- have to / have got to ---------- */
@@ -147,7 +155,8 @@ P({ id: "have-to-gap", lesson: "have-to", type: "gap", belt: 2, instr: "Complete
   ["We might ___ (cancel) the trip because of the weather.", [["have to cancel"]], "After a modal: [might have to]."],
   ["Sorry, I ___ (go) now – my bus is coming. (informal, present)", [["'ve got to go", "have got to go", "have to go", "'ve gotta go"]], "Informal present: [have got to] (have to is also correct)."],
   ["He ___ (not / pay) for the tickets: they were free.", [["didn't have to pay", "did not have to pay"]], "No necessity in the past: [didn't have to]."],
-  ["Nobody likes ___ (queue) for hours.", [["having to queue"]], "After like: -ing form: [having to]."]
+  ["Nobody likes ___ (queue) for hours.", [["having to queue"]], "After like: -ing form: [having to]."],
+  ["Last year I ___ (pay) a fortune for the flights because I booked too late.", [["had to pay"]], "Past obligation: [had to pay]."]
 ] });
 P({ id: "have-to-mc", lesson: "have-to", type: "mc", belt: 2, items: [
   ["I ___ eat better. My doctor is right. (my own decision)", ["must", "had to", "musted"], 0, "Internal obligation, the speaker's own feeling: [must]."],
@@ -161,7 +170,10 @@ P({ id: "have-to-mc", lesson: "have-to", type: "mc", belt: 2, items: [
   ["I ___ go to the bank yesterday, but it was closed.", ["had to", "must have", "have to"], 0, "Past obligation: [had to]."],
   ["Since the accident she ___ use a wheelchair.", ["has had to", "had got to", "must"], 0, "From the past until now: present perfect [has had to]."],
   ["Did you ___ wait long for the doctor?", ["have to", "had to", "must"], 0, "After did: base form [have to]."],
-  ["In many countries, people ___ vote: it's the law.", ["have to", "has to", "must to"], 0, "External obligation (law), plural subject: [have to]."]
+  ["In many countries, people ___ vote: it's the law.", ["have to", "has to", "must to"], 0, "External obligation (law), plural subject: [have to]."],
+  ["Yesterday we ___ walk home because the buses were on strike.", ["had to", "must", "should"], 0, "Past obligation: [had to]."],
+  ["Does he ___ work at the weekend?", ["have to", "must", "has to"], 0, "After does: base form [have to]."],
+  ["We ___ to leave the building: the fire alarm went off. (past obligation)", ["had", "must", "should"], 0, "Past obligation: [had to]."]
 ] });
 
 /* ---------- mustn't / don't have to ---------- */
@@ -177,7 +189,11 @@ P({ id: "mustnt-mc", lesson: "mustnt-dont-have-to", type: "mc", belt: 2, items: 
   ["You ___ forget to take your passport!", ["mustn't", "don't have to", "needn't"], 0, "A strong warning: [mustn't forget]."],
   ["You ___ shout. I can hear you perfectly well.", ["don't have to", "mustn't", "couldn't"], 0, "It isn't necessary: [don't have to] (also needn't)."],
   ["When I was a child, I ___ watch TV after nine.", ["wasn't allowed to", "mustn't", "didn't have to"], 0, "Prohibition in the past: [wasn't allowed to]."],
-  ["Employees ___ wear a tie, but most of them do.", ["don't have to", "mustn't", "can't"], 0, "Not required, they choose to: [don't have to]."]
+  ["Employees ___ wear a tie, but most of them do.", ["don't have to", "mustn't", "can't"], 0, "Not required, they choose to: [don't have to]."],
+  ["You ___ park here: it's a fire exit.", ["mustn't", "don't have to", "needn't"], 0, "Forbidden: [mustn't]."],
+  ["We ___ take a taxi: the station is just round the corner.", ["don't have to", "mustn't", "can't"], 0, "Not necessary: [don't have to]."],
+  ["The museum is free on Sundays, so you ___ pay.", ["don't have to", "mustn't", "can't"], 0, "Free = not necessary to pay: [don't have to]."],
+  ["This is a hospital, so you ___ smoke.", ["mustn't", "don't have to", "needn't"], 0, "A hospital rule: [mustn't]."]
 ] });
 P({ id: "mustnt-gap", lesson: "mustnt-dont-have-to", type: "gap", belt: 3, instr: "Complete the sentences with mustn't, don't / doesn't have to or didn't have to.", items: [
   ["You ___ (use) your phone while you're driving. It's illegal.", [["mustn't use", "must not use"]], "Illegal = forbidden: [mustn't]."],
@@ -191,7 +207,9 @@ P({ id: "mustnt-gap", lesson: "mustnt-dont-have-to", type: "gap", belt: 3, instr
   ["Students ___ (bring) a dictionary: we provide them.", [["don't have to bring", "do not have to bring"]], "Not necessary: [don't have to]."],
   ["You ___ (touch) the paintings in the gallery.", [["mustn't touch", "must not touch"]], "Forbidden: [mustn't]."],
   ["We ___ (queue): we had already bought our tickets online.", [["didn't have to queue", "did not have to queue"]], "Past, not necessary: [didn't have to]."],
-  ["She ___ (get up) early on Fridays: she starts work at eleven.", [["doesn't have to get up", "does not have to get up"]], "Not necessary: [doesn't have to]."]
+  ["She ___ (get up) early on Fridays: she starts work at eleven.", [["doesn't have to get up", "does not have to get up"]], "Not necessary: [doesn't have to]."],
+  ["You ___ (pay) now: you can pay when you collect the tickets.", [["don't have to pay", "needn't pay", "don't need to pay", "do not have to pay"]], "Not necessary now: [don't have to pay]."],
+  ["Children ___ (cross) the road without an adult.", [["mustn't cross", "shouldn't cross", "must not cross"]], "Forbidden: [mustn't cross]."]
 ] });
 P({ id: "mustnt-text", lesson: "mustnt-dont-have-to", type: "text", belt: 3, title: "Rules for the school trip",
   instr: "Read the whole text first, then complete each gap with mustn't, don't have to or have to.",
@@ -228,7 +246,8 @@ P({ id: "need-gap", lesson: "need", type: "gap", belt: 3, instr: "Complete the s
   ["My brother ___ (not / study) much for that exam: it was easy.", [["didn't need to study", "did not need to study"]], "Past, not necessary: [didn't need to]."],
   ["Everyone ___ (bring) a photo for the passport form.", [["needs to bring"]], "Everyone: singular, [needs to]."],
   ["You ___ (come) with me: I can manage on my own. (modal form)", [["needn't come", "need not come"]], "Modal needn't + base form."],
-  ["Does she ___ (sign) the contract today?", [["need to sign"]], "After does: base form [need to sign]."]
+  ["Does she ___ (sign) the contract today?", [["need to sign"]], "After does: base form [need to sign]."],
+  ["We ___ (hurry): the film doesn't start for another hour.", [["don't need to hurry", "needn't hurry", "don't have to hurry"]], "Not necessary: [needn't hurry] / don't need to hurry."]
 ] });
 P({ id: "need-transform", lesson: "need", type: "transform", belt: 4, items: [
   ["It isn't necessary for you to call me back.", "NEEDN'T", "You", "me back.", ["needn't call"], "No necessity: [needn't] + base form."],

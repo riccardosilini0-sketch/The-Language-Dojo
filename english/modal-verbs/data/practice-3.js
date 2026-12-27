@@ -102,9 +102,3 @@ P({ id: "past-contrast", lesson: "past-modals", type: "mc", belt: 5, items: [
   ["Why didn't you tell me? I ___ helped you.", ["would have", "must have", "should"], 0, "Hypothetical past: [would have helped]."],
   ["They ___ been waiting long: the coffee on the table is still hot.", ["can't have", "mustn't have", "shouldn't have"], 0, "Negative deduction: [can't have been waiting]."]
 ] });
-
-P({ id: "review-match", lesson: "review", type: "halves", belt: 3, instr: "Match each situation with the most suitable response.",
-  left: ["The museum is free on Sundays.", "This is a hospital.", "I've got a terrible headache.", "The lights are off and nobody answers.", "It's cold in here.", "I failed my driving test.", "She speaks Japanese perfectly.", "We've got plenty of time.", "That can't be the right answer.", "I'm not sure where my keys are."],
-  right: ["Shall I close the window?", "So you don't have to pay.", "They must be out.", "You should have practised more.", "Let's check it again.", "So you mustn't smoke.", "We don't need to hurry.", "You should take an aspirin.", "They might be in the car.", "She must have lived in Japan."],
-  answers: ["b", "f", "h", "c", "a", "d", "j", "g", "e", "i"],
-  why: ["Free = not necessary to pay: [don't have to].", "A hospital rule: [mustn't].", "Advice: [should].", "Strong deduction: [must be].", "An offer: [Shall I…?]", "Past regret / criticism: [should have practised].", "Deduction about the past: [must have lived].", "No necessity: [don't need to].", "When an answer seems impossible, check it again.", "Possibility: [might be]."] });
