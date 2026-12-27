@@ -93,15 +93,7 @@ P({ id: "qw-errors", lesson: "quantifier-which", type: "correct", belt: 5, items
   ["She invited ten friends, some of who didn't come.", ["She invited ten friends, some of whom didn't come.", "She invited ten friends, some of whom did not come."], "[of whom]."],
   ["He has three dogs, all of whom are black.", ["He has three dogs, all of which are black."], "Animals / things: [of which]."],
   ["She forgot my birthday, what really upset me.", ["She forgot my birthday, which really upset me."], "Whole idea: [which]."],
-  ["We saw four films none of which were good.", ["We saw four films, none of which were good.", "We saw four films, none of which was good."], "Comma before the clause."]
+  ["We saw four films, none of them were good.", ["We saw four films, none of which were good.", "We saw four films, none of which was good."], "To join the two clauses: [none of which] (none of them needs a new sentence)."]
 ] });
 
 /* ---------- review ---------- */
-P({ id: "rev-translate", lesson: "review", type: "translate", belt: 4, title: "Relative clauses – Translation", items: [
-  T("È il ragazzo il cui padre è pilota.", "", ["He's the boy whose father is a pilot.", "He's the boy whose dad is a pilot.", "He is the boy whose father is a pilot."], "[whose]."),
-  T("Questo è il ristorante dove ci siamo conosciuti.", "", ["This is the restaurant where we met.", "This is the restaurant where we first met."], "[where]."),
-  T("Mio fratello, che vive a Londra, è un cuoco.", "", ["My brother, who lives in London, is a chef.", "My brother, who lives in London, is a cook."], "Non-defining: [, who … ,]."),
-  T("Quello che mi serve è una vacanza.", "", ["What I need is a holiday.", "What I need is a vacation."], "[What]."),
-  T("Non ricordo il giorno in cui ci siamo conosciuti.", "", ["I don't remember the day when we met.", "I don't remember the day we met.", "I can't remember the day when we met.", "I can't remember the day we met."], "[when] / nothing."),
-  T("Ha due sorelle, entrambe medici.", "lui", ["He has two sisters, both of whom are doctors.", "He's got two sisters, both of whom are doctors."], "[both of whom].")
-] });

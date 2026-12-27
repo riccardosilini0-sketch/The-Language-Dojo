@@ -43,7 +43,9 @@ P({ id: "ww-check", lesson: "who-which", type: "mc", belt: 2, title: "Who, which
   ["The photos ___ you sent me are beautiful.", ["which", "who", "what"], 0, "Things: [which]."],
   ["She's the girl ___ won the prize.", ["who", "which", "what"], 0, "A person: [who]."],
   ["The museum ___ we visited was closed on Monday.", ["that", "who", "where"], 0, "A thing, object of visited: [that]."],
-  ["The dog ___ bit my brother belongs to our neighbour.", ["which", "who", "what"], 0, "An animal: [which]."]
+  ["The dog ___ bit my brother belongs to our neighbour.", ["which", "who", "what"], 0, "An animal: [which]."],
+  ["He still works in the vineyard ___ his father planted in 1950.", ["which", "who", "where"], 0, "A thing: [which] (or that)."],
+  ["Zia Rosa's is a little restaurant ___ makes the best pasta in the world.", ["that", "who", "where"], 0, "A thing, subject of makes: [that] (or which)."]
 ] });
 
 /* ---------- leaving out the pronoun ---------- */
@@ -77,7 +79,8 @@ P({ id: "om-check", lesson: "omit", type: "mc", belt: 3, title: "Leaving out the
   ["The pizza ___ was cold.", ["we ordered", "we ordered it", "ordered"], 0, "Object: left out, not repeated."],
   ["I know a girl ___ three instruments.", ["who plays", "plays", "she plays"], 0, "Subject: necessary."],
   ["The questions ___ were very difficult.", ["they asked", "asked", "they asked them"], 0, "Object: left out."],
-  ["Do you remember the man ___ to us at the station?", ["who spoke", "spoke", "he spoke"], 0, "Subject: necessary."]
+  ["Do you remember the man ___ to us at the station?", ["who spoke", "spoke", "he spoke"], 0, "Subject: necessary."],
+  ["The moment ___ is the evening.", ["I like most", "I like it most", "what I like most"], 0, "Object of like: the pronoun can be left out (the moment that I like most), and the object is not repeated."]
 ] });
 
 /* ---------- whose, where, when ---------- */
@@ -133,7 +136,9 @@ P({ id: "nd-mc", lesson: "non-defining", type: "mc", belt: 4, items: [
   ["Naples, ___ my father was born, is famous for pizza.", ["where", "which", "that"], 0, "A place: [where]."],
   ["Our teacher, ___ everyone loves, is retiring this year.", ["who", "that", "—"], 0, "Non-defining: [who]; never left out."],
   ["The concert was cancelled, ___ was a big disappointment.", ["which", "what", "who"], 0, "A whole sentence: [which]."],
-  ["My phone, ___ I bought last month, has stopped working.", ["which", "that", "—"], 0, "Non-defining: [which]."]
+  ["My phone, ___ I bought last month, has stopped working.", ["which", "that", "—"], 0, "Non-defining: [which]."],
+  ["My grandad, ___ is eighty-two, still works in the vineyard.", ["who", "which", "that"], 0, "Non-defining, a person: [who] (never that)."],
+  ["We spend the days in the river, ___ is cold but very clear.", ["which", "that", "what"], 0, "Non-defining, a thing: [which] (never that)."]
 ] });
 P({ id: "nd-rewrite", lesson: "non-defining", type: "rewrite", belt: 4, instr: "Join the two sentences with a non-defining relative clause. Remember the commas.", items: [
   ["My grandmother is ninety. She still drives.", ["My grandmother, who is ninety, still drives."], "Extra information: [, who …,].", "My grandmother,"],
@@ -149,7 +154,7 @@ P({ id: "nd-errors", lesson: "non-defining", type: "correct", belt: 4, items: [
   ["My brother, that lives in Rome, is a chef.", ["My brother, who lives in Rome, is a chef."], "Non-defining: never that."],
   ["Paris, I visited last year, is beautiful.", ["Paris, which I visited last year, is beautiful."], "Non-defining: the pronoun can't be left out."],
   ["He failed the test, what was a surprise.", ["He failed the test, which was a surprise."], "A whole sentence: [which]."],
-  ["My mother who is a doctor works at night.", ["My mother, who is a doctor, works at night."], "Non-defining: commas."],
+  ["My mother, that is a doctor, works at night.", ["My mother, who is a doctor, works at night."], "Non-defining clauses take who or which, never that, and need commas: [, who … ,]."],
   ["Florence, that is in Tuscany, is very beautiful.", ["Florence, which is in Tuscany, is very beautiful."], "Non-defining: [which]."],
   ["My best friend, who's parents are Irish, speaks perfect English.", ["My best friend, whose parents are Irish, speaks perfect English."], "Possession: [whose]."],
   ["The Colosseum, where is in Rome, was built in AD 80.", ["The Colosseum, which is in Rome, was built in AD 80."], "Subject: [which], not where."],
@@ -197,29 +202,11 @@ P({ id: "pw-check", lesson: "prep-what", type: "mc", belt: 4, title: "Prepositio
   ["Is this the song you were talking ___?", ["about", "of it", "—"], 0, "talk about: preposition at the end."],
   ["I can't believe ___ she said!", ["what", "that what", "which"], 0, "‘Quello che’ = [what]."],
   ["The candidate with ___ we spoke was excellent.", ["whom", "who", "that"], 0, "Formal, after a preposition: [whom]."],
-  ["This is the town I come ___.", ["from", "—", "from it"], 0, "Preposition at the end, without repeating the object: the town I come [from]."]
+  ["This is the town I come ___.", ["from", "—", "from it"], 0, "Preposition at the end, without repeating the object: the town I come [from]."],
+  ["___ I love about Montecalvo is that nothing ever changes.", ["What", "That", "Which"], 0, "‘Quello che’ = [What]."]
 ] });
 
 /* ---------- review ---------- */
-P({ id: "review-text", lesson: "review", type: "text", belt: 3, title: "My grandparents' village", instr: "Read the whole text first, then complete the gaps with who, which, that, whose, where, when or what.",
-  parts: [
-    ["#", "My grandparents' village"],
-    ["", "Every summer I go to Montecalvo, a tiny village {1} my grandparents live. It's a place {2} everybody knows everybody. My grandad, {3} is eighty-two, still works in the vineyard {4} his father planted in 1950."],
-    ["", "Next door there's a family {5} children are my best friends there. We spend the days in the river, {6} is cold but very clear, and in the evening we eat at Zia Rosa's, a little restaurant {7} makes the best pasta in the world."],
-    ["", "The moment {8} I like most is the evening, {9} the whole village meets in the square. {10} I love about Montecalvo is that nothing ever changes."]
-  ],
-  gaps: [
-    [["where"], "A place: [where]."],
-    [["where"], "A place where everybody knows everybody."],
-    [["who"], "Non-defining, a person: [who]."],
-    [["which", "that"], "A thing: [which / that]."],
-    [["whose"], "Possession: [whose] children."],
-    [["which"], "Non-defining, a thing: [which]."],
-    [["which", "that"], "A thing, subject of makes."],
-    [["that", "which"], "Object: that / which (it could also be left out)."],
-    [["when"], "A time: [when]."],
-    [["What"], "‘Quello che’ = [What]."]
-  ] });
 P({ id: "review-test", lesson: "review", type: "mc", belt: 4, test: true, title: "Relative Clauses – Final test",
   instr: "20 questions, 5 points each: 100 points in all. The pass mark is 60 / 100 (6 / 10); the mark is the score divided by ten, rounded to the nearest half.", items: [
   ["The woman ___ lives upstairs is a doctor.", ["who", "which", "what"], 0, "A person."],
