@@ -98,6 +98,35 @@ function playTwice(script) {
   script.forEach(l => { if (l[0] === "Narrator" && /^(One|Two|Three|Four|Five|Six|Seven|Eight)\. /.test(l[1])) { close(); out.push(l); ext = []; } else (ext || out).push(l); });
   close(); return out;
 }
+/* Text for the voice of a reading text (what the student sees is unchanged). Without this the voices read
+   "4.30" as "four point thirty", "9.00–20.00" as numbers with a dash, 30°C badly, and notices in CAPITALS
+   letter by letter or shouted. */
+const NUM = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen"];
+const TENS = ["", "", "twenty", "thirty", "forty", "fifty"];
+const num = n => n < 20 ? NUM[n] : TENS[Math.floor(n / 10)] + (n % 10 ? "-" + NUM[n % 10] : "");
+// a clock time: 4.30 → four thirty, 8.05 → eight oh five, 9.00 → nine o'clock, 20.00 → eight p.m.
+// (no "o'clock" inside a range: "between ten and twelve", "nine a.m. to eight p.m.")
+function clock(h, m, bare) {
+  const pm = h >= 13 && h <= 23, h12 = pm ? h - 12 : h === 0 ? 12 : h;
+  const mins = m === 0 ? "" : m < 10 ? " oh " + num(m) : " " + num(m);
+  return num(h12) + mins + (pm ? " p.m." : m === 0 && !bare ? " o'clock" : "");
+}
+const KEEP_CAPS = new Set(["UK", "USA", "US", "EU", "TV", "PE", "IT", "ID", "OK", "DJ", "BBC", "CV", "DVD", "PC", "ICT", "UN", "NHS", "VIP", "PIN", "SMS", "GPS", "CD", "UFO", "DIY", "FAQ", "WC", "B&B"]);
+const CAP = "[A-Z][A-Z’'&]*[A-Z]";
+function speakable(t) {
+  return t
+    .replace(/\b(\d{1,2})[.:](\d{2})\s*[–-]\s*(\d{1,2})[.:](\d{2})\b/g, (_, a, b, c, d) =>
+      `${clock(+a, +b, true)}${+a < 12 && +c >= 13 ? " a.m." : ""} to ${clock(+c, +d, true)}`)
+    .replace(/\b(\d{1,2})[.:](\d{2})\b/g, (x, a, b, off, all) => clock(+a, +b, /\b(between|from)\s+$/.test(all.slice(0, off)) || /^\s*(and|to|–|-)\s/.test(all.slice(off + x.length))))
+    .replace(/\b(\d+)\s*[–-]\s*(\d+)(?=\s*(?:am|pm|a\.m\.|p\.m\.)|-year|\b)/g, "$1 to $2")
+    .replace(/\b(Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)\s*[–-]\s*(Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)\b/g, "$1 to $2")
+    .replace(/(\d+)\s*°C\b/g, "$1 degrees").replace(/(\d+)\s*kg\b/g, (_, n) => n + (n === "1" ? " kilo" : " kilos"))
+    .replace(/\b(\d+)\s*km\b/g, "$1 kilometres")
+    // notices in capitals: a run of words in sentence case, a single word unless it's an abbreviation
+    .replace(new RegExp(`\\b${CAP}(?:\\s+${CAP}|\\s+[A-Z]\\b)+\\b`, "g"), w => w.charAt(0) + w.slice(1).toLowerCase())
+    .replace(new RegExp(`\\b${CAP}\\b`, "g"), w => KEEP_CAPS.has(w) ? w : w.charAt(0) + w.slice(1).toLowerCase())
+    .replace(/\.\./g, ".").replace(/([!?,])\./g, "$1");
+}
 sctx.window.Skills.tasks.forEach(t => {
   let parts = null;
   // lines: the line of the script each part comes from (-1: not in the script), used by align.py for the transcript
@@ -110,6 +139,7 @@ sctx.window.Skills.tasks.forEach(t => {
     if (t.text) parts = t.text.map(p => [t.voice, p.replace(/\s*\[\d+\]\s*/g, " ")]);
     if (t.sections) parts = t.sections.flatMap(([l, name, text], i) => { const v = t.voices ? t.voices[i] : t.voice; return [[v, `${l}. ${name}.`], [v, text]]; });
     if (t.type === "notices") parts = t.items.map(([kind, text], i) => [t.voice, `${i + 1}. ${text.replace(/\n/g, ". ").replace(/\.\s*\./g, ".")}`]);
+    if (parts) parts = parts.map(([v, x]) => [v, speakable(x)]);
   }
   if (parts) jobs.set("skills|" + t.id, Object.assign({ set: "skills", key: t.id, parts, rate: t.skill === "listening" ? (t.level <= 3 ? "-6%" : "0%") : "-4%" }, t.skill === "listening" ? { level: t.level, lines }
     // a reading text with Dragon HD voices is made like the listening tracks: paragraph by paragraph, each one checked;

@@ -58,9 +58,10 @@ MIN_GAP = float(os.environ.get("MIN_GAP", "3.2"))  # free tier: about 20 request
 _last = [0.0]
 
 
-def ffmpeg_clean_hq(src, dst):
+def ffmpeg_clean_hq(src, dst, bitrate="64k"):
     """Higher quality for the Real-Life dialogues: the silence at both ends is trimmed, the loudness is measured
-    first and then corrected with one linear gain (no pumping on short lines), 44.1 kHz, 64 kbit/s."""
+    first and then corrected with one linear gain (no pumping on short lines), 44.1 kHz, 64 kbit/s.
+    The Skill Development recordings (reading and listening) use it too, at 96 kbit/s."""
     trim = ("silenceremove=start_periods=1:start_threshold=-50dB:start_silence=0.05,"
             "areverse,silenceremove=start_periods=1:start_threshold=-50dB:start_silence=0.12,areverse")
     r = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", src, "-ac", "1", "-af", trim + ",loudnorm=I=-18:TP=-1.5:LRA=11:print_format=json",
@@ -69,7 +70,7 @@ def ffmpeg_clean_hq(src, dst):
     norm = (f"loudnorm=I=-18:TP=-1.5:LRA=11:linear=true:measured_I={m['input_i']}:measured_TP={m['input_tp']}:"
             f"measured_LRA={m['input_lra']}:measured_thresh={m['input_thresh']}:offset={m['target_offset']}")
     subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", src, "-ac", "1", "-af", trim + "," + norm, "-ar", "44100",
-                    "-codec:a", "libmp3lame", "-b:a", "64k", dst], check=True)
+                    "-codec:a", "libmp3lame", "-b:a", bitrate, dst], check=True)
 
 
 def ffmpeg_clean(src, dst, tempo=1.0):
@@ -157,6 +158,7 @@ def synth(job, path):
     with tempfile.NamedTemporaryFile(suffix=".mp3", delete=False) as f:
         f.write(raw)
     if job.get("hq"): ffmpeg_clean_hq(f.name, path)
+    elif job["set"] == "skills": ffmpeg_clean_hq(f.name, path, "96k")
     else: ffmpeg_clean(f.name, path, hd_tempo(job))
     os.unlink(f.name)
 
@@ -233,7 +235,7 @@ def synth_listening(job, path):
     for n, piece in enumerate(listening_pieces(job)):
         w = os.path.join(tmp, f"{n:03d}.wav")
         if piece[0] == "sil":
-            subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-f", "lavfi", "-i", "anullsrc=r=24000:cl=mono", "-t", f"{piece[1] / 1000:.3f}", w], check=True)
+            subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-f", "lavfi", "-i", "anullsrc=r=48000:cl=mono", "-t", f"{piece[1] / 1000:.3f}", w], check=True)
         else:
             v, t = piece[1], piece[2]
             if (v, t) in same: wavs.append(same[(v, t)]); continue
@@ -241,7 +243,7 @@ def synth_listening(job, path):
             for attempt in range(5):
                 raw, used = fetch(dict(job, parts=[[v, t]]), data=lambda j: piece_ssml(j["parts"][0][0], j["parts"][0][1], gap))
                 m = os.path.join(tmp, f"{n:03d}.mp3"); open(m, "wb").write(raw)
-                subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", m, "-ac", "1", "-ar", "24000", "-af", trim, w], check=True)
+                subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", m, "-ac", "1", "-ar", "48000", "-af", trim, w], check=True)
                 problem = piece_problem(w, t, gap)
                 if not problem: break
                 print(f"  {job['key']} piece {n} ({problem}), again: {t[:60]!r}", flush=True)
@@ -252,7 +254,7 @@ def synth_listening(job, path):
     open(lst, "w").write("".join(f"file '{w}'\n" for w in wavs))
     joined = os.path.join(tmp, "all.wav")
     subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-f", "concat", "-safe", "0", "-i", lst, "-c", "copy", joined], check=True)
-    ffmpeg_clean(joined, path)
+    ffmpeg_clean_hq(joined, path, "96k") if job["set"] == "skills" else ffmpeg_clean(joined, path)
     shutil.rmtree(tmp, ignore_errors=True)
 
 
@@ -270,17 +272,28 @@ def main():
         raise SystemExit("AZURE_SPEECH_KEY / AZURE_SPEECH_REGION are not set (repository secrets).")
     list_hd_voices()
     only = set(os.environ.get("ONLY_SETS", "phonetics,verbs,phrasal,pronlab,skills,reallife").split(","))
-    made = reused = 0
+    made = reused = kept = 0
+    # A run on GitHub may last two hours at most: after BUDGET minutes no new recording is started, and the jobs not
+    # done yet keep their previous recording (if any) until the next run, which goes on from there.
+    start, budget = time.time(), float(os.environ.get("BUDGET_MINUTES", "100")) * 60
     for name, cfg in SETS.items():
         if name not in only: continue
         out = os.path.join(ROOT, cfg["dir"]); os.makedirs(out, exist_ok=True)
-        amap = {}
-        for job in [j for j in JOBS if j["set"] == name]:
-            sig = (json.dumps([job.get("rate"), job["parts"]] + (["hq2"] if job.get("hq") else []) + ([f"pace{hd_pace(job)}", "pieces2"] if job.get("level") else []), ensure_ascii=False) if job.get("parts")
+        amap, old = {}, {}
+        try:
+            txt = open(os.path.join(ROOT, cfg["map"]), encoding="utf-8").read()
+            old = json.loads(txt[txt.index("{"):txt.rindex("}") + 1])
+        except Exception: pass
+        # reading texts first, then listening (the Skill Development recordings)
+        for job in sorted([j for j in JOBS if j["set"] == name], key=lambda j: 0 if name != "skills" or "lines" not in j else 1):
+            sig = (json.dumps([job.get("rate"), job["parts"]] + (["hq2"] if job.get("hq") else []) + (["enc96"] if job["set"] == "skills" else []) + ([f"pace{hd_pace(job)}", "pieces2"] if job.get("level") else []), ensure_ascii=False) if job.get("parts")
                    else f"{VOICE[job['accent']]}|{RATE}|{job['text']}|{job.get('ipa') or ''}")
             fn = hashlib.sha1(sig.encode()).hexdigest()[:12] + ".mp3"
             path = os.path.join(out, fn)
             if os.path.exists(path): reused += 1
+            elif time.time() - start > budget:
+                if old.get(job["key"]) and os.path.exists(os.path.join(out, old[job["key"]])): amap[job["key"]] = old[job["key"]]; kept += 1
+                continue
             else:
                 synth(job, path); made += 1
                 if made % 25 == 0: print(f"  {made} generated…", flush=True)
@@ -291,7 +304,8 @@ def main():
         with open(os.path.join(ROOT, cfg["map"]), "w", encoding="utf-8") as f:
             f.write(cfg["head"] + "\nwindow." + cfg["var"] + " = " + json.dumps(amap, ensure_ascii=False, separators=(",", ":")) + ";\n")
         print(f"{name}: {len(amap)} items")
-    print(f"generated {made}, reused {reused}")
+    print(f"generated {made}, reused {reused}, kept for the next run {kept}")
+    if kept: print("NOT FINISHED: run the workflow again to make the remaining recordings.")
     if FALLBACKS:
         print(f"WARNING: {len(FALLBACKS)} recordings use a replacement voice (not available in region {REGION}):")
         for x in FALLBACKS[:40]: print("  " + x)
