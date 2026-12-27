@@ -100,8 +100,8 @@
   const FAM_ORDER = ["choice", "gaps", "write", "errors", "dialogue", "mixed", "passage"];
   /* Exercise headers (shared vocabulary in assets/js/exercises.js): TYPE · Title · Instruction */
   const EX = window.DojoEx;
-  const ITEM_TYPE = { mc: "mc", tense: "mc", gap: "gaps", comp: "gaps", context: "gaps", trans: "transform", ita: "translation", build: "building", order: "building", error: "errors", judge: "errors", dialogue: "gapDialogue", halves: "matching", passage: "gapText" };
-  const TYPE_ORDER = ["mc", "gaps", "transform", "translation", "building", "errors", "gapDialogue", "matching", "mixed", "gapText", "test"];
+  const ITEM_TYPE = { mc: "mc", tense: "mc", gap: "gaps", comp: "gaps", context: "gaps", trans: "transform", ita: "translation", build: "building", order: "wordOrder", error: "errors", judge: "errors", dialogue: "gapDialogue", halves: "matching", passage: "gapText" };
+  const TYPE_ORDER = ["mc", "gaps", "transform", "translation", "wordOrder", "building", "errors", "gapDialogue", "matching", "mixed", "gapText", "test"];
   const VT_INSTR = {
     mc: "Choose the correct option to complete each sentence.",
     gaps: "Complete the sentences with the correct form of the verbs in brackets.",
