@@ -230,9 +230,22 @@
   const onLevel = draw => $("#skLevels").addEventListener("click", e => { const b = e.target.closest("[data-level]"); if (b) { filter.level = b.dataset.level; draw(); } });
   // the Speaking tasks are built by b2.js, which gives them ready for the lists: { level, href, title, type, tag, time }
   const tasksOf = k => k === "speaking" ? window.SkillsB2.speaking : TASKS.filter(t => t.skill === k);
+  // the type of a task is the heading of its group, so the row shows only the topic
   const skillRow = t => window.Dojo.row(t.href
-    ? { href: t.href, title: esc(t.title), notr: true, sub: esc(t.type), meta: `<span class="sk-exam" translate="no">${esc(t.tag)}</span>${ICON.clock}${t.time} min` }
-    : { href: `#t-${t.id}`, title: esc(t.title), notr: true, sub: `${esc(typeLabel(t))} · ${esc(t.topic)}`, meta: `${examTag(t)}${ICON.clock}${t.time} min` });
+    ? { href: t.href, title: esc(t.title), notr: true, meta: `<span class="sk-exam" translate="no">${esc(t.tag)}</span>${ICON.clock}${t.time} min` }
+    : { href: `#t-${t.id}`, title: esc(t.title), notr: true, sub: esc(t.topic), meta: `${examTag(t)}${ICON.clock}${t.time} min` });
+  /* Inside each level the tasks are grouped by type, in the order of the exam parts (Part 1, Part 2 …);
+     tasks that belong to no exam part come after them. */
+  const typeOf = t => t.href ? t.type : typeLabel(t);
+  const partNo = t => { const m = t.href ? /Part (\d+)/.exec(t.tag || "") : /(\d+)$/.exec(t.part || ""); return m && (t.href || partOf(t)) ? +m[1] : 99; };
+  function grouped(list) {
+    const order = list.map((t, i) => ({ t, i, p: partNo(t), k: typeOf(t) }));
+    const first = {}; order.forEach(o => { const g = o.p + "|" + o.k; if (!(g in first)) first[g] = o.i; });
+    order.sort((a, b) => a.p - b.p || first[a.p + "|" + a.k] - first[b.p + "|" + b.k] || a.i - b.i);
+    const groups = [];
+    order.forEach(o => { const g = groups[groups.length - 1]; if (g && g.p === o.p && g.k === o.k) g.items.push(o.t); else groups.push({ p: o.p, k: o.k, items: [o.t] }); });
+    return groups.map(g => `<h4 class="ty-head">${esc(g.k.replace(/^[A-Z][a-z]+( of English)? – /, "").replace(/^./, c => c.toUpperCase()))}${g.p < 99 ? ` <span>Part ${g.p}</span>` : ""}</h4>${window.Dojo.list(g.items.map(skillRow))}`).join("");
+  }
   function renderSkill(k) {
     if (k === "speaking") window.SkillsB2.seen(true);
     const desc = (SKILLS.find(s => s[0] === k) || [])[2] || "";
@@ -241,7 +254,7 @@
       drawLevels();
       $("#skList").innerHTML = LEVELS.filter(l => ts.some(t => t.level === l)).map(l => `
         <div class="lv-head">${chip(l)}</div>
-        ${window.Dojo.list(ts.filter(t => t.level === l).map(skillRow))}`).join("")
+        ${grouped(ts.filter(t => t.level === l))}`).join("")
         || `<div class="card empty"><h3>No tasks at this level yet</h3>New tasks are added regularly.</div>`;
     };
     view().innerHTML = `<div class="vhead"><h2>${skillName(k)}</h2><p>${desc}</p></div>
