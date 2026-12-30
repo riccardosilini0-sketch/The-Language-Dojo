@@ -1,35 +1,6 @@
-/* Adjectives and Adverbs — the adverbs (December 2026): forming adverbs, adjective or adverb, place and time,
-   frequency and word order (moved here from lessons-2.js), degree, comment and focus. Same lesson format as lessons.js. */
-
-L({ id: "adv-form", group: "adverbs", belt: 1, title: "Forming adverbs: slowly, happily, well", short: "Adjective + -ly, the spelling changes, and the adverbs without -ly",
-  intro: "Adverbs of manner say how something happens. Most of them are an adjective + [-ly]: slow → [slowly]. A few change their spelling, and a few have no -ly at all.",
-  table: [["Adjective", "Rule", "Adverb"],
-    ["slow, quick, careful", "+ -ly", "slowly, quickly, carefully"],
-    ["happy, easy, angry", "consonant + y → -ily", "happily, easily, angrily"],
-    ["gentle, terrible, simple", "-le → -ly", "gently, terribly, simply"],
-    ["basic, dramatic", "-ic → -ically", "basically, dramatically"],
-    ["full, true", "special spelling", "fully, truly"],
-    ["good", "irregular", "well"],
-    ["fast, hard, late, early", "the same as the adjective", "fast, hard, late, early"]],
-  form: [
-    "An adverb of manner goes after the verb, or after the verb and its object: She speaks [slowly]. · He closed the door [quietly].",
-    "Careful + -ly has two l: care[fully]. The same happens with every adjective in -ful: beauti[fully], hope[fully].",
-    "Some words in -ly are adjectives, not adverbs: friendly, lovely, lonely, silly, ugly. They have no adverb, so we say [in a friendly way]: She smiled at me [in a friendly way]."
-  ],
-  uses: [
-    ["How someone does something", "", [["Please drive [carefully].", "Per favore, guida con prudenza."], ["The children were playing [happily] in the garden.", "I bambini giocavano felici in giardino."]]],
-    ["Good → well", "", [["She's a [good] singer: she sings [well].", "È una brava cantante: canta bene."]]],
-    ["The same form as the adjective", "", [["It's a [fast] train: it goes very [fast].", "È un treno veloce: va molto veloce."], ["He's a [hard] worker: he works [hard].", "È un gran lavoratore: lavora sodo."]]]
-  ],
-  mistakes: [
-    ["He speaks very slow.", "He speaks very slowly.", "Verb + adverb: [slowly]."],
-    ["She sings very good.", "She sings very well.", "good → [well]."],
-    ["I did the test easyly.", "I did the test easily.", "y → [-ily]: easily."],
-    ["He drives fastly.", "He drives fast.", "Fast is already an adverb: [fast]."],
-    ["She smiled friendly.", "She smiled in a friendly way.", "Friendly is an adjective: [in a friendly way]."]
-  ],
-  task: ["Think of five people you know. Write a sentence about how each of them does something, with an adverb of manner.",
-    ["My dad drives carefully.", "My sister speaks English fluently.", "My grandma cooks really well.", "My best friend always walks fast.", "My little brother plays the piano terribly!"]] });
+/* Adjectives and Adverbs — the adverbs (December 2026): adjective or adverb, place and time,
+   frequency and word order (moved here from lessons-2.js), degree, comment and focus. Forming adverbs is in lessons.js,
+   before the comparative of adverbs. Same lesson format as lessons.js. */
 
 L({ id: "adv-manner", group: "adverbs", belt: 2, title: "Adjective or adverb?", short: "She looks happy · she smiled happily · hard or hardly?",
   intro: "An adjective describes a person or a thing; an adverb describes an action. After a few verbs, though, English uses an adjective, because they describe the subject and not the action.",

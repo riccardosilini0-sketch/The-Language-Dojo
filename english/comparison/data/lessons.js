@@ -6,7 +6,7 @@
    and adverbs (lessons-2.js) come after the path. Quantifiers have their own section: english/quantifiers. */
 window.GL = { lessons: [], batteries: [] };
 GL.config = {
-  intro: "Comparatives and superlatives step by step. First the comparative of superiority (taller than), then equality (as tall as) and inferiority (not as tall as, less expensive than), each one with adjectives, then adverbs, then nouns and verbs. The superlative follows the same order, and the last two lessons show how to measure a difference and describe a change. Then come other key points about adjectives, a path through the adverbs (how they are formed, adjective or adverb, place and time, frequency and word order, degree, comment and focus) and a review that puts everything together.",
+  intro: "Comparatives and superlatives step by step. First the comparative of superiority (taller than), then equality (as tall as) and inferiority (not as tall as, less expensive than), each one with adjectives, then adverbs, then nouns and verbs. How adverbs are formed comes just before the comparative of adverbs. The superlative follows the same order, and the last two lessons show how to measure a difference and describe a change. Then come other key points about adjectives, a path through the adverbs (adjective or adverb, place and time, frequency and word order, degree, comment and focus) and a review that puts everything together.",
   lessonsLead: "Follow the lessons in order: each one adds a single step to the one before.",
   lessonMap: false,
   groups: [
@@ -70,6 +70,36 @@ L({ id: "more-adj", group: "superiority", belt: 1, title: "Superiority with adje
   ],
   task: ["Compare yourself with a person in your family in five sentences. Use at least three different comparatives.",
     ["My sister Giulia is older than me: she's seventeen.", "She's taller than me, but I'm faster at running.", "She's more patient than me, especially with our little brother.", "I'm better at maths, but she's better at languages.", "Her room is tidier than mine!"]] });
+
+L({ id: "adv-form", group: "superiority", belt: 1, title: "Forming adverbs: slowly, happily, well", short: "Adjective + -ly, the spelling changes, and the adverbs without -ly",
+  intro: "Adverbs of manner say how something happens. Most of them are an adjective + [-ly]: slow → [slowly]. A few change their spelling, and a few have no -ly at all.",
+  table: [["Adjective", "Rule", "Adverb"],
+    ["slow, quick, careful", "+ -ly", "slowly, quickly, carefully"],
+    ["happy, easy, angry", "consonant + y → -ily", "happily, easily, angrily"],
+    ["gentle, terrible, simple", "-le → -ly", "gently, terribly, simply"],
+    ["basic, dramatic", "-ic → -ically", "basically, dramatically"],
+    ["full, true", "special spelling", "fully, truly"],
+    ["good", "irregular", "well"],
+    ["fast, hard, late, early", "the same as the adjective", "fast, hard, late, early"]],
+  form: [
+    "An adverb of manner goes after the verb, or after the verb and its object: She speaks [slowly]. · He closed the door [quietly].",
+    "Careful + -ly has two l: care[fully]. The same happens with every adjective in -ful: beauti[fully], hope[fully].",
+    "Some words in -ly are adjectives, not adverbs: friendly, lovely, lonely, silly, ugly. They have no adverb, so we say [in a friendly way]: She smiled at me [in a friendly way]."
+  ],
+  uses: [
+    ["How someone does something", "", [["Please drive [carefully].", "Per favore, guida con prudenza."], ["The children were playing [happily] in the garden.", "I bambini giocavano felici in giardino."]]],
+    ["Good → well", "", [["She's a [good] singer: she sings [well].", "È una brava cantante: canta bene."]]],
+    ["The same form as the adjective", "", [["It's a [fast] train: it goes very [fast].", "È un treno veloce: va molto veloce."], ["He's a [hard] worker: he works [hard].", "È un gran lavoratore: lavora sodo."]]]
+  ],
+  mistakes: [
+    ["He speaks very slow.", "He speaks very slowly.", "Verb + adverb: [slowly]."],
+    ["She sings very good.", "She sings very well.", "good → [well]."],
+    ["I did the test easyly.", "I did the test easily.", "y → [-ily]: easily."],
+    ["He drives fastly.", "He drives fast.", "Fast is already an adverb: [fast]."],
+    ["She smiled friendly.", "She smiled in a friendly way.", "Friendly is an adjective: [in a friendly way]."]
+  ],
+  task: ["Think of five people you know. Write a sentence about how each of them does something, with an adverb of manner.",
+    ["My dad drives carefully.", "My sister speaks English fluently.", "My grandma cooks really well.", "My best friend always walks fast.", "My little brother plays the piano terribly!"]] });
 
 L({ id: "more-adv", group: "superiority", belt: 2, title: "Superiority with adverbs", short: "faster, more carefully, better than",
   intro: "Adverbs say how, when or how often we do something. They form the comparative like adjectives: adverbs that have the same form as the adjective take [-er], adverbs in [-ly] take [more], and a few are irregular.",
