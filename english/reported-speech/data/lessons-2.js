@@ -3,6 +3,12 @@ GL.config.levels[5] = "More reporting verbs and their patterns: blame for, warn 
 
 L({ id: "no-change", group: "statements", belt: 4, title: "When the tenses don't change", short: "She says she's tired · He said the Earth goes round the Sun",
   intro: "Backshift is not automatic. The tense [doesn't need to change] when the reporting verb is in the present, when the information is still true, and with some modal verbs. Knowing when you can keep the tense makes your reports more natural.",
+  pattern: { key: {"k": "reporting verb", "w": "reported verb"},
+    rows: [
+      ["reporting verb in the present", "{k:says · tells} … {w:same tense}", "She {k:says} she {w:is} tired."],
+      ["still true", "{k:said} … {w:same tense or backshift}", "He {k:said} he {w:lives} in Rome."],
+      ["general truths", "{k:said} … {w:present}", "The teacher {k:said} that water {w:boils} at 100°C."],
+      ["modals and past perfect", "{k:said} … {w:would · could · might · had done}", "She {k:said} she {w:might} come."]] },
   form: [
     "Reporting verb in the present (says, tells, thinks, has said): no change: ‘I'm tired.’ → She [says] she [is] tired.",
     "Still true now: the change is optional: ‘I live in Rome.’ → He said he [lives / lived] in Rome (he still lives there).",
@@ -38,6 +44,14 @@ L({ id: "no-change", group: "statements", belt: 4, title: "When the tenses don't
 
 L({ id: "verbs-c1", group: "questions", belt: 5, title: "More reporting verbs and their patterns", short: "Blame for, warn against, insist that, recommend that",
   intro: "At B2–C1 level, a good report uses the verb that best describes what the person did (complained, admitted, warned) instead of always said. Each verb has its own [pattern], which must be learnt with the verb.",
+  pattern: { key: {"k": "reporting verb", "w": "person", "l": "what follows"},
+    rows: [
+      ["verb + that", "{k:complain · explain · point out} {l:that + clause}", "She {k:complained} {l:that the food was cold}."],
+      ["verb + person + preposition + -ing", "{k:blame · accuse · congratulate} {w:person} {l:for · of · on + -ing}", "They {k:blamed} {w:him} {l:for losing} the match."],
+      ["verb + preposition + -ing", "{k:apologise · insist · object} {l:for · on · to + -ing}", "He {k:insisted} {l:on paying}."],
+      ["verb + -ing or that", "{k:admit · deny} {l:-ing · that + clause}", "She {k:denied} {l:breaking} it."],
+      ["verb + that + base form", "{k:suggest · recommend · insist} {l:that + subject + base form}", "I {k:suggest} {l:that he apply} now."],
+      ["verb + person + to", "{k:urge · beg · persuade} {w:person} {l:to + verb}", "They {k:urged} {w:us} {l:to leave}."]] },
   form: [
     "Verb + that + clause: [admit, complain, explain, insist, point out, claim, boast]: He [complained that] the room was cold.",
     "Verb + (somebody) + preposition + -ing: [blame sb for], [accuse sb of], [congratulate sb on], [thank sb for], [warn sb against], [apologise for], [insist on], [object to].",

@@ -220,7 +220,9 @@
   const PROLES = ["k", "w", "l", "x"];
   const pmark = (s, c) => esc(s).replace(/\{([kwlx]):([^}]*)\}/g, (m, r, t) => `<span class="${c} ${c}-${r}">${t}</span>`).replace(/<\/span><span class="pc /g, '</span><span class="pc glue ');
   function patternTable(p) {
-    const used = PROLES.filter(r => p.rows.some(row => row.join(" ").includes("{" + r + ":")) && p.key && p.key[r]);
+    // the legend follows the order in which the colours first appear in the formulas
+    const all = p.rows.map(r => r[1] + " " + r[2]).join(" "), first = r => { const i = all.indexOf("{" + r + ":"); return i < 0 ? 1e9 : i; };
+    const used = PROLES.filter(r => first(r) < 1e9 && p.key && p.key[r]).sort((a, b) => first(a) - first(b));
     return `<div class="pat" translate="no"><div class="pat-key">${used.map(r => `<span class="pk"><i class="pc-${r}"></i>${esc(p.key[r])}</span>`).join("")}</div>
       <div class="pat-rows">${p.rows.map(([lab, f, ex]) => `<div class="pat-row"><span class="pat-lab">${esc(lab)}</span><span class="pat-f">${pmark(f, "pc")}</span><span class="pat-ex">${pmark(ex, "pe")}</span></div>`).join("")}</div></div>`;
   }

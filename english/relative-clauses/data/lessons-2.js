@@ -3,10 +3,13 @@ GL.config.levels[5] = "Participle clauses (the man sitting there), all of which,
 
 L({ id: "participle", group: "more", belt: 5, title: "Shortened relative clauses", short: "The girl sitting next to me · a book written in 1850 · the first to arrive",
   intro: "In written English and in exams, a defining relative clause can often be shortened with a [participle] or an [infinitive]: we leave out the pronoun and the auxiliary. The result is more concise and more formal.",
+  pattern: { key: {"w": "noun", "k": "participle or infinitive", "x": "rest"},
+    rows: [
+      ["active meaning", "{w:noun} {k:-ing} {x:…}", "the {w:man} {k:waiting} {x:outside}"],
+      ["passive meaning", "{w:noun} {k:past participle} {x:…}", "the {w:photos} {k:taken} {x:in Paris}"],
+      ["after the first, the last, the only, next", "{w:the first + noun} {k:to + verb} {x:…}", "{w:the first woman} {k:to fly} {x:alone}"],
+      ["passive infinitive", "{w:noun} {k:to be + past participle}", "the next {w:match} {k:to be played}"]] },
   form: [
-    "Active meaning: [-ing] participle: The girl [who is sitting] next to me → The girl [sitting] next to me. · People [who live] here → People [living] here.",
-    "Passive meaning: [past participle]: The book [which was written] in 1850 → The book [written] in 1850. · Cars [that are made] in Italy → Cars [made] in Italy.",
-    "After the first, the last, the only, the next and superlatives: [to]-infinitive: She was [the first person who arrived] → She was [the first person to arrive].",
     "Passive infinitive: the next match [to be played] · the last decision [to be taken].",
     "Not possible with a different subject or with a single past action: The man [who called] yesterday was my uncle (not ~~the man calling yesterday~~)."
   ],
@@ -37,9 +40,12 @@ L({ id: "participle", group: "more", belt: 5, title: "Shortened relative clauses
 
 L({ id: "quantifier-which", group: "more", belt: 5, title: "Some of whom, all of which", short: "I have two sisters, both of whom live in Rome",
   intro: "In non-defining clauses we can combine a quantifier with [of whom] (people) or [of which] (things). These structures are formal and very useful in writing, because they join two sentences in one.",
+  pattern: { key: {"w": "noun", "k": "quantifier + of whom / of which", "x": "verb"},
+    rows: [
+      ["people", "{w:noun}, {k:some · all · both of whom} {x:verb}", "I have two {w:cousins}, {k:both of whom} {x:live in Milan}."],
+      ["things", "{w:noun}, {k:none · most · many of which} {x:verb}", "We saw five {w:films}, {k:none of which} {x:were good}."],
+      ["a whole idea", "{w:sentence}, {k:which} {x:verb}", "{w:He lost his keys again}, {k:which} {x:made his mum angry}."]] },
   form: [
-    "Quantifier + [of whom] for people: I have two brothers, [both of whom] are doctors.",
-    "Quantifier + [of which] for things: She bought three books, [none of which] she has read.",
     "Quantifiers: [all, both, some, many, most, none, neither, a few, several, half, one, two], [the majority], [each].",
     "Commas: this is a non-defining clause, so there is a comma before it.",
     "Never [of them] or [of who]: ~~both of them are doctors~~ (two sentences), ~~some of who~~.",

@@ -21,9 +21,13 @@ const L = x => GL.lessons.push(x);
 /* ============================== REPORTING STATEMENTS ============================== */
 L({ id: "say-tell", group: "statements", belt: 3, title: "Say and tell; pronouns, time and place", short: "She said (that)… · He told me (that)… · today → that day",
   intro: "To report what someone said we normally use [say] or [tell]. Pronouns, possessives and words of time and place change to fit the new point of view.",
+  pattern: { key: {"x": "subject", "k": "say / tell", "w": "person", "l": "that + clause"},
+    rows: [
+      ["say", "{x:subject} {k:said} ({l:that}) + clause", "{x:She} {k:said} {l:that} she was tired."],
+      ["say + to + person", "{x:subject} {k:said to} {w:person} {l:that} + clause", "{x:He} {k:said to} {w:me} {l:that} he was late."],
+      ["tell + person", "{x:subject} {k:told} {w:person} ({l:that}) + clause", "{x:She} {k:told} {w:me} {l:that} she was tired."],
+      ["pronouns change", "‘{x:I} … {x:my} …’ → {x:she} … {x:her} …", "‘{x:I} love {x:my} job.’ → Anna said {x:she} loved {x:her} job."]] },
   form: [
-    "[say] (+ that) + clause: She [said] (that) she was tired. With a person: [say to] someone: He said [to me] that…",
-    "[tell] + person (+ that) + clause: She [told me] (that) she was tired. Tell always needs the person: ~~She told that…~~",
     "That is optional, and very often left out in speaking.",
     "Pronouns and possessives change: ‘[I] love [my] job,’ said Anna. → Anna said [she] loved [her] job.",
     "Time and place words change when the report is made later or somewhere else: now → [then], today → [that day], tomorrow → [the next day], yesterday → [the day before], next week → [the following week], ago → [before], here → [there], this → [that]."
@@ -53,14 +57,14 @@ L({ id: "say-tell", group: "statements", belt: 3, title: "Say and tell; pronouns
 
 L({ id: "tenses", group: "statements", belt: 3, title: "Tense changes in reported speech", short: "‘I'm tired’ → She said she was tired",
   intro: "When the reporting verb is in the past (said, told), the tense of the reported verb usually moves one step back into the past: this is called [backshift]. Italian does something very similar (‘sono stanco’ → ha detto che era stanco).",
+  pattern: { key: {"w": "direct speech", "k": "reported speech"},
+    rows: [
+      ["present → past", "{w:present simple · continuous} → {k:past simple · continuous}", "‘I {w:like} it.’ → She said she {k:liked} it."],
+      ["past and present perfect → past perfect", "{w:past simple · present perfect} → {k:past perfect}", "‘I {w:lost} it.’ → She said she {k:had lost} it."],
+      ["continuous → past perfect continuous", "{w:past continuous · present perfect continuous} → {k:past perfect continuous}", "‘I {w:was sleeping}.’ → He said he {k:had been sleeping}."],
+      ["modals", "{w:will · can · may · must} → {k:would · could · might · had to}", "‘I{w:'ll} help.’ → She said she {k:would} help."],
+      ["no change", "{w:past perfect · would · could · should · might} → {k:no change}", "‘I {w:could} help.’ → She said she {k:could} help."]] },
   form: [
-    "present simple → [past simple]: ‘I [live] in Rome.’ → She said she [lived] in Rome.",
-    "present continuous → [past continuous]: ‘I'm [working].’ → He said he [was working].",
-    "past simple / present perfect → [past perfect]: ‘I [saw] it.’ / ‘I've [seen] it.’ → She said she [had seen] it.",
-    "present perfect continuous / past continuous → [past perfect continuous]: ‘I've been [waiting].’ → She said she [had been waiting].",
-    "am / is / are going to → [was / were going to]; have to → [had to]; shall → [should] (offers and suggestions).",
-    "will → [would]; can → [could]; may → [might]; must → [had to] (or must).",
-    "Past perfect, would, could, should, might don't change.",
     "No change is necessary when the reporting verb is in the present (She [says] she [is] tired), or when the situation is still true: He said he [lives / lived] in Milan (he still does)."
   ],
   shift: true,
@@ -100,19 +104,16 @@ L({ id: "tenses", group: "statements", belt: 3, title: "Tense changes in reporte
 /* ============================== QUESTIONS, ORDERS AND REPORTING VERBS ============================== */
 L({ id: "questions", group: "questions", belt: 4, title: "Reported questions", short: "He asked me where I lived · She asked if I was ready",
   intro: "In reported questions the word order is the same as in a statement (subject + verb), and there is no do, does or did and no question mark. Tenses change as in reported statements.",
+  pattern: { key: {"k": "asked + question word / if", "x": "subject", "w": "verb"},
+    rows: [
+      ["wh- questions", "{k:asked} (me) {k:question word} {x:subject} {w:verb}", "He {k:asked} me {k:where} {x:I} {w:lived}."],
+      ["yes / no questions", "{k:asked} (me) {k:if · whether} {x:subject} {w:verb}", "She {k:asked} {k:if} {x:I} {w:was} ready."],
+      ["no do, does, did", "{k:asked} {k:what} {x:subject} {w:had + past participle}", "She {k:asked} me {k:what} {x:I} {w:had bought}."],
+      ["polite, in the present", "{k:Can you tell me} {k:where} {x:subject} {w:verb}?", "{k:Can you tell me} {k:where} {x:the station} {w:is}?"]] },
   form: [
-    "Wh- questions: [asked] + question word + subject + verb: ‘Where do you live?’ → He asked me [where I lived].",
-    "Yes / no questions: [if] or [whether] + subject + verb: ‘Are you ready?’ → She asked [if I was ready].",
-    "No do / does / did: ‘What did you buy?’ → She asked me [what I had bought] (not ~~what did I buy~~).",
     "No question mark at the end.",
     "Polite indirect questions in the present follow the same order: Can you tell me [where the station is]? Do you know [if the shop is open]?"
   ],
-  table: [["Direct question", "Reported question"],
-    ["‘Where do you live?’", "He asked me where I lived."],
-    ["‘What are you doing?’", "She asked me what I was doing."],
-    ["‘Have you seen Tom?’", "He asked if I had seen Tom."],
-    ["‘Will you help me?’", "She asked whether I would help her."],
-    ["‘Can you swim?’", "He asked if I could swim."]],
   uses: [
     ["Wh- questions", "", [["‘How old are you?’ → She asked me [how old I was].", "«Quanti anni hai?» → Mi ha chiesto quanti anni avevo."], ["‘Why did you leave?’ → He asked [why I had left].", "«Perché te ne sei andato?» → Mi ha chiesto perché me ne ero andato."]]],
     ["Yes / no questions", "", [["‘Do you like jazz?’ → He asked me [if I liked] jazz.", "«Ti piace il jazz?» → Mi ha chiesto se mi piaceva il jazz."], ["‘Is it raining?’ → She asked [whether it was] raining.", "«Piove?» → Ha chiesto se pioveva."]]],
@@ -133,9 +134,15 @@ L({ id: "questions", group: "questions", belt: 4, title: "Reported questions", s
 
 L({ id: "orders-verbs", group: "questions", belt: 4, title: "Orders, requests and reporting verbs", short: "She told me to wait · He promised to call · She suggested going",
   intro: "Orders and requests are reported with [tell] / [ask] + person + [to]-infinitive. Many other reporting verbs (promise, offer, advise, suggest, apologise…) summarise what someone said, each with its own pattern.",
+  pattern: { key: {"k": "reporting verb", "w": "person", "l": "what follows"},
+    rows: [
+      ["orders", "{k:told} {w:person} {l:(not) to + verb}", "She {k:told} {w:me} {l:to sit} down."],
+      ["requests", "{k:asked} {w:person} {l:(not) to + verb}", "He {k:asked} {w:me} {l:to close} the door."],
+      ["verb + to", "{k:agree · offer · promise · refuse} {l:to + verb}", "He {k:promised} {l:to call} me."],
+      ["verb + person + to", "{k:advise · remind · warn} {w:person} {l:to + verb}", "She {k:advised} {w:me} {l:to rest}."],
+      ["verb + -ing", "{k:suggest · admit · deny} {l:-ing}", "He {k:suggested} {l:going} by train."],
+      ["verb + preposition + -ing", "{k:apologise for · insist on} {l:-ing}", "He {k:apologised for} {l:being} late."]] },
   form: [
-    "Orders: [tell] + person + ([not]) [to] + verb: ‘Sit down!’ → She told me [to sit] down. ‘Don't shout!’ → He told us [not to shout].",
-    "Requests: [ask] + person + ([not]) [to] + verb: ‘Please close the door.’ → He asked me [to close] the door.",
     "Verb + to: [agree, offer, promise, refuse, threaten]: He [promised to] call me.",
     "Verb + person + to: [advise, remind, warn, encourage, invite, persuade]: She [advised me to] rest.",
     "Verb + -ing: [suggest, admit, deny]: He [suggested going] by train. She [denied taking] the money.",

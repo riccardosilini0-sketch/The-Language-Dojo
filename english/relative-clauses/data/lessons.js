@@ -20,18 +20,16 @@ const L = x => GL.lessons.push(x);
 /* ============================== DEFINING RELATIVE CLAUSES ============================== */
 L({ id: "who-which", group: "defining", belt: 2, title: "Who, which, that", short: "The man who lives next door · The book which / that I bought",
   intro: "A defining relative clause says which person or thing we mean. Without it the sentence is incomplete or unclear. The relative pronoun is [who] for people, [which] for things and animals, and [that] for both.",
+  pattern: { key: {"w": "noun", "k": "relative pronoun", "x": "rest of the clause"},
+    rows: [
+      ["people", "{w:person} {k:who · that} {x:verb …}", "The {w:man} {k:who} {x:called you} is my uncle."],
+      ["things and animals", "{w:thing} {k:which · that} {x:verb …}", "The {w:bus} {k:that} {x:goes to the airport} is the 52."],
+      ["the pronoun as object", "{w:noun} {k:who · which · that} {x:subject + verb}", "The {w:cake} {k:that} {x:you made} was delicious."]] },
   form: [
-    "People: [who] or [that]: The girl [who / that] sits next to me is from Spain.",
-    "Things and animals: [which] or [that]: The bus [which / that] goes to the airport is the 52. That is more common in speaking.",
     "The relative pronoun replaces the subject or the object: do not repeat it: The film [that] I saw ~~it~~ was great.",
     "No commas in defining relative clauses.",
     "Italian ‘che’ = who / which / that; ‘il quale’ is not used in everyday English."
   ],
-  table: [["For", "Relative pronoun", "Example"],
-    ["people", "who, that", "The man who called you is my uncle."],
-    ["things, animals", "which, that", "The phone which I bought is broken."],
-    ["the subject of the clause", "who / which / that + verb", "The woman who works here is very kind."],
-    ["the object of the clause", "who / which / that + subject + verb", "The cake that you made was delicious."]],
   uses: [
     ["People", "", [["The boy [who] won the race is my cousin.", "Il ragazzo che ha vinto la gara è mio cugino."], ["I've got a friend [who] speaks five languages.", "Ho un amico che parla cinque lingue."]]],
     ["Things and animals", "", [["This is the book [which] changed my life.", "Questo è il libro che mi ha cambiato la vita."], ["We've got a dog [that] loves water.", "Abbiamo un cane che adora l'acqua."]]],
@@ -53,15 +51,14 @@ L({ id: "who-which", group: "defining", belt: 2, title: "Who, which, that", shor
 
 L({ id: "omit", group: "defining", belt: 3, title: "Leaving out who, which and that", short: "The film (that) I saw · The man (who) I met",
   intro: "In defining relative clauses, we can leave out who, which or that when it is the [object] of the clause. When it is the [subject], we must keep it.",
+  pattern: { key: {"w": "noun", "k": "relative pronoun", "x": "rest of the clause"},
+    rows: [
+      ["object: you can leave it out", "{w:noun} ({k:that}) {x:subject + verb}", "The {w:book} ({k:that}) {x:I'm reading} is great."],
+      ["subject: you must keep it", "{w:noun} {k:who · which · that} {x:verb}", "The {w:man} {k:who} {x:lives next door} is a pilot."]] },
   form: [
-    "Object pronoun: it can be left out: The book [(that)] I'm reading is great. The people [(who)] we met were friendly.",
     "How to recognise it: after the pronoun there is a new subject (I, we, my sister…).",
-    "Subject pronoun: it cannot be left out: The man [who] lives next door is a pilot (not ~~The man lives next door is a pilot~~).",
     "Leaving out the pronoun is very common in speaking and informal writing."
   ],
-  table: [["Function", "Can you leave it out?", "Example"],
-    ["subject (+ verb)", "no", "The girl who called is my sister."],
-    ["object (+ subject + verb)", "yes", "The girl (who) I called is my sister."]],
   uses: [
     ["Object: optional", "", [["The pizza [(that)] we had last night was amazing.", "La pizza che abbiamo mangiato ieri sera era buonissima."], ["Who's the girl [(who)] you were talking to?", "Chi è la ragazza con cui stavi parlando?"]]],
     ["Subject: necessary", "", [["The bus [that] stops here goes to the hospital.", "L'autobus che ferma qui va all'ospedale."], ["I know someone [who] can help you.", "Conosco qualcuno che può aiutarti."]]]
@@ -80,11 +77,13 @@ L({ id: "omit", group: "defining", belt: 3, title: "Leaving out who, which and t
 
 L({ id: "whose-where", group: "defining", belt: 3, title: "Whose, where, when, why", short: "The boy whose dad is a pilot · The town where I was born",
   intro: "[whose] shows possession; [where] refers to a place, [when] to a time and [why] to a reason.",
+  pattern: { key: {"w": "noun", "k": "relative word", "x": "rest of the clause"},
+    rows: [
+      ["possession", "{w:noun} {k:whose} + noun {x:verb …}", "the {w:man} {k:whose} car {x:was stolen}"],
+      ["a place", "{w:place} {k:where} {x:subject + verb}", "the {w:hotel} {k:where} {x:we stayed}"],
+      ["a time", "{w:time} {k:when} {x:subject + verb}", "the {w:year} {k:when} {x:I was born}"],
+      ["a reason", "{w:the reason} {k:why} {x:subject + verb}", "{w:the reason} {k:why} {x:she left}"]] },
   form: [
-    "[whose] + noun (possession), for people and things: The girl [whose] bike was stolen is very upset. (= her bike)",
-    "[where] = in / at which (places): That's the café [where] we met.",
-    "[when] = the time at which: I remember the day [when] I got my first phone.",
-    "[the reason why]: That's [the reason why] I'm late.",
     "Whose is not who's: [whose] = di cui / il cui; [who's] = who is / who has."
   ],
   table: [["Word", "Refers to", "Example", "Italian"],
@@ -112,10 +111,12 @@ L({ id: "whose-where", group: "defining", belt: 3, title: "Whose, where, when, w
 /* ============================== NON-DEFINING CLAUSES AND MORE ============================== */
 L({ id: "non-defining", group: "more", belt: 4, title: "Non-defining relative clauses", short: "My brother, who lives in Rome, is a chef",
   intro: "A non-defining relative clause adds extra information about someone or something we have already identified. The sentence is complete without it. It goes between commas.",
+  pattern: { key: {"w": "noun", "k": "relative pronoun", "x": "extra information"},
+    rows: [
+      ["people", "{w:noun}, {k:who} {x:…},", "My {w:sister}, {k:who} {x:lives in London}, is a nurse."],
+      ["things", "{w:noun}, {k:which} {x:…},", "The {w:cake}, {k:which} {x:my mum made}, was delicious."],
+      ["a whole sentence", "{w:sentence}, {k:which} {x:…}", "{w:He passed all his exams}, {k:which} {x:surprised everyone}."]] },
   form: [
-    "Commas before (and after) the clause: My sister[,] who lives in London[,] is a nurse.",
-    "Pronouns: [who] for people, [which] for things, [whose], [where], [when]. Never [that].",
-    "The pronoun can never be left out, even when it is the object: The cake, [which] my mum made, was delicious.",
     "[which] can refer to a whole sentence: He passed all his exams, [which] surprised everyone.",
     "Non-defining clauses are typical of written English; in speaking we often use two sentences."
   ],
@@ -143,16 +144,14 @@ L({ id: "non-defining", group: "more", belt: 4, title: "Non-defining relative cl
 
 L({ id: "prep-what", group: "more", belt: 4, title: "Prepositions in relative clauses; what", short: "The person I spoke to · the person to whom I spoke · what I need",
   intro: "When a relative pronoun is the object of a preposition, the preposition usually goes at the end of the clause in everyday English. In formal English it goes before [which] or [whom]. [what] means ‘the thing(s) that’.",
+  pattern: { key: {"w": "noun", "k": "relative word", "l": "preposition", "x": "clause"},
+    rows: [
+      ["informal: preposition at the end", "{w:noun} ({k:who · that}) {x:subject + verb} {l:preposition}", "the {w:girl} {x:I was talking} {l:to}"],
+      ["formal: preposition first", "{w:noun} {l:preposition} {k:whom · which} {x:subject + verb}", "the {w:person} {l:to} {k:whom} {x:I spoke}"],
+      ["the thing that", "{k:What} {x:subject + verb} …", "{k:What} {x:I need} is a holiday."]] },
   form: [
-    "Informal: preposition at the end: the girl [(who)] I was talking [to] · the town [(that)] I come [from].",
-    "Formal: preposition + [which / whom]: the person [to whom] I spoke · the town [from which] I come. Never preposition + that or who.",
-    "[what] = the thing that / the things that: [What] I need is a holiday. I don't understand [what] you mean.",
     "What is never used after a noun: the thing [that] I need (not ~~the thing what I need~~)."
   ],
-  table: [["Style", "Example", "Italian"],
-    ["informal", "the girl I was talking to", "la ragazza con cui stavo parlando"],
-    ["formal", "the girl to whom I was talking", "la ragazza con la quale stavo parlando"],
-    ["what", "What I like most is the food.", "Quello che mi piace di più è il cibo."]],
   uses: [
     ["Prepositions at the end", "", [["Is this the key [(that)] you were looking [for]?", "È questa la chiave che stavi cercando?"], ["She's the person [(who)] I can always rely [on].", "È la persona su cui posso sempre contare."]]],
     ["Formal style", "", [["The committee [to which] the report was sent has not replied.", "La commissione a cui è stata inviata la relazione non ha risposto."], ["The candidate [with whom] we spoke was excellent.", "Il candidato con cui abbiamo parlato era eccellente."]]],
