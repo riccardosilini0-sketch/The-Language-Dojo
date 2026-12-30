@@ -6,7 +6,7 @@
    and adverbs (lessons-2.js) come after the path. Quantifiers have their own section: english/quantifiers. */
 window.GL = { lessons: [], batteries: [] };
 GL.config = {
-  intro: "Comparatives and superlatives step by step. First the comparative of superiority (taller than), then equality (as tall as) and inferiority (not as tall as, less expensive than), each one with adjectives, then adverbs, then nouns and verbs. The superlative follows the same order, and the last two lessons show how to measure a difference and describe a change. The section ends with other key points about adjectives and adverbs.",
+  intro: "Comparatives and superlatives step by step. First the comparative of superiority (taller than), then equality (as tall as) and inferiority (not as tall as, less expensive than), each one with adjectives, then adverbs, then nouns and verbs. The superlative follows the same order, and the last two lessons show how to measure a difference and describe a change. Then come other key points about adjectives, a path through the adverbs (how they are formed, adjective or adverb, place and time, frequency and word order, degree, comment and focus) and a review that puts everything together.",
   lessonsLead: "Follow the lessons in order: each one adds a single step to the one before.",
   lessonMap: false,
   groups: [
@@ -15,12 +15,13 @@ GL.config = {
     ["inferiority", "Comparative of inferiority: not as … as, less … than"],
     ["superlative", "The superlative"],
     ["further", "Going further"],
-    ["adjectives", "Other points about adjectives and adverbs"]
+    ["adjectives", "Other points about adjectives"],
+    ["adverbs", "Adverbs"]
   ],
   levels: {
-    1: "Superiority and equality with adjectives",
-    2: "Superiority and equality with adverbs, nouns and verbs; inferiority with adjectives, nouns and verbs; the superlative of adjectives; -ed and -ing adjectives; adverbs of frequency",
-    3: "Inferiority and the superlative with adverbs, nouns and verbs; how big a difference is; more and more, the more … the more; too, enough, so and such; like or as",
+    1: "Superiority and equality with adjectives; forming adverbs",
+    2: "Superiority and equality with adverbs, nouns and verbs; inferiority with adjectives, nouns and verbs; the superlative of adjectives; -ed and -ing adjectives; adjective or adverb, adverbs of place and time, adverbs of frequency",
+    3: "Inferiority and the superlative with adverbs, nouns and verbs; how big a difference is; more and more, the more … the more; too, enough, so and such; like or as; adverbs of degree, comment and focus; the mixed review",
     4: "Key word transformations with too and enough"
   },
   reviewTitle: "Mixed adjectives and adverbs",
