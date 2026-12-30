@@ -234,3 +234,13 @@
 @media (max-width:820px){.hv{gap:16px}}
 /* one battery made of a text: no sheet around the sheet */
 .qlist:has(> .qi-passage){background:none;border:0;padding:0;margin:0}
+
+/* theory: structure table and uses, as in the grammar lessons */
+.tp-sec{margin-top:48px}
+.tp-sec > h3{font-size:24px;font-weight:500;letter-spacing:-.015em;margin-bottom:18px}
+.tp-uses{list-style:none;padding:0;margin:0;counter-reset:u;border-top:1px solid var(--sumi)}
+.tp-uses li{counter-increment:u;display:grid;grid-template-columns:28px 1fr;gap:2px 10px;padding:16px 0;border-top:1px solid var(--line)}
+.tp-uses li:first-child{border-top:0}
+.tp-uses li::before{content:counter(u);grid-row:1/span 2;color:var(--app);font:500 17px/1.4 var(--sans)}
+.tp-uses b{font:500 17px/1.4 var(--sans)}
+.tp-uses span{font:400 19px/1.5 var(--serif);color:var(--sumi-2)}

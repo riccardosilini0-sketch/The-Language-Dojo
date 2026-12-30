@@ -60,7 +60,6 @@ L({ id: "second", group: "unreal", belt: 3, title: "Second conditional", short: 
       ["could, might", "{l:If} + {k:past simple}, {w:could · might + base form}", "{l:If} I {k:had} a car, I {w:could drive} to school."]] },
   form: [
     "Be: [were] for all persons, especially in formal English: If I [were] rich… (If I was rich… is common in speaking).",
-    "Advice: [If I were you], I['d] …: If I were you, I'd talk to her.",
     "Never would after if: If I [had] (not ~~If I would have~~) – Italian uses the subjunctive (se avessi), English the past simple.",
     "Contractions: I'd = I would, you'd, he'd…; wouldn't = would not."
   ],

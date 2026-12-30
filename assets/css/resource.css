@@ -125,3 +125,24 @@ details.why{margin-top:18px}
   .exs.big .en{font-size:20px}
   .shift-map{grid-template-columns:1fr}
 }
+
+/* the structure table (grammar lessons and Verb Tenses): label, formula in coloured chips, example with the same colours */
+.pat{margin-bottom:34px}
+.pat-key{display:flex;flex-wrap:wrap;gap:8px 22px;margin-bottom:14px;font:500 14px/1.4 var(--sans);color:var(--stone)}
+.pk{display:inline-flex;align-items:center;gap:8px}
+.pk i{display:inline-block;width:14px;height:14px;border-radius:3px}
+.pat-rows{border-top:1px solid var(--sumi)}
+.pat-row{display:grid;grid-template-columns:minmax(140px,.9fr) minmax(0,1.5fr) minmax(0,2fr);gap:6px 24px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
+.pat-row:first-child{border-top:0}
+.pat-lab{font:500 15px/1.35 var(--sans);color:var(--stone)}
+.pat-f{font:500 15px/1.5 var(--sans)}
+.pc{display:inline-block;padding:3px 9px;margin:3px 0;border-radius:4px}
+.pc.glue{margin-left:-2px;border-left:1px dashed currentColor;border-top-left-radius:0;border-bottom-left-radius:0}
+.pat-ex{font:400 19px/1.5 var(--serif)}
+.pe{padding:2px 0;font-weight:700;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.pc-k,.pe-k,.pk i.pc-k{background:var(--a-grammar-bg);color:var(--a-grammar)}
+.pc-w,.pe-w,.pk i.pc-w{background:var(--a-lexis-bg);color:var(--a-lexis)}
+.pc-l,.pe-l,.pk i.pc-l{background:var(--a-communication-bg);color:var(--a-communication)}
+.pc-x,.pe-x,.pk i.pc-x{background:var(--mat);color:var(--sumi-2)}
+@media (max-width:820px){ .pat-row{grid-template-columns:1fr;gap:4px} .pat-lab{font-size:14px} }
+

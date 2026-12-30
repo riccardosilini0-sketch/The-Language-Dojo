@@ -4,6 +4,11 @@
 /* ------------------------- PRESENT CONTRASTS ------------------------- */
 D.add({ id: "ps-vs-pc", area: "contrasts", group: "present", title: "Present Simple vs Present Continuous", short: "Habits and facts or actions happening now?",
   intro: "The present simple describes habits, facts and permanent situations. The present continuous describes actions in progress now and temporary situations.",
+  pattern: { key: {"k": "first tense", "w": "second tense", "x": "subject"},
+    rows: [
+      ["habits, permanent situations", "{x:subject} {k:present simple}", "{x:Julia} {k:works} in a bank."],
+      ["now, temporary", "{x:subject} {w:am · is · are + -ing}", "This week {x:she}{w:'s working} from home."],
+      ["state verbs", "{x:subject} {k:present simple}, not continuous", "{x:I} {k:know} what you mean."]] },
   uses: [["Present simple: habits and permanent situations", "Julia works in a bank."], ["Present continuous: now or temporary", "This week she's working from home."], ["State verbs (know, like, mean…) stay simple", "I know what you mean."]],
   q: [
     ["m", 1, "My dad usually ___ to work, but today he ___ the bus.", ["drives … is taking", "is driving … takes", "drives … takes", "is driving … is taking"], "‘Usually’ describes a habit (present simple); ‘today’ describes a temporary change happening now (present continuous)."],
@@ -22,6 +27,11 @@ D.add({ id: "ps-vs-pc", area: "contrasts", group: "present", title: "Present Sim
 
 D.add({ id: "pps-vs-ppc", area: "contrasts", group: "present", title: "Present Perfect Simple vs Present Perfect Continuous", short: "Result and quantity or duration and activity?",
   intro: "The present perfect simple focuses on the result or on how much / how many. The present perfect continuous focuses on the activity itself and how long it has lasted.",
+  pattern: { key: {"k": "first tense", "w": "second tense", "x": "subject"},
+    rows: [
+      ["result, how many", "{x:subject} {k:have · has + past participle}", "{x:I}{k:'ve written} three emails."],
+      ["activity, duration", "{x:subject} {w:have · has been + -ing}", "{x:I}{w:'ve been writing} emails all morning."],
+      ["state verbs", "{x:subject} {k:have · has + past participle}", "{x:We}{k:'ve known} each other for years."]] },
   uses: [["Simple: result, how many, how much", "I've written three emails."], ["Continuous: activity, duration, side effects", "I've been writing emails all morning."], ["State verbs use the simple", "We've known each other for years."]],
   q: [
     ["m", 2, "I ___ three emails this morning.", ["have written", "have been writing", "write", "am writing"], "We say how many (three emails), so we focus on the completed result: present perfect simple."],
@@ -41,6 +51,11 @@ D.add({ id: "pps-vs-ppc", area: "contrasts", group: "present", title: "Present P
 /* -------------------------- PAST CONTRASTS -------------------------- */
 D.add({ id: "pst-vs-pcont", area: "contrasts", group: "past", title: "Past Simple vs Past Continuous", short: "Completed events or actions in progress?",
   intro: "The past simple describes completed actions and the main events of a story. The past continuous describes actions in progress, often as the background to those events.",
+  pattern: { key: {"k": "first tense", "w": "second tense", "x": "subject"},
+    rows: [
+      ["completed events", "{x:subject} {k:past simple}", "{x:He} {k:fell} off his bike."],
+      ["background in progress", "{x:subject} {w:was · were + -ing}", "{x:I} {w:was walking} home …"],
+      ["together", "{x:subject} {w:was + -ing} when {x:subject} {k:past simple}", "{x:I} {w:was walking} home when {x:it} {k:started} to rain."]] },
   uses: [["Past simple: completed events, sequences", "He fell off his bike and broke his arm."], ["Past continuous: background in progress", "I was walking home when it started to rain."]],
   q: [
     ["g", 1, "I ___ (walk) home when it started to rain.", ["was walking"], "The longer action was in progress when a shorter event interrupted it: past continuous."],
@@ -59,6 +74,11 @@ D.add({ id: "pst-vs-pcont", area: "contrasts", group: "past", title: "Past Simpl
 
 D.add({ id: "pst-vs-ppf", area: "contrasts", group: "past", title: "Past Simple vs Past Perfect", short: "Which past action happened first?",
   intro: "The past simple describes past events in the order they happened. The past perfect goes one step further back: it shows an action that was already complete before another past moment.",
+  pattern: { key: {"k": "first tense", "w": "second tense", "x": "subject"},
+    rows: [
+      ["events in sequence", "{x:subject} {k:past simple}, {k:past simple}", "{x:She} {k:opened} the door and {k:sat} down."],
+      ["the earlier past", "{x:subject} {w:had + past participle}", "{x:The train} {w:had left}."],
+      ["together", "When {x:subject} {k:past simple}, {x:subject} {w:had + past participle}", "When {x:I} {k:got} there, {x:the train} {w:had left}."]] },
   uses: [["Past simple: events in sequence", "She opened the door, turned on the light and sat down."], ["Past perfect: the earlier past", "When I got to the station, the train had already left."]],
   q: [
     ["g", 1, "When I got to the station, the train ___ (already / leave).", ["had already left"], "The train left before I arrived. ‘Already’ highlights the earlier action: past perfect."],
@@ -76,6 +96,10 @@ D.add({ id: "pst-vs-ppf", area: "contrasts", group: "past", title: "Past Simple 
 
 D.add({ id: "pcont-vs-ppf", area: "contrasts", group: "past", title: "Past Continuous vs Past Perfect", short: "In progress at that moment or already finished?",
   intro: "The past continuous shows that an action was in progress at a past moment. The past perfect shows that an action was already finished before that moment.",
+  pattern: { key: {"k": "first tense", "w": "second tense", "x": "subject"},
+    rows: [
+      ["still in progress", "When … , {x:subject} {k:was · were + -ing}", "When I got home, {x:Mum} {k:was cooking} dinner."],
+      ["already completed", "When … , {x:subject} {w:had + past participle}", "When I got home, {x:Mum} {w:had cooked} dinner."]] },
   uses: [["Past continuous: still in progress", "When I got home, Mum was cooking dinner."], ["Past perfect: already completed", "When I got home, Mum had cooked dinner."]],
   q: [
     ["g", 2, "When I got home, my mum ___ (cook) dinner, so I helped her chop the vegetables.", ["was cooking"], "The cooking was still in progress, so I could help: past continuous."],
@@ -93,6 +117,10 @@ D.add({ id: "pcont-vs-ppf", area: "contrasts", group: "past", title: "Past Conti
 
 D.add({ id: "ppf-vs-ppfc", area: "contrasts", group: "past", title: "Past Perfect Simple vs Past Perfect Continuous", short: "Completed result or duration before a past moment?",
   intro: "Both look back from a past moment. The past perfect simple focuses on completed results and quantities; the past perfect continuous focuses on the activity and its duration.",
+  pattern: { key: {"k": "first tense", "w": "second tense", "x": "subject"},
+    rows: [
+      ["result, quantity", "{x:subject} {k:had + past participle}", "By lunchtime {x:she} {k:had written} five reports."],
+      ["activity, duration, cause", "{x:subject} {w:had been + -ing}", "{x:She} was tired: {x:she} {w:had been working} all day."]] },
   uses: [["Simple: result, quantity", "By lunchtime she had written five reports."], ["Continuous: activity, duration, cause", "She was tired because she had been working all day."]],
   q: [
     ["m", 3, "She was tired because she ___ all afternoon.", ["had been gardening", "had gardened", "has gardened", "gardens"], "The tiredness was caused by a long activity: past perfect continuous."],
@@ -111,6 +139,10 @@ D.add({ id: "ppf-vs-ppfc", area: "contrasts", group: "past", title: "Past Perfec
 /* ------------------------- FUTURE CONTRASTS ------------------------- */
 D.add({ id: "will-vs-going-to", area: "contrasts", group: "future", title: "Will vs Be Going To", short: "Instant decision or decided plan?",
   intro: "We use will for decisions made at the moment of speaking, offers and opinion-based predictions. We use be going to for plans already decided and predictions based on evidence.",
+  pattern: { key: {"k": "first tense", "w": "second tense", "x": "subject"},
+    rows: [
+      ["decided now", "{x:subject} {k:will + base form}", "‘We've run out of milk.’ ‘{x:I}{k:'ll buy} some.’"],
+      ["decided before", "{x:subject} {w:am · is · are going to + base form}", "{x:I}{w:'m going to study} law."]] },
   uses: [["Will: decided now", "‘We've run out of milk.’ ‘I'll buy some.’"], ["Going to: decided before", "I'm going to study law at university."]],
   q: [
     ["m", 1, "'We've run out of milk.' 'Oh, have we? I ___ some on my way home.'", ["will buy", "am going to buy", "buy", "bought"], "‘Oh, have we?’ shows the speaker has only just found out: an instant decision takes will."],
@@ -128,6 +160,10 @@ D.add({ id: "will-vs-going-to", area: "contrasts", group: "future", title: "Will
 
 D.add({ id: "will-vs-pcont-future", area: "contrasts", group: "future", title: "Will vs Present Continuous (future arrangements)", short: "Prediction and decision or fixed arrangement?",
   intro: "We use will for predictions, promises and decisions made now. We use the present continuous for arrangements already fixed with other people.",
+  pattern: { key: {"k": "first tense", "w": "second tense", "x": "subject"},
+    rows: [
+      ["decisions, predictions", "{x:subject} {k:will + base form}", "I think {x:it}{k:'ll be} cold tomorrow."],
+      ["arrangements", "{x:subject} {w:am · is · are + -ing}", "{x:I}{w:'m visiting} my grandparents on Sunday."]] },
   uses: [["Will: decisions and predictions", "I think it'll be cold tomorrow."], ["Present continuous: arrangements", "I'm visiting my grandparents on Sunday."]],
   q: [
     ["m", 2, "I ___ my grandparents on Sunday. We arranged it last week.", ["am visiting", "will visit", "visit", "visited"], "‘We arranged it’: a fixed arrangement, so we use the present continuous."],
@@ -145,6 +181,10 @@ D.add({ id: "will-vs-pcont-future", area: "contrasts", group: "future", title: "
 
 D.add({ id: "will-vs-fcont", area: "contrasts", group: "future", title: "Future Simple vs Future Continuous", short: "Single future action or action in progress?",
   intro: "Will + base form expresses decisions, promises and predictions. Will be + -ing describes an action that will be in progress at a particular future moment.",
+  pattern: { key: {"k": "first tense", "w": "second tense", "x": "subject"},
+    rows: [
+      ["decisions, promises, predictions", "{x:subject} {k:will + base form}", "{x:I}{k:'ll send} you a postcard."],
+      ["in progress at a future time", "{x:subject} {w:will be + -ing}", "This time next week {x:I}{w:'ll be lying} on a beach."]] },
   uses: [["Will: decisions, promises, predictions", "I'll send you a postcard, I promise."], ["Will be + -ing: in progress at a future time", "This time next week I'll be lying on a beach."]],
   q: [
     ["m", 2, "This time next week, I ___ on a beach in Greece.", ["will be lying", "will lie", "lie", "lay"], "At that future moment the action will be in progress: future continuous."],
@@ -161,6 +201,10 @@ D.add({ id: "will-vs-fcont", area: "contrasts", group: "future", title: "Future 
 
 D.add({ id: "will-vs-fperf", area: "contrasts", group: "future", title: "Future Simple vs Future Perfect", short: "Happening then or completed by then?",
   intro: "Will + base form describes a future action. Will have + past participle describes an action that will already be completed before a future moment.",
+  pattern: { key: {"k": "first tense", "w": "second tense", "x": "subject"},
+    rows: [
+      ["the action itself", "{x:subject} {k:will + base form}", "{x:I}{k:'ll call} you as soon as I land."],
+      ["completed before", "{x:subject} {w:will have + past participle}", "By the time you arrive, {x:I}{w:'ll have cooked} dinner."]] },
   uses: [["Will: the action itself", "I'll call you as soon as I land."], ["Will have done: completed before", "By the time you arrive, I'll have cooked dinner."]],
   q: [
     ["m", 2, "By the time you arrive, I ___ dinner, so we can eat straight away.", ["will have cooked", "will cook", "cook", "cooked"], "Dinner will be ready before you arrive: future perfect."],
@@ -175,6 +219,10 @@ D.add({ id: "will-vs-fperf", area: "contrasts", group: "future", title: "Future 
 
 D.add({ id: "fperf-vs-fperfc", area: "contrasts", group: "future", title: "Future Perfect Simple vs Future Perfect Continuous", short: "Completed result or duration by a future point?",
   intro: "Both look back from a future point. The future perfect simple focuses on what will be completed; the continuous focuses on how long an activity will have lasted.",
+  pattern: { key: {"k": "first tense", "w": "second tense", "x": "subject"},
+    rows: [
+      ["completed result, quantity", "{x:subject} {k:will have + past participle}", "By June, {x:I}{k:'ll have read} ten books."],
+      ["duration of an activity", "{x:subject} {w:will have been + -ing}", "By June, {x:I}{w:'ll have been reading} it for six months."]] },
   uses: [["Simple: completed result, quantity", "By June, I'll have read ten books."], ["Continuous: duration of an activity", "By June, I'll have been reading this book for six months."]],
   q: [
     ["m", 3, "By June, I ___ ten books for my course.", ["will have read", "will have been reading", "read", "am reading"], "A completed quantity (ten books) by a future time: future perfect simple."],
@@ -192,6 +240,10 @@ D.add({ id: "fperf-vs-fperfc", area: "contrasts", group: "future", title: "Futur
 /* -------------------------- OTHER CONTRASTS -------------------------- */
 D.add({ id: "pp-vs-ps", area: "contrasts", group: "other", title: "Present Perfect vs Past Simple", short: "Connected to now or finished time?",
   intro: "The present perfect connects the past to the present (experiences, unfinished time, present results). The past simple describes finished actions at a finished time.",
+  pattern: { key: {"k": "first tense", "w": "second tense", "x": "subject"},
+    rows: [
+      ["up to now, no finished time", "{x:subject} {k:have · has + past participle}", "{x:I}{k:'ve been} to Paris three times."],
+      ["finished time", "{x:subject} {w:past simple} + time", "{x:I} {w:went} to Paris last year."]] },
   uses: [["Present perfect: up to now, no finished time", "I've been to Paris three times."], ["Past simple: finished time", "I went to Paris last year."]],
   q: [
     ["m", 1, "I ___ to Paris last year.", ["went", "have gone", "have been", "go"], "‘Last year’ is finished time, so we use the past simple."],
@@ -210,6 +262,11 @@ D.add({ id: "pp-vs-ps", area: "contrasts", group: "other", title: "Present Perfe
 
 D.add({ id: "will-vs-ps-timetable", area: "contrasts", group: "other", title: "Will vs Present Simple (future timetables)", short: "Prediction and decision or timetable and time clause?",
   intro: "We use will for predictions, promises and decisions. We use the present simple for timetabled events and after time words such as when, as soon as and until.",
+  pattern: { key: {"k": "first tense", "w": "second tense", "x": "subject"},
+    rows: [
+      ["predictions, promises, decisions", "{x:subject} {k:will + base form}", "I think {x:it} {k:will rain} tomorrow."],
+      ["timetables", "{x:subject} {w:present simple} + time", "{x:Our flight} {w:departs} at 6.15."],
+      ["after when, as soon as, until", "{x:subject} {k:will} … when {x:subject} {w:present simple}", "{x:I}{k:'ll call} you when {x:I} {w:arrive}."]] },
   uses: [["Will: predictions, promises, decisions", "I think it will rain tomorrow."], ["Present simple: timetables", "Our flight departs at 6.15."], ["Present simple after when, as soon as, until", "I'll call you when I arrive."]],
   q: [
     ["m", 2, "I'll call you when I ___ at the hotel.", ["arrive", "will arrive", "arrived", "am arrive"], "After when (a time conjunction) we use the present simple, not will."],

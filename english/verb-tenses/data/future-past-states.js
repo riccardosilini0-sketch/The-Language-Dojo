@@ -9,6 +9,13 @@
 D.add({ id: "future-in-past", area: "tenses", group: "future", title: "Future in the Past", short: "Was going to, would, was about to: the future seen from the past",
   intro: "When we tell a story or report what someone thought, we often talk about something that was still in the future at that moment. Each future form has a past form: will → would, am going to → was going to, am about to → was about to, am leaving (arrangement) → was leaving.",
   form: "would + base form · was / were going to + base form · was / were about to + base form · was / were + -ing (arrangement) · was / were to + base form (formal: destiny)",
+  pattern: { key: {"x": "subject", "k": "auxiliary", "w": "main verb", "l": "not / time word"},
+    rows: [
+      ["will → would", "{x:subject} {k:would} {w:base form}", "{x:I} knew {x:she} {k:would} {w:win}."],
+      ["going to → was going to", "{x:subject} {k:was · were going to} {w:base form}", "{x:I} {k:was going to} {w:call} you."],
+      ["about to → was about to", "{x:subject} {k:was · were about to} {w:base form}", "{x:We} {k:were about to} {w:leave}."],
+      ["an arrangement", "{x:subject} {k:was · were} {w:verb-ing}", "{x:She} {k:was} {w:leaving} the next day."],
+      ["destiny, formal", "{x:subject} {k:was · were to} {w:base form}", "{x:He} {k:was to} {w:become} president."]] },
   uses: [
     ["A prediction or a decision, seen from the past", "I knew you would like this film."],
     ["A plan or intention in the past (often one that didn't happen)", "I was going to call you, but I forgot."],
@@ -47,6 +54,13 @@ D.add({ id: "future-in-past", area: "tenses", group: "future", title: "Future in
 D.add({ id: "future-other", area: "tenses", group: "future", title: "Be about to, Be due to, Be bound to", short: "Other ways to talk about the future: very near, scheduled, certain, likely",
   intro: "Besides will, going to and the present tenses, English has a set of expressions with be for the future. Each one adds a precise meaning: the action is very near, it is scheduled, it is certain, it is probable, or it is an official plan.",
   form: "be about to + base form · be due to + base form · be bound to / be sure to + base form · be (un)likely to + base form · be on the point of + -ing · be to + base form (formal)",
+  pattern: { key: {"x": "subject", "k": "auxiliary", "w": "main verb", "l": "not / time word"},
+    rows: [
+      ["very near", "{x:subject} {k:be about to} {w:base form}", "{x:The film} {k:is about to} {w:start}."],
+      ["scheduled", "{x:subject} {k:be due to} {w:base form}", "{x:The plane} {k:is due to} {w:land} at six."],
+      ["certain", "{x:subject} {k:be bound to · be sure to} {w:base form}", "{x:She}{k:'s bound to} {w:pass}."],
+      ["probable", "{x:subject} {k:be (un)likely to} {w:base form}", "{x:It}{k:'s likely to} {w:rain}."],
+      ["on the point of", "{x:subject} {k:be on the point of} {w:-ing}", "{x:I} {k:was on the point of} {w:leaving}."]] },
   uses: [
     ["Very near future", "Hurry up! The bus is about to leave."],
     ["Scheduled, expected at a certain time", "The plane is due to land at 10.40."],
@@ -87,6 +101,12 @@ D.add({ id: "future-other", area: "tenses", group: "future", title: "Be about to
 D.add({ id: "state-verbs", area: "contrasts", group: "present", title: "State Verbs and Action Verbs", short: "I know, I think / I'm thinking: when the continuous is not used",
   intro: "Some verbs describe states (feelings, thoughts, possession, the senses), not actions. State verbs are normally not used in the continuous tenses, even when the state is true now. Some verbs have two meanings: a state meaning (simple) and an action meaning (continuous).",
   form: "Feelings: like, love, hate, want, prefer, need · Thoughts: know, believe, understand, think (= opinion), remember, mean · Possession: have (= own), own, belong · Senses and appearance: see, hear, smell, taste, seem, look (= seem) · Others: cost, weigh, contain, depend",
+  pattern: { key: {"k": "state verb", "w": "action meaning", "x": "subject"},
+    rows: [
+      ["feelings, thoughts, possession", "{x:subject} {k:simple form}, not continuous", "{x:I} {k:know} the answer."],
+      ["think: opinion or activity", "{x:subject} {k:think} · {x:subject} {w:am thinking}", "{x:I} {k:think} it's good. · {x:I}{w:'m thinking} about it."],
+      ["have: own or do", "{x:subject} {k:have} · {x:subject} {w:am having}", "{x:She} {k:has} a car. · {x:She}{w:'s having} lunch."],
+      ["taste, smell: quality or action", "{x:subject} {k:tastes} · {x:subject} {w:is tasting}", "{x:It} {k:tastes} good. · {x:He}{w:'s tasting} the soup."]] },
   uses: [
     ["States: simple, even now", "I know the answer. · This bag belongs to Anna."],
     ["think: opinion (simple) or mental activity (continuous)", "I think it's a good idea. · I'm thinking about my holidays."],

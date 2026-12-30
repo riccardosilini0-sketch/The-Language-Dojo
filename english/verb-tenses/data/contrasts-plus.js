@@ -7,6 +7,12 @@
 D.add({ id: "past-narrative", area: "contrasts", group: "past", title: "Past Simple, Past Continuous and Past Perfect", short: "The three tenses of storytelling",
   intro: "In a story, the past simple moves the action forward, the past continuous describes the background or an action in progress, and the past perfect goes back to something that happened earlier.",
   form: "Past simple: worked / went · Past continuous: was / were + -ing · Past perfect: had + past participle",
+  pattern: { key: {"k": "past simple", "w": "past continuous", "l": "past perfect", "x": "subject"},
+    rows: [
+      ["main events", "{x:subject} {k:past simple}", "{x:She} {k:opened} the door and {k:switched} on the light."],
+      ["background", "{x:subject} {w:was · were + -ing}", "{x:It} {w:was raining}."],
+      ["an interrupted action", "{x:subject} {w:was + -ing} when {x:subject} {k:past simple}", "{x:I} {w:was cooking} when {x:the phone} {k:rang}."],
+      ["an earlier past action", "{x:subject} {l:had + past participle}", "When I arrived, {x:the film} {l:had started}."]] },
   uses: [["Main events, one after another", "She opened the door and switched on the light."], ["Background / action in progress", "It was raining and people were hurrying home."], ["An interrupted action", "I was cooking when the phone rang."], ["An earlier past action", "When I arrived, the film had started."]],
   q: [
     ["m", 2, "I ___ a shower when the doorbell rang, so I didn't answer.", ["was having", "had", "had had"], "The shower was in progress when the doorbell interrupted it: past continuous."],
@@ -88,6 +94,12 @@ D.add({ id: "past-narrative", area: "contrasts", group: "past", title: "Past Sim
 D.add({ id: "future-forms", area: "contrasts", group: "future", title: "Future forms: will, going to, Present Continuous, Present Simple", short: "Four ways of talking about the future",
   intro: "English has no single future tense. We choose the form according to what we mean: a prediction or instant decision (will), an intention or evidence-based prediction (going to), a personal arrangement (present continuous) or a timetable (present simple).",
   form: "will + verb · am / is / are going to + verb · am / is / are + -ing · present simple (timetables)",
+  pattern: { key: {"k": "will", "w": "going to", "l": "present continuous", "x": "present simple"},
+    rows: [
+      ["decisions, offers, promises", "subject {k:will + base form}", "I{k:'ll help} you."],
+      ["intentions, evidence", "subject {w:am · is · are going to + base form}", "I{w:'m going to learn} Spanish."],
+      ["arrangements", "subject {l:am · is · are + -ing}", "I{l:'m meeting} Sara at six."],
+      ["timetables", "subject {x:present simple}", "The train {x:leaves} at 8.15."]] },
   uses: [["Instant decisions, offers, promises, opinions", "I'll help you with those bags."], ["Intentions and evidence", "I'm going to learn Spanish. · Look out! You're going to fall!"], ["Arrangements with other people", "I'm meeting Sara at six."], ["Timetables and schedules", "The train leaves at 8:15."]],
   q: [
     ["m", 3, "I can't come on Friday. I ___ my cousin at the airport – she lands at six.", ["'m meeting", "'ll meet", "meet"], "A personal arrangement with a fixed time: present continuous."],

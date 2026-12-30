@@ -320,6 +320,17 @@
       <div class="lm-center"><span class="lm-k">Lesson map</span><b class="lm-title">${esc(t.title)}</b>${forms.length ? `<div class="lm-forms rows" translate="no">${forms.join("")}</div>` : ""}</div>
       <div class="lm-nodes">${t.uses.map((u, i) => `<div class="lm-node"><span class="lm-n">${i + 1}</span><span class="lm-b"><b>${esc(u[0])}</b><span class="lm-ex big" translate="no">${esc(u[1])}</span></span></div>`).join("")}</div></section>`;
   }
+  /* the theory as in the grammar lessons: the structure table (formula and example in the same colours), then the uses */
+  const PROLES = ["k", "w", "l", "x"];
+  const pmark = (s, c) => esc(s).replace(/\{([kwlx]):([^}]*)\}/g, (m, r, x) => `<span class="${c} ${c}-${r}">${x}</span>`).replace(/<\/span><span class="pc /g, '</span><span class="pc glue ');
+  function patternTable(p) {
+    const all = p.rows.map(r => r[1] + " " + r[2]).join(" "), first = r => { const i = all.indexOf("{" + r + ":"); return i < 0 ? 1e9 : i; };
+    const used = PROLES.filter(r => first(r) < 1e9 && p.key[r]).sort((a, b) => first(a) - first(b));
+    return `<div class="pat" translate="no"><div class="pat-key">${used.map(r => `<span class="pk"><i class="pc-${r}"></i>${esc(p.key[r])}</span>`).join("")}</div>
+      <div class="pat-rows">${p.rows.map(([lab, f, ex]) => `<div class="pat-row"><span class="pat-lab">${esc(lab)}</span><span class="pat-f">${pmark(f, "pc")}</span><span class="pat-ex">${pmark(ex, "pe")}</span></div>`).join("")}</div></div>`;
+  }
+  const theory = t => `<section class="tp-sec"><h3>Form and structure</h3>${patternTable(t.pattern)}</section>
+    <section class="tp-sec"><h3>Main uses</h3><ol class="tp-uses">${t.uses.map(u => `<li><b>${esc(u[0])}</b><span translate="no">${esc(u[1])}</span></li>`).join("")}</ol></section>`;
   function renderTopic(t) {
     const a = areaOf(t.area);
     view().innerHTML = `<a class="back" href="#${a.id}">${ICON.back} ${a.title}</a>
@@ -327,7 +338,7 @@
         <div>
           <h2>${esc(t.title)}</h2>
           <p class="les-intro">${esc(t.intro)}</p>
-          ${topicMap(t)}
+          ${t.pattern ? theory(t) : topicMap(t)}
         </div>
         <aside class="card train">
           <h3>Practice</h3>

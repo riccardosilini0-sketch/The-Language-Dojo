@@ -5,6 +5,13 @@
 D.add({ id: "present-simple", area: "tenses", group: "present", title: "Present Simple", short: "Habits, facts and permanent situations",
   intro: "We use the present simple for things that are generally true: habits and routines, facts, permanent situations and states.",
   form: "I / you / we / they work · he / she / it works · don't / doesn't + base form · Do / Does … ?",
+  pattern: { key: {"x": "subject", "k": "auxiliary", "w": "main verb", "l": "not / time word"},
+    rows: [
+      ["I, you, we, they", "{x:subject} {w:base form}", "{x:I} {w:work} in a shop."],
+      ["he, she, it", "{x:subject} {w:base form}{k:-s}", "{x:She} {w:work}{k:s} in a bank."],
+      ["negative", "{x:subject} {k:don't · doesn't} {w:base form}", "{x:He} {k:doesn't} {w:eat} meat."],
+      ["question", "{k:Do · Does} {x:subject} {w:base form}?", "{k:Do} {x:you} {w:live} here?"],
+      ["short answer", "Yes, {x:subject} {k:do · does}. · No, {x:subject} {k:don't · doesn't}.", "Yes, {x:she} {k:does}."]] },
   uses: [["Habits and routines", "I usually cycle to school."], ["Facts and general truths", "Water boils at 100°C."], ["Permanent situations", "My aunt lives in Bristol."], ["States (know, like, believe…)", "I don't understand this word."]],
   q: [
     ["g", 1, "My brother ___ (play) football every Saturday.", ["plays"], "‘Every Saturday’ describes a regular habit, so we use the present simple. With he / she / it we add -s: plays."],
@@ -24,6 +31,12 @@ D.add({ id: "present-simple", area: "tenses", group: "present", title: "Present 
 D.add({ id: "present-continuous", area: "tenses", group: "present", title: "Present Continuous", short: "Actions happening now and temporary situations",
   intro: "We use the present continuous for actions in progress now or around now, temporary situations and changing situations.",
   form: "am / is / are + verb-ing",
+  pattern: { key: {"x": "subject", "k": "auxiliary", "w": "main verb", "l": "not / time word"},
+    rows: [
+      ["affirmative", "{x:subject} {k:am · is · are} {w:verb-ing}", "{x:I}{k:'m} {w:reading}."],
+      ["negative", "{x:subject} {k:am · is · are} {l:not} {w:verb-ing}", "{x:They} {k:are}{l:n't} {w:listening}."],
+      ["question", "{k:Am · Is · Are} {x:subject} {w:verb-ing}?", "{k:Is} {x:it} {w:raining}?"],
+      ["annoying habit", "{x:subject} {k:is · are} {l:always} {w:verb-ing}", "{x:He}{k:'s} {l:always} {w:complaining}."]] },
   uses: [["Actions in progress now", "Shh! The baby is sleeping."], ["Temporary situations", "I'm staying with my cousins this week."], ["Changing situations", "The climate is getting warmer."], ["Annoying habits with always", "He's always leaving the door open."]],
   q: [
     ["g", 1, "Be quiet, please! I ___ (study) for my exam.", ["am studying"], "The action is happening at the moment of speaking, so we use the present continuous: am + studying."],
@@ -43,6 +56,13 @@ D.add({ id: "present-continuous", area: "tenses", group: "present", title: "Pres
 D.add({ id: "present-perfect-simple", area: "tenses", group: "present", title: "Present Perfect Simple", short: "Experiences, recent events and situations up to now",
   intro: "We use the present perfect simple to connect the past with the present: life experiences, recent events with a present result, and situations that continue up to now.",
   form: "have / has + past participle",
+  pattern: { key: {"x": "subject", "k": "auxiliary", "w": "main verb", "l": "not / time word"},
+    rows: [
+      ["affirmative", "{x:subject} {k:have · has} {w:past participle}", "{x:I}{k:'ve} {w:lost} my phone."],
+      ["negative", "{x:subject} {k:haven't · hasn't} {w:past participle}", "{x:She} {k:hasn't} {w:finished} {l:yet}."],
+      ["question", "{k:Have · Has} {x:subject} ({l:ever}) {w:past participle}?", "{k:Have} {x:you} {l:ever} {w:been} to Japan?"],
+      ["up to now", "{x:subject} {k:have · has} {w:past participle} {l:for · since}", "{x:We}{k:'ve} {w:lived} here {l:since 2019}."],
+      ["just, already", "{x:subject} {k:have · has} {l:just · already} {w:past participle}", "{x:I}{k:'ve} {l:just} {w:eaten}."]] },
   uses: [["Life experiences (ever, never)", "Have you ever been to Japan?"], ["Recent events with a present result", "I've lost my phone, so I can't call you."], ["Unfinished time periods", "I've drunk three coffees today."], ["Situations up to now (for, since)", "We've known each other since primary school."], ["With just, already and yet", "She's just left."]],
   q: [
     ["g", 1, "I ___ (never / see) the sea.", ["have never seen"], "We use the present perfect for life experiences up to now. Never goes between have and the past participle."],
@@ -62,6 +82,11 @@ D.add({ id: "present-perfect-simple", area: "tenses", group: "present", title: "
 D.add({ id: "present-perfect-continuous", area: "tenses", group: "present", title: "Present Perfect Continuous", short: "Duration of activities up to now",
   intro: "We use the present perfect continuous for activities that started in the past and are still continuing, or have just stopped, often to emphasise how long they have lasted.",
   form: "have / has been + verb-ing",
+  pattern: { key: {"x": "subject", "k": "auxiliary", "w": "main verb", "l": "not / time word"},
+    rows: [
+      ["affirmative", "{x:subject} {k:have · has been} {w:verb-ing}", "{x:I}{k:'ve been} {w:waiting} {l:for an hour}."],
+      ["negative", "{x:subject} {k:haven't · hasn't been} {w:verb-ing}", "{x:He} {k:hasn't been} {w:sleeping} well."],
+      ["question", "{l:How long} {k:have · has} {x:subject} {k:been} {w:verb-ing}?", "{l:How long} {k:have} {x:you} {k:been} {w:learning} English?"]] },
   uses: [["Duration up to now (for, since, how long)", "I've been waiting for twenty minutes."], ["Recent activity with visible results", "Your eyes are red. Have you been crying?"], ["Repeated activity up to now", "She's been calling me all morning."]],
   q: [
     ["g", 1, "I ___ (wait) for the bus for twenty minutes.", ["have been waiting"], "The activity started in the past and is still going on. ‘For twenty minutes’ emphasises duration, so we use the present perfect continuous."],
@@ -82,6 +107,13 @@ D.add({ id: "present-perfect-continuous", area: "tenses", group: "present", titl
 D.add({ id: "past-simple", area: "tenses", group: "past", title: "Past Simple", short: "Completed actions at a specific time in the past",
   intro: "We use the past simple for actions and situations that are finished and happened at a specific time in the past.",
   form: "regular verbs + -ed · irregular forms (go → went) · didn't + base form · Did … ?",
+  pattern: { key: {"x": "subject", "k": "auxiliary", "w": "main verb", "l": "not / time word"},
+    rows: [
+      ["regular verbs", "{x:subject} {w:base form}{k:-ed}", "{x:We} {w:watch}{k:ed} a film."],
+      ["irregular verbs", "{x:subject} {w:past form}", "{x:She} {w:went} home."],
+      ["negative", "{x:subject} {k:didn't} {w:base form}", "{x:I} {k:didn't} {w:see} him."],
+      ["question", "{k:Did} {x:subject} {w:base form}?", "{k:Did} {x:you} {w:call} her?"],
+      ["be", "{x:subject} {k:was · were}", "{x:They} {k:were} late."]] },
   uses: [["Completed actions at a known time", "We visited Rome in 2019."], ["Sequences of events", "He opened the door, looked around and left."], ["Past habits and states", "I walked to school when I was a child."]],
   q: [
     ["g", 1, "We ___ (visit) our grandparents last weekend.", ["visited"], "‘Last weekend’ is a finished time in the past, so we use the past simple."],
@@ -101,6 +133,12 @@ D.add({ id: "past-simple", area: "tenses", group: "past", title: "Past Simple", 
 D.add({ id: "past-continuous", area: "tenses", group: "past", title: "Past Continuous", short: "Actions in progress at a moment in the past",
   intro: "We use the past continuous for actions that were in progress at a particular moment in the past, often as the background to another event.",
   form: "was / were + verb-ing",
+  pattern: { key: {"x": "subject", "k": "auxiliary", "w": "main verb", "l": "not / time word"},
+    rows: [
+      ["affirmative", "{x:subject} {k:was · were} {w:verb-ing}", "{x:I} {k:was} {w:walking} home."],
+      ["negative", "{x:subject} {k:wasn't · weren't} {w:verb-ing}", "{x:They} {k:weren't} {w:listening}."],
+      ["question", "{k:Was · Were} {x:subject} {w:verb-ing}?", "{k:Were} {x:you} {w:sleeping}?"],
+      ["interrupted action", "{x:subject} {k:was} {w:verb-ing} {l:when} + past simple", "{x:I} {k:was} {w:cooking} {l:when} the phone rang."]] },
   uses: [["In progress at a past moment", "At 8 p.m. I was having dinner."], ["Background to a shorter event", "I was walking home when it started to rain."], ["Two actions in progress at the same time", "While I was cooking, he was laying the table."], ["Setting the scene in a story", "The sun was shining and birds were singing."]],
   q: [
     ["g", 1, "At eight o'clock last night I ___ (have) dinner.", ["was having"], "The action was in progress at a specific moment in the past, so we use the past continuous."],
@@ -120,6 +158,12 @@ D.add({ id: "past-continuous", area: "tenses", group: "past", title: "Past Conti
 D.add({ id: "past-perfect-simple", area: "tenses", group: "past", title: "Past Perfect Simple", short: "An earlier past before another past",
   intro: "We use the past perfect to make it clear that one action happened before another action or time in the past.",
   form: "had + past participle",
+  pattern: { key: {"x": "subject", "k": "auxiliary", "w": "main verb", "l": "not / time word"},
+    rows: [
+      ["affirmative", "{x:subject} {k:had} {w:past participle}", "{x:The train} {k:had} {w:left}."],
+      ["negative", "{x:subject} {k:hadn't} {w:past participle}", "{x:I} {k:hadn't} {w:seen} it before."],
+      ["question", "{k:Had} {x:subject} {w:past participle}?", "{k:Had} {x:you} {w:met} her before?"],
+      ["the earlier of two actions", "{l:When} + past simple, {x:subject} {k:had} {w:past participle}", "{l:When} I arrived, {x:the film} {k:had} {w:started}."]] },
   uses: [["The earlier of two past actions", "When we arrived, the film had already started."], ["By + a past time", "By 2010, they had moved to Leeds."], ["After ‘It was the first time…’", "It was the first time I had flown."]],
   q: [
     ["g", 1, "When we arrived at the cinema, the film ___ (already / start).", ["had already started"], "The film started before we arrived. The past perfect shows the earlier of the two past actions."],
@@ -139,6 +183,11 @@ D.add({ id: "past-perfect-simple", area: "tenses", group: "past", title: "Past P
 D.add({ id: "past-perfect-continuous", area: "tenses", group: "past", title: "Past Perfect Continuous", short: "Duration up to a point in the past",
   intro: "We use the past perfect continuous for an activity that had been in progress up to a point in the past, often to explain a past situation.",
   form: "had been + verb-ing",
+  pattern: { key: {"x": "subject", "k": "auxiliary", "w": "main verb", "l": "not / time word"},
+    rows: [
+      ["affirmative", "{x:subject} {k:had been} {w:verb-ing}", "{x:She} {k:had been} {w:working} all day."],
+      ["negative", "{x:subject} {k:hadn't been} {w:verb-ing}", "{x:I} {k:hadn't been} {w:sleeping} well."],
+      ["question", "{l:How long} {k:had} {x:subject} {k:been} {w:verb-ing}?", "{l:How long} {k:had} {x:you} {k:been} {w:waiting}?"]] },
   uses: [["Duration up to a past moment", "We had been driving for hours when we finally stopped."], ["The cause of a past situation", "She was tired because she had been running."]],
   q: [
     ["g", 1, "We ___ (drive) for three hours when we finally stopped for lunch.", ["had been driving"], "The driving lasted for three hours up to a moment in the past (when we stopped), so we use the past perfect continuous."],
@@ -158,6 +207,11 @@ D.add({ id: "past-perfect-continuous", area: "tenses", group: "past", title: "Pa
 D.add({ id: "used-to", area: "tenses", group: "past", title: "Used to", short: "Past habits and states that are no longer true",
   intro: "We use used to + base form for habits and states in the past that are no longer true now.",
   form: "used to + base form · didn't use to + base form · Did … use to …?",
+  pattern: { key: {"x": "subject", "k": "auxiliary", "w": "main verb", "l": "not / time word"},
+    rows: [
+      ["affirmative", "{x:subject} {k:used to} {w:base form}", "{x:I} {k:used to} {w:play} the piano."],
+      ["negative", "{x:subject} {k:didn't use to} {w:base form}", "{x:She} {k:didn't use to} {w:like} coffee."],
+      ["question", "{k:Did} {x:subject} {k:use to} {w:base form}?", "{k:Did} {x:you} {k:use to} {w:live} here?"]] },
   uses: [["Past habits", "I used to walk to school."], ["Past states", "There used to be a cinema in our street."], ["Contrast with now", "She used to have long hair, but now it's short."]],
   q: [
     ["g", 2, "When I was little, I ___ (be) afraid of the dark.", ["used to be", "was"], "A past state that is no longer true: used to + base form (or the past simple)."],
@@ -171,6 +225,12 @@ D.add({ id: "used-to", area: "tenses", group: "past", title: "Used to", short: "
 D.add({ id: "future-simple", area: "tenses", group: "future", title: "Future Simple (will)", short: "Predictions, instant decisions, offers and promises",
   intro: "We use will for predictions based on opinion, decisions made at the moment of speaking, offers, promises and future facts.",
   form: "will / won't + base form",
+  pattern: { key: {"x": "subject", "k": "auxiliary", "w": "main verb", "l": "not / time word"},
+    rows: [
+      ["affirmative", "{x:subject} {k:will · 'll} {w:base form}", "{x:I}{k:'ll} {w:help} you."],
+      ["negative", "{x:subject} {k:won't} {w:base form}", "{x:It} {k:won't} {w:rain}."],
+      ["question", "{k:Will} {x:subject} {w:base form}?", "{k:Will} {x:you} {w:be} there?"],
+      ["opinion", "{l:I think} {x:subject} {k:will} {w:base form}", "{l:I think} {x:it}{k:'ll} {w:be} cold."]] },
   uses: [["Predictions (opinion)", "I think it'll be a great party."], ["Decisions at the moment of speaking", "It's cold. I'll close the window."], ["Offers and promises", "I'll help you with that bag. · I won't tell anyone."], ["Future facts", "The sun will set at 6.15 tonight."]],
   q: [
     ["g", 1, "I think it ___ (be) sunny tomorrow.", ["will be", "is going to be"], "After I think we often use will for a prediction based on personal opinion."],
@@ -190,6 +250,12 @@ D.add({ id: "future-simple", area: "tenses", group: "future", title: "Future Sim
 D.add({ id: "be-going-to", area: "tenses", group: "future", title: "Be going to", short: "Plans, intentions and predictions with evidence",
   intro: "We use be going to for plans and intentions already decided before the moment of speaking, and for predictions based on what we can see now.",
   form: "am / is / are going to + base form",
+  pattern: { key: {"x": "subject", "k": "auxiliary", "w": "main verb", "l": "not / time word"},
+    rows: [
+      ["affirmative", "{x:subject} {k:am · is · are going to} {w:base form}", "{x:I}{k:'m going to} {w:study} law."],
+      ["negative", "{x:subject} {k:am · is · are not going to} {w:base form}", "{x:We}{k:'re not going to} {w:wait}."],
+      ["question", "{k:Am · Is · Are} {x:subject} {k:going to} {w:base form}?", "{k:Are} {x:you} {k:going to} {w:buy} it?"],
+      ["evidence", "Look! {x:subject} {k:is going to} {w:base form}", "Look! {x:You}{k:'re going to} {w:fall}!"]] },
   uses: [["Plans and intentions", "I'm going to study medicine."], ["Predictions based on present evidence", "Look at those clouds. It's going to rain."]],
   q: [
     ["g", 1, "Look at those dark clouds. It ___ (rain).", ["is going to rain"], "We can see the evidence now (the clouds), so we use be going to for the prediction."],
@@ -209,6 +275,11 @@ D.add({ id: "be-going-to", area: "tenses", group: "future", title: "Be going to"
 D.add({ id: "present-continuous-future", area: "tenses", group: "future", title: "Present Continuous for future arrangements", short: "Fixed plans with a time and place",
   intro: "We use the present continuous for fixed future arrangements, usually when the time and place have already been agreed with other people.",
   form: "am / is / are + verb-ing (+ future time)",
+  pattern: { key: {"x": "subject", "k": "auxiliary", "w": "main verb", "l": "not / time word"},
+    rows: [
+      ["arrangement", "{x:subject} {k:am · is · are} {w:verb-ing} {l:+ future time}", "{x:I}{k:'m} {w:meeting} Sara {l:at six}."],
+      ["negative", "{x:subject} {k:am · is · are} not {w:verb-ing} {l:+ future time}", "{x:We}{k:'re} not {w:going} out {l:tonight}."],
+      ["question", "{k:Am · Is · Are} {x:subject} {w:verb-ing} {l:+ future time}?", "{k:Are} {x:you} {w:doing} anything {l:on Saturday}?"]] },
   uses: [["Fixed arrangements", "I'm meeting Sara at six tonight."], ["Plans that involve other people or bookings", "We're flying to Dublin on Friday."]],
   q: [
     ["g", 1, "I ___ (meet) Sara at the café at six this evening.", ["am meeting"], "A fixed arrangement with a time and place: present continuous."],
@@ -228,6 +299,11 @@ D.add({ id: "present-continuous-future", area: "tenses", group: "future", title:
 D.add({ id: "present-simple-future", area: "tenses", group: "future", title: "Present Simple for future timetables", short: "Schedules, timetables and time clauses",
   intro: "We use the present simple for future events that follow a timetable, schedule or programme, and after time words like when, as soon as and until.",
   form: "present simple + future time (The train leaves at 7.45.)",
+  pattern: { key: {"x": "subject", "k": "auxiliary", "w": "main verb", "l": "not / time word"},
+    rows: [
+      ["timetables", "{x:subject} {w:present simple} {l:+ time}", "{x:The train} {w:leaves} {l:at 7.45}."],
+      ["scheduled events", "{x:subject} {w:present simple} {l:+ day}", "{x:The course} {w:starts} {l:on Monday}."],
+      ["after when, as soon as, until", "{l:when · as soon as} + {w:present simple}, will …", "I'll call you {l:when} I {w:arrive}."]] },
   uses: [["Transport timetables", "The train leaves at 7.45."], ["Scheduled events", "The concert starts at eight."], ["After when, as soon as, before, until", "I'll call you when I arrive."]],
   q: [
     ["g", 1, "Hurry up! The train ___ (leave) in ten minutes.", ["leaves", "is leaving"], "Train departures follow a timetable, so we use the present simple for the future."],
@@ -247,6 +323,11 @@ D.add({ id: "present-simple-future", area: "tenses", group: "future", title: "Pr
 D.add({ id: "future-continuous", area: "tenses", group: "future", title: "Future Continuous", short: "Actions in progress at a future time",
   intro: "We use the future continuous for actions that will be in progress at a particular time in the future, and to ask politely about people's plans.",
   form: "will be + verb-ing",
+  pattern: { key: {"x": "subject", "k": "auxiliary", "w": "main verb", "l": "not / time word"},
+    rows: [
+      ["affirmative", "{x:subject} {k:will be} {w:verb-ing}", "{x:I}{k:'ll be} {w:lying} on a beach {l:this time next week}."],
+      ["negative", "{x:subject} {k:won't be} {w:verb-ing}", "{x:She} {k:won't be} {w:working} tomorrow."],
+      ["polite question", "{k:Will} {x:subject} {k:be} {w:verb-ing}?", "{k:Will} {x:you} {k:be} {w:using} the car tonight?"]] },
   uses: [["In progress at a future time", "This time tomorrow I'll be lying on a beach."], ["Background to a future event", "When you arrive, I'll be cooking dinner."], ["Polite questions about plans", "Will you be using the car tonight?"]],
   q: [
     ["g", 1, "This time tomorrow I ___ (lie) on a beach in Spain.", ["will be lying"], "‘This time tomorrow’ is a moment in the future when the action will be in progress."],
@@ -265,6 +346,11 @@ D.add({ id: "future-continuous", area: "tenses", group: "future", title: "Future
 D.add({ id: "future-perfect-simple", area: "tenses", group: "future", title: "Future Perfect Simple", short: "Actions completed before a future time",
   intro: "We use the future perfect simple for actions that will be completed before a particular time in the future.",
   form: "will have + past participle",
+  pattern: { key: {"x": "subject", "k": "auxiliary", "w": "main verb", "l": "not / time word"},
+    rows: [
+      ["affirmative", "{x:subject} {k:will have} {w:past participle} {l:by …}", "{x:I}{k:'ll have} {w:finished} {l:by six}."],
+      ["negative", "{x:subject} {k:won't have} {w:past participle}", "{x:They} {k:won't have} {w:arrived} yet."],
+      ["question", "{k:Will} {x:subject} {k:have} {w:past participle}?", "{k:Will} {x:you} {k:have} {w:finished} {l:by Friday}?"]] },
   uses: [["Completed before a future time (by, by the time)", "By June, I'll have finished my exams."], ["Assumptions about the past", "It's six o'clock — they'll have arrived by now."]],
   q: [
     ["g", 1, "By the end of June, I ___ (finish) all my exams.", ["will have finished"], "‘By the end of June’: the action will be completed before that future time."],
@@ -283,6 +369,11 @@ D.add({ id: "future-perfect-simple", area: "tenses", group: "future", title: "Fu
 D.add({ id: "future-perfect-continuous", area: "tenses", group: "future", title: "Future Perfect Continuous", short: "Duration up to a point in the future",
   intro: "We use the future perfect continuous to emphasise how long an activity will have been in progress at a particular point in the future.",
   form: "will have been + verb-ing",
+  pattern: { key: {"x": "subject", "k": "auxiliary", "w": "main verb", "l": "not / time word"},
+    rows: [
+      ["affirmative", "{x:subject} {k:will have been} {w:verb-ing} {l:for …}", "{x:I}{k:'ll have been} {w:working} here {l:for ten years}."],
+      ["negative", "{x:subject} {k:won't have been} {w:verb-ing}", "{x:She} {k:won't have been} {w:waiting} long."],
+      ["question", "{l:How long} {k:will} {x:subject} {k:have been} {w:verb-ing}?", "{l:How long} {k:will} {x:you} {k:have been} {w:living} here?"]] },
   uses: [["Duration up to a future point", "By June, I'll have been working here for ten years."], ["The cause of a future situation", "He'll be tired because he'll have been driving all day."]],
   q: [
     ["g", 2, "By next month, I ___ (work) here for ten years.", ["will have been working"], "We look back from a future point (next month) at the duration of an activity: future perfect continuous."],
