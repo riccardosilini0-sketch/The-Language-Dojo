@@ -2,6 +2,7 @@
    One grammatical objective per battery, in the order of the lessons; inside each lesson, by level and then by type.
    Formats: see english/basics/data/practice-1.js. Battery ids of earlier versions are kept, so saved results stay valid. */
 
+
 /* ---------- Superiority with adjectives ---------- */
 P({ id: "cmp-mc", lesson: "more-adj", type: "mc", belt: 1,
   items: [
@@ -34,6 +35,25 @@ P({ id: "cmp-sort", lesson: "more-adj", type: "sort", belt: 1, instr: "How do th
     ["good",4,"good → [better]."],
     ["bad",4,"bad → [worse]."],
     ["far",4,"far → [further / farther]."]
+  ] });
+P({ id: "cmp-form1", lesson: "more-adj", title: "-er or more? Adjectives on their own", type: "gap", belt: 1, instr: "Write the comparative of each adjective.",
+  items: [
+    ["tall → ___",[["taller"]],"One syllable: [+ -er]."],
+    ["cheap → ___",[["cheaper"]],"One syllable: [+ -er]."],
+    ["old → ___",[["older"]],"One syllable: [+ -er]."],
+    ["young → ___",[["younger"]],"One syllable: [+ -er]."],
+    ["interesting → ___",[["more interesting"]],"Three or more syllables: [more] + adjective."],
+    ["small → ___",[["smaller"]],"One syllable: [+ -er]."],
+    ["expensive → ___",[["more expensive"]],"Three or more syllables: [more] + adjective."],
+    ["long → ___",[["longer"]],"One syllable: [+ -er]."],
+    ["famous → ___",[["more famous"]],"Two syllables, not ending in -y: [more] + adjective."],
+    ["short → ___",[["shorter"]],"One syllable: [+ -er]."],
+    ["beautiful → ___",[["more beautiful"]],"Three or more syllables: [more] + adjective."],
+    ["fast → ___",[["faster"]],"One syllable: [+ -er]."],
+    ["dangerous → ___",[["more dangerous"]],"Three or more syllables: [more] + adjective."],
+    ["slow → ___",[["slower"]],"One syllable: [+ -er]."],
+    ["difficult → ___",[["more difficult"]],"Three or more syllables: [more] + adjective."],
+    ["warm → ___",[["warmer"]],"One syllable: [+ -er]."]
   ] });
 P({ id: "cmp-gap", lesson: "more-adj", type: "gap", belt: 1, instr: "Complete the sentences with the comparative of the adjective in brackets. Add than where it is needed.",
   items: [
@@ -87,6 +107,64 @@ P({ id: "cmp-translate", lesson: "more-adj", type: "translate", belt: 1,
     ["La mia casa è più lontana della tua.","",["My house is further than yours.","My house is farther than yours.","My house is further away than yours.","My house is farther away than yours."],"My house is further than yours.","Irregular: far → [further / farther]."],
     ["Gli esami sono più facili quest'anno.","",["The exams are easier this year.","Exams are easier this year."],"The exams are easier this year.","[easier]."]
   ] });
+P({ id: "cmp-ermore", lesson: "more-adj", title: "-er or more? Sort the adjectives", type: "sort", belt: 2, instr: "Do these adjectives form the comparative with -er or with more?", cats: ["-er / -ier","more + adjective"],
+  items: [
+    ["quick",0,"One syllable: [quicker]."],
+    ["careful",1,"Two syllables, not in -y: [more careful]."],
+    ["busy",0,"Two syllables in -y: [busier]."],
+    ["boring",1,"Two syllables, not in -y: [more boring]."],
+    ["cold",0,"One syllable: [colder]."],
+    ["modern",1,"Two syllables, not in -y: [more modern]."],
+    ["pretty",0,"Two syllables in -y: [prettier]."],
+    ["tired",1,"Adjective in -ed: [more tired]."],
+    ["rich",0,"One syllable: [richer]."],
+    ["honest",1,"Two syllables, not in -y: [more honest]."],
+    ["dark",0,"One syllable: [darker]."],
+    ["useful",1,"Two syllables, not in -y: [more useful]."],
+    ["lazy",0,"Two syllables in -y: [lazier]."],
+    ["crowded",1,"Adjective in -ed: [more crowded]."],
+    ["clean",0,"One syllable: [cleaner]."],
+    ["famous",1,"Two syllables, not in -y: [more famous]."]
+  ] });
+P({ id: "cmp-form2", lesson: "more-adj", title: "-er or more? Spelling changes", type: "gap", belt: 2, instr: "Write the comparative of each adjective. Watch the spelling.",
+  items: [
+    ["big → ___",[["bigger"]],"One vowel + one consonant: double it + [-er]."],
+    ["nice → ___",[["nicer"]],"Ending in -e: [+ -r]."],
+    ["easy → ___",[["easier"]],"Two syllables in -y: y → [-ier]."],
+    ["comfortable → ___",[["more comfortable"]],"Three or more syllables: [more] + adjective."],
+    ["hot → ___",[["hotter"]],"One vowel + one consonant: double it + [-er]."],
+    ["happy → ___",[["happier"]],"Two syllables in -y: y → [-ier]."],
+    ["safe → ___",[["safer"]],"Ending in -e: [+ -r]."],
+    ["boring → ___",[["more boring"]],"Two syllables, not ending in -y: [more] + adjective."],
+    ["thin → ___",[["thinner"]],"One vowel + one consonant: double it + [-er]."],
+    ["busy → ___",[["busier"]],"Two syllables in -y: y → [-ier]."],
+    ["wide → ___",[["wider"]],"Ending in -e: [+ -r]."],
+    ["popular → ___",[["more popular"]],"Three or more syllables: [more] + adjective."],
+    ["wet → ___",[["wetter"]],"One vowel + one consonant: double it + [-er]."],
+    ["heavy → ___",[["heavier"]],"Two syllables in -y: y → [-ier]."],
+    ["careful → ___",[["more careful"]],"Two syllables, not ending in -y: [more] + adjective."],
+    ["sad → ___",[["sadder"]],"One vowel + one consonant: double it + [-er]."],
+    ["funny → ___",[["funnier"]],"Two syllables in -y: y → [-ier]."],
+    ["modern → ___",[["more modern"]],"Two syllables, not ending in -y: [more] + adjective."],
+    ["dirty → ___",[["dirtier"]],"Two syllables in -y: y → [-ier]."]
+  ] });
+P({ id: "cmp-sent1", lesson: "more-adj", title: "-er or more? In sentences", type: "gap", belt: 2, instr: "Complete the sentences with the comparative of the adjective in brackets.",
+  items: [
+    ["A mountain bike is ___ (heavy) than a racing bike.",[["heavier"]],"Two syllables in -y: y → [-ier]."],
+    ["Your shoes look ___ (comfortable) than mine.",[["more comfortable"]],"Three or more syllables: [more] + adjective."],
+    ["Our new teacher is ___ (strict) than the old one.",[["stricter"]],"One syllable: [+ -er]."],
+    ["Is Spanish ___ (difficult) than French?",[["more difficult"]],"Three or more syllables: [more] + adjective."],
+    ["This summer was ___ (hot) than last summer.",[["hotter"]],"One vowel + one consonant: double it + [-er]."],
+    ["The weather is usually ___ (sunny) in the south.",[["sunnier"]],"Two syllables in -y: y → [-ier]."],
+    ["Tickets are ___ (cheap) online than at the station.",[["cheaper"]],"One syllable: [+ -er]."],
+    ["This road is ___ (dangerous) at night than during the day.",[["more dangerous"]],"Three or more syllables: [more] + adjective."],
+    ["The river is ___ (wide) here than near the bridge.",[["wider"]],"Ending in -e: [+ -r]."],
+    ["The second half of the match was ___ (exciting) than the first.",[["more exciting"]],"Three or more syllables: [more] + adjective."],
+    ["Your handwriting is ___ (tidy) than mine.",[["tidier"]],"Two syllables in -y: y → [-ier]."],
+    ["Cats are ___ (independent) than dogs.",[["more independent"]],"Three or more syllables: [more] + adjective."],
+    ["My grandparents' village is ___ (quiet) than the city centre.",[["quieter","more quiet"]],"Both forms are possible: [-er] or [more]."],
+    ["Is your new flat ___ (big) than the old one?",[["bigger"]],"One vowel + one consonant: double it + [-er]."]
+  ] });
 P({ id: "cmp-check", lesson: "more-adj", type: "mc", belt: 2, title: "Comparative adjectives – Check yourself", instr: "Choose the correct option. Then read the explanations of the answers you got wrong.",
   items: [
     ["Cars are ___ than bikes.",["more expensive","expensiver","the most expensive"],0,"Long adjective: [more expensive]."],
@@ -114,6 +192,44 @@ P({ id: "rev-text2", lesson: "more-adj", type: "text", belt: 2, title: "Two very
     [["messier"],"Consonant + y → -ier: [messier]."],
     [["than"],"Comparative + [than]."],
     [["shorter"],"One syllable: [shorter]."]
+  ] });
+P({ id: "cmp-form3", lesson: "more-adj", title: "-er or more? Less common adjectives", type: "gap", belt: 3, instr: "Write the comparative of each adjective. Where both forms are possible, either is accepted.",
+  items: [
+    ["brave → ___",[["braver"]],"Ending in -e: [+ -r]."],
+    ["tired → ___",[["more tired"]],"Adjectives in -ed take [more], even when they are short."],
+    ["strict → ___",[["stricter"]],"One syllable: [+ -er]."],
+    ["lucky → ___",[["luckier"]],"Two syllables in -y: y → [-ier]."],
+    ["honest → ___",[["more honest"]],"Two syllables, not ending in -y: [more] + adjective."],
+    ["quiet → ___",[["quieter","more quiet"]],"Both forms are possible: [-er] or [more]."],
+    ["rude → ___",[["ruder"]],"Ending in -e: [+ -r]."],
+    ["crowded → ___",[["more crowded"]],"Adjectives in -ed take [more], even when they are short."],
+    ["fit → ___",[["fitter"]],"One vowel + one consonant: double it + [-er]."],
+    ["useful → ___",[["more useful"]],"Two syllables, not ending in -y: [more] + adjective."],
+    ["noisy → ___",[["noisier"]],"Two syllables in -y: y → [-ier]."],
+    ["simple → ___",[["simpler","more simple"]],"Both forms are possible: [-er] or [more]."],
+    ["bright → ___",[["brighter"]],"One syllable: [+ -er]."],
+    ["bored → ___",[["more bored"]],"Adjectives in -ed take [more], even when they are short."],
+    ["healthy → ___",[["healthier"]],"Two syllables in -y: y → [-ier]."],
+    ["generous → ___",[["more generous"]],"Three or more syllables: [more] + adjective."],
+    ["narrow → ___",[["narrower","more narrow"]],"Both forms are possible: [-er] or [more]."],
+    ["fun → ___",[["more fun"]],"Fun is special: [more fun] (funner is very informal)."],
+    ["clever → ___",[["cleverer","more clever"]],"Both forms are possible: [-er] or [more]."],
+    ["polite → ___",[["more polite","politer"]],"Both forms are possible: [more polite] is more common."]
+  ] });
+P({ id: "cmp-sent2", lesson: "more-adj", title: "-er or more? In sentences (less common adjectives)", type: "gap", belt: 3, instr: "Complete the sentences with the comparative of the adjective in brackets. Where both forms are possible, either is accepted.",
+  items: [
+    ["The train was ___ (crowded) than usual this morning.",[["more crowded"]],"Adjectives in -ed take [more], even when they are short."],
+    ["I'm ___ (tired) today than yesterday – I only slept five hours.",[["more tired"]],"Adjectives in -ed take [more], even when they are short."],
+    ["Cycling to school is ___ (healthy) than going by car.",[["healthier"]],"Two syllables in -y: y → [-ier]."],
+    ["Life in the country is ___ (peaceful) than life in the city.",[["more peaceful"]],"Three or more syllables: [more] + adjective."],
+    ["Online shopping is ___ (convenient) than going to the shops.",[["more convenient"]],"Three or more syllables: [more] + adjective."],
+    ["My brother is ___ (lucky) than me: he always wins!",[["luckier"]],"Two syllables in -y: y → [-ier]."],
+    ["The new rules are ___ (simple) than the old ones.",[["simpler","more simple"]],"Both forms are possible: [-er] or [more]."],
+    ["She's ___ (polite) than her brother.",[["more polite","politer"]],"Both forms are possible: [more polite] is more common."],
+    ["The film was ___ (fun) than I expected.",[["more fun"]],"Fun is special: [more fun]."],
+    ["The path gets ___ (narrow) near the top of the hill.",[["narrower","more narrow"]],"Both forms are possible: [-er] or [more]."],
+    ["This exam is ___ (demanding) than the last one.",[["more demanding"]],"Three or more syllables: [more] + adjective."],
+    ["My new flatmate is ___ (organised) than my old one.",[["more organised","more organized"]],"Adjective in -ed: [more organised]."]
   ] });
 
 /* ---------- Superiority with adverbs ---------- */
@@ -667,6 +783,59 @@ P({ id: "sup-sort", lesson: "most-adj", type: "sort", belt: 2, instr: "How do th
     ["modern",3,"modern → more modern → the most modern."],
     ["far",4,"far → further → the furthest."]
   ] });
+P({ id: "sup-forms", lesson: "most-adj", title: "Comparative and superlative side by side", type: "gap", belt: 2, instr: "Write the comparative and the superlative of each adjective.",
+  items: [
+    ["short → ___ → ___",[["shorter"],["the shortest","shortest"]],"One syllable: [shorter], [the shortest]."],
+    ["safe → ___ → ___",[["safer"],["the safest","safest"]],"Ending in -e: [safer], [the safest]."],
+    ["fat → ___ → ___",[["fatter"],["the fattest","fattest"]],"Double the consonant: [fatter], [the fattest]."],
+    ["dry → ___ → ___",[["drier"],["the driest","driest"]],"Consonant + y → i: [drier], [the driest]."],
+    ["busy → ___ → ___",[["busier"],["the busiest","busiest"]],"y → i: [busier], [the busiest]."],
+    ["early → ___ → ___",[["earlier"],["the earliest","earliest"]],"y → i: [earlier], [the earliest]."],
+    ["modern → ___ → ___",[["more modern"],["the most modern","most modern"]],"Two syllables, not in -y: [more modern], [the most modern]."],
+    ["careful → ___ → ___",[["more careful"],["the most careful","most careful"]],"Two syllables, not in -y: [more careful], [the most careful]."],
+    ["beautiful → ___ → ___",[["more beautiful"],["the most beautiful","most beautiful"]],"Long adjective: [more beautiful], [the most beautiful]."],
+    ["good → ___ → ___",[["better"],["the best","best"]],"Irregular: [better], [the best]."],
+    ["bad → ___ → ___",[["worse"],["the worst","worst"]],"Irregular: [worse], [the worst]."],
+    ["far → ___ → ___",[["further","farther"],["the furthest","furthest","the farthest","farthest"]],"Irregular: [further], [the furthest] (or farther, farthest)."]
+  ] });
+P({ id: "sup-form1", lesson: "most-adj", title: "-est or the most? Adjectives on their own", type: "gap", belt: 2, instr: "Write the superlative of each adjective, with the.",
+  items: [
+    ["cold → ___",[["the coldest","coldest"]],"One syllable: [the -est]."],
+    ["expensive → ___",[["the most expensive","most expensive"]],"Long adjective: [the most] + adjective."],
+    ["big → ___",[["the biggest","biggest"]],"One vowel + one consonant: double it + [-est]."],
+    ["easy → ___",[["the easiest","easiest"]],"Two syllables in -y: y → [-iest]."],
+    ["tall → ___",[["the tallest","tallest"]],"One syllable: [the -est]."],
+    ["famous → ___",[["the most famous","most famous"]],"Two syllables, not in -y: [the most famous]."],
+    ["nice → ___",[["the nicest","nicest"]],"Ending in -e: [+ -st]."],
+    ["hot → ___",[["the hottest","hottest"]],"One vowel + one consonant: double it + [-est]."],
+    ["interesting → ___",[["the most interesting","most interesting"]],"Long adjective: [the most] + adjective."],
+    ["happy → ___",[["the happiest","happiest"]],"Two syllables in -y: y → [-iest]."],
+    ["cheap → ___",[["the cheapest","cheapest"]],"One syllable: [the -est]."],
+    ["large → ___",[["the largest","largest"]],"Ending in -e: [+ -st]."],
+    ["important → ___",[["the most important","most important"]],"Long adjective: [the most] + adjective."],
+    ["thin → ___",[["the thinnest","thinnest"]],"One vowel + one consonant: double it + [-est]."],
+    ["pretty → ___",[["the prettiest","prettiest"]],"Two syllables in -y: y → [-iest]."],
+    ["young → ___",[["the youngest","youngest"]],"One syllable: [the -est]."],
+    ["good → ___",[["the best","best"]],"Irregular: [the best]."],
+    ["bad → ___",[["the worst","worst"]],"Irregular: [the worst]."],
+    ["far → ___",[["the furthest","furthest","the farthest","farthest"]],"Irregular: [the furthest] or [the farthest]."]
+  ] });
+P({ id: "sup-sent1", lesson: "most-adj", title: "-est or the most? In sentences", type: "gap", belt: 2, instr: "Complete the sentences with the superlative of the adjective in brackets.",
+  items: [
+    ["Russia is ___ (large) country in the world.",[["the largest"]],"Ending in -e: [+ -st]."],
+    ["This is ___ (comfortable) chair in the house.",[["the most comfortable"]],"Long adjective: [the most] + adjective."],
+    ["Friday is ___ (busy) day of the week in our shop.",[["the busiest"]],"Two syllables in -y: y → [-iest]."],
+    ["That was ___ (exciting) match of the season.",[["the most exciting"]],"Long adjective: [the most] + adjective."],
+    ["My grandad is ___ (old) person in our street.",[["the oldest"]],"One syllable: [the -est]."],
+    ["It's ___ (cheap) way to travel to London.",[["the cheapest"]],"One syllable: [the -est]."],
+    ["Who's ___ (popular) singer in your country?",[["the most popular"]],"Long adjective: [the most] + adjective."],
+    ["December is ___ (dark) month of the year.",[["the darkest"]],"One syllable: [the -est]."],
+    ["This is ___ (heavy) suitcase I've ever carried.",[["the heaviest"]],"Two syllables in -y: y → [-iest]."],
+    ["Sicily is ___ (big) island in the Mediterranean.",[["the biggest","the largest"]],"One vowel + one consonant: double it + [-est]."],
+    ["For me, maths is ___ (important) subject at school.",[["the most important"]],"Long adjective: [the most] + adjective."],
+    ["Yesterday was ___ (wet) day of the month.",[["the wettest"]],"One vowel + one consonant: double it + [-est]."],
+    ["Our flat is on ___ (high) floor of the building.",[["the highest"]],"One syllable: [the -est]."]
+  ] });
 P({ id: "sup-gap", lesson: "most-adj", type: "gap", belt: 2, instr: "Complete the sentences with the superlative form of the adjectives in brackets.",
   items: [
     ["The Nile is ___ (long) river in Africa.",[["the longest"]],"One syllable: [the -est]."],
@@ -725,6 +894,27 @@ P({ id: "sup-text", lesson: "most-adj", type: "text", belt: 2, title: "A record-
     [["the darkest"],"[the darkest]."],
     [["the easiest"],"Consonant + y → [the easiest]."]
   ] });
+P({ id: "sup-form2", lesson: "most-adj", title: "-est or the most? Less common adjectives", type: "gap", belt: 3, instr: "Write the superlative of each adjective, with the. Where both forms are possible, either is accepted.",
+  items: [
+    ["brave → ___",[["the bravest","bravest"]],"Ending in -e: [+ -st]."],
+    ["crowded → ___",[["the most crowded","most crowded"]],"Adjectives in -ed take [the most]."],
+    ["strict → ___",[["the strictest","strictest"]],"One syllable: [the -est]."],
+    ["healthy → ___",[["the healthiest","healthiest"]],"Two syllables in -y: y → [-iest]."],
+    ["honest → ___",[["the most honest","most honest"]],"Two syllables, not in -y: [the most honest]."],
+    ["wet → ___",[["the wettest","wettest"]],"One vowel + one consonant: double it + [-est]."],
+    ["generous → ___",[["the most generous","most generous"]],"Long adjective: [the most] + adjective."],
+    ["noisy → ___",[["the noisiest","noisiest"]],"Two syllables in -y: y → [-iest]."],
+    ["tired → ___",[["the most tired","most tired"]],"Adjectives in -ed take [the most]."],
+    ["quiet → ___",[["the quietest","quietest","the most quiet","most quiet"]],"Both forms are possible: [-est] or [the most]."],
+    ["unusual → ___",[["the most unusual","most unusual"]],"Long adjective: [the most] + adjective."],
+    ["lucky → ___",[["the luckiest","luckiest"]],"Two syllables in -y: y → [-iest]."],
+    ["fun → ___",[["the most fun","most fun"]],"Fun is special: [the most fun]."],
+    ["simple → ___",[["the simplest","simplest","the most simple","most simple"]],"Both forms are possible: [-est] or [the most]."],
+    ["delicious → ___",[["the most delicious","most delicious"]],"Long adjective: [the most] + adjective."],
+    ["narrow → ___",[["the narrowest","narrowest","the most narrow","most narrow"]],"Both forms are possible: [-est] or [the most]."],
+    ["clever → ___",[["the cleverest","cleverest","the most clever","most clever"]],"Both forms are possible: [-est] or [the most]."],
+    ["polite → ___",[["the most polite","most polite","the politest","politest"]],"Both forms are possible: [the most polite] is more common."]
+  ] });
 P({ id: "sup-least", lesson: "most-adj", title: "The least and one of the", type: "gap", belt: 3, instr: "Complete the sentences with the least, one of the or a superlative form.",
   items: [
     ["This is ___ (expensive) restaurant in town: a pizza costs only five euros! (lowest degree)",[["the least expensive"]],"[the least] + adjective."],
@@ -735,6 +925,21 @@ P({ id: "sup-least", lesson: "most-adj", title: "The least and one of the", type
     ["That's ___ (funny) joke I've ever heard.",[["the funniest"]],"[the funniest] + I've ever heard."],
     ["Walking is ___ (dangerous) way to travel. (lowest degree)",[["the least dangerous"]],"[the least dangerous]."],
     ["Venice is ___ (beautiful) cities in the world. (one of)",[["one of the most beautiful"]],"[one of the most] + adjective + plural noun."]
+  ] });
+P({ id: "sup-sent2", lesson: "most-adj", title: "-est or the most? In sentences (less common adjectives)", type: "gap", belt: 3, instr: "Complete the sentences with the superlative of the adjective in brackets. Where both forms are possible, either is accepted.",
+  items: [
+    ["In August this is ___ (crowded) beach on the coast.",[["the most crowded"]],"Adjectives in -ed take [the most]."],
+    ["Of all my friends, Luca is ___ (generous).",[["the most generous"]],"Long adjective: [the most] + adjective."],
+    ["Swimming is one of ___ (healthy) sports you can do.",[["the healthiest"]],"Two syllables in -y: y → [-iest]."],
+    ["That was ___ (fun) holiday I've ever had!",[["the most fun"]],"Fun is special: [the most fun]."],
+    ["She's ___ (honest) person I know: she never lies.",[["the most honest"]],"Two syllables, not in -y: [the most honest]."],
+    ["___ (simple) solution is often the best one.",[["the simplest","the most simple"]],"Both forms are possible: [-est] or [the most]."],
+    ["It's ___ (narrow) street in the old town: you can touch both walls!",[["the narrowest","the most narrow"]],"Both forms are possible: [-est] or [the most]."],
+    ["After the walk, I was ___ (tired) person in the group.",[["the most tired"]],"Adjectives in -ed take [the most]."],
+    ["My brother is ___ (lucky) person in our family: he always wins at cards.",[["the luckiest"]],"Two syllables in -y: y → [-iest]."],
+    ["That's ___ (unusual) pet I've ever seen – a snake in a flat!",[["the most unusual"]],"Long adjective: [the most] + adjective."],
+    ["Tuesday is ___ (quiet) day at the gym.",[["the quietest","the most quiet"]],"Both forms are possible: [-est] or [the most]."],
+    ["This is ___ (delicious) cake I've ever tasted.",[["the most delicious"]],"Long adjective: [the most] + adjective."]
   ] });
 
 /* ---------- The superlative with adverbs ---------- */

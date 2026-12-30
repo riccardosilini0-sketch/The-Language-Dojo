@@ -49,7 +49,8 @@ L({ id: "more-adj", group: "superiority", belt: 1, title: "Superiority with adje
   form: [
     "‘Più … di / che’ is always [than], never ~~of~~: Milan is [bigger than] Brescia.",
     "Short means one syllable (tall, cheap) or two syllables ending in -y (easy, funny). Every other adjective takes more: [more modern], [more boring], [more interesting].",
-    "A few two-syllable adjectives accept both forms: quieter or more quiet, simpler or more simple.",
+    "Adjectives in -ed take more, even when they are short: [more tired], [more bored], [more crowded]. Fun is special too: [more fun].",
+    "A few two-syllable adjectives accept both forms: quiet, simple, clever, narrow, polite (quieter or more quiet). With polite, more polite is more common.",
     "A comparative is already complete: never ~~more better~~ or ~~more taller~~.",
     "After than, everyday English uses an object pronoun: She's taller [than me]. More formally: taller [than I am]."
   ],
@@ -320,6 +321,7 @@ L({ id: "most-adj", group: "superlative", belt: 2, title: "The superlative with 
     ["expensive", "more expensive", "the most expensive"], ["good", "better", "the best"], ["bad", "worse", "the worst"], ["far", "further", "the furthest"]],
   form: [
     "Superlatives normally take [the]: ~~He's tallest boy~~ → He's [the tallest] boy. After a possessive there is no the: [my best] friend, [its longest] river.",
+    "The same exceptions as the comparative: [the most tired], [the most crowded], [the most fun]; quiet, simple, clever and narrow accept both forms (the quietest or the most quiet).",
     "The lowest degree: [the least] + adjective: [the least expensive] hotel, [the least difficult] subject. As with less, it goes mainly with long adjectives.",
     "After the superlative: [in] + a place or a group (in the world, in my class); [of] + a period or a number (of the year, of all, of the three).",
     "[one of the] + superlative + plural noun: one of [the best players].",
