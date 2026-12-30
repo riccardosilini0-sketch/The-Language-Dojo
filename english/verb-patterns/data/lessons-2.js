@@ -7,21 +7,18 @@ GL.config.levels[4] = GL.config.levels[4] + "; it's no use, it's worth, can't he
 /* ============================== VERBS OF PERCEPTION ============================== */
 L({ id: "perception", group: "perception", belt: 3, title: "Verbs of perception: see someone do or doing", short: "I saw him cross the road · I heard her singing",
   intro: "After the verbs of perception ([see, watch, notice, hear, listen to, feel, smell]) + object, English uses the [base form] (without to) or the [-ing form]. The choice depends on whether we perceive the [whole action] or only [part of it, while it is in progress].",
+  pattern: { key: {"k": "verb of perception", "x": "object", "w": "verb"},
+    rows: [
+      ["the whole action", "{k:see · hear · watch} {x:object} {w:base form}", "I {k:heard} {x:her} {w:open} the door."],
+      ["the action in progress", "{k:see · hear · feel} {x:object} {w:-ing}", "I {k:heard} {x:her} {w:singing} in the shower."],
+      ["smell, find", "{k:smell · find} {x:object} {w:-ing}", "I can {k:smell} {x:something} {w:burning}."],
+      ["passive", "{x:subject} {k:be seen · be heard} {w:to + verb · -ing}", "{x:He} {k:was seen} {w:to leave} at ten."]] },
   form: [
-    "Verb of perception + object + [base form] = the complete action, from beginning to end: I [saw him cross] the road. (He crossed it; I saw all of it.)",
-    "Verb of perception + object + [-ing] = an action in progress, or only part of it: I [saw him crossing] the road. (He was in the middle of the road when I saw him.)",
     "Short, complete actions usually take the base form: I [heard the door slam]. · Long or repeated actions usually take -ing: I [heard the dog barking] all night.",
-    "No [to] after the active verb: ~~I saw him to leave~~ → I [saw him leave].",
     "In the [passive], to comes back: He [was seen to leave] the building at ten. · With -ing: He [was seen leaving].",
     "[smell] and [find] normally take -ing: I can [smell something burning]. I [found him sleeping] on the sofa.",
     "[can / could] are very common with these verbs: I [can hear] someone [knocking]."
   ],
-  table: [["Pattern", "Meaning", "Example"],
-    ["see / hear + object + base form", "the whole action", "I heard her open the door."],
-    ["see / hear + object + -ing", "the action in progress", "I heard her singing in the shower."],
-    ["watch + object + base form", "from start to finish", "We watched them build the wall."],
-    ["feel + object + -ing / base form", "physical sensation", "I felt something touching my foot."],
-    ["passive: be seen / heard + to", "formal, often in reports", "She was heard to say that she was tired."]],
   uses: [
     ["The whole action (base form)", "", [["I [saw] the thief [jump] over the wall.", "Ho visto il ladro saltare il muro."], ["Did you [hear] him [say] goodbye?", "L'hai sentito salutare?"]]],
     ["The action in progress (-ing)", "", [["I [saw] two girls [playing] tennis in the park.", "Ho visto due ragazze che giocavano a tennis nel parco."], ["Can you [hear] the birds [singing]?", "Senti gli uccelli che cantano?"]]],
@@ -42,6 +39,13 @@ L({ id: "perception", group: "perception", belt: 3, title: "Verbs of perception:
 /* ============================== FIXED EXPRESSIONS + -ING ============================== */
 L({ id: "ing-expressions", group: "perception", belt: 4, title: "It's no use, it's worth, can't help + -ing", short: "Fixed expressions followed by the -ing form",
   intro: "Some fixed expressions are always followed by the [-ing form]. They are very frequent in speech and in exams (Use of English, Part 4), and in Italian they usually correspond to an infinitive.",
+  pattern: { key: {"k": "fixed expression", "w": "-ing"},
+    rows: [
+      ["useless", "{k:It's no use · It's no good} {w:-ing}", "{k:It's no use} {w:calling} him."],
+      ["not sensible", "{k:There's no point (in)} {w:-ing}", "{k:There's no point in} {w:arguing}."],
+      ["worth it", "{k:It's worth} {w:-ing}", "Rome {k:is worth} {w:visiting}."],
+      ["I can't stop myself", "{k:can't help} {w:-ing}", "I {k:can't help} {w:thinking} about it."],
+      ["difficulty, time, busy", "{k:have difficulty · spend time · be busy} {w:-ing}", "She {k:spends hours} {w:drawing}."]] },
   form: [
     "[It's no use / It's no good] + -ing = it's useless: [It's no use crying]. (È inutile piangere.)",
     "[There's no point (in)] + -ing = it's not sensible: [There's no point (in) waiting]. · [What's the point of] + -ing?",

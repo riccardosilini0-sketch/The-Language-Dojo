@@ -20,12 +20,16 @@ const L = x => GL.lessons.push(x);
 /* ============================== GERUND OR INFINITIVE ============================== */
 L({ id: "ing", group: "basics", belt: 2, title: "Verbs followed by -ing", short: "Enjoy doing, finish doing, can't stand doing",
   intro: "Some verbs are followed by the [-ing form] of another verb (the gerund). Italian usually uses the infinitive in these cases (mi piace leggere), so this is a frequent source of mistakes.",
+  pattern: { key: {"k": "verb", "w": "-ing form"},
+    rows: [
+      ["verb + -ing", "{k:enjoy · finish · mind · avoid · suggest} {w:-ing}", "I {k:enjoy} {w:cooking}."],
+      ["likes and dislikes", "{k:like · love · hate · can't stand} {w:-ing}", "I {k:can't stand} {w:waiting}."],
+      ["negative", "{k:verb} not {w:-ing}", "Try to avoid not {w:sleeping} enough."],
+      ["as the subject", "{w:-ing} + verb", "{w:Swimming} is good for you."],
+      ["but: would like", "{k:would like · would love} to + verb", "I{k:'d like} to go."]] },
   form: [
-    "Verb + [-ing]: I enjoy [reading]. She finished [doing] her homework.",
     "Common verbs: [enjoy, finish, mind, avoid, suggest, imagine, practise, miss, keep, spend (time), can't stand, don't mind, feel like].",
     "[like, love, hate, prefer] + -ing for general preferences (British English): I love [swimming]. (+ to-infinitive is also correct.)",
-    "[would like / would love / would prefer] + to-infinitive: I'd like [to go] (not ~~I'd like going~~).",
-    "Negative: [not] + -ing: Try to avoid [not sleeping] enough.",
     "The -ing form can also be the subject of a sentence: [Swimming] is good for you. (Italian: Nuotare fa bene.)",
     "Spelling: make → mak[ing], swim → swi[mming], lie → l[ying]."
   ],
@@ -61,12 +65,14 @@ L({ id: "ing", group: "basics", belt: 2, title: "Verbs followed by -ing", short:
 
 L({ id: "to-inf", group: "basics", belt: 2, title: "Verbs followed by to + infinitive", short: "Want to go, decide to stay, hope to see you",
   intro: "Many verbs are followed by [to] + the base form of another verb. To + infinitive is also used to say why we do something (purpose).",
+  pattern: { key: {"k": "verb", "w": "to + infinitive"},
+    rows: [
+      ["verb + to", "{k:want · decide · hope · promise · refuse} {w:to + verb}", "I {k:want} {w:to learn} Spanish."],
+      ["negative", "{k:verb} {w:not to + verb}", "She {k:decided} {w:not to come}."],
+      ["purpose: why", "verb … {w:to + verb}", "I went to the shop {w:to buy} some bread."],
+      ["question word + to", "{k:know · show} {k:what · how} {w:to + verb}", "I don't {k:know} {k:what} {w:to say}."]] },
   form: [
-    "Verb + [to] + infinitive: I want [to go]. We decided [to stay].",
-    "Common verbs: [want, would like, need, decide, hope, plan, learn, promise, agree, refuse, offer, manage, afford, seem, expect, forget, try].",
-    "Negative: [not to] + infinitive: She decided [not to] come.",
-    "Purpose (why): [to] + infinitive: I went to the shop [to buy] some bread. Not: ~~for buy~~.",
-    "Question word + to: I don't know [what to] say. Can you show me [how to] do it?"
+    "Common verbs: [want, would like, need, decide, hope, plan, learn, promise, agree, refuse, offer, manage, afford, seem, expect, forget, try]."
   ],
   table: [["Verb", "Example", "Italian"],
     ["want", "I want to learn Spanish.", "Voglio imparare lo spagnolo."],
@@ -100,21 +106,18 @@ L({ id: "to-inf", group: "basics", belt: 2, title: "Verbs followed by to + infin
 /* ============================== OBJECTS AND CHANGES OF MEANING ============================== */
 L({ id: "object-inf", group: "objects", belt: 3, title: "Verb + object + infinitive; make and let", short: "I want you to come · They made me wait · Let me help",
   intro: "Some verbs are followed by an object (a person) and then [to] + infinitive. [make] and [let] are followed by an object and the infinitive [without to].",
+  pattern: { key: {"k": "verb", "x": "object", "w": "infinitive"},
+    rows: [
+      ["want, ask, tell …", "{k:verb} {x:object} {w:to + verb}", "She {k:told} {x:me} {w:to sit} down."],
+      ["make: obligation", "{k:make} {x:object} {w:base form}", "He {k:made} {x:me} {w:laugh}."],
+      ["let: permission", "{k:let} {x:object} {w:base form}", "{k:Let} {x:me} {w:explain}."],
+      ["help", "{k:help} {x:object} {w:(to) + verb}", "I {k:helped} {x:her} {w:move} house."],
+      ["make, passive", "{x:subject} {k:be made} {w:to + verb}", "{x:I} {k:was made} {w:to wait}."]] },
   form: [
-    "Verb + object + [to] + infinitive: I want [you to come]. She asked [me to help] her.",
     "Common verbs: [want, would like, ask, tell, expect, allow, advise, remind, invite, teach, encourage].",
     "Not a that-clause after want: I want [you to come] (not ~~I want that you come~~).",
-    "[make] + object + base form (obligation): My parents [make me tidy] my room.",
-    "[let] + object + base form (permission): My parents [let me stay] out until ten.",
-    "[help] + object + base form or to + infinitive: Can you [help me carry / to carry] this?",
     "Passive of make: be made [to] do: I [was made to] wait for an hour."
   ],
-  table: [["Pattern", "Example", "Italian"],
-    ["want + object + to", "I want you to listen.", "Voglio che tu ascolti."],
-    ["ask / tell + object + to", "She told me to sit down.", "Mi ha detto di sedermi."],
-    ["make + object + verb", "He made me laugh.", "Mi ha fatto ridere."],
-    ["let + object + verb", "Let me explain.", "Lasciami spiegare."],
-    ["help + object + (to) verb", "I helped her (to) move house.", "L'ho aiutata a traslocare."]],
   uses: [
     ["Wanting and asking", "", [["My mum [wants me to] become a doctor.", "Mia mamma vuole che io diventi medico."], ["The teacher [told us to] open our books.", "L'insegnante ci ha detto di aprire i libri."], ["Can I [ask you to] close the door?", "Posso chiederti di chiudere la porta?"]]],
     ["Allowing, advising, reminding", "", [["The school doesn't [allow students to] use phones.", "La scuola non permette agli studenti di usare il telefono."], ["The doctor [advised him to] rest.", "Il medico gli ha consigliato di riposare."], ["[Remind me to] buy some milk.", "Ricordami di comprare il latte."]]],
@@ -136,6 +139,13 @@ L({ id: "object-inf", group: "objects", belt: 3, title: "Verb + object + infinit
 
 L({ id: "meaning-change", group: "objects", belt: 4, title: "Remember, forget, stop, try, regret, go on", short: "Verbs that change meaning with -ing or to",
   intro: "A few verbs can be followed by both the -ing form and the to-infinitive, but with a different meaning. The -ing form usually looks back at an action; the to-infinitive looks forward to it.",
+  pattern: { key: {"k": "verb", "w": "-ing: looking back", "l": "to: looking forward"},
+    rows: [
+      ["remember, forget: a memory", "{k:remember · forget} {w:-ing}", "I {k:remember} {w:meeting} her."],
+      ["remember, forget: a duty", "{k:remember · forget} {l:to + verb}", "{k:Remember} {l:to lock} the door."],
+      ["stop", "{k:stop} {w:-ing} · {k:stop} {l:to + verb}", "He {k:stopped} {w:smoking}. · We {k:stopped} {l:to eat}."],
+      ["try", "{k:try} {w:-ing} · {k:try} {l:to + verb}", "{k:Try} {w:restarting} it. · I {k:tried} {l:to open} the door."],
+      ["regret, go on", "{k:regret · go on} {w:-ing} · {k:regret · go on} {l:to + verb}", "She {k:went on} {l:to become} a judge."]] },
   form: [
     "[remember / forget + -ing]: a memory of a past action: I remember [meeting] her. I'll never forget [seeing] the sea for the first time.",
     "[remember / forget + to]: an action we must do: Remember [to lock] the door. I forgot [to call] you.",
@@ -173,18 +183,17 @@ L({ id: "meaning-change", group: "objects", belt: 4, title: "Remember, forget, s
 /* ============================== PREPOSITIONS, ADJECTIVES AND USED TO ============================== */
 L({ id: "prep-ing", group: "more", belt: 3, title: "Prepositions and adjectives + -ing or to", short: "Good at swimming · Easy to understand · Look forward to seeing you",
   intro: "After a preposition, a verb is always in the [-ing form]. Many adjectives are followed by [to] + infinitive.",
+  pattern: { key: {"x": "adjective or verb", "l": "preposition", "w": "-ing", "k": "to + infinitive"},
+    rows: [
+      ["preposition + -ing", "{x:adjective} {l:preposition} {w:-ing}", "I'm {x:good} {l:at} {w:drawing}."],
+      ["before, after, without, instead of", "{l:before · after · without} {w:-ing}", "He left {l:without} {w:saying} goodbye."],
+      ["to as a preposition", "{x:look forward} {l:to} {w:-ing}", "I {x:look forward} {l:to} {w:hearing} from you."],
+      ["adjective + to", "{x:adjective} {k:to + verb}", "It's {x:nice} {k:to meet} you."],
+      ["general comments", "It's {x:adjective} {k:to + verb}", "It's {x:important} {k:to sleep} well."]] },
   form: [
-    "Preposition + [-ing]: interested [in learning], good [at swimming], tired [of waiting], [before going], [after eating], [without saying], [instead of studying].",
     "[to] is sometimes a preposition: [look forward to seeing] you, [be used to getting up] early. Here to + -ing.",
-    "Adjective + [to] + infinitive: It's [easy to] use. I'm [happy to] help. She was [surprised to] see me.",
     "[It's + adjective + to] for general comments: [It's important to] sleep well. [It's difficult to] find a job."
   ],
-  table: [["Pattern", "Example", "Italian"],
-    ["adjective + preposition + -ing", "I'm good at drawing.", "Sono bravo a disegnare."],
-    ["before / after + -ing", "Wash your hands before eating.", "Lavati le mani prima di mangiare."],
-    ["without + -ing", "He left without saying goodbye.", "È andato via senza salutare."],
-    ["look forward to + -ing", "I look forward to hearing from you.", "Attendo una Sua risposta."],
-    ["adjective + to", "It's nice to meet you.", "Piacere di conoscerti."]],
   uses: [
     ["Adjectives with prepositions", "", [["She's really good [at] [cooking].", "È bravissima a cucinare."], ["I'm interested [in] [studying] abroad.", "Mi interessa studiare all'estero."], ["I'm tired [of] [waiting].", "Sono stanco di aspettare."]]],
     ["Before, after, without, instead of", "", [["[Before] [going] to bed, I read for half an hour.", "Prima di andare a letto leggo per mezz'ora."], ["He left [without] [saying] goodbye.", "È andato via senza salutare."], ["[Instead of] [studying], he played video games.", "Invece di studiare, ha giocato ai videogiochi."]]],
@@ -207,18 +216,15 @@ L({ id: "prep-ing", group: "more", belt: 3, title: "Prepositions and adjectives 
 
 L({ id: "used-to", group: "more", belt: 4, title: "Used to, be used to, get used to", short: "I used to play · I'm used to getting up early",
   intro: "[used to] + base form talks about past habits and states that are no longer true. [be used to] + -ing means ‘be accustomed to’; [get used to] + -ing means ‘become accustomed to’.",
+  pattern: { key: {"x": "subject", "k": "used to / be used to / get used to", "w": "verb"},
+    rows: [
+      ["past habit, now finished", "{x:subject} {k:used to} {w:base form}", "{x:I} {k:used to} {w:live} in Rome."],
+      ["negative and question", "{x:subject} {k:didn't use to} {w:base form} · {k:Did} {x:subject} {k:use to} …?", "{x:I} {k:didn't use to} {w:like} coffee."],
+      ["be accustomed to", "{x:subject} {k:be used to} {w:-ing · noun}", "{x:I}{k:'m used to} {w:working} at night."],
+      ["become accustomed to", "{x:subject} {k:get used to} {w:-ing · noun}", "{x:You}{k:'ll get used to} {w:driving} on the left."]] },
   form: [
-    "[used to] + base form: I [used to play] the piano (but I don't now).",
-    "Negative: [didn't use to] + base form: I [didn't use to like] vegetables. Question: [Did] you [use to] …?",
-    "Used to exists only in the past: for the present we use usually + present simple: I [usually walk] to school (not ~~I use to walk~~).",
-    "[be used to] + noun or [-ing]: I'm used to [getting up] early (it's normal for me).",
-    "[get used to] + noun or [-ing]: You'll soon get used to [driving] on the left (it will become normal)."
+    "Used to exists only in the past: for the present we use usually + present simple: I [usually walk] to school (not ~~I use to walk~~)."
   ],
-  table: [["Form", "Meaning", "Example"],
-    ["used to + verb", "a past habit or state, now finished", "I used to live in Rome."],
-    ["didn't use to + verb", "negative", "I didn't use to like coffee."],
-    ["be used to + -ing", "be accustomed to", "I'm used to working at night."],
-    ["get used to + -ing", "become accustomed to", "I'm getting used to living alone."]],
   uses: [
     ["Past habits and states", "", [["When I was a child, I [used to spend] every summer at my grandparents'.", "Da bambino passavo tutte le estati dai nonni."], ["There [used to be] a cinema here.", "Qui una volta c'era un cinema."], ["[Did] you [use to] have long hair?", "Una volta avevi i capelli lunghi?"]]],
     ["Be used to", "", [["I'm [used to] [getting] up at six.", "Sono abituato ad alzarmi alle sei."], ["She isn't [used to] the cold.", "Non è abituata al freddo."]]],
