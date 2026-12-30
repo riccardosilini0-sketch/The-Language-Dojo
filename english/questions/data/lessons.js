@@ -22,13 +22,16 @@ const L = x => GL.lessons.push(x);
 /* ============================== DIRECT QUESTIONS ============================== */
 L({ id: "yes-no", group: "direct", belt: 1, title: "Yes / no questions and short answers", short: "Do you…? Is she…? Have you…? – Yes, I do.",
   intro: "In Italian a question can have the same word order as a statement; only the intonation changes. In English we need an [auxiliary verb] before the subject. In a short answer we repeat the auxiliary, not the main verb.",
+  pattern: { key: {"k": "auxiliary", "x": "subject", "w": "main verb"},
+    rows: [
+      ["be", "{k:be} {x:subject} …?", "{k:Are} {x:you} tired?"],
+      ["present simple", "{k:Do · Does} {x:subject} {w:base form}?", "{k:Does} {x:he} {w:play} tennis?"],
+      ["past simple", "{k:Did} {x:subject} {w:base form}?", "{k:Did} {x:you} {w:see} the match?"],
+      ["other tenses", "{k:first auxiliary} {x:subject} {w:verb}?", "{k:Have} {x:you} {w:finished}?"],
+      ["modals", "{k:modal} {x:subject} {w:base form}?", "{k:Can} {x:you} {w:swim}?"],
+      ["short answer", "Yes / No, {x:subject} {k:auxiliary}.", "Yes, {x:I} {k:do}. · No, {x:she} {k:isn't}."]] },
   form: [
-    "With be: [be] + subject: [Are] you tired? · [Was] she at school?",
-    "Present simple: [Do / Does] + subject + base form: [Do] you like jazz? · [Does] he play tennis?",
-    "Past simple: [Did] + subject + base form: [Did] you see the match? Never ~~Did you saw~~.",
-    "Other tenses: the first auxiliary goes before the subject: [Have] you finished? · [Is] it raining? · [Will] they come?",
-    "Modals: modal + subject + base form: [Can] you swim? · [Should] I call her?",
-    "Short answers: Yes / No + subject + auxiliary: Yes, I [do]. · No, she [isn't]. · Yes, they [have]. · No, I [can't]."
+
   ],
   table: [["Tense", "Question", "Short answers"],
     ["be", "Are you ready?", "Yes, I am. / No, I'm not."],
@@ -58,21 +61,20 @@ L({ id: "yes-no", group: "direct", belt: 1, title: "Yes / no questions and short
 
 L({ id: "wh", group: "direct", belt: 2, title: "Wh- questions in every tense", short: "Where did you go? How long have you lived here?",
   intro: "Wh- questions ask for information. The order is always the same: [question word + auxiliary + subject + main verb]. Many question words combine with how and what.",
+  pattern: { key: {"k": "question word", "l": "auxiliary", "x": "subject", "w": "main verb"},
+    rows: [
+      ["the basic order", "{k:question word} {l:auxiliary} {x:subject} {w:verb}?", "{k:Where} {l:do} {x:you} {w:live}?"],
+      ["what + noun", "{k:What} + noun {l:auxiliary} {x:subject} {w:verb}?", "{k:What time} {l:does} {x:the film} {w:start}?"],
+      ["a limited choice", "{k:Which} + noun …?", "{k:Which bus} {w:goes} to the station?"],
+      ["how + adjective or adverb", "{k:How old · How far · How often} {l:auxiliary} {x:subject} …?", "{k:How often} {l:does} {x:she} {w:go} swimming?"],
+      ["duration", "{k:How long} {l:have} {x:subject} {w:past participle}?", "{k:How long} {l:have} {x:you} {w:lived} here?"]] },
   form: [
-    "Question word + auxiliary + subject + verb: [Where do] you live? · [What did] she say? · [Why are] you laughing?",
     "[What] + noun: What time, what colour, what kind of: [What time] does the film start?",
     "[Which] when there is a limited choice: [Which] bus goes to the station – the 3 or the 7?",
     "[How] + adjective or adverb: [How old], [how tall], [how far], [how often], [how long], [how much / how many].",
     "[How long] for duration: [How long have you lived] here? · [How long did] the film last?",
     "[Whose] for possession: [Whose] bag is this?"
   ],
-  table: [["Question word", "Auxiliary", "Subject", "Verb…"],
-    ["Where", "do", "you", "live?"],
-    ["What", "did", "she", "say?"],
-    ["How long", "have", "you", "been here?"],
-    ["Why", "is", "he", "crying?"],
-    ["When", "will", "they", "arrive?"],
-    ["How often", "does", "she", "go swimming?"]],
   uses: [
     ["Information", "", [["[Where did] you buy that jacket?", "Dove hai comprato quella giacca?"], ["[What are] you doing this weekend?", "Cosa fai questo weekend?"]]],
     ["How + adjective", "", [["[How often] do you go to the gym?", "Ogni quanto vai in palestra?"], ["[How far] is the station?", "Quanto dista la stazione?"]]],
@@ -95,19 +97,16 @@ L({ id: "wh", group: "direct", belt: 2, title: "Wh- questions in every tense", s
 
 L({ id: "subject-object", group: "direct", belt: 3, title: "Subject and object questions", short: "Who called you? / Who did you call?",
   intro: "When who or what asks about the [subject] of the sentence, we don't use do, does or did, and the word order is the same as in a statement. When it asks about the [object], we use the normal question order with an auxiliary.",
+  pattern: { key: {"k": "who / what", "l": "auxiliary", "x": "subject", "w": "verb"},
+    rows: [
+      ["about the subject", "{k:Who · What} {w:verb} …?", "{k:Who} {w:broke} the window?"],
+      ["about the object", "{k:Who · What} {l:auxiliary} {x:subject} {w:verb}?", "{k:What} {l:did} {x:Tom} {w:break}?"],
+      ["which / whose + noun, subject", "{k:Which · Whose} + noun {w:verb}?", "{k:Which team} {w:won}?"]] },
   form: [
-    "Subject question: [who / what] + verb (no do, does, did): [Who called] you? → Marco called me.",
-    "Object question: [who / what] + auxiliary + subject + verb: [Who did you call]? → I called Marco.",
     "Subject questions take a singular verb: [Who lives] here? · [What happens] next?",
     "Also with which and whose + noun: [Which team won]? · [Whose phone rang]?",
     "With be and modals the difference is in meaning, not in the form: Who is she? (object) · Who is coming? (subject)."
   ],
-  table: [["", "Question", "Answer"],
-    ["subject", "Who broke the window?", "Tom broke it."],
-    ["object", "What did Tom break?", "He broke the window."],
-    ["subject", "What happened?", "There was an accident."],
-    ["object", "Who did you see?", "I saw Anna."],
-    ["subject", "Which team won?", "Juventus won."]],
   uses: [
     ["Subject questions", "", [["[Who wrote] ‘Romeo and Juliet’?", "Chi ha scritto ‘Romeo e Giulietta’?"], ["[What made] you change your mind?", "Cosa ti ha fatto cambiare idea?"]]],
     ["Object questions", "", [["[Who did you meet] at the party?", "Chi hai incontrato alla festa?"], ["[What does] this word [mean]?", "Cosa significa questa parola?"]]]
@@ -127,11 +126,14 @@ L({ id: "subject-object", group: "direct", belt: 3, title: "Subject and object q
 
 L({ id: "prep-end", group: "direct", belt: 3, title: "Prepositions at the end; What … like?", short: "Where are you from? What's it like? What for?",
   intro: "In English, when a question word is the object of a preposition, the preposition usually goes [at the end] of the question. Some very common questions only work this way.",
+  pattern: { key: {"k": "question word", "l": "preposition"},
+    rows: [
+      ["preposition at the end", "{k:question word} … {l:preposition}?", "{k:Where} are you {l:from}?"],
+      ["verb + fixed preposition", "{k:question word} … verb {l:preposition}?", "{k:What} are you worried {l:about}?"],
+      ["a description", "{k:What} + be + … {l:like}?", "{k:What}'s your new teacher {l:like}?"],
+      ["purpose", "{k:What} … {l:for}?", "{k:What} did you do that {l:for}?"]] },
   form: [
-    "Question word … verb + [preposition]: [Who] are you talking [to]? · [What] are you looking [at]? · [Where] are you [from]?",
     "Verbs with fixed prepositions keep them: [What] are you worried [about]? · [Who] does this belong [to]?",
-    "[What … like?] asks for a description: [What's] your new teacher [like]? (Com'è?)",
-    "[What … for?] = why / for what purpose: [What] did you do that [for]?",
     "Formal English can put the preposition first with whom / which: [To whom] should I write?"
   ],
   table: [["Italian", "English", ""],
@@ -162,9 +164,13 @@ L({ id: "prep-end", group: "direct", belt: 3, title: "Prepositions at the end; W
 /* ============================== TAGS, REPLIES AND INDIRECT QUESTIONS ============================== */
 L({ id: "tags", group: "more", belt: 3, title: "Question tags", short: "It's cold, isn't it? You didn't call, did you?",
   intro: "A question tag is a short question at the end of a sentence, like ‘vero?’ or ‘no?’ in Italian. In English the tag changes with the verb: we use the [auxiliary] of the sentence, and a positive sentence takes a negative tag and vice versa.",
+  pattern: { key: {"x": "sentence", "k": "auxiliary", "w": "pronoun"},
+    rows: [
+      ["positive sentence", "{x:positive sentence}, {k:negative auxiliary} {w:pronoun}?", "{x:It's hot}, {k:isn't} {w:it}?"],
+      ["negative sentence", "{x:negative sentence}, {k:positive auxiliary} {w:pronoun}?", "{x:You aren't tired}, {k:are} {w:you}?"],
+      ["no auxiliary in the sentence", "{x:sentence}, {k:don't · doesn't · didn't} {w:pronoun}?", "{x:She likes pizza}, {k:doesn't} {w:she}?"],
+      ["special cases", "{x:I'm …}, {k:aren't} {w:I}? · {x:Let's …}, {k:shall} {w:we}?", "{x:Let's start}, {k:shall} {w:we}?"]] },
   form: [
-    "Positive sentence → [negative] tag: It's cold, [isn't it]? · You live here, [don't you]?",
-    "Negative sentence → [positive] tag: She isn't here, [is she]? · You didn't call, [did you]?",
     "Repeat the auxiliary or modal: You've finished, [haven't you]? · He can swim, [can't he]? · They'll come, [won't they]?",
     "No auxiliary in the sentence: use [do / does / did]: She plays tennis, [doesn't she]? · You saw it, [didn't you]?",
     "The subject of the tag is always a pronoun: [Marco] is late, isn't [he]?",
@@ -201,10 +207,14 @@ L({ id: "tags", group: "more", belt: 3, title: "Question tags", short: "It's col
 
 L({ id: "replies", group: "more", belt: 3, title: "So do I, neither do I, I think so", short: "Short replies to agree, disagree and answer",
   intro: "English has short replies to agree with somebody (So do I, Neither can I), to show interest (Do you? Really?) and to answer without repeating the whole sentence (I think so, I hope not). They all use the [auxiliary].",
+  pattern: { key: {"k": "so / neither", "l": "auxiliary", "x": "subject"},
+    rows: [
+      ["agreeing with a positive sentence", "{k:So} {l:auxiliary} {x:subject}.", "I love jazz. – {k:So} {l:do} {x:I}."],
+      ["agreeing with a negative sentence", "{k:Neither · Nor} {l:auxiliary} {x:subject}.", "I can't swim. – {k:Neither} {l:can} {x:I}."],
+      ["disagreeing", "{x:subject} {l:opposite auxiliary}.", "I didn't go. – {x:I} {l:did}."],
+      ["showing interest", "{l:auxiliary} {x:pronoun}?", "I've got a new job. – {l:Have} {x:you}?"],
+      ["instead of a clause", "{x:I think · I hope · I'm afraid} {k:so · not}", "Will it rain? – {x:I hope} {k:not}."]] },
   form: [
-    "Agreeing with a positive sentence: [So + auxiliary + subject]: I love jazz. – [So do I]. · I'm tired. – [So am I].",
-    "Agreeing with a negative sentence: [Neither / Nor + auxiliary + subject]: I can't swim. – [Neither can I].",
-    "Disagreeing: subject + opposite auxiliary: I love jazz. – [I don't]. · I didn't go. – [I did].",
     "Showing interest (echo questions): I've got a new job. – [Have you]? · She doesn't eat meat. – [Doesn't she]?",
     "Replacing a clause: [I think so] / [I don't think so], [I hope so] / [I hope not], [I'm afraid so] / [I'm afraid not]."
   ],
@@ -236,11 +246,14 @@ L({ id: "replies", group: "more", belt: 3, title: "So do I, neither do I, I thin
 
 L({ id: "indirect", group: "more", belt: 4, title: "Indirect questions", short: "Could you tell me where the station is?",
   intro: "Indirect questions are more polite. They start with a phrase like [Could you tell me…?] or [Do you know…?], and then the word order is the same as in a statement: [subject + verb], without do, does or did.",
+  pattern: { key: {"k": "introduction", "l": "question word / if", "x": "subject", "w": "verb"},
+    rows: [
+      ["wh- question", "{k:Could you tell me} {l:question word} {x:subject} {w:verb}?", "{k:Could you tell me} {l:where} {x:the bank} {w:is}?"],
+      ["no do, does, did", "{k:Do you know} {l:question word} {x:subject} {w:verb}?", "{k:Do you know} {l:what time} {x:it} {w:opens}?"],
+      ["yes / no question", "{k:Do you know} {l:if · whether} {x:subject} {w:verb}?", "{k:Do you know} {l:if} {x:he} {w:is} at home?"],
+      ["thinking aloud", "{k:I wonder} {l:question word} {x:subject} {w:verb}.", "{k:I wonder} {l:why} {x:she} {w:left}."]] },
   form: [
     "Introductory phrases: [Could you tell me…], [Do you know…], [I wonder…], [Can you remember…], [I'd like to know…].",
-    "Wh- question: question word + [subject + verb]: Where is the station? → Could you tell me [where the station is]?",
-    "No do / does / did: What time does the film start? → Do you know [what time the film starts]?",
-    "Yes / no question: [if / whether] + subject + verb: Is the museum open? → Do you know [if the museum is open]?",
     "The question mark depends on the first part: Do you know…[?] but I wonder…[.]"
   ],
   table: [["Direct question", "Indirect question"],
