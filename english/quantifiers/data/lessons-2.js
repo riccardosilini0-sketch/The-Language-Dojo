@@ -11,11 +11,14 @@ GL.config.reviewTitle = "Mixed nouns, articles and quantifiers";
 /* ============================== OTHER, ANOTHER ============================== */
 L({ id: "other", group: "noun-phrase", belt: 2, title: "Other, another, the other, others", short: "Another coffee · the other shoe · some others · each other",
   intro: "[another], [other], [the other] and [others] all translate ‘altro’, but English chooses between them according to two questions: is the noun [singular or plural]? Is it [one of a known group] (the) or just any one?",
+  pattern: { key: {"k": "other", "w": "noun"},
+    rows: [
+      ["one more, one different", "{k:another} {w:singular noun}", "Can I have {k:another} {w:biscuit}?"],
+      ["different ones", "{k:other} {w:plural noun}", "There are {k:other} {w:ways} to do it."],
+      ["the second of two", "{k:the other} {w:singular noun}", "I've lost {k:the other} {w:glove}."],
+      ["the rest", "{k:the other} {w:plural noun}", "{k:The other} {w:students} have gone home."],
+      ["without a noun", "{k:another · others · the other · the others}", "Tom's here. Where are {k:the others}?"]] },
   form: [
-    "[another] (= an + other) + singular noun = one more, or a different one: Can I have [another] biscuit? Let's meet [another] day.",
-    "[other] + plural or uncountable noun = different ones, not specific: There are [other] ways to do it. I've got [other] plans.",
-    "[the other] + singular noun = the second of two, or the last one of a group: I've lost [the other] glove.",
-    "[the other] + plural noun = the rest of a known group: [The other] students have gone home.",
     "As pronouns, without a noun: [another] (one more), [others] (different ones), [the other] (the second one), [the others] (the rest).",
     "[other] never takes -s before a noun: ~~others people~~ → [other people].",
     "[each other / one another] = reciprocal: They love [each other] (see Basics, Reflexive pronouns).",
@@ -47,6 +50,14 @@ L({ id: "other", group: "noun-phrase", belt: 2, title: "Other, another, the othe
 /* ============================== COMPOUND AND GROUP NOUNS ============================== */
 L({ id: "noun-forms", group: "noun-phrase", belt: 3, title: "Compound nouns, group nouns and the + adjective", short: "A bus stop · the team is / are · the police · the rich",
   intro: "English often puts two nouns together where Italian uses ‘di’ or ‘da’ ([a bus stop] = una fermata dell'autobus). Some nouns refer to a group of people and can take a singular or plural verb; some are always plural; and [the + adjective] can mean a whole group of people.",
+  pattern: { key: {"x": "first noun or adjective", "w": "main noun", "k": "verb"},
+    rows: [
+      ["noun + noun", "{x:noun} {w:noun}", "a {x:bus} {w:stop}"],
+      ["number + noun", "{x:number-noun} {w:noun}", "a {x:two-hour} {w:film}"],
+      ["group noun", "{w:team · family · class} {k:is · are}", "My {w:family} {k:is} great."],
+      ["always plural", "{w:the police · people} {k:are}", "{w:The police} {k:are} coming."],
+      ["plural form, singular verb", "{w:news · maths} {k:is}", "{w:Maths} {k:is} my favourite subject."],
+      ["a group of people", "the {x:adjective} {k:are}", "The {x:elderly} {k:need} more help."]] },
   form: [
     "Compound noun: [noun + noun]. The [second] noun is the main one, the first works like an adjective: a [tennis ball] (una palla da tennis) is a kind of ball; a [ball game] is a kind of game.",
     "The first noun is usually [singular]: a [shoe] shop (not ~~shoes shop~~), a [ten-minute] walk, a [five-year-old] boy (with a hyphen, no -s).",
@@ -58,13 +69,6 @@ L({ id: "noun-forms", group: "noun-phrase", belt: 3, title: "Compound nouns, gro
     "Plural nouns with no singular: [trousers, jeans, glasses, scissors, clothes]: My jeans [are] new. One item: [a pair of] jeans.",
     "[the + adjective] = all the people of that kind, with a plural verb: [the rich], [the poor], [the young], [the elderly], [the homeless], [the unemployed]: [The young] [are] often optimistic. Nationalities in -ch, -sh, -ese: [the French], [the British], [the Japanese]."
   ],
-  table: [["Form", "Rule", "Example"],
-    ["noun + noun", "the second noun is the main one", "a school bus, a city map"],
-    ["number + noun", "singular, with a hyphen", "a two-hour film, a ten-euro note"],
-    ["group noun", "singular or plural verb (BrE)", "My family is / are great."],
-    ["the police, people", "always plural", "The police are coming."],
-    ["news, maths", "always singular", "Maths is my favourite subject."],
-    ["the + adjective", "a group of people, plural verb", "The elderly need more help."]],
   uses: [
     ["Compound nouns", "", [["Where's the nearest [bus stop]?", "Dov'è la fermata dell'autobus più vicina?"], ["It's a [ten-minute] walk from here.", "È a dieci minuti a piedi da qui."], ["I need some [running shoes].", "Ho bisogno di scarpe da corsa."]]],
     ["Group nouns", "", [["Our [class is] the biggest in the school.", "La nostra classe è la più numerosa della scuola."], ["The [staff are] all very friendly.", "Il personale è molto cordiale."]]],

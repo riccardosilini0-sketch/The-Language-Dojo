@@ -22,23 +22,18 @@ const L = x => GL.lessons.push(x);
 /* ============================== ARTICLES ============================== */
 L({ id: "a-the", group: "articles", belt: 2, title: "A / an or the?", short: "First and second mention, unique things, jobs, what a…!",
   intro: "Basics introduces a, an and the. This lesson shows how to choose between them: [a / an] introduces something new or one of many; [the] refers to something specific that the listener can identify.",
+  pattern: { key: {"k": "article", "w": "noun"},
+    rows: [
+      ["first mention", "{k:a · an} {w:noun}", "I've got {k:a} {w:new bike}."],
+      ["second mention", "{k:the} {w:noun}", "{k:The} {w:bike} is red."],
+      ["only one in the context", "{k:the} {w:noun}", "Can you close {k:the} {w:door}?"],
+      ["superlative, ordinal, only", "{k:the} {w:best · first · last · only}", "It's {k:the} {w:best} pizza in town."],
+      ["jobs and descriptions", "be {k:a · an} {w:noun}", "She's {k:a} {w:doctor}."],
+      ["per", "number + {k:a · an} {w:time · weight}", "three times {k:a} {w:day}"],
+      ["exclamations", "{k:What a · What} {w:noun}!", "{k:What a} {w:mess}!"]] },
   form: [
-    "First mention: [a / an]; second mention: [the]: I saw [a] film last night. [The] film was about a dog.",
-    "Only one in the context: [the]: Can you close [the] door? · [The] sun, [the] moon, [the] internet, [the] government.",
-    "Superlatives and ordinals: [the] best, [the] first, [the] last, [the] only.",
-    "Jobs and descriptions: [a / an]: She's [a] doctor. He's [an] honest man. Never ~~She's doctor~~.",
-    "Frequency and prices: [a / an] = per: twice [a] week, 50 km [an] hour, €3 [a] kilo.",
-    "Exclamations: [What a / an] + singular noun: [What a] beautiful day! · [What] + plural or uncountable: [What] lovely flowers! [What] awful weather!",
     "[the] + adjective for groups of people: [the] rich, [the] poor, [the] young, [the] elderly."
   ],
-  table: [["Use", "Article", "Example"],
-    ["first mention", "a / an", "I've got a new bike."],
-    ["second mention", "the", "The bike is red."],
-    ["only one", "the", "the sun, the capital, the internet"],
-    ["superlative / ordinal", "the", "the best, the first, the only"],
-    ["job", "a / an", "My mum is an engineer."],
-    ["per", "a / an", "three times a day"],
-    ["exclamation", "what a / what", "What a mess! What nice people!"]],
   uses: [
     ["First and second mention", "", [["There's [a] cat in the garden. [The] cat is eating a bird!", "C'è un gatto in giardino. Il gatto sta mangiando un uccello!"]]],
     ["Jobs", "", [["My sister is [an] architect.", "Mia sorella è architetto."]]],
@@ -61,6 +56,14 @@ L({ id: "a-the", group: "articles", belt: 2, title: "A / an or the?", short: "Fi
 
 L({ id: "zero", group: "articles", belt: 3, title: "The or no article?", short: "Dogs are loyal / the dogs next door; go to school; the UK",
   intro: "Italian uses the article much more than English. In English we use [no article] for things in general, and with many places and fixed expressions. We use [the] only when we mean something specific.",
+  pattern: { key: {"k": "article", "w": "noun"},
+    rows: [
+      ["in general", "{k:no article} + {w:plural or uncountable noun}", "{w:Dogs} are loyal."],
+      ["something specific", "{k:the} {w:noun}", "{k:The} {w:dogs} next door bark all night."],
+      ["meals, sports, languages, subjects", "{k:no article} + {w:noun}", "We play {w:football} after {w:lunch}."],
+      ["institutions, for their purpose", "go to · be in + {w:noun}", "She's in {w:hospital}."],
+      ["places with the", "{k:the} {w:plural names, rivers, seas, mountain ranges}", "{k:the} {w:Alps} · {k:the} {w:Thames}"],
+      ["musical instruments", "play {k:the} {w:instrument}", "I play {k:the} {w:piano}."]] },
   form: [
     "In general: [no article] + plural or uncountable noun: [Dogs] are loyal. · I love [music]. · [Life] is short.",
     "Specific: [the]: [The dogs] next door bark all night. · [The music] at the party was terrible.",
@@ -102,9 +105,14 @@ L({ id: "zero", group: "articles", belt: 3, title: "The or no article?", short: 
 
 L({ id: "countable", group: "nouns", belt: 1, title: "Countable and uncountable nouns", short: "A / an, some, any, a piece of, how much / how many",
   intro: "Countable nouns can be counted (one apple, two apples). Uncountable nouns can't: they have no plural and no a / an (water, money, information). The difference decides which words of quantity we can use.",
+  pattern: { key: {"k": "quantity word", "w": "noun"},
+    rows: [
+      ["countable, singular", "{k:a · an} {w:noun}", "{k:an} {w:egg}"],
+      ["countable, plural", "{k:some · any} {w:noun}{k:-s}", "{k:some} {w:egg}{k:s}"],
+      ["uncountable", "{k:some · any} {w:noun}", "{k:some} {w:milk}"],
+      ["counting an uncountable", "{k:a piece of · a bottle of · a cup of} {w:noun}", "{k:a piece of} {w:advice}"],
+      ["asking how much", "{k:How many} {w:plural noun} · {k:How much} {w:uncountable noun}", "{k:How much} {w:milk} do we need?"]] },
   form: [
-    "Countable: singular with [a / an], plural with [-s]: an egg, three eggs.",
-    "Uncountable: no a / an, no plural, singular verb: [Water is] important. [Money isn't] everything.",
     "[some] in affirmative sentences, [any] in negatives and questions, with plurals and uncountables: some eggs, some milk · any eggs, any milk.",
     "[some] in questions for offers and requests: Would you like [some] tea?",
     "To count uncountables: [a piece of] advice, [a slice of] bread, [a bottle of] water, [a cup of] tea, [a kilo of] rice.",
@@ -135,6 +143,14 @@ L({ id: "countable", group: "nouns", belt: 1, title: "Countable and uncountable 
 
 L({ id: "quantifiers", group: "quantity", belt: 2, title: "Much, many, a lot of, a few, a little, too, enough", short: "How much there is, and whether it's the right amount",
   intro: "Quantifiers say how much or how many. Some go only with countable nouns, some only with uncountable nouns, and some with both.",
+  pattern: { key: {"k": "quantifier", "w": "noun", "x": "adjective"},
+    rows: [
+      ["a large quantity", "{k:a lot of · lots of} {w:noun}", "She's got {k:a lot of} {w:friends}."],
+      ["negatives and questions", "{k:many} {w:plural} · {k:much} {w:uncountable}", "There isn't {k:much} {w:time}."],
+      ["a small quantity, positive", "{k:a few} {w:plural} · {k:a little} {w:uncountable}", "I've got {k:a little} {w:money}."],
+      ["a small quantity, negative", "{k:few} {w:plural} · {k:little} {w:uncountable}", "{k:Few} {w:people} came."],
+      ["more than is right", "{k:too many · too much} {w:noun} · {k:too} {x:adjective}", "There are {k:too many} {w:cars}."],
+      ["the right quantity", "{k:enough} {w:noun} · {x:adjective} {k:enough}", "We haven't got {k:enough} {w:chairs}."]] },
   form: [
     "[a lot of / lots of] + countable or uncountable, mostly in affirmative sentences: a lot of friends, a lot of time.",
     "[many] + plural countable, [much] + uncountable, mostly in negatives and questions: not many people, not much time · How many…? How much…?",
@@ -175,12 +191,14 @@ L({ id: "quantifiers", group: "quantity", belt: 2, title: "Much, many, a lot of,
 
 L({ id: "compounds", group: "quantity", belt: 2, title: "Somebody, anything, nowhere, everyone", short: "Compounds of some, any, no and every",
   intro: "Some, any, no and every combine with [-body / -one] (people), [-thing] (things) and [-where] (places). They follow the same rules as some, any and no: some- in positive sentences and offers, any- in questions and negatives, no- with a positive verb.",
+  pattern: { key: {"k": "some- / any- / no- / every-", "w": "-body / -thing / -where"},
+    rows: [
+      ["positive sentences, offers", "{k:some}{w:body · thing · where}", "There's {k:some}{w:body} at the door."],
+      ["questions and negatives", "{k:any}{w:body · thing · where}", "I didn't see {k:any}{w:body}."],
+      ["positive verb, negative meaning", "{k:no}{w:body · thing · where}", "I saw {k:no}{w:body}."],
+      ["all", "{k:every}{w:body · thing · where}", "{k:Every}{w:body} is here."],
+      ["+ adjective or else", "{k:some}{w:thing} + adjective", "Let's do {k:some}{w:thing} new."]] },
   form: [
-    "People: [somebody / someone], [anybody / anyone], [nobody / no one], [everybody / everyone]. -body and -one mean the same.",
-    "Things: [something], [anything], [nothing], [everything].",
-    "Places: [somewhere], [anywhere], [nowhere], [everywhere].",
-    "Positive sentences, offers and requests: [some-]: There's [somebody] at the door. · Would you like [something] to drink?",
-    "Questions and negatives: [any-]: Is there [anything] in the fridge? · I didn't see [anybody].",
     "Only one negative in English: [nobody], [nothing], [nowhere] + a positive verb: I saw [nobody] = I didn't see [anybody]. Never ~~I didn't see nobody~~.",
     "All of them take a singular verb: [Everybody is] here. · [Nobody knows] the answer.",
     "Adjectives and else go after them: [something new], [somewhere quiet], [anybody else]."
@@ -214,19 +232,19 @@ L({ id: "compounds", group: "quantity", belt: 2, title: "Somebody, anything, now
 
 L({ id: "all-none", group: "groups", belt: 3, title: "All, both, either, neither, none, every", short: "Talking about every part of a group, or about none of it",
   intro: "These words talk about a whole group or about none of it. [Both], [either] and [neither] are for two people or things; [all] and [none] for three or more.",
+  pattern: { key: {"k": "word for the group", "w": "noun", "l": "linking word"},
+    rows: [
+      ["the whole group", "{k:all (of) the} {w:plural noun}", "{k:All the} {w:students} are here."],
+      ["each one", "{k:every · each} {w:singular noun}", "{k:Every} {w:student} has a tablet."],
+      ["two: both, one or none", "{k:both · either · neither} {w:singular / plural noun}", "{k:Neither} {w:answer} is right."],
+      ["two, with pairs", "{k:both} … {l:and} · {k:either} … {l:or} · {k:neither} … {l:nor}", "{k:Both} Anna {l:and} Luca are here."],
+      ["three or more: not one", "{k:none of} {w:plural noun} · {k:no} {w:noun}", "{k:None of} {w:my friends} play chess."]] },
   form: [
     "[all (of) the] + plural / uncountable: [All the] students are here. [All of us] like music.",
     "[every / each] + singular noun, singular verb: [Every] student [has] a tablet.",
-    "Two: [both] (= all two), [either] (= one or the other), [neither] (= not one and not the other).",
     "[both … and], [either … or], [neither … nor]: [Both] Anna [and] Luca are here.",
-    "[neither / either + of + plural], usually singular verb: [Neither of] my parents [speaks] English.",
-    "Three or more: [none of] + plural or uncountable: [None of] my friends play chess.",
-    "[no] + noun: [no] time, [no] friends (= not any)."
+    "[neither / either + of + plural], usually singular verb: [Neither of] my parents [speaks] English."
   ],
-  table: [["", "Two", "Three or more"],
-    ["the whole group", "both", "all, every, each"],
-    ["one of them, it doesn't matter which", "either", "any"],
-    ["not one", "neither", "none, no"]],
   uses: [
     ["All and every", "", [["[All] my friends are coming.", "Vengono tutti i miei amici."], ["[Every] room has a balcony.", "Ogni stanza ha un balcone."]]],
     ["Both, either, neither", "", [["[Both] my brothers play football.", "Entrambi i miei fratelli giocano a calcio."], ["You can sit on [either] chair.", "Puoi sederti su una qualsiasi delle due sedie."], ["[Neither] answer is correct.", "Nessuna delle due risposte è corretta."]]],
