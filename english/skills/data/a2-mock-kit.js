@@ -7,8 +7,8 @@
      r3  { voice, title, topic, intro, text: [paragraphs], questions: [[question, [right, wrong, wrong], why] ×5] }
      r4  { title, topic, text: [paragraphs with {1}…{6}], gaps: [[[right, wrong, wrong], why] ×6] }     r5  { title, topic, text, gaps: [[[accepted], why] ×6] }
      w6  { title, topic, to, prompt, notes ×3, checklist (what this email needs), language, model }
-     w7  { title, topic, pictures: [what each picture shows ×3], language, model }      photographs from Wikimedia Commons: img/writing/a2-m<n>-w7-1.jpg …
-          (credits in b2-photo-credits.js); if a file is missing, the page leaves a white space with the description
+     w7  { title, topic, pictures: [what each picture shows ×3], language, model }      drawings: img/a2-m<n>-w7-1.svg … (tools/skills-pictures/stories2.py);
+          if a file is missing, the page shows the description instead
      l1  { title, topic, items: [[question, [picture ×3], index of the right one, why, quote, [[speaker, line]…]] ×5] }
      l2  { title, topic, about, speaker: [name, voice], notes, lines, gaps: [[before, after, [accepted], why, quote] ×5] }
      l3  { title, topic, about, speakers: { name: voice ×2 }, lines, questions: [[question, [right, wrong, wrong], why, quote] ×5] }
@@ -38,7 +38,7 @@
       { ...base("r5", "use", "open", 6, r5), intro: "For each question, write the correct answer. Write one word for each gap.", text: r5.text, gaps: r5.gaps },
       { ...base("w6", "writing", "write", 10, w6), genre: "Email", words: "25 words or more", prompt: [w6.prompt, `Write an email to ${w6.to}.`], notesLabel: "In your email:", notes: w6.notes,
         checklist: ["I wrote about all three points.", ...w6.checklist, "I started and finished my email in a friendly way.", "I wrote 25 words or more and checked capital letters, full stops and spelling."], language: w6.language, model: counted(w6.model) },
-      { ...base("w7", "writing", "write", 12, w7), genre: "Story", words: "35 words or more", prompt: ["Look at the three pictures.", "Write the story shown in the pictures."], pictures: w7.pictures.map((d, i) => [`img/writing/${id("w7")}-${i + 1}.jpg`, d]),
+      { ...base("w7", "writing", "write", 12, w7), genre: "Story", words: "35 words or more", prompt: ["Look at the three pictures.", "Write the story shown in the pictures."], pictures: w7.pictures.map((d, i) => [`img/${id("w7")}-${i + 1}.svg`, d]),
         checklist: ["My story tells what happens in all three pictures.", "I gave the people names, or I said who they are.", "I used the past simple.", "I used words like first, then, when, so and in the end to put the events in order.", "I said how the people felt.", "I wrote 35 words or more and checked capital letters, full stops and spelling."], language: w7.language, model: counted(w7.model) },
       { ...base("l1", "listening", "lpic", 10, l1), speakers: cast(s1), script: s1, questions: l1.items.map(([q, ks, a, w, quote]) => [q, ks.map(k => [`img/listen/${k}.svg`, alt(k)]), a, w, quote]) },
       { ...base("l2", "listening", "complete", 8, l2), instr: ["For each question, write the correct answer in the gap.", SPELL, "You can listen twice."], notesTitle: l2.notes, speakers: voices({ [l2.speaker[0]]: l2.speaker[1] }),
