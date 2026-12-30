@@ -27,6 +27,13 @@ const L = x => GL.lessons.push(x);
 /* ============================== SUBJECT PRONOUNS AND THE VERB BE ============================== */
 L({ id: "pronouns", group: "people", belt: 1, title: "Subject pronouns", short: "I, you, he, she, it, we, they",
   intro: "Subject pronouns take the place of a noun that is the subject of the verb: [I, you, he, she, it, we, they]. In English the subject pronoun is almost always necessary, even when Italian leaves it out.",
+  pattern: { key: {"k": "subject pronoun", "x": "verb"},
+    rows: [
+      ["one person speaking", "{k:I} {x:verb}", "{k:I} {x:am} fifteen."],
+      ["the person you speak to", "{k:you} {x:verb}", "{k:You} {x:are} late!"],
+      ["a man, a woman", "{k:he · she} {x:verb}", "{k:She} {x:lives} in Rome."],
+      ["a thing, an animal, the weather", "{k:it} {x:verb}", "{k:It}{x:'s} cold today."],
+      ["more people", "{k:we · you · they} {x:verb}", "{k:They} {x:are} my cousins."]] },
   form: [
     "[I] is always written with a capital letter, also in the middle of a sentence: My brother and [I] are twins.",
     "[you] is singular and plural: it means tu, voi and the formal Lei.",
@@ -67,12 +74,16 @@ L({ id: "pronouns", group: "people", belt: 1, title: "Subject pronouns", short: 
 
 L({ id: "to-be", group: "people", belt: 1, title: "The verb be", short: "Am, is, are: affirmative, negative, questions and short answers",
   intro: "[Be] is the most frequent verb in English. We use it to say who we are, where we are from, how old we are, how we feel, where things are and what they are like. In the present it has three forms: [am], [is] and [are].",
+  pattern: { key: {"x": "subject", "k": "be", "l": "not"},
+    rows: [
+      ["affirmative", "{x:subject} {k:am · is · are}", "{x:My sister} {k:is} a nurse."],
+      ["contraction", "{x:subject}{k:'m · 's · 're}", "{x:I}{k:'m} Italian."],
+      ["negative", "{x:subject} {k:am · is · are} {l:not}", "{x:He} {k:is}{l:n't} at home."],
+      ["question", "{k:Am · Is · Are} {x:subject} …?", "{k:Are} {x:you} OK?"],
+      ["short answer", "Yes, {x:subject} {k:is}. · No, {x:subject} {k:is}{l:n't}.", "Yes, {x:she} {k:is}. · No, {x:she} {k:is}{l:n't}."]] },
   form: [
-    "Affirmative: subject + [am / is / are]: I [am] Italian. My sister [is] a nurse. We [are] in class 1B.",
     "In speaking and in informal writing we normally use [contractions]: I['m], you['re], he['s], she['s], it['s], we['re], they['re].",
-    "Negative: [be + not]: I['m not] tired. He [isn't] at home. They [aren't] ready. There is no contraction ~~amn't~~: we say [I'm not].",
     "Two negative contractions are possible, and both are correct: he [isn't] / he['s not], you [aren't] / you['re not].",
-    "Questions: [be + subject]: [Are you] OK? [Is she] your teacher? With a question word: [Where are you] from? [How old is] your brother?",
     "Short answers: Yes, I [am]. / No, I['m not]. · Yes, she [is]. / No, she [isn't]. Affirmative short answers are never contracted: Yes, I [am] (not ~~Yes, I'm~~).",
     "An English sentence always has a subject: [It's] cold. [It's] late. Not: ~~Is cold~~. In Italian the subject is often left out (‘Fa freddo’, ‘È tardi’); in English it is not."
   ],

@@ -4,6 +4,14 @@
 /* ============================== PREPOSITIONS OF PLACE AND TIME ============================== */
 L({ id: "place", group: "prepositions", belt: 1, title: "Prepositions of place", short: "In, on, at, under, next to, between, behind, opposite…",
   intro: "Prepositions of place say where something or someone is: [in, on, at, under, next to, near, between, behind, in front of, opposite, above, below].",
+  pattern: { key: {"k": "preposition", "w": "place or thing"},
+    rows: [
+      ["inside", "{k:in} {w:noun}", "The keys are {k:in} {w:the box}."],
+      ["on a surface", "{k:on} {w:noun}", "Your phone is {k:on} {w:the table}."],
+      ["a point, an activity", "{k:at} {w:noun}", "She's {k:at} {w:school}."],
+      ["position", "{k:under · behind · near · opposite} {w:noun}", "The cat is {k:under} {w:the bed}."],
+      ["two or three words", "{k:next to · in front of} {w:noun}", "Wait {k:in front of} {w:the cinema}."],
+      ["in the middle", "{k:between} {w:noun} {k:and} {w:noun}", "The bank is {k:between} {w:the café} {k:and} {w:the school}."]] },
   form: [
     "Preposition + noun: [on] the table, [under] the bed, [next to] the window.",
     "Preposition + object pronoun: [next to] me, [behind] them, [between] us.",
@@ -48,20 +56,18 @@ L({ id: "place", group: "prepositions", belt: 1, title: "Prepositions of place",
 
 L({ id: "time", group: "prepositions", belt: 2, title: "Prepositions of time", short: "In, on, at, or no preposition",
   intro: "[in], [on] and [at] are the most common prepositions of time. The choice depends on the kind of time: [at] for clock times and some fixed expressions, [on] for days and dates, [in] for longer periods.",
+  pattern: { key: {"k": "preposition", "w": "time"},
+    rows: [
+      ["clock times, night, the weekend, festivals", "{k:at} {w:time}", "{k:at} {w:7.30} · {k:at} {w:night}"],
+      ["days and dates", "{k:on} {w:day · date}", "{k:on} {w:Sunday} · {k:on} {w:14th July}"],
+      ["months, years, seasons, parts of the day", "{k:in} {w:period}", "{k:in} {w:March} · {k:in} {w:the afternoon}"],
+      ["this, next, last, every", "{k:no preposition} + {w:time}", "See you {w:next Tuesday}."]] },
   form: [
-    "[at] + clock times and points in time: at 8 o'clock, at half past six, at midnight, at night, at the weekend, at Christmas, at Easter.",
-    "[on] + days and dates: on Monday, on Friday morning, on 25th December, on my birthday, on Christmas Day.",
-    "[in] + months, years, seasons, centuries and parts of the day: in May, in 2026, in summer, in the 21st century, in the morning, in the afternoon, in the evening.",
     "Compare: [in] the morning, but [on] Monday morning; [in] the evening, but [at] night.",
     "No preposition before this, next, last, every, today, tomorrow, yesterday: [next week], [every day], [this morning]. Not: ~~on next Monday~~.",
     "British English says [at] the weekend; American English says [on] the weekend.",
     "Dates: we write on 3rd May or on 3 May, and we say ‘on the third of May’."
   ],
-  table: [["", "When", "Examples"],
-    ["at", "clock times, night, the weekend, festivals", "at 7.30 · at night · at the weekend · at Christmas"],
-    ["on", "days, dates, special days", "on Sunday · on 14th July · on my birthday · on Saturday night"],
-    ["in", "months, years, seasons, parts of the day, longer periods", "in March · in 1998 · in winter · in the afternoon"],
-    ["—", "this, next, last, every, today, tomorrow, yesterday", "next Tuesday · every summer · this evening"]],
   uses: [
     ["Clock times: at", "", [["The lesson starts [at] eight o'clock.", "La lezione comincia alle otto."], ["Lunch is [at] one.", "Il pranzo è all'una."], ["I'm never tired [at] night.", "Di notte non sono mai stanco."]]],
     ["Days and dates: on", "", [["My birthday is [on] 12th April.", "Il mio compleanno è il 12 aprile."], ["We haven't got school [on] Sunday.", "La domenica non abbiamo scuola."], ["The party is [on] Friday evening.", "La festa è venerdì sera."]]],

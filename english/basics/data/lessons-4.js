@@ -4,18 +4,19 @@
 /* ============================== HAVE GOT, CAN, QUESTIONS, IMPERATIVES ============================== */
 L({ id: "have-got", group: "verbs", belt: 1, title: "Have got", short: "Possession, family, appearance and illnesses",
   intro: "[Have got] is used for possession, family, physical features and illnesses. It is typical of British English, especially in speaking. American English, and more formal British English, often use [have] with do / does instead.",
+  pattern: { key: {"x": "subject", "k": "have got", "l": "not"},
+    rows: [
+      ["I, you, we, they", "{x:subject} {k:have got · 've got}", "{x:I}{k:'ve got} two brothers."],
+      ["he, she, it", "{x:subject} {k:has got · 's got}", "{x:She}{k:'s got} blue eyes."],
+      ["negative", "{x:subject} {k:have}{l:n't} {k:got}", "{x:He} {k:has}{l:n't} {k:got} a car."],
+      ["question", "{k:Have · Has} {x:subject} {k:got} …?", "{k:Have} {x:you} {k:got} a pen?"],
+      ["short answer", "Yes, {x:subject} {k:have}. · No, {x:subject} {k:have}{l:n't}.", "Yes, {x:I} {k:have}. · No, {x:she} {k:has}{l:n't}."]] },
   form: [
-    "Affirmative: I / you / we / they [have got] ('ve got); he / she / it [has got] ('s got).",
-    "Negative: [haven't got] / [hasn't got]: I [haven't got] a car. She [hasn't got] a brother.",
-    "Questions: [Have] you [got]…? [Has] she [got]…? No do: ~~Do you have got~~.",
     "Short answers: Yes, I [have]. / No, she [hasn't]. Got is not used in short answers: ~~Yes, I've got~~.",
     "In the contracted form got is necessary: I['ve got] a cold, not ~~I've a cold~~.",
     "Have got exists only in the present. For the past we use [had]: I [had] a bike when I was little.",
     "American English: I [have] a car. [Do you have] a car? I [don't have] a car."
   ],
-  table: [["", "Affirmative", "Negative", "Question", "Short answers"],
-    ["I / you / we / they", "have got · 've got", "haven't got", "Have … got?", "Yes, … have. / No, … haven't."],
-    ["he / she / it", "has got · 's got", "hasn't got", "Has … got?", "Yes, … has. / No, … hasn't."]],
   uses: [
     ["Possession", "", [["I['ve got] a new phone.", "Ho un telefono nuovo."], ["[Have] you [got] a pen? – Yes, I [have].", "Hai una penna? – Sì."]]],
     ["Family and friends", "", [["She['s got] two brothers and a sister.", "Ha due fratelli e una sorella."], ["We [haven't got] any cousins.", "Non abbiamo cugini."]]],
@@ -41,16 +42,17 @@ L({ id: "have-got", group: "verbs", belt: 1, title: "Have got", short: "Possessi
 
 L({ id: "can", group: "verbs", belt: 1, title: "Can", short: "Ability, permission, requests and possibility",
   intro: "[Can] is a modal verb. We use it for ability (what we are able to do), for permission and requests, and to say that something is possible. In Italian it corresponds to both ‘potere’ and ‘sapere’ (so nuotare = I [can] swim).",
+  pattern: { key: {"x": "subject", "k": "can", "w": "base form"},
+    rows: [
+      ["affirmative", "{x:subject} {k:can} {w:verb}", "{x:She} {k:can} {w:swim}."],
+      ["negative", "{x:subject} {k:can't · cannot} {w:verb}", "{x:I} {k:can't} {w:dance}."],
+      ["question", "{k:Can} {x:subject} {w:verb} …?", "{k:Can} {x:you} {w:ride} a horse?"],
+      ["short answer", "Yes, {x:subject} {k:can}. · No, {x:subject} {k:can't}.", "Yes, {x:I} {k:can}. · No, {x:I} {k:can't}."]] },
   form: [
-    "[can] + base form, the same for all persons: I / you / he / she / we / they [can swim]. No -s: ~~she cans~~.",
     "No [to] after can: I can [speak], not ~~I can to speak~~.",
-    "Negative: [can't] (or [cannot], written as one word): I [can't] dance.",
-    "Questions: [Can] you [ride] a horse? Short answers: Yes, I [can]. / No, I [can't].",
     "No do: [Can you] swim? (not ~~Do you can swim?~~).",
     "Pronunciation: in affirmative sentences can is weak, /kən/: I can swim /aɪ kən swɪm/. Can't is strong: /kɑːnt/ in British English."
   ],
-  table: [["", "Affirmative", "Negative", "Question", "Short answers"],
-    ["all persons", "can + verb", "can't / cannot + verb", "Can … + verb?", "Yes, … can. / No, … can't."]],
   uses: [
     ["Ability", "", [["I [can] play the guitar, but I [can't] sing.", "So suonare la chitarra, ma non so cantare."], ["My little sister [can] read already.", "La mia sorellina sa già leggere."], ["[Can] you swim? – Yes, I [can].", "Sai nuotare? – Sì."]]],
     ["Permission", "", [["[Can] I open the window? – Yes, of course.", "Posso aprire la finestra? – Sì, certo."], ["You [can't] use your phone in class.", "Non puoi usare il telefono in classe."]]],
@@ -75,10 +77,14 @@ L({ id: "can", group: "verbs", belt: 1, title: "Can", short: "Ability, permissio
 
 L({ id: "questions", group: "verbs", belt: 2, title: "Question words", short: "What, who, where, when, why, how, which, whose…",
   intro: "Wh- questions ask for information. The question word comes first, then the verb ([be], [can], [have]…) and then the subject.",
+  pattern: { key: {"k": "question word", "x": "verb", "w": "subject"},
+    rows: [
+      ["with be", "{k:question word} {x:be} {w:subject}?", "{k:Where} {x:are} {w:you} from?"],
+      ["with can", "{k:question word} {x:can} {w:subject} + verb?", "{k:What} {x:can} {w:you} see?"],
+      ["with have got", "{k:question word} {x:have} {w:subject} {x:got}?", "{k:How many} brothers {x:have} {w:you} {x:got}?"],
+      ["the question word is the subject", "{k:Who · What} {x:verb} …?", "{k:Who} {x:is} at the door?"],
+      ["with a preposition", "{k:question word} … {x:preposition}?", "{k:Who} is this present {x:for}?"]] },
   form: [
-    "Question word + be + subject: [Where are] you from? [What is] your name?",
-    "Question word + can + subject + verb: [What can] you see?",
-    "Question word + have + subject + got: [How many] brothers [have] you [got]?",
     "When the question word is the subject, the order doesn't change: [Who is] at the door? [What is] in the box?",
     "A preposition goes at the end: [Where] are you [from]? [Who] is this present [for]? [What] is the film [about]?"
   ],
@@ -120,19 +126,18 @@ L({ id: "questions", group: "verbs", belt: 2, title: "Question words", short: "W
 
 L({ id: "imperative", group: "verbs", belt: 1, title: "The imperative and let's", short: "Instructions, orders, advice and suggestions",
   intro: "The imperative gives instructions, orders, advice and invitations. It is the base form of the verb, without a subject. [Let's] makes suggestions that include the speaker.",
+  pattern: { key: {"k": "imperative", "w": "base form"},
+    rows: [
+      ["affirmative", "{w:base form}", "{w:Sit} down."],
+      ["negative", "{k:Don't} {w:base form}", "{k:Don't} {w:shout}."],
+      ["suggestion", "{k:Let's} {w:base form}", "{k:Let's} {w:start}."],
+      ["negative suggestion", "{k:Let's not} {w:base form}", "{k:Let's not} {w:wait}."],
+      ["polite", "{k:Please} {w:base form} · {w:base form}, {k:please}", "{k:Please} {w:close} the door."]] },
   form: [
-    "Affirmative: the [base form]: [Open] your books. [Sit] down, please.",
-    "Negative: [Don't] + base form: [Don't] run! [Don't be] late.",
     "No subject: [Listen]! (not ~~You listen!~~).",
     "The same form for one person and for more people: [Come] here, Luca! [Come] here, children!",
-    "[Let's] + base form for suggestions that include you: [Let's] go! Negative: [Let's not] wait.",
     "[Please] makes it more polite: [Please] close the door. / Close the door, [please]."
   ],
-  table: [["", "Form", "Example", "Italian"],
-    ["Affirmative", "base form", "Sit down.", "Siediti. / Sedetevi."],
-    ["Negative", "don't + base form", "Don't shout.", "Non gridare. / Non gridate."],
-    ["Suggestion", "let's + base form", "Let's start.", "Cominciamo."],
-    ["Negative suggestion", "let's not + base form", "Let's not wait.", "Non aspettiamo."]],
   uses: [
     ["Instructions", "", [["[Read] the text and [answer] the questions.", "Leggi il testo e rispondi alle domande."], ["[Turn] left at the traffic lights.", "Gira a sinistra al semaforo."]]],
     ["Orders and warnings", "", [["[Stop]! [Don't] cross the road!", "Fermo! Non attraversare la strada!"], ["[Be] careful! The floor is wet.", "Attento! Il pavimento è bagnato."]]],

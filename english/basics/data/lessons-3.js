@@ -4,8 +4,13 @@
 /* ============================== OBJECT PRONOUNS AND POSSESSION ============================== */
 L({ id: "object-pronouns", group: "possession", belt: 1, title: "Object pronouns", short: "Me, you, him, her, it, us, them",
   intro: "[me, you, him, her, it, us, them] are object pronouns: they come after a verb or after a preposition. In Italian these pronouns often go before the verb (ti amo); in English they always go after it (I love [you]).",
+  pattern: { key: {"x": "verb or preposition", "k": "object pronoun"},
+    rows: [
+      ["after a verb", "{x:verb} {k:me · you · him · her · it · us · them}", "I {x:know} {k:him}."],
+      ["after a preposition", "{x:preposition} {k:object pronoun}", "This is {x:for} {k:you}."],
+      ["alone, after be", "{x:It's} {k:me}.", "Who's there? – {x:It's} {k:me}!"],
+      ["give it to me", "{x:verb} {k:it} {x:to} {k:me}", "{x:Give} {k:it} {x:to} {k:me}, please."]] },
   form: [
-    "Subject → object: I → [me], you → [you], he → [him], she → [her], it → [it], we → [us], they → [them].",
     "After a verb: I know [him]. Look at [her]. Help [us]!",
     "After a preposition: with [me], for [you], to [him], about [them], next to [us].",
     "Position: the object pronoun comes [after] the verb: I love [you] (ti amo), not ~~I you love~~.",
@@ -43,6 +48,12 @@ L({ id: "object-pronouns", group: "possession", belt: 1, title: "Object pronouns
 
 L({ id: "possessives", group: "possession", belt: 1, title: "Possessive adjectives and pronouns", short: "My, your, his, her… · mine, yours, his, hers… · whose",
   intro: "Possessive adjectives ([my, your, his, her, its, our, their]) go before a noun. Possessive pronouns ([mine, yours, his, hers, ours, theirs]) replace the noun. [Whose] asks who the owner is.",
+  pattern: { key: {"k": "possessive", "w": "noun", "x": "owner"},
+    rows: [
+      ["adjective + noun", "{k:my · your · his · her · its · our · their} {w:noun}", "This is {k:my} {w:bag}."],
+      ["pronoun, alone", "{k:mine · yours · his · hers · ours · theirs}", "This bag is {k:mine}."],
+      ["his or her: the owner decides", "{x:owner} … {k:his · her} {w:noun}", "{x:Anna} and {k:her} {w:father}."],
+      ["asking about the owner", "{k:Whose} {w:noun} …?", "{k:Whose} {w:keys} are these?"]] },
   form: [
     "Possessive adjective + noun: [my] bag, [our] house. No article before them: ~~the my bag~~.",
     "They never change with the noun: [my] brother, [my] sisters (mio, mie).",
@@ -85,21 +96,18 @@ L({ id: "possessives", group: "possession", belt: 1, title: "Possessive adjectiv
 
 L({ id: "saxon", group: "possession", belt: 2, title: "The possessive 's", short: "Marco's bike, my parents' car, the children's room",
   intro: "To say that something belongs to a person, English uses the [possessive 's]: Marco['s] bike = la bici di Marco. The owner comes first, then the thing.",
+  pattern: { key: {"x": "owner", "k": "'s / '", "w": "thing"},
+    rows: [
+      ["one person", "{x:owner}{k:'s} {w:thing}", "{x:my brother}{k:'s} {w:room}"],
+      ["plural in -s", "{x:owner}{k:'} {w:thing}", "{x:my parents}{k:'} {w:car}"],
+      ["irregular plural", "{x:owner}{k:'s} {w:thing}", "{x:the children}{k:'s} {w:toys}"],
+      ["two people, one thing", "{x:owner and owner}{k:'s} {w:thing}", "{x:Anna and Luca}{k:'s} {w:house}"],
+      ["things", "{w:the part} {k:of} {x:the thing}", "{w:the end} {k:of} {x:the film}"]] },
   form: [
-    "Singular noun + [’s]: my sister['s] room, the teacher['s] desk, Tom['s] phone.",
-    "Plural noun ending in -s + [’] only: my parents['] car, the students['] books.",
-    "Irregular plural (not ending in -s) + [’s]: the children['s] toys, the women['s] team, people['s] opinions.",
     "Names ending in -s: James['s] house or James['] house: both are correct.",
     "No article before the owner's name: [Marco's] bike, not ~~the Marco's bike~~ (Italian: la bici di Marco).",
-    "Two people who own the same thing: [Anna and Luca's] house. Each one's own thing: [Anna's and Luca's] bikes.",
     "The thing can be left out when it is clear: Whose is this? – It's [Sara's]. The party is at [Luca's] (house)."
   ],
-  table: [["Owner", "Rule", "Example"],
-    ["one person", "+ 's", "my brother's room"],
-    ["a plural in -s", "+ '", "my brothers' room (two or more brothers)"],
-    ["an irregular plural", "+ 's", "the children's room"],
-    ["two people, one thing", "the last name + 's", "Anna and Luca's house"],
-    ["things", "of", "the end of the film"]],
   uses: [
     ["Possession and family", "", [["This is [Giulia's] bag.", "Questa è la borsa di Giulia."], ["My [mum's] name is Elena.", "Mia mamma si chiama Elena."], ["[Paolo's] sister is a nurse.", "La sorella di Paolo è infermiera."]]],
     ["More than one owner", "", [["My [parents'] car is red.", "La macchina dei miei genitori è rossa."], ["The [students'] bags are in the corridor.", "Gli zaini degli studenti sono nel corridoio."], ["The [children's] books are on the shelf.", "I libri dei bambini sono sullo scaffale."]]],

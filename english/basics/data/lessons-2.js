@@ -4,6 +4,13 @@
 /* ============================== NOUNS, ARTICLES, DEMONSTRATIVES, THERE IS ============================== */
 L({ id: "articles", group: "things", belt: 1, title: "Articles: a, an, the", short: "A / an, the and no article",
   intro: "English has two articles: the indefinite article [a / an] and the definite article [the]. Often there is no article at all (the [zero article]), especially when we talk about things in general, where Italian uses il, la, i, le.",
+  pattern: { key: {"k": "article", "w": "noun"},
+    rows: [
+      ["one of many, before a consonant sound", "{k:a} {w:singular noun}", "She's {k:a} {w:nurse}."],
+      ["before a vowel sound", "{k:an} {w:singular noun}", "It's {k:an} {w:easy exercise}."],
+      ["something specific or unique", "{k:the} {w:noun}", "{k:The} {w:sun} is hot."],
+      ["things in general", "{k:no article} + {w:plural or uncountable noun}", "{w:Cats} are clever. · I love {w:music}."],
+      ["meals, subjects, sports, languages, names", "{k:no article} + {w:noun}", "{w:Lunch} is at one. · {w:Paris} is beautiful."]] },
   form: [
     "[a] before a consonant sound: a book, a car, [a] university (/juː/), [a] European city.",
     "[an] before a vowel sound: an apple, an egg, an umbrella, [an] hour (the h is silent).",
@@ -11,11 +18,6 @@ L({ id: "articles", group: "things", belt: 1, title: "Articles: a, an, the", sho
     "[the] has one form for everything: the boy, the girls, the house, the books.",
     "No article with plural and uncountable nouns used in a general sense: [Dogs] are loyal. I love [music]."
   ],
-  table: [["Article", "When", "Examples"],
-    ["a", "one of many, mentioned for the first time; jobs; before a consonant sound", "She's a nurse. · It's a big city."],
-    ["an", "the same uses, before a vowel sound", "He's an actor. · It's an easy exercise."],
-    ["the", "a specific thing; something already mentioned; something unique", "The cat is black. · The sun is hot."],
-    ["— (no article)", "things in general; meals, school subjects, sports, languages; names of people, cities and most countries", "Cats are clever. · Lunch is at one. · Maths is fun. · Paris is beautiful."]],
   uses: [
     ["A / an: one of many, jobs", "We use a / an for one thing among many, and always with jobs.", [["Is this [a] good restaurant?", "È un buon ristorante?"], ["My mum is [a] dentist and my dad is [an] architect.", "Mia mamma è dentista e mio papà è architetto."]]],
     ["The: something specific or already known", "Both speakers know which thing we mean.", [["[The] teacher is in [the] classroom.", "L'insegnante è in classe."], ["Where's [the] remote control? – On [the] sofa.", "Dov'è il telecomando? – Sul divano."]]],
@@ -43,6 +45,14 @@ L({ id: "articles", group: "things", belt: 1, title: "Articles: a, an, the", sho
 
 L({ id: "plurals", group: "things", belt: 1, title: "Plural nouns", short: "Regular and irregular plurals, people, jeans, information",
   intro: "Most English nouns form the plural with [-s]. Some need a spelling change, and a few very common nouns are irregular. Some nouns are always plural, others have no plural at all.",
+  pattern: { key: {"w": "noun", "k": "plural ending"},
+    rows: [
+      ["most nouns", "{w:noun}{k:-s}", "two {w:book}{k:s}"],
+      ["-s, -ss, -sh, -ch, -x", "{w:noun}{k:-es}", "three {w:box}{k:es}"],
+      ["consonant + y", "{w:noun}{k:y → -ies}", "two {w:cit}{k:ies}"],
+      ["many nouns in -f, -fe", "{w:noun}{k:-f → -ves}", "two {w:kni}{k:ves}"],
+      ["some nouns in -o", "{w:noun}{k:-es}", "{w:tomato}{k:es}"],
+      ["irregular", "{k:men · women · children · people · feet · teeth}", "three {k:children}"]] },
   form: [
     "Most nouns: + [-s]: book → book[s], car → car[s], day → day[s].",
     "Nouns ending in -s, -ss, -sh, -ch, -x: + [-es]: bus → bus[es], class → class[es], dish → dish[es], watch → watch[es], box → box[es].",
@@ -79,14 +89,18 @@ L({ id: "plurals", group: "things", belt: 1, title: "Plural nouns", short: "Regu
 
 L({ id: "demonstratives", group: "things", belt: 1, title: "This, that, these, those", short: "Demonstratives: near and far, singular and plural",
   intro: "[This, that, these, those] show which person or thing we mean. [This] and [these] are for things near the speaker (questo, questi); [that] and [those] are for things farther away (quello, quelli).",
+  pattern: { key: {"k": "this / that / these / those", "w": "noun"},
+    rows: [
+      ["near, singular", "{k:this} {w:singular noun}", "{k:This} {w:book} is mine."],
+      ["near, plural", "{k:these} {w:plural noun}", "{k:These} {w:books} are mine."],
+      ["far, singular", "{k:that} {w:singular noun}", "{k:That} {w:house} is old."],
+      ["far, plural", "{k:those} {w:plural noun}", "{k:Those} {w:houses} are old."],
+      ["alone", "{k:this · that} + be", "{k:This} is my bag."]] },
   form: [
-    "[this] + singular noun, near: this book. [these] + plural noun, near: these books.",
-    "[that] + singular noun, far: that house. [those] + plural noun, far: those houses.",
     "They can go before a noun or stand alone: [This] bag is new. · [This] is my bag.",
     "With be: this [is], that [is] (that's), these [are], those [are]. Only that is can be contracted: [that's].",
     "Pronunciation: this /ðɪs/ has a short vowel; these /ðiːz/ has a long vowel and a final /z/."
   ],
-  table: [["", "Near (qui)", "Far (lì, là)"], ["Singular", "this", "that"], ["Plural", "these", "those"]],
   uses: [
     ["Near and far", "", [["[This] chair is comfortable, but [that] one is broken.", "Questa sedia è comoda, ma quella è rotta."], ["[These] shoes are new. [Those] are old.", "Queste scarpe sono nuove. Quelle sono vecchie."]]],
     ["Introducing people", "We use [this is] to introduce one person and [these are] for more people.", [["Mum, [this is] Giulia, my new classmate.", "Mamma, lei è Giulia, la mia nuova compagna di classe."], ["[These are] my parents.", "Questi sono i miei genitori."]]],
@@ -110,20 +124,19 @@ L({ id: "demonstratives", group: "things", belt: 1, title: "This, that, these, t
 
 L({ id: "there-is", group: "things", belt: 1, title: "There is, there are", short: "C'è, ci sono: with some and any",
   intro: "We use [there is] and [there are] to say that something exists or is in a place: Italian ‘c'è’ and ‘ci sono’.",
+  pattern: { key: {"k": "there is / there are", "w": "noun"},
+    rows: [
+      ["singular or uncountable", "{k:There is · There's} {w:a · some + noun}", "{k:There's} {w:a bank} near here."],
+      ["plural", "{k:There are} {w:some + noun}", "{k:There are} {w:twenty students} in my class."],
+      ["negative", "{k:There isn't · There aren't} {w:any + noun}", "{k:There aren't} {w:any shops}."],
+      ["question", "{k:Is there · Are there} {w:a · any + noun}?", "{k:Are there} {w:any buses}?"],
+      ["how many", "{k:How many} {w:plural noun} {k:are there}?", "{k:How many} {w:students} {k:are there}?"],
+      ["short answer", "Yes, {k:there is}. · No, {k:there isn't}.", "Yes, {k:there are}. · No, {k:there aren't}."]] },
   form: [
-    "Singular and uncountable nouns: [there is] (there's): [There's] a bank near here. [There's] some milk in the fridge.",
-    "Plural nouns: [there are]: [There are] twenty students in my class.",
-    "Negative: [there isn't] / [there aren't]: [There isn't] a lift. [There aren't] any shops.",
-    "Questions and short answers: [Is there] a park? – Yes, there [is]. / No, there [isn't]. · [Are there] any buses? – Yes, there [are]. / No, there [aren't].",
     "How many: [How many] students [are there] in your class?",
     "[some] in affirmative sentences, [any] in negatives and questions, with plural and uncountable nouns: There are [some] eggs. There aren't [any] eggs. Are there [any] eggs?",
     "Affirmative short answers are never contracted: Yes, there [is] (not ~~Yes, there's~~)."
   ],
-  table: [["", "Singular / uncountable", "Plural"],
-    ["+", "There is (there's) a / some…", "There are some…"],
-    ["–", "There isn't a / any…", "There aren't any…"],
-    ["?", "Is there a / any…?", "Are there any…?"],
-    ["Short answers", "Yes, there is. / No, there isn't.", "Yes, there are. / No, there aren't."]],
   uses: [
     ["Something exists or is in a place", "", [["[There's] a supermarket in my street.", "C'è un supermercato nella mia via."], ["[There are] two bathrooms in our flat.", "Ci sono due bagni nel nostro appartamento."]]],
     ["Describing a place", "", [["In my town [there's] a castle, but [there isn't] a cinema.", "Nella mia città c'è un castello, ma non c'è un cinema."], ["[There aren't any] trees in this street.", "Non ci sono alberi in questa via."]]],

@@ -201,7 +201,7 @@
         <div class="les-head">${beltChip(l.belt)}</div>
         <h2>${esc(l.title)}</h2>
         <p class="les-intro">${hl(l.intro)}</p>
-        ${CFG.lessonMap === false ? "" : lessonMap(l)}
+        ${CFG.lessonMap === true ? lessonMap(l) : ""}
         ${secs.map(([k, t], n) => `<section class="les-sec" id="sec-${k}"><h3><span class="n">${n + 1}</span>${t}</h3>${section(l, k)}</section>`).join("")}
         ${bats.length ? `<section class="les-practice les-sec" id="sec-practice"><h3>Practice</h3><div class="bat-list">${bats.map(b => batRow(b, l.title)).join("")}</div></section>` : ""}
         <div class="les-next">${prev ? `<a class="btn soft" href="#l-${prev.id}">${ICON.back} ${esc(prev.title)}</a>` : "<span></span>"}${next ? `<a class="btn soft" href="#l-${next.id}">${esc(next.title)} ${ICON.arrow}</a>` : ""}</div>
@@ -226,7 +226,7 @@
   }
   function section(l, k) {
     if (k === "form" && l.words) return wordBank(l.words);
-    if (k === "form") return (l.pattern ? patternTable(l.pattern) : "") + (l.table && !l.shift ? formCards(l.table) : "") +
+    if (k === "form") return (l.pattern ? patternTable(l.pattern) : "") + (l.table ? (l.shift ? shiftMap(l.table) : formCards(l.table)) : "") +
       `<ul class="form-list">${l.form.map(f => `<li class="${/~~/.test(f) ? "warn" : ""}">${hl(f)}</li>`).join("")}</ul>`;
     if (k === "uses") return l.uses.map(([t, expl, exs, belt], i) => `<div class="use" id="sec-use-${i}"><h4><span class="un">${i + 1}</span>${hl(t)}${belt ? bdot(belt) : ""}</h4>${exList(exs, true)}${why(expl)}</div>`).join("");
     if (k === "mistakes") return `<div class="mist">${l.mistakes.map(([w, r, y]) => `<div class="mi"><span class="w" translate="no">${esc(w)}</span><span class="r" translate="no">${esc(r)}</span><p>${hl(y)}</p></div>`).join("")}</div>`;

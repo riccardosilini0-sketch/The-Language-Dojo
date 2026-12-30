@@ -4,22 +4,18 @@ GL.config.levels[3] = "Towards B1: adjectives and adverbs, reflexive pronouns, p
 
 L({ id: "adj-adv", group: "bridge", belt: 2, title: "Adjectives and adverbs", short: "Quick → quickly, good → well, hard, fast",
   intro: "An [adjective] describes a noun (a [careful] driver); an [adverb of manner] describes how we do something (she drives [carefully]). Most adverbs are formed by adding [-ly] to the adjective, but some common ones are irregular.",
+  pattern: { key: {"w": "adjective", "k": "adverb ending", "x": "verb"},
+    rows: [
+      ["most adjectives", "{w:adjective}{k:-ly}", "He ate {w:quick}{k:ly}."],
+      ["-y, -le, -ic", "{w:adjective}{k:-ily · -ly · -ically}", "I found it {w:eas}{k:ily}."],
+      ["irregular", "{w:good} → {k:well} · {k:fast · hard · late}", "She plays the piano {k:well}."],
+      ["position", "{x:verb} (+ object) {k:adverb}", "She {x:speaks} English {k:well}."],
+      ["after be, look, feel, taste …", "{x:verb} {w:adjective}", "You {x:look} {w:tired}."]] },
   form: [
-    "Adjective + [-ly]: slow → slow[ly], quiet → quiet[ly], careful → careful[ly], bad → bad[ly].",
-    "Spelling: -y → [-ily]: easy → eas[ily], happy → happ[ily]; -le → [-ly]: gentle → gent[ly], terrible → terrib[ly]; -ic → [-ically]: fantastic → fantast[ically].",
-    "Irregular: good → [well]; fast → [fast]; hard → [hard]; late → [late]; early → [early].",
     "Careful: [hardly] = quasi per niente; [lately] = recentemente. They are not the adverbs of hard and late.",
     "Position: the adverb of manner usually goes after the verb, or after the object: She speaks English [well] (not ~~She speaks well English~~).",
     "After [be, look, feel, seem, sound, taste, smell]: adjective, not adverb: You look [tired]. The soup tastes [good]."
   ],
-  table: [["Adjective", "Adverb", "Example"],
-    ["quick", "quickly", "He ate quickly."],
-    ["easy", "easily", "I found it easily."],
-    ["terrible", "terribly", "I sang terribly."],
-    ["good", "well", "She plays the piano well."],
-    ["fast", "fast", "Don't drive so fast!"],
-    ["hard", "hard", "He works hard."],
-    ["late", "late", "I got up late."]],
   uses: [
     ["How we do things", "", [["Please speak [slowly].", "Per favore, parla lentamente."], ["She answered the question [easily].", "Ha risposto alla domanda con facilità."]]],
     ["Good and well", "", [["He's a [good] swimmer. He swims [well].", "È un bravo nuotatore. Nuota bene."]]],
@@ -42,8 +38,13 @@ L({ id: "adj-adv", group: "bridge", belt: 2, title: "Adjectives and adverbs", sh
 
 L({ id: "reflexive", group: "bridge", belt: 3, title: "Reflexive pronouns and each other", short: "Myself, yourself, by myself, each other",
   intro: "Reflexive pronouns (myself, yourself…) are used when the subject and the object are the same person. English uses them much [less often] than Italian: many Italian reflexive verbs (alzarsi, vestirsi, lavarsi) are not reflexive in English.",
+  pattern: { key: {"x": "subject", "k": "reflexive pronoun", "w": "verb"},
+    rows: [
+      ["same person", "{x:subject} {w:verb} {k:myself · yourself · himself …}", "{x:I} {w:hurt} {k:myself}."],
+      ["emphasis: without help", "{x:subject} {w:verb} … {k:-self}", "{x:I} {w:made} it {k:myself}."],
+      ["alone", "{k:by myself · by yourself …}", "I live {k:by myself}."],
+      ["to each other", "{x:subject} {w:verb} {k:each other}", "{x:They} {w:love} {k:each other}."]] },
   form: [
-    "Forms: [myself], [yourself], [himself], [herself], [itself], [ourselves], [yourselves], [themselves].",
     "Same person as subject and object: I cut [myself]. · Did you enjoy [yourselves]? · She taught [herself] Spanish.",
     "Emphasis = ‘personally, without help’: I made it [myself]. · The head teacher [herself] came.",
     "[by myself] = alone, without help: I live [by myself]. · Did you do it [by yourself]?",
@@ -78,6 +79,13 @@ L({ id: "reflexive", group: "bridge", belt: 3, title: "Reflexive pronouns and ea
 
 L({ id: "movement", group: "bridge", belt: 2, title: "Prepositions of movement", short: "Into, out of, across, through, along, past",
   intro: "Prepositions of movement say where something or someone [goes]. English uses many more of them than Italian, which often uses a verb instead (attraversare = go [across]; entrare = go [into]).",
+  pattern: { key: {"w": "verb of movement", "k": "preposition", "x": "place"},
+    rows: [
+      ["entering, leaving", "{w:verb} {k:into · out of} {x:place}", "She {w:walked} {k:into} {x:the room}."],
+      ["onto, off a surface", "{w:verb} {k:onto · off} {x:surface}", "He {w:fell} {k:off} {x:his bike}."],
+      ["from one side to the other", "{w:verb} {k:across · through} {x:place}", "We {w:swam} {k:across} {x:the lake}."],
+      ["following a line", "{w:verb} {k:along} {x:place}", "We {w:walked} {k:along} {x:the beach}."],
+      ["direction", "{w:verb} {k:up · down · past · towards · around} {x:place}", "{w:Go} {k:past} {x:the church}."]] },
   form: [
     "[into] / [out of]: enter / leave a space: She ran [into] the house. He jumped [out of] the pool.",
     "[onto] / [off]: move to / from a surface: The cat jumped [onto] the table. He fell [off] his bike.",
@@ -117,19 +125,20 @@ L({ id: "movement", group: "bridge", belt: 2, title: "Prepositions of movement",
 
 L({ id: "adj-order", group: "bridge", belt: 3, title: "Order of adjectives; one and ones", short: "A lovely old wooden table · the red one",
   intro: "In English adjectives go [before] the noun and do not change for plural. When there are two or more, they follow a fixed order: opinion first, then fact. To avoid repeating a noun, we use [one] or [ones].",
+  pattern: { key: {"k": "opinion", "w": "fact (size, age, colour, origin, material)", "x": "noun"},
+    rows: [
+      ["one adjective", "{w:adjective} {x:noun}", "a {w:red} {x:car}"],
+      ["opinion + fact", "{k:opinion} {w:fact} {x:noun}", "a {k:lovely} {w:old} {x:house}"],
+      ["the full order", "{k:opinion} {w:size} {w:age} {w:colour} {w:origin} {w:material} {x:noun}", "a {k:beautiful} {w:small} {w:black} {w:Italian} {w:leather} {x:bag}"],
+      ["two colours", "{w:colour} and {w:colour} {x:noun}", "a {w:black} and {w:white} {x:cat}"],
+      ["instead of a noun", "{w:adjective} {k:one · ones}", "I prefer the {w:blue} {k:one}."]] },
   form: [
     "Adjectives before the noun, no plural -s: a [red] car, two [red] cars (not ~~reds cars~~).",
-    "Order: [opinion] → [size] → [age] → [shape] → [colour] → [origin] → [material] → [purpose] + noun: a [lovely big old] house · a [small black Italian leather] bag.",
     "Opinion adjectives (nice, beautiful, ugly, horrible) always come first.",
     "Usually no more than two or three adjectives before a noun; no [and] between them, but [and] between two colours: a [black and white] cat.",
     "[one] (singular) / [ones] (plural) replace a countable noun: I don't like this jacket. I prefer the [blue one]. · Which shoes? – The [black ones].",
     "Not with uncountable nouns: I prefer white wine to [red] (not ~~red one~~)."
   ],
-  table: [["Opinion", "Size", "Age", "Colour", "Origin", "Material", "Noun"],
-    ["beautiful", "", "old", "", "Italian", "", "car"],
-    ["nice", "big", "", "blue", "", "", "sofa"],
-    ["", "small", "", "black", "", "leather", "bag"],
-    ["lovely", "", "new", "", "", "wooden", "table"]],
   uses: [
     ["Two or three adjectives", "", [["She bought a [beautiful long red] dress.", "Ha comprato un bellissimo vestito lungo rosso."], ["We stayed in a [small old] hotel.", "Siamo stati in un piccolo albergo antico."]]],
     ["One and ones", "", [["This phone is too expensive. Have you got a cheaper [one]?", "Questo telefono è troppo caro. Ne avete uno più economico?"], ["I like the green trainers, but my sister prefers the white [ones].", "A me piacciono le scarpe verdi, ma mia sorella preferisce quelle bianche."]]]
