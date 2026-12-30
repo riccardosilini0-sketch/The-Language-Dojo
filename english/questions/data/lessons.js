@@ -33,14 +33,6 @@ L({ id: "yes-no", group: "direct", belt: 1, title: "Yes / no questions and short
   form: [
 
   ],
-  table: [["Tense", "Question", "Short answers"],
-    ["be", "Are you ready?", "Yes, I am. / No, I'm not."],
-    ["present simple", "Does she work here?", "Yes, she does. / No, she doesn't."],
-    ["past simple", "Did they call?", "Yes, they did. / No, they didn't."],
-    ["present continuous", "Is it raining?", "Yes, it is. / No, it isn't."],
-    ["present perfect", "Have you eaten?", "Yes, I have. / No, I haven't."],
-    ["future", "Will you be there?", "Yes, I will. / No, I won't."],
-    ["modal", "Can he drive?", "Yes, he can. / No, he can't."]],
   uses: [
     ["Asking", "", [["[Do] you live near here?", "Abiti qui vicino?"], ["[Did] you enjoy the film?", "Ti è piaciuto il film?"]]],
     ["Answering", "A simple Yes or No can sound rude; a short answer is more polite.", [["Are you coming? – Yes, [I am].", "Vieni? – Sì."], ["Have you got a pen? – No, [I haven't], sorry.", "Hai una penna? – No, mi dispiace."]]]
@@ -69,10 +61,8 @@ L({ id: "wh", group: "direct", belt: 2, title: "Wh- questions in every tense", s
       ["how + adjective or adverb", "{k:How old · How far · How often} {l:auxiliary} {x:subject} …?", "{k:How often} {l:does} {x:she} {w:go} swimming?"],
       ["duration", "{k:How long} {l:have} {x:subject} {w:past participle}?", "{k:How long} {l:have} {x:you} {w:lived} here?"]] },
   form: [
-    "[What] + noun: What time, what colour, what kind of: [What time] does the film start?",
-    "[Which] when there is a limited choice: [Which] bus goes to the station – the 3 or the 7?",
     "[How] + adjective or adverb: [How old], [how tall], [how far], [how often], [how long], [how much / how many].",
-    "[How long] for duration: [How long have you lived] here? · [How long did] the film last?",
+    "[How long] also asks about finished periods, with the past simple: How long [did] the film last?",
     "[Whose] for possession: [Whose] bag is this?"
   ],
   uses: [
@@ -104,7 +94,6 @@ L({ id: "subject-object", group: "direct", belt: 3, title: "Subject and object q
       ["which / whose + noun, subject", "{k:Which · Whose} + noun {w:verb}?", "{k:Which team} {w:won}?"]] },
   form: [
     "Subject questions take a singular verb: [Who lives] here? · [What happens] next?",
-    "Also with which and whose + noun: [Which team won]? · [Whose phone rang]?",
     "With be and modals the difference is in meaning, not in the form: Who is she? (object) · Who is coming? (subject)."
   ],
   uses: [
@@ -133,7 +122,6 @@ L({ id: "prep-end", group: "direct", belt: 3, title: "Prepositions at the end; W
       ["a description", "{k:What} + be + … {l:like}?", "{k:What}'s your new teacher {l:like}?"],
       ["purpose", "{k:What} … {l:for}?", "{k:What} did you do that {l:for}?"]] },
   form: [
-    "Verbs with fixed prepositions keep them: [What] are you worried [about]? · [Who] does this belong [to]?",
     "Formal English can put the preposition first with whom / which: [To whom] should I write?"
   ],
   table: [["Italian", "English", ""],
@@ -172,20 +160,10 @@ L({ id: "tags", group: "more", belt: 3, title: "Question tags", short: "It's col
       ["special cases", "{x:I'm …}, {k:aren't} {w:I}? · {x:Let's …}, {k:shall} {w:we}?", "{x:Let's start}, {k:shall} {w:we}?"]] },
   form: [
     "Repeat the auxiliary or modal: You've finished, [haven't you]? · He can swim, [can't he]? · They'll come, [won't they]?",
-    "No auxiliary in the sentence: use [do / does / did]: She plays tennis, [doesn't she]? · You saw it, [didn't you]?",
     "The subject of the tag is always a pronoun: [Marco] is late, isn't [he]?",
-    "Special cases: I'm late, [aren't I]? · Let's go, [shall we]? · Open the door, [will you]? · Nobody came, [did they]?",
+    "Other special cases: Open the door, [will you]? · Nobody came, [did they]?",
     "Intonation: falling ↘ = I expect you to agree; rising ↗ = a real question."
   ],
-  table: [["Sentence", "Tag"],
-    ["It's hot,", "isn't it?"],
-    ["You aren't tired,", "are you?"],
-    ["She likes pizza,", "doesn't she?"],
-    ["They went home,", "didn't they?"],
-    ["You've seen it,", "haven't you?"],
-    ["He can't drive,", "can he?"],
-    ["I'm right,", "aren't I?"],
-    ["Let's start,", "shall we?"]],
   uses: [
     ["Checking information", "", [["You're coming tomorrow, [aren't you]?", "Vieni domani, vero?"], ["The shop doesn't open on Sundays, [does it]?", "Il negozio non apre la domenica, vero?"]]],
     ["Making conversation", "", [["Lovely weather, [isn't it]?", "Bel tempo, eh?"], ["That was a great match, [wasn't it]?", "Che bella partita, no?"]]],
@@ -215,16 +193,8 @@ L({ id: "replies", group: "more", belt: 3, title: "So do I, neither do I, I thin
       ["showing interest", "{l:auxiliary} {x:pronoun}?", "I've got a new job. – {l:Have} {x:you}?"],
       ["instead of a clause", "{x:I think · I hope · I'm afraid} {k:so · not}", "Will it rain? – {x:I hope} {k:not}."]] },
   form: [
-    "Showing interest (echo questions): I've got a new job. – [Have you]? · She doesn't eat meat. – [Doesn't she]?",
-    "Replacing a clause: [I think so] / [I don't think so], [I hope so] / [I hope not], [I'm afraid so] / [I'm afraid not]."
+
   ],
-  table: [["Statement", "Agree", "Disagree"],
-    ["I like tea.", "So do I.", "I don't."],
-    ["I don't like tea.", "Neither do I.", "I do."],
-    ["I'm hungry.", "So am I.", "I'm not."],
-    ["I can't cook.", "Neither can I.", "I can."],
-    ["I went to bed late.", "So did I.", "I didn't."],
-    ["I've never been to Paris.", "Neither have I.", "I have."]],
   uses: [
     ["Agreeing", "", [["I'm so bored. – [So am I].", "Mi annoio da morire. – Anch'io."], ["I didn't understand. – [Neither did I].", "Non ho capito. – Neanch'io."]]],
     ["Disagreeing", "", [["I don't like horror films. – [I do]! I love them.", "Non mi piacciono gli horror. – A me sì! Li adoro."]]],

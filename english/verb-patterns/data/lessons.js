@@ -24,13 +24,12 @@ L({ id: "ing", group: "basics", belt: 2, title: "Verbs followed by -ing", short:
     rows: [
       ["verb + -ing", "{k:enjoy · finish · mind · avoid · suggest} {w:-ing}", "I {k:enjoy} {w:cooking}."],
       ["likes and dislikes", "{k:like · love · hate · can't stand} {w:-ing}", "I {k:can't stand} {w:waiting}."],
-      ["negative", "{k:verb} not {w:-ing}", "Try to avoid not {w:sleeping} enough."],
+      ["negative", "{k:verb} not {w:-ing}", "{k:Imagine} not {w:having} a phone!"],
       ["as the subject", "{w:-ing} + verb", "{w:Swimming} is good for you."],
       ["but: would like", "{k:would like · would love} to + verb", "I{k:'d like} to go."]] },
   form: [
     "Common verbs: [enjoy, finish, mind, avoid, suggest, imagine, practise, miss, keep, spend (time), can't stand, don't mind, feel like].",
     "[like, love, hate, prefer] + -ing for general preferences (British English): I love [swimming]. (+ to-infinitive is also correct.)",
-    "The -ing form can also be the subject of a sentence: [Swimming] is good for you. (Italian: Nuotare fa bene.)",
     "Spelling: make → mak[ing], swim → swi[mming], lie → l[ying]."
   ],
   table: [["Verb", "Example", "Italian"],
@@ -115,8 +114,7 @@ L({ id: "object-inf", group: "objects", belt: 3, title: "Verb + object + infinit
       ["make, passive", "{x:subject} {k:be made} {w:to + verb}", "{x:I} {k:was made} {w:to wait}."]] },
   form: [
     "Common verbs: [want, would like, ask, tell, expect, allow, advise, remind, invite, teach, encourage].",
-    "Not a that-clause after want: I want [you to come] (not ~~I want that you come~~).",
-    "Passive of make: be made [to] do: I [was made to] wait for an hour."
+    "Not a that-clause after want: I want [you to come] (not ~~I want that you come~~)."
   ],
   uses: [
     ["Wanting and asking", "", [["My mum [wants me to] become a doctor.", "Mia mamma vuole che io diventi medico."], ["The teacher [told us to] open our books.", "L'insegnante ci ha detto di aprire i libri."], ["Can I [ask you to] close the door?", "Posso chiederti di chiudere la porta?"]]],
@@ -141,26 +139,17 @@ L({ id: "meaning-change", group: "objects", belt: 4, title: "Remember, forget, s
   intro: "A few verbs can be followed by both the -ing form and the to-infinitive, but with a different meaning. The -ing form usually looks back at an action; the to-infinitive looks forward to it.",
   pattern: { key: {"k": "verb", "w": "-ing: looking back", "l": "to: looking forward"},
     rows: [
-      ["remember, forget: a memory", "{k:remember · forget} {w:-ing}", "I {k:remember} {w:meeting} her."],
-      ["remember, forget: a duty", "{k:remember · forget} {l:to + verb}", "{k:Remember} {l:to lock} the door."],
-      ["stop", "{k:stop} {w:-ing} · {k:stop} {l:to + verb}", "He {k:stopped} {w:smoking}. · We {k:stopped} {l:to eat}."],
-      ["try", "{k:try} {w:-ing} · {k:try} {l:to + verb}", "{k:Try} {w:restarting} it. · I {k:tried} {l:to open} the door."],
-      ["regret, go on", "{k:regret · go on} {w:-ing} · {k:regret · go on} {l:to + verb}", "She {k:went on} {l:to become} a judge."]] },
+      ["remember, forget: a memory", "{k:remember · forget} {w:-ing}", "I'll never {k:forget} {w:seeing} the sea for the first time."],
+      ["remember, forget: a duty", "{k:remember · forget} {l:to + verb}", "I {k:forgot} {l:to call} you."],
+      ["stop: no longer do", "{k:stop} {w:-ing}", "I {k:stopped} {w:eating} meat."],
+      ["stop: in order to do something else", "{k:stop} {l:to + verb}", "We {k:stopped} {l:to eat}."],
+      ["try: an experiment", "{k:try} {w:-ing}", "{k:Try} {w:drinking} some water."],
+      ["try: an effort", "{k:try} {l:to + verb}", "I {k:tried} {l:to open} the door, but it was locked."],
+      ["regret: sorry about the past · bad news (formal)", "{k:regret} {w:-ing} · {k:regret} {l:to + verb}", "I {k:regret} {w:saying} that. · We {k:regret} {l:to inform} you …"],
+      ["go on: continue · move on to something new", "{k:go on} {w:-ing} · {k:go on} {l:to + verb}", "She {k:went on} {w:talking}. · She {k:went on} {l:to become} a judge."]] },
   form: [
-    "[remember / forget + -ing]: a memory of a past action: I remember [meeting] her. I'll never forget [seeing] the sea for the first time.",
-    "[remember / forget + to]: an action we must do: Remember [to lock] the door. I forgot [to call] you.",
-    "[stop + -ing]: no longer do something: I stopped [eating] meat. [stop + to]: stop one action in order to do another: We stopped [to eat].",
-    "[try + -ing]: do something as an experiment: Try [drinking] some water. [try + to]: make an effort: I tried [to open] the door, but it was locked.",
-    "[regret + -ing]: be sorry about the past: I regret [saying] that. [regret + to]: formal, for bad news: We regret [to inform] you…",
-    "[go on + -ing]: continue the same action. [go on + to]: move on to something new: After school she went on [to study] law."
+
   ],
-  table: [["Verb", "+ -ing", "+ to + infinitive"],
-    ["remember", "a memory: I remember meeting her.", "a duty: Remember to call her."],
-    ["forget", "a memory: I'll never forget meeting her.", "a duty not done: I forgot to call her."],
-    ["stop", "end an action: He stopped smoking.", "a reason: He stopped to smoke."],
-    ["try", "an experiment: Try restarting it.", "an effort: I tried to lift it."],
-    ["regret", "sorry about the past: I regret leaving.", "bad news (formal): We regret to say…"],
-    ["go on", "continue: She went on talking.", "next step: She went on to become a judge."]],
   uses: [
     ["Remember and forget", "", [["I [remember going] to the beach with my grandad.", "Mi ricordo di quando andavo al mare con il nonno."], ["[Remember to bring] your passport!", "Ricordati di portare il passaporto!"], ["Sorry, I [forgot to buy] the bread.", "Scusa, mi sono dimenticato di comprare il pane."]]],
     ["Stop", "", [["My dad [stopped smoking] two years ago.", "Mio papà ha smesso di fumare due anni fa."], ["On the way home we [stopped to buy] an ice cream.", "Tornando a casa ci siamo fermati a comprare un gelato."]]],
@@ -191,8 +180,7 @@ L({ id: "prep-ing", group: "more", belt: 3, title: "Prepositions and adjectives 
       ["adjective + to", "{x:adjective} {k:to + verb}", "It's {x:nice} {k:to meet} you."],
       ["general comments", "It's {x:adjective} {k:to + verb}", "It's {x:important} {k:to sleep} well."]] },
   form: [
-    "[to] is sometimes a preposition: [look forward to seeing] you, [be used to getting up] early. Here to + -ing.",
-    "[It's + adjective + to] for general comments: [It's important to] sleep well. [It's difficult to] find a job."
+    "Other expressions where to is a preposition, followed by -ing: [be used to], [get used to], [object to]: I'm used to [getting up] early."
   ],
   uses: [
     ["Adjectives with prepositions", "", [["She's really good [at] [cooking].", "È bravissima a cucinare."], ["I'm interested [in] [studying] abroad.", "Mi interessa studiare all'estero."], ["I'm tired [of] [waiting].", "Sono stanco di aspettare."]]],

@@ -12,11 +12,9 @@ L({ id: "articles", group: "things", belt: 1, title: "Articles: a, an, the", sho
       ["things in general", "{k:no article} + {w:plural or uncountable noun}", "{w:Cats} are clever. · I love {w:music}."],
       ["meals, subjects, sports, languages, names", "{k:no article} + {w:noun}", "{w:Lunch} is at one. · {w:Paris} is beautiful."]] },
   form: [
-    "[a] before a consonant sound: a book, a car, [a] university (/juː/), [a] European city.",
-    "[an] before a vowel sound: an apple, an egg, an umbrella, [an] hour (the h is silent).",
+    "The sound decides, not the letter: [a] university (/juː/), [a] European city, [an] hour (the h is silent).",
     "[a / an] only with singular countable nouns: a pen, an orange. Never with plurals: ~~a books~~.",
-    "[the] has one form for everything: the boy, the girls, the house, the books.",
-    "No article with plural and uncountable nouns used in a general sense: [Dogs] are loyal. I love [music]."
+    "[the] has one form for everything: the boy, the girls, the house, the books."
   ],
   uses: [
     ["A / an: one of many, jobs", "We use a / an for one thing among many, and always with jobs.", [["Is this [a] good restaurant?", "È un buon ristorante?"], ["My mum is [a] dentist and my dad is [an] architect.", "Mia mamma è dentista e mio papà è architetto."]]],
@@ -54,11 +52,9 @@ L({ id: "plurals", group: "things", belt: 1, title: "Plural nouns", short: "Regu
       ["some nouns in -o", "{w:noun}{k:-es}", "{w:tomato}{k:es}"],
       ["irregular", "{k:men · women · children · people · feet · teeth}", "three {k:children}"]] },
   form: [
-    "Most nouns: + [-s]: book → book[s], car → car[s], day → day[s].",
-    "Nouns ending in -s, -ss, -sh, -ch, -x: + [-es]: bus → bus[es], class → class[es], dish → dish[es], watch → watch[es], box → box[es].",
-    "Consonant + y → [-ies]: city → cit[ies], baby → bab[ies]. Vowel + y: just -s: boy → boy[s], key → key[s].",
-    "Many nouns in -f / -fe → [-ves]: leaf → lea[ves], knife → kni[ves], wife → wi[ves], shelf → shel[ves]. But: roof → roof[s], chef → chef[s].",
-    "Some nouns in -o take [-es]: potato → potato[es], tomato → tomato[es], hero → hero[es]. Others take -s: photo → photo[s], piano → piano[s], radio → radio[s].",
+    "Vowel + y: just -s: boy → boy[s], key → key[s].",
+    "Not all nouns in -f take -ves: roof → roof[s], chef → chef[s].",
+    "Other nouns in -o take only -s: photo → photo[s], piano → piano[s], radio → radio[s].",
     "Pronunciation of the ending: /s/ after a voiceless sound (cats, books), /z/ after a voiced sound (dogs, days), /ɪz/ after /s z ʃ tʃ dʒ/ (buses, watches, pages)."
   ],
   table: [["Singular", "Plural", "Italian"],
@@ -97,7 +93,6 @@ L({ id: "demonstratives", group: "things", belt: 1, title: "This, that, these, t
       ["far, plural", "{k:those} {w:plural noun}", "{k:Those} {w:houses} are old."],
       ["alone", "{k:this · that} + be", "{k:This} is my bag."]] },
   form: [
-    "They can go before a noun or stand alone: [This] bag is new. · [This] is my bag.",
     "With be: this [is], that [is] (that's), these [are], those [are]. Only that is can be contracted: [that's].",
     "Pronunciation: this /ðɪs/ has a short vowel; these /ðiːz/ has a long vowel and a final /z/."
   ],
@@ -133,7 +128,6 @@ L({ id: "there-is", group: "things", belt: 1, title: "There is, there are", shor
       ["how many", "{k:How many} {w:plural noun} {k:are there}?", "{k:How many} {w:students} {k:are there}?"],
       ["short answer", "Yes, {k:there is}. · No, {k:there isn't}.", "Yes, {k:there are}. · No, {k:there aren't}."]] },
   form: [
-    "How many: [How many] students [are there] in your class?",
     "[some] in affirmative sentences, [any] in negatives and questions, with plural and uncountable nouns: There are [some] eggs. There aren't [any] eggs. Are there [any] eggs?",
     "Affirmative short answers are never contracted: Yes, there [is] (not ~~Yes, there's~~)."
   ],

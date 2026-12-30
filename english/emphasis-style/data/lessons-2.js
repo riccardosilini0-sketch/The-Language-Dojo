@@ -12,7 +12,7 @@ L({ id: "participle-clauses", group: "compact", belt: 5, title: "Participle clau
       ["after a conjunction", "{k:before · after · when + -ing} …, {x:main clause}", "{k:Before signing}, {x:read the contract}."],
       ["a circumstance", "{k:With} + noun + {k:-ing}, {x:main clause}", "{k:With} everyone {k:watching}, {x:I felt nervous}."]] },
   form: [
-    "After conjunctions and prepositions: [after / before / while / when / since / on / by] + -ing: [After leaving] school, he joined the army. [On arriving], please go to reception. [If stored] correctly, it lasts a week.",
+    "Also with on, by and if: [On arriving], please go to reception. [If stored] correctly, it lasts a week.",
     "The subject of the participle must be the [same] as the subject of the main clause. Otherwise the sentence is wrong (or funny): ~~Walking down the street, a tree fell on me~~ → [Walking down the street, I] was hit by a falling tree."
   ],
   uses: [
@@ -42,11 +42,8 @@ L({ id: "ellipsis", group: "compact", belt: 5, title: "Ellipsis and substitution
       ["a countable noun", "the {x:adjective} {k:one · ones}", "Which cake? – The {x:chocolate} {k:one}."],
       ["an action, formal", "{k:do so}", "If you wish to leave, please {k:do so} quietly."]] },
   form: [
-    "[so] / [not] after think, hope, expect, suppose, believe, be afraid, guess: Will it rain? – [I hope not]. Is she coming? – [I think so]. · Negative: [I don't think so] (more common than I think not).",
-    "Auxiliary instead of the whole verb phrase: I can't swim, but my sister [can]. She's never been to Paris, but I [have]. He said he'd call, and he [did].",
-    "[to] instead of the infinitive phrase: Would you like to come? – [I'd love to]. I meant to call you, but I forgot [to].",
-    "[one / ones] instead of a countable noun: I don't like the red shirt; I prefer [the blue one]. These shoes are nicer than [those ones / those].",
-    "[do so / do it / do that] instead of an action: He promised to help, and he [did so]. (formal) · I asked her to call, but she didn't [do it].",
+    "The same with expect, suppose, believe and guess. In the negative, [I don't think so] is more common than I think not.",
+    "Informal alternatives to do so: [do it], [do that]: I asked her to call, but she didn't [do it].",
     "[so] / [neither / nor] + auxiliary + subject: I love jazz. – [So do I]. I wasn't there. – [Neither was I].",
     "Ellipsis after and / but / or: She [can sing and dance]. (= can dance) · I [went] to the shop and [bought] some milk.",
     "Ellipsis at the start of a sentence in informal speech: [Sounds good]. (= That sounds good) [Seen] Marco? (= Have you seen) [Want] a coffee?",
@@ -81,9 +78,8 @@ L({ id: "subjunctive", group: "formal", belt: 6, title: "The formal subjunctive 
       ["negative", "{k:that} {x:subject} {w:not + base form}", "We asked {k:that} {x:he} {w:not be} told."],
       ["alternative", "{k:that} {x:subject} {w:should + base form}", "I suggest {k:that} {x:you} {w:should see} a doctor."]] },
   form: [
-    "The base form has [no -s] and no past: He insisted that she [come] (not ~~comes~~, not ~~came~~). Negative: [not] + base form: I suggest that he [not go] alone.",
-    "With be: [be] for every person: It is essential that all documents [be] signed.",
-    "Alternatives: [should] + base form (formal BrE): It is essential that she [should attend]. · Informal: present or past tense: I suggest you [call] him.",
+    "The base form has [no -s] and no past: He insisted that she [come] (not ~~comes~~, not ~~came~~).",
+    "Informal English uses the present or past tense instead: I suggest you [call] him.",
     "[were] for every person in unreal situations: If I [were] you… · as if he [were]…",
     "Fixed phrases: [God save the King], [Long live…], [Be that as it may] (comunque sia), [Come what may] (succeda quel che succeda), [if need be] (se necessario), [so be it], [suffice it to say] (basti dire)."
   ],
@@ -114,9 +110,8 @@ L({ id: "nominalisation", group: "formal", belt: 6, title: "Nominalisation and f
       ["impersonal", "It is {w:believed · likely} that …", "It is {w:likely} that the plan will fail."]] },
   form: [
     "The subject and object become [of]-phrases or possessives: The government decided → [the government's decision] / [the decision of the government]. They built the bridge → [the construction of the bridge].",
-    "Adverbs become adjectives: prices rose [rapidly] → [a rapid rise] in prices.",
-    "Verbs that connect nominalised ideas: [lead to, result in, cause, bring about, contribute to, be due to, stem from, give rise to].",
-    "Impersonal structures instead of I / you / people: [It is widely believed that…], [There is evidence that…], [It can be argued that…], the [passive]: [It was decided that…].",
+    "Other verbs that link nominalised ideas: [cause, bring about, contribute to, be due to, stem from, give rise to].",
+    "Other impersonal structures: [There is evidence that…], [It can be argued that…], the passive [It was decided that…].",
     "Formal vocabulary: get → [obtain / receive], buy → [purchase], help → [assist], need → [require], start → [commence], enough → [sufficient], a lot of → [a considerable number / amount of], but → [however], so → [therefore / consequently].",
     "Avoid in formal writing: contractions (don't → [do not]), phrasal verbs where a single verb exists (find out → [discover], put off → [postpone]), and vague words (thing, stuff, nice)."
   ],

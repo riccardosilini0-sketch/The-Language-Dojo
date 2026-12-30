@@ -13,7 +13,6 @@ L({ id: "adv-manner", group: "adverbs", belt: 2, title: "Adjective or adverb?", 
       ["before an adjective", "{k:adverb} {w:adjective}", "It's {k:incredibly} {w:hot}."]] },
   form: [
     "Look can take both: You [look happy] (sembri felice: adjective) · She [looked carefully] at the photo (ha guardato con attenzione: adverb).",
-    "Adverbs also go before adjectives, to make them stronger: [incredibly] fast, [surprisingly] cheap, [terribly] sorry.",
     "Some pairs have different meanings: [hard] (sodo) / [hardly] (quasi per niente); [late] (tardi) / [lately] (ultimamente); [near] (vicino) / [nearly] (quasi); [high] (in alto) / [highly] (molto: highly recommended)."
   ],
   uses: [
@@ -44,10 +43,9 @@ L({ id: "adv-time-place", group: "adverbs", belt: 2, title: "Adverbs of place an
       ["up to now", "{x:negative or question} … {k:yet}", "I {x:haven't finished} {k:yet}."],
       ["place before time", "{x:verb} {w:place} {k:time}", "I'll {x:meet} you {w:at the station} {k:at six}."]] },
   form: [
-    "No preposition before home, abroad, upstairs and downstairs: go [home] (never ~~to home~~), live [abroad], go [upstairs]. But: stay [at home].",
-    "Ago comes after the period of time: [two years ago]. Never ~~ago two years~~.",
-    "Yet goes at the end of questions and negatives: Have you finished [yet]? · I haven't finished [yet]. Still and already go in the middle of the sentence: see the lesson on frequency and word order.",
-    "Place before time: I'll meet you [at the station at six]. Time can also go at the beginning: [Tomorrow] I'll stay at home.",
+    "But: stay [at home]. Never ~~go to home~~.",
+    "Still and already go in the middle of the sentence: see the lesson on frequency and word order.",
+    "Time can also go at the beginning: [Tomorrow] I'll stay at home.",
     "Recently and lately often go with the present perfect: I haven't seen her [lately]."
   ],
   uses: [
@@ -111,7 +109,7 @@ L({ id: "adv-degree", group: "adverbs", belt: 3, title: "Adverbs of degree: very
     "Normal adjectives (cold, good, tired, big) go with very, extremely, quite. Extreme adjectives already mean ‘very’ (freezing, brilliant, exhausted, enormous, starving, furious): with them use [absolutely] or [really], never ~~very freezing~~.",
     "Really goes with both kinds: [really cold], [really freezing].",
     "A bit and a little usually go with negative ideas: [a bit tired], [a little expensive]. With a positive adjective, use quite: [quite nice].",
-    "Quite + a / an + adjective + noun: [quite a long walk]. Very goes after a: [a very long walk].",
+    "Very goes after a: [a very long walk].",
     "Very much and a lot go with verbs, not adjectives: I like it [very much]. Never ~~very much tired~~.",
     "Too is not a stronger very: it means ‘more than necessary’. It's [very] hot (molto caldo) · It's [too] hot to go out (troppo caldo). The lesson on too and enough has more."
   ],
@@ -144,9 +142,8 @@ L({ id: "adv-comment", group: "adverbs", belt: 3, title: "Luckily, probably, eve
       ["focus", "{k:only · even · also} + word", "{k:Even} my grandma has a smartphone."],
       ["adding, at the end", "sentence + {k:too · as well}", "I like jazz {k:too}."]] },
   form: [
-    "Probably and definitely go in the middle of the sentence, like adverbs of frequency: She'll [probably] come. · He's [definitely] right. In the negative they go before the auxiliary: She [probably won't] come.",
     "Maybe and perhaps go at the beginning: [Maybe] it'll rain.",
-    "Also goes in the middle; too and as well go at the end: I [also] play the guitar. · I play the guitar [too]. Never both in the same sentence.",
+    "Also and too never go in the same sentence: ~~I also play the guitar too~~.",
     "Actually means ‘in realtà’, not ‘attualmente’ (= at the moment, currently): [Actually], I'm not Spanish – I'm Italian."
   ],
   uses: [

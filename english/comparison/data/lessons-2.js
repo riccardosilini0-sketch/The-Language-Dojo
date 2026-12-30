@@ -44,10 +44,10 @@ L({ id: "ed-ing", group: "adjectives", belt: 2, title: "Bored or boring? Adjecti
 L({ id: "too-enough", group: "adjectives", belt: 3, title: "Too, enough, so and such", short: "Too young to drive · old enough · so cold that · such a nice day",
   intro: "[too] and [enough] say whether something is more or less than necessary. [so] and [such] make an adjective stronger, and are often followed by [that] + a result. (For too much, too many and enough + noun, see the section Nouns, Articles and Quantifiers.)",
   form: [
-    "[too] + adjective + [to] + infinitive: He's [too young to] drive. · [for] + person: The box is [too heavy for me] to carry.",
-    "Adjective / adverb + [enough] = as much as necessary: She's [old enough] to vote. You didn't run [fast enough]. (enough goes [after] the adjective).",
-    "[such] (+ [a / an]) + adjective + noun: It was [such a] cold day! They are [such nice] people. · [such] + uncountable / plural nouns has no article: [such] good weather, [such] long queues.",
-    "Result: [so … that] / [such … that]: It was [so] late [that] the shops were closed. · It was [such] a good film [that] I saw it twice. (that can be left out in speech.)",
+    "[for] + person before to: The box is [too heavy for me] to carry.",
+    "Enough also goes after an adverb: You didn't run [fast enough].",
+    "[such] without a / an before plural and uncountable nouns: [such nice] people, [such] good weather.",
+    "Also with such: It was [such] a good film [that] I saw it twice. In speech, that can be left out.",
     "[so much / so many] + noun: There were [so many] people! I've got [so much] homework."
   ],
   pattern: { key: {"k": "too / enough / so / such", "w": "adjective or adverb", "l": "to / that"},
@@ -81,9 +81,9 @@ L({ id: "too-enough", group: "adjectives", belt: 3, title: "Too, enough, so and 
 L({ id: "like-as", group: "adjectives", belt: 3, title: "Like or as?", short: "Like a teacher (similar) · as a teacher (the job) · as I said",
   intro: "[like] and [as] both translate ‘come’, but they are used in different ways. Like compares two things that are [similar]; as says what someone or something [really is], or introduces a clause.",
   form: [
-    "[as] + noun = in the role of, with the function of: He works [as a waiter]. I used the box [as a table].",
-    "[as] + subject + verb = in the way that: Do [as I say]. [As you know], the exam is on Monday. (In informal speech ‘like’ is also used here.)",
-    "[as … as] in comparisons: [as tall as] his father (see Comparative of equality). [the same as]: My phone is [the same as] yours.",
+    "[as] + noun also gives a function: I used the box [as a table].",
+    "[As you know], the exam is on Monday. In informal speech like is also used for ‘in the way that’: Do it [like] I showed you.",
+    "[as … as] in comparisons: [as tall as] his father (see Comparative of equality).",
     "[as if / as though] + clause: She looks [as if] she's tired. (For as if with the past tense, see Conditionals and Wishes.)"
   ],
   pattern: { key: {"k": "like / as", "w": "what follows"},

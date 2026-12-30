@@ -16,15 +16,11 @@ L({ id: "unreal-past", group: "beyond", belt: 4, title: "It's time, would rather
       ["not true", "{k:as if · as though} {x:subject} {w:past simple}", "He acts {k:as if} {x:he} {w:were} the boss."],
       ["imaginary", "{k:Suppose · What if} {x:subject} {w:past simple}?", "{k:What if} {x:we} {w:missed} the plane?"]] },
   form: [
-    "[It's time] + subject + [past simple] = it should happen now (it's late already): [It's time we left]. · [It's high time] you [found] a job. (stronger)",
+    "[It's high time] + past simple is stronger: It's high time you [found] a job.",
     "[It's time] + [to] + base form = a simple statement: [It's time to go].",
-    "[would rather] + base form = I prefer (my own action): [I'd rather stay] at home.",
-    "[would rather] + another subject + [past simple] = I prefer someone else to do something: [I'd rather you didn't smoke] here. · [I'd rather you came] tomorrow.",
-    "[would rather] + subject + [past perfect] = a regret about someone else's past action: [I'd rather you hadn't told] her.",
     "[as if / as though] + present = it is probably true: You look [as if] you['re] tired. (you probably are)",
-    "[as if / as though] + [past] = it is not true or unlikely: He talks [as if] he [knew] everything. (he doesn't) · ([were] is also used: as if he [were] the boss.)",
     "[as if] + past perfect = an unreal past: She looked at me [as if] she [had never seen] me before.",
-    "[suppose / supposing / what if] + past = an imaginary situation: [Suppose] you [lost] your job, what would you do? (+ present for a real possibility: What if it rains?)",
+    "With a present tense, what if is a real possibility: What if it [rains]?",
     "Compare: [I wish] + past (see Unless, in case, I wish, if only) and [if only] follow the same rule."
   ],
   uses: [

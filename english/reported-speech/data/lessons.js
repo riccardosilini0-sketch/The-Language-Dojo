@@ -28,9 +28,7 @@ L({ id: "say-tell", group: "statements", belt: 3, title: "Say and tell; pronouns
       ["tell + person", "{x:subject} {k:told} {w:person} ({l:that}) + clause", "{x:She} {k:told} {w:me} {l:that} she was tired."],
       ["pronouns change", "‘{x:I} … {x:my} …’ → {x:she} … {x:her} …", "‘{x:I} love {x:my} job.’ → Anna said {x:she} loved {x:her} job."]] },
   form: [
-    "That is optional, and very often left out in speaking.",
-    "Pronouns and possessives change: ‘[I] love [my] job,’ said Anna. → Anna said [she] loved [her] job.",
-    "Time and place words change when the report is made later or somewhere else: now → [then], today → [that day], tomorrow → [the next day], yesterday → [the day before], next week → [the following week], ago → [before], here → [there], this → [that]."
+    "That is optional, and very often left out in speaking."
   ],
   shift: true,
   table: [["Direct speech", "Reported speech"],
@@ -111,8 +109,7 @@ L({ id: "questions", group: "questions", belt: 4, title: "Reported questions", s
       ["no do, does, did", "{k:asked} {k:what} {x:subject} {w:had + past participle}", "She {k:asked} me {k:what} {x:I} {w:had bought}."],
       ["polite, in the present", "{k:Can you tell me} {k:where} {x:subject} {w:verb}?", "{k:Can you tell me} {k:where} {x:the station} {w:is}?"]] },
   form: [
-    "No question mark at the end.",
-    "Polite indirect questions in the present follow the same order: Can you tell me [where the station is]? Do you know [if the shop is open]?"
+    "No question mark at the end."
   ],
   uses: [
     ["Wh- questions", "", [["‘How old are you?’ → She asked me [how old I was].", "«Quanti anni hai?» → Mi ha chiesto quanti anni avevo."], ["‘Why did you leave?’ → He asked [why I had left].", "«Perché te ne sei andato?» → Mi ha chiesto perché me ne ero andato."]]],
@@ -143,10 +140,7 @@ L({ id: "orders-verbs", group: "questions", belt: 4, title: "Orders, requests an
       ["verb + -ing", "{k:suggest · admit · deny} {l:-ing}", "He {k:suggested} {l:going} by train."],
       ["verb + preposition + -ing", "{k:apologise for · insist on} {l:-ing}", "He {k:apologised for} {l:being} late."]] },
   form: [
-    "Verb + to: [agree, offer, promise, refuse, threaten]: He [promised to] call me.",
-    "Verb + person + to: [advise, remind, warn, encourage, invite, persuade]: She [advised me to] rest.",
-    "Verb + -ing: [suggest, admit, deny]: He [suggested going] by train. She [denied taking] the money.",
-    "Verb + preposition + -ing: [apologise for], [insist on], [accuse someone of]: He [apologised for being] late."
+    "More verbs with the same patterns: + to: [threaten] · + person + to: [encourage, invite, persuade] · + -ing: [deny] (She [denied taking] the money) · + preposition + -ing: [accuse someone of]."
   ],
   uses: [
     ["Orders and requests", "", [["‘Turn off your phones.’ → The teacher [told us to turn off] our phones.", "«Spegnete i telefoni.» → L'insegnante ci ha detto di spegnere i telefoni."], ["‘Could you help me?’ → She [asked me to help] her.", "«Mi aiuti?» → Mi ha chiesto di aiutarla."], ["‘Don't be late!’ → Mum [told me not to be] late.", "«Non fare tardi!» → La mamma mi ha detto di non fare tardi."]]],

@@ -198,8 +198,7 @@ L({ id: "as-adv", group: "equality", belt: 2, title: "Equality with adverbs", sh
       ["well", "{k:as} {w:well} {k:as}", "She speaks French {k:as} {w:well} {k:as} her teacher."],
       ["fixed phrases", "{k:as} {w:adverb} {k:as} {x:possible · you can}", "Come {k:as} {w:soon} {k:as} {x:possible}."]] },
   form: [
-    "How someone does something takes well, not good: She speaks French [as well as] her teacher.",
-    "Very common: [as soon as possible], [as quickly as you can], [as often as possible]."
+
   ],
   uses: [
     ["How we do things", "", [["She runs [as fast as] her brother.", "Corre veloce come suo fratello."], ["He swims [as well as] a professional.", "Nuota bene come un professionista."]]],
@@ -313,7 +312,6 @@ L({ id: "less-adv", group: "inferiority", belt: 3, title: "Inferiority with adve
       ["-ly adverbs, often", "{x:verb} {k:less} {w:adverb} {l:than}", "We {x:meet} {k:less} {w:often} {l:than} before."],
       ["short adverbs", "{x:verb} {k:more} {w:opposite adverb} {l:than}", "He {x:runs} {k:more} {w:slowly} {l:than} me."]] },
   form: [
-    "With not as … as the verb is negative: I [don't] swim [as well as] you. · She [can't] run [as fast as] me.",
     "Avoid less with short adverbs and with well: not ~~less fast~~ or ~~less well~~, but [not as fast as], [more slowly], [worse].",
     "Fewer never goes with an adverb: ~~fewer often~~ → [less often]."
   ],
@@ -375,7 +373,6 @@ L({ id: "most-adj", group: "superlative", belt: 2, title: "The superlative with 
   form: [
     "Superlatives normally take [the]: ~~He's tallest boy~~ → He's [the tallest] boy. After a possessive there is no the: [my best] friend, [its longest] river.",
     "The same exceptions as the comparative: [the most tired], [the most crowded], [the most fun]; quiet, simple, clever and narrow accept both forms (the quietest or the most quiet).",
-    "The lowest degree: [the least] + adjective: [the least expensive] hotel, [the least difficult] subject. As with less, it goes mainly with long adjectives.",
     "After the superlative: [in] + a place or a group (in the world, in my class); [of] + a period or a number (of the year, of all, of the three).",
     "[one of the] + superlative + plural noun: one of [the best players].",
     "With ever and the present perfect: [the best] film [I've ever seen]."
@@ -410,7 +407,6 @@ L({ id: "most-adv", group: "superlative", belt: 3, title: "The superlative with 
       ["-ly adverb", "{x:verb} {k:the most} {w:adverb}", "She {x:drives} {k:the most} {w:carefully}."],
       ["irregular", "{x:verb} {k:the best · the worst · the furthest}", "Who {x:sings} {k:the best}?"]] },
   form: [
-    "The superlative adverb goes after the verb, or after the object: Who runs [the fastest]? · Who speaks English [the best]?",
     "After a verb, informal English often leaves out the: Who runs [fastest]?",
     "[of all] often follows: She sang [the best of all]."
   ],
@@ -434,7 +430,6 @@ L({ id: "most-nv", group: "superlative", belt: 3, title: "The superlative with n
       ["plural noun", "{k:the most · the fewest} {w:noun}", "Marco made {k:the fewest} {w:mistakes}."],
       ["verb", "{w:verb} {k:the most · the least}", "Who {w:sleeps} {k:the most}?"]] },
   form: [
-    "As with less and fewer: [the least] + uncountable noun, [the fewest] + plural noun.",
     "With a verb, the most goes after the verb and its object: I like this song [the most]. With like, [best] is also very common: Which season do you like [best]?"
   ],
   uses: [

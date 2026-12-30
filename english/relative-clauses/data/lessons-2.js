@@ -10,7 +10,6 @@ L({ id: "participle", group: "more", belt: 5, title: "Shortened relative clauses
       ["after the first, the last, the only, next", "{w:the first + noun} {k:to + verb} {x:…}", "{w:the first woman} {k:to fly} {x:alone}"],
       ["passive infinitive", "{w:noun} {k:to be + past participle}", "the next {w:match} {k:to be played}"]] },
   form: [
-    "Passive infinitive: the next match [to be played] · the last decision [to be taken].",
     "Not possible with a different subject or with a single past action: The man [who called] yesterday was my uncle (not ~~the man calling yesterday~~)."
   ],
   uses: [
@@ -41,8 +40,7 @@ L({ id: "quantifier-which", group: "more", belt: 5, title: "Some of whom, all of
   form: [
     "Quantifiers: [all, both, some, many, most, none, neither, a few, several, half, one, two], [the majority], [each].",
     "Commas: this is a non-defining clause, so there is a comma before it.",
-    "Never [of them] or [of who]: ~~both of them are doctors~~ (two sentences), ~~some of who~~.",
-    "[which] can also refer to a whole idea: He lost his keys again, [which] made his mum very angry."
+    "Never [of them] or [of who]: ~~both of them are doctors~~ (two sentences), ~~some of who~~."
   ],
   table: [["Two sentences", "One sentence"],
     ["I have two cousins. Both of them live in Milan.", "I have two cousins, both of whom live in Milan."],

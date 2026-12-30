@@ -15,8 +15,7 @@ L({ id: "perception", group: "perception", belt: 3, title: "Verbs of perception:
       ["passive", "{x:subject} {k:be seen · be heard} {w:to + verb · -ing}", "{x:He} {k:was seen} {w:to leave} at ten."]] },
   form: [
     "Short, complete actions usually take the base form: I [heard the door slam]. · Long or repeated actions usually take -ing: I [heard the dog barking] all night.",
-    "In the [passive], to comes back: He [was seen to leave] the building at ten. · With -ing: He [was seen leaving].",
-    "[smell] and [find] normally take -ing: I can [smell something burning]. I [found him sleeping] on the sofa.",
+    "With -ing the passive is also possible: He [was seen leaving] the building.",
     "[can / could] are very common with these verbs: I [can hear] someone [knocking]."
   ],
   uses: [
@@ -47,14 +46,8 @@ L({ id: "ing-expressions", group: "perception", belt: 4, title: "It's no use, it
       ["I can't stop myself", "{k:can't help} {w:-ing}", "I {k:can't help} {w:thinking} about it."],
       ["difficulty, time, busy", "{k:have difficulty · spend time · be busy} {w:-ing}", "She {k:spends hours} {w:drawing}."]] },
   form: [
-    "[It's no use / It's no good] + -ing = it's useless: [It's no use crying]. (È inutile piangere.)",
-    "[There's no point (in)] + -ing = it's not sensible: [There's no point (in) waiting]. · [What's the point of] + -ing?",
-    "[It's (not) worth] + -ing = it's (not) a good idea, it's (not) useful: The film [is worth seeing]. [It isn't worth repairing] the old phone.",
-    "[can't help] + -ing = I can't stop myself: I [couldn't help laughing]. (Non sono riuscito a trattenermi dal ridere.)",
+    "The same idea as a question: [What's the point of] + -ing? What's the point of [waiting]?",
     "[can't stand / can't bear] + -ing: I [can't stand waiting] in queues.",
-    "[have difficulty / have trouble / have problems] (+ in) + -ing: She [had difficulty finding] a flat.",
-    "[spend / waste] + time / money + -ing: We [spent the afternoon walking]. Don't [waste time worrying].",
-    "[be busy] + -ing: I'm [busy studying].",
     "[feel like] + -ing: I [don't feel like going] out. (see Verbs followed by -ing)",
     "[It's a waste of time / money] + -ing: [It's a waste of money buying] that."
   ],

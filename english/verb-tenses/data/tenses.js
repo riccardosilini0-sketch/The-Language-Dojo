@@ -36,7 +36,7 @@ D.add({ id: "present-continuous", area: "tenses", group: "present", title: "Pres
       ["affirmative", "{x:subject} {k:am · is · are} {w:verb-ing}", "{x:I}{k:'m} {w:reading}."],
       ["negative", "{x:subject} {k:am · is · are} {l:not} {w:verb-ing}", "{x:They} {k:are}{l:n't} {w:listening}."],
       ["question", "{k:Am · Is · Are} {x:subject} {w:verb-ing}?", "{k:Is} {x:it} {w:raining}?"],
-      ["annoying habit", "{x:subject} {k:is · are} {l:always} {w:verb-ing}", "{x:He}{k:'s} {l:always} {w:complaining}."]] },
+      ["short answer", "Yes, {x:subject} {k:am · is · are}. · No, {x:subject} {k:'m not · isn't · aren't}.", "Yes, {x:it} {k:is}."]] },
   uses: [["Actions in progress now", "Shh! The baby is sleeping."], ["Temporary situations", "I'm staying with my cousins this week."], ["Changing situations", "The climate is getting warmer."], ["Annoying habits with always", "He's always leaving the door open."]],
   q: [
     ["g", 1, "Be quiet, please! I ___ (study) for my exam.", ["am studying"], "The action is happening at the moment of speaking, so we use the present continuous: am + studying."],
@@ -58,11 +58,11 @@ D.add({ id: "present-perfect-simple", area: "tenses", group: "present", title: "
   form: "have / has + past participle",
   pattern: { key: {"x": "subject", "k": "auxiliary", "w": "main verb", "l": "not / time word"},
     rows: [
-      ["affirmative", "{x:subject} {k:have · has} {w:past participle}", "{x:I}{k:'ve} {w:lost} my phone."],
+      ["affirmative", "{x:subject} {k:have · has} {w:past participle}", "{x:I}{k:'ve} {w:finished} my homework."],
       ["negative", "{x:subject} {k:haven't · hasn't} {w:past participle}", "{x:She} {k:hasn't} {w:finished} {l:yet}."],
-      ["question", "{k:Have · Has} {x:subject} ({l:ever}) {w:past participle}?", "{k:Have} {x:you} {l:ever} {w:been} to Japan?"],
-      ["up to now", "{x:subject} {k:have · has} {w:past participle} {l:for · since}", "{x:We}{k:'ve} {w:lived} here {l:since 2019}."],
-      ["just, already", "{x:subject} {k:have · has} {l:just · already} {w:past participle}", "{x:I}{k:'ve} {l:just} {w:eaten}."]] },
+      ["question", "{k:Have · Has} {x:subject} ({l:ever}) {w:past participle}?", "{k:Have} {x:you} {l:ever} {w:eaten} sushi?"],
+      ["with for and since", "{x:subject} {k:have · has} {w:past participle} {l:for · since}", "{x:We}{k:'ve} {w:lived} here {l:since 2019}."],
+      ["just, already", "{x:subject} {k:have · has} {l:just · already} {w:past participle}", "{x:I}{k:'ve} {l:already} {w:eaten}."]] },
   uses: [["Life experiences (ever, never)", "Have you ever been to Japan?"], ["Recent events with a present result", "I've lost my phone, so I can't call you."], ["Unfinished time periods", "I've drunk three coffees today."], ["Situations up to now (for, since)", "We've known each other since primary school."], ["With just, already and yet", "She's just left."]],
   q: [
     ["g", 1, "I ___ (never / see) the sea.", ["have never seen"], "We use the present perfect for life experiences up to now. Never goes between have and the past participle."],
@@ -160,10 +160,10 @@ D.add({ id: "past-perfect-simple", area: "tenses", group: "past", title: "Past P
   form: "had + past participle",
   pattern: { key: {"x": "subject", "k": "auxiliary", "w": "main verb", "l": "not / time word"},
     rows: [
-      ["affirmative", "{x:subject} {k:had} {w:past participle}", "{x:The train} {k:had} {w:left}."],
+      ["affirmative", "{x:subject} {k:had} {w:past participle}", "{x:The shop} {k:had} {w:closed}."],
       ["negative", "{x:subject} {k:hadn't} {w:past participle}", "{x:I} {k:hadn't} {w:seen} it before."],
       ["question", "{k:Had} {x:subject} {w:past participle}?", "{k:Had} {x:you} {w:met} her before?"],
-      ["the earlier of two actions", "{l:When} + past simple, {x:subject} {k:had} {w:past participle}", "{l:When} I arrived, {x:the film} {k:had} {w:started}."]] },
+      ["the earlier of two actions", "{l:When} + past simple, {x:subject} {k:had} {w:past participle}", "{l:When} I got to the station, {x:the train} {k:had} {w:left}."]] },
   uses: [["The earlier of two past actions", "When we arrived, the film had already started."], ["By + a past time", "By 2010, they had moved to Leeds."], ["After ‘It was the first time…’", "It was the first time I had flown."]],
   q: [
     ["g", 1, "When we arrived at the cinema, the film ___ (already / start).", ["had already started"], "The film started before we arrived. The past perfect shows the earlier of the two past actions."],
@@ -277,7 +277,7 @@ D.add({ id: "present-continuous-future", area: "tenses", group: "future", title:
   form: "am / is / are + verb-ing (+ future time)",
   pattern: { key: {"x": "subject", "k": "auxiliary", "w": "main verb", "l": "not / time word"},
     rows: [
-      ["arrangement", "{x:subject} {k:am · is · are} {w:verb-ing} {l:+ future time}", "{x:I}{k:'m} {w:meeting} Sara {l:at six}."],
+      ["arrangement", "{x:subject} {k:am · is · are} {w:verb-ing} {l:+ future time}", "{x:I}{k:'m} {w:seeing} the dentist {l:on Monday}."],
       ["negative", "{x:subject} {k:am · is · are} not {w:verb-ing} {l:+ future time}", "{x:We}{k:'re} not {w:going} out {l:tonight}."],
       ["question", "{k:Am · Is · Are} {x:subject} {w:verb-ing} {l:+ future time}?", "{k:Are} {x:you} {w:doing} anything {l:on Saturday}?"]] },
   uses: [["Fixed arrangements", "I'm meeting Sara at six tonight."], ["Plans that involve other people or bookings", "We're flying to Dublin on Friday."]],
@@ -301,9 +301,10 @@ D.add({ id: "present-simple-future", area: "tenses", group: "future", title: "Pr
   form: "present simple + future time (The train leaves at 7.45.)",
   pattern: { key: {"x": "subject", "k": "auxiliary", "w": "main verb", "l": "not / time word"},
     rows: [
-      ["timetables", "{x:subject} {w:present simple} {l:+ time}", "{x:The train} {w:leaves} {l:at 7.45}."],
-      ["scheduled events", "{x:subject} {w:present simple} {l:+ day}", "{x:The course} {w:starts} {l:on Monday}."],
-      ["after when, as soon as, until", "{l:when · as soon as} + {w:present simple}, will …", "I'll call you {l:when} I {w:arrive}."]] },
+      ["affirmative", "{x:subject} {w:present simple} {l:+ time}", "{x:The bus} {w:leaves} {l:at 7.45}."],
+      ["negative", "{x:subject} {k:doesn't · don't} {w:base form} {l:+ time}", "{x:The shop} {k:doesn't} {w:open} {l:on Sundays}."],
+      ["question", "{l:What time} {k:does · do} {x:subject} {w:base form}?", "{l:What time} {k:does} {x:the film} {w:start}?"],
+      ["after when, as soon as, until", "{l:when · as soon as} + {w:present simple}, will …", "I'll text you {l:as soon as} I {w:land}."]] },
   uses: [["Transport timetables", "The train leaves at 7.45."], ["Scheduled events", "The concert starts at eight."], ["After when, as soon as, before, until", "I'll call you when I arrive."]],
   q: [
     ["g", 1, "Hurry up! The train ___ (leave) in ten minutes.", ["leaves", "is leaving"], "Train departures follow a timetable, so we use the present simple for the future."],
@@ -325,9 +326,9 @@ D.add({ id: "future-continuous", area: "tenses", group: "future", title: "Future
   form: "will be + verb-ing",
   pattern: { key: {"x": "subject", "k": "auxiliary", "w": "main verb", "l": "not / time word"},
     rows: [
-      ["affirmative", "{x:subject} {k:will be} {w:verb-ing}", "{x:I}{k:'ll be} {w:lying} on a beach {l:this time next week}."],
+      ["affirmative", "{x:subject} {k:will be} {w:verb-ing}", "{x:I}{k:'ll be} {w:travelling} {l:at nine}."],
       ["negative", "{x:subject} {k:won't be} {w:verb-ing}", "{x:She} {k:won't be} {w:working} tomorrow."],
-      ["polite question", "{k:Will} {x:subject} {k:be} {w:verb-ing}?", "{k:Will} {x:you} {k:be} {w:using} the car tonight?"]] },
+      ["question", "{k:Will} {x:subject} {k:be} {w:verb-ing}?", "{k:Will} {x:you} {k:be} {w:coming} to the party?"]] },
   uses: [["In progress at a future time", "This time tomorrow I'll be lying on a beach."], ["Background to a future event", "When you arrive, I'll be cooking dinner."], ["Polite questions about plans", "Will you be using the car tonight?"]],
   q: [
     ["g", 1, "This time tomorrow I ___ (lie) on a beach in Spain.", ["will be lying"], "‘This time tomorrow’ is a moment in the future when the action will be in progress."],
@@ -371,7 +372,7 @@ D.add({ id: "future-perfect-continuous", area: "tenses", group: "future", title:
   form: "will have been + verb-ing",
   pattern: { key: {"x": "subject", "k": "auxiliary", "w": "main verb", "l": "not / time word"},
     rows: [
-      ["affirmative", "{x:subject} {k:will have been} {w:verb-ing} {l:for …}", "{x:I}{k:'ll have been} {w:working} here {l:for ten years}."],
+      ["affirmative", "{x:subject} {k:will have been} {w:verb-ing} {l:for …}", "{x:I}{k:'ll have been} {w:studying} {l:for six hours} by then."],
       ["negative", "{x:subject} {k:won't have been} {w:verb-ing}", "{x:She} {k:won't have been} {w:waiting} long."],
       ["question", "{l:How long} {k:will} {x:subject} {k:have been} {w:verb-ing}?", "{l:How long} {k:will} {x:you} {k:have been} {w:living} here?"]] },
   uses: [["Duration up to a future point", "By June, I'll have been working here for ten years."], ["The cause of a future situation", "He'll be tired because he'll have been driving all day."]],

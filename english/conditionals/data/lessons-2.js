@@ -9,15 +9,10 @@ L({ id: "first-second", group: "unreal", belt: 3, title: "First or second condit
       ["second: imaginary, unlikely", "{l:If} + {k:past}, {w:would}", "{l:If} I {k:won} the lottery, I{w:'d buy} a house."],
       ["second: not true now", "{l:If} + {k:past}, {w:would}", "{l:If} I {k:lived} by the sea, I{w:'d swim} every day."]] },
   form: [
-    "Present situations that are not true: only the second: If I [lived] by the sea, I['d swim] every day. (I don't live by the sea.)",
+    "In Italian: first conditional = se + presente / futuro, futuro; second conditional = se + congiuntivo imperfetto, condizionale.",
     "The same event, two attitudes: If he [calls], I['ll tell] him. (I expect he might.) · If he [called], I['d tell] him. (I don't think he will.)",
     "Politeness: the second conditional sounds more tentative: It [would be] great if you [could] help me."
   ],
-  table: [["", "First", "Second"],
-    ["form", "if + present, will", "if + past, would"],
-    ["meaning", "real, possible", "imaginary, unlikely"],
-    ["example", "If it's sunny tomorrow, we'll go to the beach.", "If I were a bird, I'd fly to Australia."],
-    ["Italian", "se + presente / futuro, futuro", "se + congiuntivo imperfetto, condizionale"]],
   uses: [
     ["Possible", "", [["If you [come] early, we['ll have] time for a coffee.", "Se vieni presto, avremo tempo per un caffè."]]],
     ["Imaginary", "", [["If I [had] wings, I['d fly] to school.", "Se avessi le ali, volerei a scuola."]]],
@@ -46,8 +41,7 @@ L({ id: "formal", group: "beyond", belt: 5, title: "Formal and alternative condi
       ["negative inversion", "{k:Had} {x:subject} not {w:past participle}, …", "{k:Had} {x:we} not {w:left}, we'd have missed it."],
       ["without a clause", "{k:But for · If it hadn't been for} + noun", "{k:But for} your help, I would have failed."]] },
   form: [
-    "Negative inversion: [Had I not] / [Should you not]: never ~~Hadn't I known~~.",
-    "[If it weren't for] / [If it hadn't been for] + noun: [If it hadn't been for] the rain, we'd have won.",
+    "Never a contracted negative in the inversion: ~~Hadn't I known~~ → [Had I not known].",
     "[otherwise] (= if not): Hurry up, [otherwise] we'll be late. · [supposing / suppose] (= imagine if): [Supposing] you lost your job, what would you do?",
     "[even if] = whether or not: I'll go [even if] it rains."
   ],

@@ -13,10 +13,8 @@ L({ id: "place", group: "prepositions", belt: 1, title: "Prepositions of place",
       ["two or three words", "{k:next to · in front of} {w:noun}", "Wait {k:in front of} {w:the cinema}."],
       ["in the middle", "{k:between} {w:noun} {k:and} {w:noun}", "The bank is {k:between} {w:the café} {k:and} {w:the school}."]] },
   form: [
-    "Preposition + noun: [on] the table, [under] the bed, [next to] the window.",
     "Preposition + object pronoun: [next to] me, [behind] them, [between] us.",
-    "[between] two things: [between] the bank [and] the café.",
-    "Some prepositions are two or three words: [next to], [in front of]. No to after near: [near] the station (not ~~near to~~ in basic English).",
+    "No to after near: [near] the station (not ~~near to~~ in basic English).",
     "[in] for enclosed spaces, cities and countries; [on] for surfaces, floors and public transport; [at] for a point or for a place where we do something: at the door, at school, at home, at work."
   ],
   table: [["Preposition", "Meaning", "Example", "Italian"],

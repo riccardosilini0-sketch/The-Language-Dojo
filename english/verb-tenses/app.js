@@ -329,8 +329,10 @@
     return `<div class="pat" translate="no"><div class="pat-key">${used.map(r => `<span class="pk"><i class="pc-${r}"></i>${esc(p.key[r])}</span>`).join("")}</div>
       <div class="pat-rows">${p.rows.map(([lab, f, ex]) => `<div class="pat-row"><span class="pat-lab">${esc(lab)}</span><span class="pat-f">${pmark(f, "pc")}</span><span class="pat-ex">${pmark(ex, "pe")}</span></div>`).join("")}</div></div>`;
   }
+  // on the pages where every row of the table is already one use, the list of uses would repeat it
+  const usesInTable = t => t.area === "contrasts" || t.id === "future-in-past" || t.id === "future-other";
   const theory = t => `<section class="tp-sec"><h3>Form and structure</h3>${patternTable(t.pattern)}</section>
-    <section class="tp-sec"><h3>Main uses</h3><ol class="tp-uses">${t.uses.map(u => `<li><b>${esc(u[0])}</b><span translate="no">${esc(u[1])}</span></li>`).join("")}</ol></section>`;
+    ${usesInTable(t) ? "" : `<section class="tp-sec"><h3>Main uses</h3><ol class="tp-uses">${t.uses.map(u => `<li><b>${esc(u[0])}</b><span translate="no">${esc(u[1])}</span></li>`).join("")}</ol></section>`}`;
   function renderTopic(t) {
     const a = areaOf(t.area);
     view().innerHTML = `<a class="back" href="#${a.id}">${ICON.back} ${a.title}</a>

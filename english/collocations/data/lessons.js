@@ -32,11 +32,8 @@ L({ id: "make-do", group: "collocations", belt: 3, title: "Make or do?", short: 
       ["activities, jobs, tasks", "{k:do} {w:noun}", "{k:do} {w:homework} · {k:do} {w:the shopping}"],
       ["general actions", "{k:do} {w:something · your best · a favour}", "{k:do} {w:your best}"]] },
   form: [
-    "[make] = create, produce, cause: [make] a cake, [make] a noise, [make] a mess, [make] a decision, [make] a mistake, [make] money, [make] friends.",
-    "[make] + talking: [make] a phone call, [make] a complaint, [make] a suggestion, [make] an excuse, [make] a promise, [make] a joke.",
-    "[make] + plans: [make] an appointment, [make] plans, [make] arrangements, [make] an effort, [make] progress, [make] sure.",
-    "[do] = activities and work: [do] homework, [do] housework, [do] the shopping, [do] the washing-up, [do] a job, [do] an exercise, [do] a course.",
-    "[do] + general actions: [do] something / nothing / anything, [do] your best, [do] a favour, [do] business, [do] damage, [do] research.",
+    "More with make: a cake, a mess, a complaint, a suggestion, an excuse, a promise, a joke, an appointment, plans, arrangements, sure.",
+    "More with do: housework, the washing-up, a job, something / nothing / anything, business.",
     "Careful: [make] the bed, but [do] the washing; [make] a cake, but [do] the cooking."
   ],
   table: [["make", "do"],
@@ -79,11 +76,9 @@ L({ id: "have-take", group: "collocations", belt: 3, title: "Have, take, get, go
       ["receive, arrive", "{k:get} {w:a message · a job · home}", "{k:get} {w:home}"],
       ["change, often negative", "{k:go} {w:wrong · bad · crazy}", "{k:go} {w:wrong}"]] },
   form: [
-    "[have] + meals and drinks: [have] breakfast / lunch / a coffee. [have] + experiences: [have] a good time, [have] a party, [have] a rest, [have] an argument, [have] a look.",
-    "[take] + time and transport: [take] a bus / taxi, it [takes] two hours. [take] + actions: [take] a photo, [take] notes, [take] an exam, [take] a break, [take] care, [take] part in (partecipare a).",
-    "[get] + change of state: [get] lost (perdersi), [get] married, [get] angry, [get] tired, [get] better, [get] ready, [get] wet.",
-    "[get] = receive / obtain / arrive: [get] a message, [get] a job, [get] home, [get] to school.",
-    "[go] + change (often negative): [go] wrong, [go] bad (andare a male), [go] grey, [go] crazy, [go] missing. [go] + -ing: [go] shopping, [go] swimming.",
+    "[have] also goes with meals and drinks: [have] breakfast, lunch, a coffee.",
+    "[take] also goes with transport, time and exams: [take] a bus, it [takes] two hours, [take] an exam.",
+    "More with get: [get] married, tired, a message, to school. [go] + -ing for activities: [go] shopping, [go] swimming.",
     "[have] or [take] a shower / bath / break: both are correct; [have] is more common in British English."
   ],
   table: [["Verb", "Collocations", "Italian"],
@@ -123,12 +118,11 @@ L({ id: "prep-phrases", group: "collocations", belt: 3, title: "Prepositional ph
       ["state", "{k:in} {w:a hurry · danger · love}", "I'm {k:in} {w:a hurry}."],
       ["not working, not available", "{k:out of} {w:order · date · stock}", "The lift is {k:out of} {w:order}."]] },
   form: [
-    "[on time] (puntuale) · [in time] (in tempo, prima che sia tardi) · [at the last minute].",
-    "[by mistake] (per errore) · [on purpose] (apposta) · [by chance] (per caso) · [by heart] (a memoria).",
-    "[in a hurry] (di fretta) · [in danger] · [in love with] · [in my opinion] · [in the end] (alla fine).",
-    "[on holiday] · [on foot] · [on the phone] · [on fire] (in fiamme) · [on sale] · [on the other hand].",
-    "[at the moment] · [at first] (all'inizio) · [at least] (almeno) · [at once] (subito) · [at the end of].",
-    "[out of order] (guasto) · [out of date] (scaduto, superato) · [out of breath] (senza fiato) · [out of stock] (esaurito)."
+    "More with by: [by chance] (per caso).",
+    "More with in: [in a hurry] (di fretta), [in danger], [in love with], [in my opinion].",
+    "More with on: [on holiday], [on foot], [on the phone], [on fire] (in fiamme), [on sale], [on the other hand].",
+    "More with at: [at the moment], [at once] (subito), [at the last minute].",
+    "More with out of: [out of date] (scaduto, superato), [out of breath] (senza fiato), [out of stock] (esaurito)."
   ],
   table: [["Phrase", "Italian", "Example"],
     ["on time", "puntuale", "The train arrived on time."],
@@ -170,11 +164,10 @@ L({ id: "adj-noun", group: "collocations", belt: 4, title: "Adjective + noun col
       ["amount, price, habits", "{k:high · low · heavy} {w:price · salary · smoker}", "a {k:high} {w:price}"],
       ["people and ideas", "{k:close · serious · deep} {w:friend · problem · sleep}", "a {k:close} {w:friend}"]] },
   form: [
-    "Weather: [heavy] rain / snow / traffic, [strong] wind, [thick] fog (nebbia fitta), [bright] sunshine, [light] rain.",
-    "Food and drink: [strong] coffee / tea, [weak] tea, [fresh] bread, [stale] bread (raffermo), [heavy] meal (pasto pesante), [light] snack.",
-    "Size and amount: [high] price / temperature / speed, [low] cost / salary, [large] amount / number, [heavy] smoker / drinker.",
-    "People and relationships: [close] friend (amico intimo), [best] friend, [old] friend, [great] success, [bitter] disappointment.",
-    "Opinions and ideas: [strong] opinion / argument, [main] reason, [good] point, [serious] problem / illness, [deep] sleep."
+    "More weather: [heavy] snow, [strong] wind, [bright] sunshine, [light] rain.",
+    "More food and drink: [weak] tea, [fresh] bread, [heavy] meal (pasto pesante), [light] snack.",
+    "More amounts and habits: [high] temperature / speed, [low] cost / salary, [large] amount / number, [heavy] drinker.",
+    "More people and ideas: [great] success, [bitter] disappointment, [strong] opinion / argument, [main] reason, [good] point, [serious] problem."
   ],
   table: [["Collocation", "Italian", "Not"],
     ["heavy rain", "pioggia forte", "strong rain"],
@@ -217,12 +210,12 @@ L({ id: "verb-noun", group: "collocations", belt: 4, title: "Verb + noun colloca
       ["catch, lose", "{k:catch} {w:a cold · a bus} · {k:lose} {w:your temper}", "{k:catch} {w:a cold}"],
       ["save, spend, waste", "{k:save · spend · waste} {w:time · money}", "{k:save} {w:time}"]] },
   form: [
-    "[pay]: attention (fare attenzione), a visit, a compliment, the bill.",
-    "[keep]: a promise (mantenere), a secret, calm, an eye on (tenere d'occhio), in touch (restare in contatto).",
-    "[break]: a promise, a record, the law, the rules, the news (dare una notizia).",
-    "[save / spend / waste]: time, money, energy · [save] a life, [save] a file.",
-    "[tell]: the truth, a lie, a story, a joke · [say]: hello, goodbye, sorry, yes / no.",
-    "[catch]: a cold, a bus, fire (prendere fuoco) · [lose]: weight, your temper (perdere la pazienza), your way."
+    "More with pay: a visit, a compliment, the bill.",
+    "More with keep: a secret, calm, an eye on (tenere d'occhio).",
+    "More with break: a record, the rules, the news (dare una notizia).",
+    "[save / spend / waste] time, money, energy · [save] a life, a file.",
+    "More with tell: a story, a joke · [say] goes with hello, goodbye, sorry, yes / no.",
+    "More with catch and lose: [catch] a bus, fire (prendere fuoco) · [lose] weight, your way."
   ],
   table: [["Collocation", "Italian", "Not"],
     ["pay attention", "fare attenzione", "make attention"],
@@ -258,22 +251,13 @@ L({ id: "verb-noun", group: "collocations", belt: 4, title: "Verb + noun colloca
 /* ============================== FALSE FRIENDS ============================== */
 L({ id: "false-1", group: "false-friends", belt: 3, title: "False friends (1)", short: "Actually, eventually, library, sensible",
   intro: "False friends are English words that look like Italian words but mean something different. They cause some of the most common mistakes of Italian speakers.",
-  pattern: { key: {"k": "English word", "w": "what it means", "l": "the Italian look-alike"},
+  pattern: { key: {"k": "English word", "l": "Italian look-alike", "w": "real meaning"},
     rows: [
-      ["actually", "{k:actually} = {w:in realtà} · {l:attualmente} = currently", "{k:Actually}, I'm not tired."],
-      ["eventually", "{k:eventually} = {w:alla fine} · {l:eventualmente} = if necessary", "{k:Eventually} we found it."],
-      ["library", "{k:library} = {w:biblioteca} · {l:libreria} = bookshop", "I study at the {k:library}."],
-      ["sensible", "{k:sensible} = {w:assennato} · {l:sensibile} = sensitive", "That's a {k:sensible} idea."],
-      ["pretend", "{k:pretend} = {w:fingere} · {l:pretendere} = expect", "He {k:pretended} to be ill."]] },
+      ["the trap", "{k:English word} looks like {l:Italian word}", "{k:library} looks like {l:libreria}"],
+      ["what the English word means", "{k:English word} = {w:its real meaning}", "{k:library} = {w:biblioteca}"],
+      ["the English for the Italian word", "{l:Italian word} = {w:another English word}", "{l:libreria} = {w:bookshop}"]] },
   form: [
-    "[actually] = in realtà (NOT attualmente = [currently / at the moment]).",
-    "[eventually] = alla fine, prima o poi (NOT eventualmente = [if necessary / possibly]).",
-    "[library] = biblioteca (NOT libreria = [bookshop]).",
-    "[sensible] = assennato (NOT sensibile = [sensitive]).",
-    "[argument] = litigio, argomentazione (NOT argomento = [topic / subject]).",
-    "[pretend] = fingere (NOT pretendere = [expect / demand]).",
-    "[camera] = macchina fotografica (NOT camera = [room / bedroom]).",
-    "[parents] = genitori (NOT parenti = [relatives])."
+
   ],
   table: [["English", "means", "Italian word → English"],
     ["actually", "in realtà", "attualmente → currently"],
@@ -305,24 +289,13 @@ L({ id: "false-1", group: "false-friends", belt: 3, title: "False friends (1)", 
 
 L({ id: "false-2", group: "false-friends", belt: 4, title: "False friends (2)", short: "Attend, assist, fabric, comprehensive",
   intro: "More false friends, a little less frequent but just as dangerous in writing and in exams.",
-  pattern: { key: {"k": "English word", "w": "what it means", "l": "the Italian look-alike"},
+  pattern: { key: {"k": "English word", "l": "Italian look-alike", "w": "real meaning"},
     rows: [
-      ["attend", "{k:attend} = {w:frequentare} · {l:attendere} = wait for", "I {k:attend} a music school."],
-      ["assist", "{k:assist} = {w:aiutare} · {l:assistere a} = watch", "Can I {k:assist} you?"],
-      ["sympathetic", "{k:sympathetic} = {w:comprensivo} · {l:simpatico} = nice", "She was very {k:sympathetic}."],
-      ["rumour", "{k:rumour} = {w:diceria} · {l:rumore} = noise", "It's only a {k:rumour}."],
-      ["novel", "{k:novel} = {w:romanzo} · {l:novella} = short story", "I'm reading a {k:novel}."]] },
+      ["the trap", "{k:English word} looks like {l:Italian word}", "{k:sympathetic} looks like {l:simpatico}"],
+      ["what the English word means", "{k:English word} = {w:its real meaning}", "{k:sympathetic} = {w:comprensivo}"],
+      ["the English for the Italian word", "{l:Italian word} = {w:another English word}", "{l:simpatico} = {w:nice, friendly}"]] },
   form: [
-    "[attend] = frequentare, partecipare (NOT attendere = [wait for]).",
-    "[assist] = aiutare (NOT assistere a = [watch / witness / attend]).",
-    "[fabric] = tessuto (NOT fabbrica = [factory]).",
-    "[comprehensive] = completo, esauriente (NOT comprensivo = [understanding]).",
-    "[sympathetic] = comprensivo, partecipe (NOT simpatico = [nice / friendly]).",
-    "[delusion] = illusione, convinzione falsa (NOT delusione = [disappointment]).",
-    "[morbid] = morboso, macabro (NOT morbido = [soft]).",
-    "[rumour] = diceria, voce (NOT rumore = [noise]).",
-    "[stamp] = francobollo (NOT stampa = [press / print]).",
-    "[novel] = romanzo (NOT novella = [short story])."
+    "Also: [morbid] = morboso, macabro (NOT morbido = [soft]) · [stamp] = francobollo (NOT stampa = [press / print])."
   ],
   table: [["English", "means", "Italian word → English"],
     ["attend", "frequentare", "attendere → wait for"],
@@ -364,13 +337,7 @@ L({ id: "idioms-1", group: "idioms", belt: 4, title: "Everyday idioms", short: "
       ["money", "{k:cost an arm and a leg} = {w:very expensive}", "That car {k:cost an arm and a leg}."],
       ["time", "{k:once in a blue moon} = {w:very rarely}", "We go out {k:once in a blue moon}."]] },
   form: [
-    "[a piece of cake] = very easy · [it's not my cup of tea] = I don't like it much.",
-    "[break the ice] = start a conversation in a new situation · [get on like a house on fire] = get on very well.",
-    "[under the weather] = slightly ill · [as fit as a fiddle] = very healthy.",
-    "[cost an arm and a leg] = be very expensive · [a rip-off] = too expensive for what it is.",
-    "[once in a blue moon] = very rarely · [in the nick of time] = just in time.",
-    "[hit the books] = study hard · [hit the sack] = go to bed · [call it a day] = stop working.",
-    "[let the cat out of the bag] = tell a secret by mistake · [keep it under your hat] = keep it secret."
+    "More idioms: [get on like a house on fire] = get on very well · [as fit as a fiddle] = very healthy · [a rip-off] = too expensive for what it is · [hit the sack] = go to bed · [keep it under your hat] = keep it secret."
   ],
   table: [["Idiom", "Meaning", "Italian equivalent"],
     ["a piece of cake", "very easy", "un gioco da ragazzi"],
@@ -411,11 +378,7 @@ L({ id: "idioms-2", group: "idioms", belt: 5, title: "Idioms for opinions, work 
       ["feelings", "{k:over the moon} = {w:extremely happy}", "I was {k:over the moon}."],
       ["decisions", "{k:get cold feet} = {w:become too nervous}", "He {k:got cold feet} before the wedding."]] },
   form: [
-    "Opinions: [sit on the fence] (non prendere posizione), [see eye to eye] (essere d'accordo), [the bottom line] (il punto fondamentale), [play devil's advocate].",
-    "Problems: [the last straw] (la goccia che fa traboccare il vaso), [a blessing in disguise] (non tutto il male vien per nuocere), [the tip of the iceberg], [in hot water] (nei guai).",
-    "Work and effort: [go the extra mile] (fare di più), [cut corners] (fare le cose in modo approssimativo), [learn the ropes] (imparare il mestiere), [burn the midnight oil] (lavorare fino a tardi).",
-    "Feelings: [over the moon] (al settimo cielo), [down in the dumps] (giù di morale), [on cloud nine], [have butterflies in your stomach] (essere agitato).",
-    "Decisions and chances: [a long shot] (un tentativo con poche speranze), [the ball is in your court] (tocca a te), [get cold feet] (tirarsi indietro per paura)."
+    "More idioms: [the bottom line] (il punto fondamentale), [play devil's advocate], [the tip of the iceberg], [in hot water] (nei guai), [learn the ropes] (imparare il mestiere), [burn the midnight oil] (lavorare fino a tardi), [down in the dumps] (giù di morale), [on cloud nine], [have butterflies in your stomach] (essere agitato)."
   ],
   table: [["Idiom", "Meaning", "Italian"],
     ["sit on the fence", "not take sides", "non schierarsi"],

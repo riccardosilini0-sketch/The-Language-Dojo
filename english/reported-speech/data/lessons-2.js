@@ -10,10 +10,6 @@ L({ id: "no-change", group: "statements", belt: 4, title: "When the tenses don't
       ["general truths", "{k:said} … {w:present}", "The teacher {k:said} that water {w:boils} at 100°C."],
       ["modals and past perfect", "{k:said} … {w:would · could · might · had done}", "She {k:said} she {w:might} come."]] },
   form: [
-    "Reporting verb in the present (says, tells, thinks, has said): no change: ‘I'm tired.’ → She [says] she [is] tired.",
-    "Still true now: the change is optional: ‘I live in Rome.’ → He said he [lives / lived] in Rome (he still lives there).",
-    "General truths and facts: usually no change: The teacher said that water [boils] at 100°C.",
-    "Would, could, should, might, ought to and the past perfect never change: ‘I [might] come.’ → She said she [might] come.",
     "Must: [had to] for obligation, or no change: ‘I must go.’ → He said he [had to] go / he [must] go. For deduction must stays: She said it [must] be true.",
     "Past simple → past perfect is optional when the order of events is clear: She said she [was born / had been born] in 2010."
   ],
@@ -46,11 +42,10 @@ L({ id: "verbs-c1", group: "questions", belt: 5, title: "More reporting verbs an
       ["verb + that + base form", "{k:suggest · recommend · insist} {l:that + subject + base form}", "I {k:suggest} {l:that he apply} now."],
       ["verb + person + to", "{k:urge · beg · persuade} {w:person} {l:to + verb}", "They {k:urged} {w:us} {l:to leave}."]] },
   form: [
-    "Verb + that + clause: [admit, complain, explain, insist, point out, claim, boast]: He [complained that] the room was cold.",
-    "Verb + (somebody) + preposition + -ing: [blame sb for], [accuse sb of], [congratulate sb on], [thank sb for], [warn sb against], [apologise for], [insist on], [object to].",
-    "Verb + -ing or that: [admit], [deny], [suggest], [recommend]: She [admitted taking] / [admitted that she had taken] the money.",
-    "[suggest / recommend / insist] + that + subject + base form (or should): The doctor [recommended that I rest]. · He [insisted that she (should) stay].",
-    "Verb + object + to-infinitive: [urge], [beg], [encourage], [forbid], [order], [persuade]: She [begged me to stay].",
+    "More verbs + that: [admit, insist, claim, boast]. More verbs + (person) + preposition + -ing: [thank sb for], [warn sb against].",
+    "[admit] can take either form: She [admitted taking] / [admitted that she had taken] the money.",
+    "After suggest, recommend and insist, [should] + base form is also possible: He insisted that she [(should) stay].",
+    "More verbs + person + to: [encourage], [forbid], [order].",
     "Never: ~~suggest somebody to do~~: He suggested [that we go] / He suggested [going]."
   ],
   uses: [

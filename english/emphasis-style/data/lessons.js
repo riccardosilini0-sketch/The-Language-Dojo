@@ -32,12 +32,11 @@ L({ id: "negative-inversion", group: "inversion", belt: 5, title: "Negative inve
       ["little, not until", "{k:Little · Not until …} {l:did} {x:subject} {w:base form}", "{k:Little} {l:did} {x:I} {w:know} that …"],
       ["rules and warnings", "{k:Under no circumstances · On no account} {l:modal} {x:subject} {w:verb}", "{k:On no account} {l:must} {x:you} {w:tell} her."]] },
   form: [
-    "Expressions of frequency: [never, rarely, seldom, hardly ever]: [Seldom have we] had such a good time.",
-    "Expressions of time: [no sooner … than], [hardly / scarcely / barely … when], usually with the [past perfect]: [No sooner had I] sat down [than] the phone rang. [Hardly had we] left [when] it started to rain.",
-    "[Not only … but (also)]: [Not only did he] forget my birthday, [but] he [also] forgot our anniversary.",
-    "[Little] (= not at all) with verbs of knowing: [Little did they know] what was waiting for them.",
-    "[Not until] + time / clause, [Not once], [Not a single] + noun: [Not until] I got home [did I] realise I'd lost my keys. [Not a single word did he] say.",
-    "Prohibition and emphasis with [no]: [Under no circumstances], [On no account], [In no way], [At no time], [Nowhere]: [Under no circumstances should you] open this door.",
+    "[Hardly ever] works the same way: [Hardly ever do we] go out.",
+    "[Hardly / Scarcely / Barely … when] works like no sooner … than: [Hardly had we] left [when] it started to rain.",
+    "[Little] here means ‘not at all’ and goes with verbs of knowing: [Little did they know] what was waiting for them.",
+    "Also [Not once] and [Not a single] + noun: [Not a single word did he] say.",
+    "Other expressions with no: [In no way], [At no time], [Nowhere].",
     "Inversion only happens when the expression comes [first]: You should open this door [under no circumstances] (no inversion)."
   ],
   uses: [
@@ -103,7 +102,7 @@ L({ id: "cleft", group: "focus", belt: 5, title: "Cleft sentences: It was Marco 
       ["reversed", "{w:focus} {k:be what} {x:clause}", "{w:That}{k:'s what} {x:I said}."]] },
   form: [
     "Any part can be focused: [It was the window that] Marco broke. [It was yesterday that] it happened. [It was in Rome that] they met.",
-    "Other nouns: [The thing (that) …], [The reason (why) …], [The place where …], [The person who …], [The first / last time …]: [The reason I came is] to apologise. [The thing I like most about her is] her honesty.",
+    "Other nouns work the same way: [The place where …], [The person who …], [The first time …]: [The thing I like most about her is] her honesty.",
     "The verb [be] usually agrees with what follows in it-clefts: [It's] the details [that] matter. In wh-clefts it is usually singular: [What we need is] more volunteers."
   ],
   uses: [
@@ -134,14 +133,13 @@ L({ id: "emphasis", group: "focus", belt: 5, title: "Other ways to add emphasis"
       ["personally", "{w:noun} {k:himself · herself …}", "The {w:President} {k:himself} came."],
       ["although", "{w:adjective} {k:as} + subject + verb", "{w:Strange} {k:as} it sounds, it's true."]] },
   form: [
-    "Emphatic [do / does / did] + base form in affirmative sentences, to contradict or insist: I [do like] your dress! (really) · She [did call] you: I saw her. · [Do sit] down. (polite insistence)",
-    "[the very] + noun / superlative: That's [the very] book I was looking for. (proprio quello) · It's [the very best] hotel in town.",
-    "Negatives and questions: [at all], [whatsoever] (after a noun), [in the least]: I'm not tired [at all]. There's no evidence [whatsoever]. I'm not [in the least] worried.",
-    "Questions: [on earth], [ever] (attached to a wh-word): What [on earth] are you doing? [Why ever] did you say that? [Whoever] can that be?",
-    "Reflexive pronouns for emphasis (= personally, without help): I painted it [myself]. The town [itself] is quite ugly, but the countryside is beautiful.",
+    "Emphatic do also makes an invitation more insistent: [Do sit] down.",
+    "[the very] with a superlative: It's [the very best] hotel in town.",
+    "Also [in the least]: I'm not [in the least] worried.",
+    "[-ever] attached to a wh-word does the same as on earth: [Why ever] did you say that?",
     "[such / so] and [what a]: It was [such] a mess! [What a] mess!",
-    "Fronting (formal or literary): put the object or the complement first: [This] I will never forget. [Strange] as it may seem, I agree. (= although it may seem strange)",
-    "[Adjective / adverb + as / though + subject + verb] = although: [Tired as she was], she kept working. [Much as I like] him, I can't trust him."
+    "Fronting (formal or literary): the object or the complement goes first: [This] I will never forget.",
+    "Also with adverbs and verbs: [Much as I like] him, I can't trust him."
   ],
   uses: [
     ["Emphatic do", "", [["I know you don't believe me, but I [did] [see] a ghost!", "So che non mi credi, ma ho visto davvero un fantasma!"], ["You [do] [look] tired. Are you OK?", "Hai proprio l'aria stanca. Tutto bene?"]]],

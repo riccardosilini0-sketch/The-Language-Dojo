@@ -61,9 +61,8 @@ L({ id: "sequence", group: "basic", belt: 2, title: "Sequence and time", short: 
       ["a longer action", "{k:While} + {w:past continuous}, {x:past simple}", "{k:While} I {w:was cooking}, {x:the phone rang}."],
       ["after as an adverb", "{k:After that · Afterwards}, {x:clause}", "{k:After that}, {x:we ate}."]] },
   form: [
-    "Sequence: [First] / [First of all], [Then], [Next], [After that], [Finally] / [In the end].",
-    "[after] alone is not used as an adverb at the start: not ~~After, we ate~~ but [After that, we ate] / [Afterwards, we ate].",
-    "[while] + continuous for a longer action: [While] I was cooking, the phone rang."
+    "Other sequence words: [First of all], [Next], [In the end].",
+    "[After] alone cannot start a sentence as an adverb: ~~After, we ate~~."
   ],
   uses: [
     ["Telling a story", "", [["[First] we went to the museum. [After that] we had lunch, and [finally] we took the train home.", "Prima siamo andati al museo. Poi abbiamo pranzato e infine abbiamo preso il treno per tornare a casa."]]],
@@ -222,20 +221,12 @@ L({ id: "essay", group: "writing", belt: 4, title: "Linkers for essays and opini
       ["two sides", "{k:On the one hand} … {k:On the other hand} …", "{k:On the other hand}, {x:it is expensive}."],
       ["conclusion", "{k:In conclusion · To sum up}, {x:…}", "{k:To sum up}, {x:the advantages are clear}."]] },
   form: [
-    "Opinions: [In my opinion], [I believe that], [Personally], [As far as I'm concerned], [I strongly agree / disagree that].",
-    "Listing: [Firstly], [Secondly], [Another point is that], [Finally], [Last but not least].",
-    "Examples: [For example], [For instance], [such as] + noun: sports [such as] tennis.",
-    "Two sides: [On the one hand] … [On the other hand] …, [Some people think …, while others …].",
-    "Clarifying: [In other words], [That is to say], [In fact], [Actually].",
-    "Concluding: [In conclusion], [To sum up], [All in all], [Overall]."
+    "More ways to give an opinion: [I believe that], [As far as I'm concerned], [I strongly agree / disagree that].",
+    "More ways to list and add: [Another point is that], [Last but not least].",
+    "Another way to show two sides: [Some people think …, while others …].",
+    "To clarify: [In other words], [That is to say], [In fact].",
+    "More ways to conclude: [All in all], [Overall]."
   ],
-  table: [["Function", "Linkers", "Italian"],
-    ["opinion", "In my opinion, Personally, I believe", "secondo me, personalmente"],
-    ["listing", "Firstly, Secondly, Finally", "in primo luogo, in secondo luogo, infine"],
-    ["example", "For example, For instance, such as", "per esempio, come"],
-    ["two sides", "On the one hand … On the other hand", "da un lato … dall'altro"],
-    ["clarifying", "In other words, In fact", "in altre parole, infatti"],
-    ["conclusion", "In conclusion, To sum up, All in all", "in conclusione, per riassumere"]],
   uses: [
     ["Giving an opinion", "", [["[In my opinion], homework should be shorter.", "Secondo me, i compiti dovrebbero essere più brevi."]]],
     ["Two sides", "", [["[On the one hand], social media connect people. [On the other hand], they can be addictive.", "Da un lato, i social mettono in contatto le persone. Dall'altro, possono creare dipendenza."]]],

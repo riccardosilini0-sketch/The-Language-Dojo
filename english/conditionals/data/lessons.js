@@ -59,7 +59,7 @@ L({ id: "second", group: "unreal", belt: 3, title: "Second conditional", short: 
       ["advice", "{l:If} I {k:were} you, I{w:'d + base form}", "{l:If} I {k:were} you, I{w:'d talk} to her."],
       ["could, might", "{l:If} + {k:past simple}, {w:could · might + base form}", "{l:If} I {k:had} a car, I {w:could drive} to school."]] },
   form: [
-    "Be: [were] for all persons, especially in formal English: If I [were] rich… (If I was rich… is common in speaking).",
+    "[If I was…] is common in speaking; [If I were…] is the correct form in formal English.",
     "Never would after if: If I [had] (not ~~If I would have~~) – Italian uses the subjunctive (se avessi), English the past simple.",
     "Contractions: I'd = I would, you'd, he'd…; wouldn't = would not."
   ],
@@ -90,7 +90,7 @@ L({ id: "third", group: "unreal", belt: 4, title: "Third conditional", short: "I
       ["could have, might have", "{l:If} + {k:past perfect}, {w:could · might have + past participle}", "{l:If} you {k:had told} me, I {w:could have helped}."],
       ["contractions", "{l:If} + subject{k:'d + past participle}, subject{w:'d have + past participle}", "{l:If} I{k:'d known}, I{w:'d have come}."]] },
   form: [
-    "Contractions: If I['d known] (= had known), I['d have come] (= would have come). In the if-clause 'd = had; in the main clause 'd = would.",
+    "In the if-clause ['d] = had; in the main clause ['d] = would.",
     "Never would have after if: If I [had known] (not ~~If I would have known~~)."
   ],
   uses: [
@@ -147,12 +147,8 @@ L({ id: "unless-wish", group: "beyond", belt: 4, title: "Unless, in case, I wish
       ["a regret about the past", "{l:I wish · If only} + {k:past perfect}", "{l:I wish} I {k:hadn't said} that."],
       ["annoyance", "{l:I wish} + {x:someone} + {k:would}", "{l:I wish} {x:it} {k:would stop} raining."]] },
   form: [
-    "[unless] = if … not: [Unless] you hurry, you'll miss the bus (= If you don't hurry…).",
-    "[as long as] / [provided (that)] = only if: You can borrow my bike [as long as] you bring it back tonight.",
-    "[in case] = as a precaution, because something might happen: Take an umbrella [in case] it rains. In case is not the same as if.",
-    "Present wish (I'd like the present to be different): [I wish / If only] + past simple: I wish I [had] more time. I wish I [were] taller.",
-    "Past regret: [I wish / If only] + past perfect: I wish I [had studied] more.",
-    "Annoyance, or a wish that someone would change: [I wish] + someone + [would]: I wish you [would stop] talking!"
+    "[in case] is not the same as if: Take an umbrella [in case] it rains (it might rain, so take it now) · Take an umbrella [if] it rains (only if it starts raining).",
+    "With be, [were] is used for every person: I wish I [were] taller."
   ],
   uses: [
     ["Unless", "", [["I won't go [unless] you come with me.", "Non ci vado se non vieni con me."], ["[Unless] we leave now, we'll be late.", "Se non partiamo adesso, faremo tardi."]]],

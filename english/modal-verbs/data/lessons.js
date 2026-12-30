@@ -68,7 +68,6 @@ L({ id: "can-could", group: "ability", belt: 1, title: "Can, Could and Be able t
       ["other tenses", "{x:subject} {k:will be able to · have been able to} {w:base form}", "{x:You}{k:'ll be able to} {w:drive} next year."],
       ["requests", "{k:Can · Could} {x:you} {w:base form}?", "{k:Could} {x:you} {w:help} me?"]] },
   form: [
-    "[be able to] + base form, in every tense: I [have been able to] swim since I was six. You [will be able to] see the sea from your room.",
     "[cannot] is written as one word. Can't is the usual spoken form."
   ],
   uses: [
@@ -136,9 +135,8 @@ L({ id: "must", group: "obligation", belt: 2, title: "Must", short: "Obligation,
       ["past", "{x:subject} {k:had to} {w:base form}", "{x:We} {k:had to} {w:wait}."],
       ["future", "{x:subject} {k:must · will have to} {w:base form}", "{x:You}{k:'ll have to} {w:wait}."]] },
   form: [
-    "Negative: [mustn't (must not)] = prohibition (it is forbidden). See the lesson ‘Mustn't and Don't have to’.",
-    "Questions with must are possible but rather formal: [Must] you leave so early? In everyday English we usually ask [Do I have to…?]",
-    "Must has only a present / future form. For the past use [had to]; for the future you can use must or [will have to]."
+    "Mustn't means that something is forbidden, not that it is unnecessary: see the lesson ‘Mustn't and Don't have to’.",
+    "Questions with must are possible but rather formal: [Must] you leave so early? In everyday English we usually ask [Do I have to…?]"
   ],
   uses: [
     ["Personal obligation", "The speaker feels that something is necessary: the obligation comes from inside.", [["I [must] call my mother tonight. It's her birthday.", "Devo chiamare mia madre stasera. È il suo compleanno."], ["We really [must] start saving money.", "Dobbiamo proprio cominciare a risparmiare."]], 2],
@@ -168,7 +166,7 @@ L({ id: "have-to", group: "obligation", belt: 2, title: "Have to and Have got to
       ["other tenses", "{x:subject} {k:had to · will have to · have had to} {w:base form}", "{x:We} {k:had to} {w:cancel} the trip."],
       ["informal, present", "{x:subject} {k:'ve got to · 's got to} {w:base form}", "{x:I}{k:'ve got to} {w:go} now."]] },
   form: [
-    "Every tense: [had to] (past), [will have to] (future), [have had to] (present perfect), [having to] (-ing), [to have to] (infinitive).",
+    "Have to also has the forms that must lacks: I hate [having to] get up early. · It's annoying [to have to] wait.",
     "Pronunciation: have to is often /ˈhæftə/ and has to /ˈhæstə/."
   ],
   uses: [
@@ -198,8 +196,7 @@ L({ id: "mustnt-dont-have-to", group: "obligation", belt: 2, title: "Mustn't and
       ["forbidden, past", "{x:subject} {k:wasn't allowed to · couldn't} {w:base form}", "{x:We} {k:weren't allowed to} {w:go} out."],
       ["not necessary, past", "{x:subject} {k:didn't have to} {w:base form}", "{x:I} {k:didn't have to} {w:wait}."]] },
   form: [
-    "Also with the same meaning as don't have to: [don't need to] and [needn't]: You [needn't] come.",
-    "Past: there is no past of mustn't; use [wasn't allowed to] / [couldn't] for prohibition, and [didn't have to] for no necessity."
+    "Mustn't has no past form: for a past prohibition use [wasn't allowed to] or [couldn't]."
   ],
   uses: [
     ["Prohibition (mustn't)", "Something is not allowed, or it is very important not to do it.", [["You [mustn't] use your phone during the exam.", "Non devi usare il telefono durante l'esame."], ["We [mustn't] forget Grandma's birthday.", "Non dobbiamo dimenticare il compleanno della nonna."]], 2],
@@ -228,8 +225,7 @@ L({ id: "need", group: "obligation", belt: 3, title: "Need and Needn't", short: 
       ["passive meaning", "{x:subject} {k:needs} {w:-ing}", "{x:The car} {k:needs} {w:washing}."]] },
   form: [
     "Questions with modal need are formal and rare: [Need I] say more?",
-    "Past: [didn't need to] (it wasn't necessary, so probably nobody did it) and [needn't have] + past participle (it was done, but it wasn't necessary) – see the lesson on past modals.",
-    "Need + -ing has a passive meaning: The car [needs washing] = the car needs to be washed."
+    "Past: [didn't need to] (it wasn't necessary, so probably nobody did it) and [needn't have] + past participle (it was done, but it wasn't necessary) – see the lesson on past modals."
   ],
   uses: [
     ["Necessity (need to)", "Something is necessary.", [["I [need to] finish this essay by tomorrow.", "Devo finire questo saggio entro domani."], ["The kids [need to] go to bed early tonight.", "Stasera i bambini devono andare a letto presto."]], 2],
@@ -318,8 +314,7 @@ L({ id: "will-would", group: "advice", belt: 3, title: "Will and Would", short: 
       ["requests and offers", "{k:Will · Would} {x:you} {w:base form}?", "{k:Would} {x:you} {w:like} some tea?"],
       ["hypothetical past", "{x:subject} {k:would have} {w:past participle}", "{x:I} {k:would have} {w:come}."]] },
   form: [
-    "[would like / would prefer / would rather] for polite wishes: [Would you like] some tea? I['d rather] stay at home.",
-    "[would have] + past participle for hypothetical past situations: I [would have come], but I was ill."
+
   ],
   uses: [
     ["Future certainty and predictions (will)", "What we believe will happen. (For the other future forms see Verb Tenses.)", [["I['ll] call you later.", "Ti chiamo più tardi."], ["You['ll] love this film.", "Questo film ti piacerà tantissimo."]], 2],
@@ -378,15 +373,17 @@ L({ id: "past-modals", group: "deduction", belt: 4, title: "Modal verbs in the p
   intro: "[Modal + have + past participle] refers to the past. These structures express deductions about the past (must have, can't have, might have), regrets and criticism (should have, ought to have), missed possibilities (could have), unnecessary actions (needn't have) and hypothetical past situations (would have).",
   pattern: { key: {"x": "subject", "k": "modal + have", "w": "past participle"},
     rows: [
-      ["deduction about the past", "{x:subject} {k:must have · can't have} {w:past participle}", "{x:She} {k:must have} {w:left}."],
-      ["possibility in the past", "{x:subject} {k:may have · might have · could have} {w:past participle}", "{x:He} {k:might have} {w:forgotten}."],
-      ["regret, criticism", "{x:subject} {k:should have · shouldn't have} {w:past participle}", "{x:I} {k:should have} {w:studied} more."],
-      ["not necessary, but done", "{x:subject} {k:needn't have} {w:past participle}", "{x:I} {k:needn't have} {w:brought} an umbrella."],
+      ["I'm sure it happened / it didn't", "{x:subject} {k:must have · can't have} {w:past participle}", "{x:She} {k:must have} {w:left}: her coat is gone."],
+      ["perhaps it happened", "{x:subject} {k:may have · might have · could have} {w:past participle}", "{x:He} {k:might have} {w:forgotten} our meeting."],
+      ["it was right, but it didn't happen", "{x:subject} {k:should have · ought to have} {w:past participle}", "{x:I} {k:should have} {w:studied} more."],
+      ["it happened, but it was wrong", "{x:subject} {k:shouldn't have} {w:past participle}", "{x:You} {k:shouldn't have} {w:shouted} at her."],
+      ["it was possible, but it didn't happen", "{x:subject} {k:could have} {w:past participle}", "{x:You} {k:could have} {w:called} me!"],
+      ["it happened, but it wasn't necessary", "{x:subject} {k:needn't have} {w:past participle}", "{x:I} {k:needn't have} {w:brought} an umbrella."],
+      ["hypothetical past", "{x:subject} {k:would have} {w:past participle}", "{x:I} {k:would have} {w:gone}, but I was ill."],
       ["continuous", "{x:subject} {k:must have been} {w:-ing}", "{x:They} {k:must have been} {w:waiting} for hours."]] },
   form: [
     "In speech, have is weak: should've /ˈʃʊdəv/, could've, must've. Never write ~~should of~~."
   ],
-  table: [["Structure", "Meaning", "Example"], ["must have done", "I'm sure it happened", "She [must have left] already: her coat is gone."], ["can't / couldn't have done", "I'm sure it didn't happen", "He [can't have seen] us: he didn't wave."], ["may / might / could have done", "perhaps it happened", "He [might have forgotten] our meeting."], ["should / ought to have done", "it was right, but it didn't happen (regret, criticism)", "I [should have studied] more."], ["shouldn't have done", "it happened, but it was wrong", "You [shouldn't have shouted] at her."], ["could have done", "it was possible, but it didn't happen", "You [could have called] me!"], ["needn't have done", "it happened, but it wasn't necessary", "I [needn't have brought] an umbrella."], ["would have done", "hypothetical past result", "I [would have gone], but I was sick."]],
   uses: [
     ["Deduction about the past: must have / can't have", "Conclusions about the past, based on evidence.", [["The ground is wet. It [must have rained] in the night.", "Il terreno è bagnato. Deve aver piovuto durante la notte."], ["She [can't have left]: her bag is still here.", "Non può essere uscita: la sua borsa è ancora qui."]], 4],
     ["Possibility in the past: may have / might have / could have", "Perhaps something happened.", [["He [might have forgotten] our meeting.", "Potrebbe essersi dimenticato del nostro appuntamento."], ["I [may have left] my phone at the restaurant.", "Potrei aver lasciato il telefono al ristorante."]], 4],

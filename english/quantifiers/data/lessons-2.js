@@ -19,7 +19,6 @@ L({ id: "other", group: "noun-phrase", belt: 2, title: "Other, another, the othe
       ["the rest", "{k:the other} {w:plural noun}", "{k:The other} {w:students} have gone home."],
       ["without a noun", "{k:another · others · the other · the others}", "Tom's here. Where are {k:the others}?"]] },
   form: [
-    "As pronouns, without a noun: [another] (one more), [others] (different ones), [the other] (the second one), [the others] (the rest).",
     "[other] never takes -s before a noun: ~~others people~~ → [other people].",
     "[each other / one another] = reciprocal: They love [each other] (see Basics, Reflexive pronouns).",
     "With numbers and few: [another two days] (= two more days), [a few other] ideas."
@@ -57,10 +56,8 @@ L({ id: "noun-forms", group: "noun-phrase", belt: 3, title: "Compound nouns, gro
     "Some compounds are written as one word or with a hyphen: [toothbrush], [bedroom], [mother-in-law]. The plural goes on the main noun: [bus stops], [mothers-in-law].",
     "Noun + noun or 's? Use [’s] for people and animals that own something (my [sister's] room); use [noun + noun] for kinds and purposes (a [coffee] cup = for coffee) and for parts of things (the [car] door). [a cup of coffee] = the cup and its contents.",
     "Group nouns: [team, family, class, staff, government, band, company, audience]. In British English the verb can be [singular] (the group as one unit) or [plural] (the people in it): The team [is / are] playing well.",
-    "Always plural: [the police], [people], [cattle]: The police [are] here. People [are] friendly.",
-    "Plural form, singular verb: [news], [maths], [athletics], [the United States]: The news [is] good.",
     "Plural nouns with no singular: [trousers, jeans, glasses, scissors, clothes]: My jeans [are] new. One item: [a pair of] jeans.",
-    "[the + adjective] = all the people of that kind, with a plural verb: [the rich], [the poor], [the young], [the elderly], [the homeless], [the unemployed]: [The young] [are] often optimistic. Nationalities in -ch, -sh, -ese: [the French], [the British], [the Japanese]."
+    "Nationalities in -ch, -sh, -ese work like the + adjective: [the French], [the British], [the Japanese]."
   ],
   uses: [
     ["Compound nouns", "", [["Where's the nearest [bus stop]?", "Dov'è la fermata dell'autobus più vicina?"], ["It's a [ten-minute] walk from here.", "È a dieci minuti a piedi da qui."], ["I need some [running shoes].", "Ho bisogno di scarpe da corsa."]]],

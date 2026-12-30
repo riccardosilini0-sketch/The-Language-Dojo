@@ -113,11 +113,7 @@ L({ id: "all-tenses", group: "tenses", belt: 3, title: "The passive in every ten
       ["future", "{x:subject} {k:will be · is going to be} {w:past participle}", "{x:The results} {k:will be} {w:announced} tomorrow."],
       ["conditional", "{x:subject} {k:would be · would have been} {w:past participle}", "{x:She} {k:would have been} {w:chosen}."]] },
   form: [
-    "Future with will: [will be + past participle]: The results [will be announced] tomorrow.",
-    "Future with going to: [am / is / are going to be + past participle]: The old cinema [is going to be demolished].",
-    "Future perfect: [will have been + past participle]: The bridge [will have been finished] by June.",
-    "Conditional: [would be + past participle]: It [would be sold] if…",
-    "Past conditional: [would have been + past participle]: She [would have been chosen] if she had applied."
+
   ],
   table: [["Tense", "Active", "Passive"], ["Present simple", "write / writes", "am / is / are [written]"], ["Present continuous", "am / is / are writing", "am / is / are [being written]"], ["Present perfect", "have / has written", "have / has [been written]"], ["Past simple", "wrote", "was / were [written]"], ["Past continuous", "was / were writing", "was / were [being written]"], ["Past perfect", "had written", "had [been written]"], ["Future (will)", "will write", "will [be written]"], ["Future (going to)", "am / is / are going to write", "am / is / are going to [be written]"], ["Future perfect", "will have written", "will [have been written]"], ["Conditional", "would write", "would [be written]"], ["Past conditional", "would have written", "would [have been written]"], ["Infinitive", "to write", "to [be written]"], ["Perfect infinitive", "to have written", "to [have been written]"]],
   uses: [
@@ -144,10 +140,8 @@ L({ id: "modals", group: "structures", belt: 3, title: "The passive with modal v
       ["negative", "{x:subject} {k:modal + not be} {w:past participle}", "{x:Phones} {k:can't be} {w:used} here."],
       ["semi-modals", "{x:subject} {k:has to be · needs to be} {w:past participle}", "{x:The car} {k:has to be} {w:repaired}."]] },
   form: [
-    "Negative: modal + not + be / have been: Mobile phones [mustn't be used]. It [can't have been done] on purpose.",
-    "Semi-modals work the same way: The car [has to be repaired]. The tickets [need to be printed]. It [ought to be checked]."
+
   ],
-  table: [["Modal", "Active", "Passive"], ["must", "You must sign the form.", "The form [must be signed]."], ["can", "You can't use phones here.", "Phones [can't be used] here."], ["should", "They should repair the road.", "The road [should be repaired]."], ["might", "They might cancel the flight.", "The flight [might be cancelled]."], ["have to", "We have to finish it today.", "It [has to be finished] today."], ["should have", "They should have warned us.", "We [should have been warned]."], ["might have", "Someone might have taken it.", "It [might have been taken]."], ["can't have", "Nobody can have seen it.", "It [can't have been seen]."]],
   uses: [
     ["Rules and instructions", "Notices, regulations, instructions.", [["Mobile phones [must be turned off] during the performance.", "I cellulari devono essere spenti durante lo spettacolo."], ["This medicine [should be taken] after meals.", "Questo farmaco va preso dopo i pasti."]], 3],
     ["Possibility", "What could happen to something.", [["The flight [might be delayed] because of the fog.", "Il volo potrebbe essere ritardato a causa della nebbia."]], 3],
@@ -201,9 +195,7 @@ L({ id: "by-agent", group: "structures", belt: 3, title: "The by-agent: when to 
       ["no agent: unknown, obvious, general", "{x:subject} {k:be + past participle}", "{x:My bike} {k:was stolen}."],
       ["an instrument or a material", "{x:subject} {k:be + past participle} {l:with + thing}", "{x:The door} {k:was opened} {l:with a key}."]] },
   form: [
-    "Leave out the agent when it is [unknown] (My bike was stolen), [obvious] (The thief was arrested – by the police), [general] (people, someone, they, we, you) or [unimportant].",
-    "Keep the agent when it is [new or important information]: Hamlet was written [by Shakespeare].",
-    "[with] + instrument or material, not by: The door was opened [with a key]. The cake was decorated [with cream]."
+    "Leave out the agent when it is [unknown] (My bike was stolen), [obvious] (The thief was arrested – by the police), [general] (people, someone, they, we, you) or [unimportant]."
   ],
   uses: [
     ["Agent as important information", "Who did it is the point of the sentence.", [["Facebook was invented [by Mark Zuckerberg].", "Facebook è stato inventato da Mark Zuckerberg."], ["The goal was scored [by a nineteen-year-old].", "Il gol è stato segnato da un diciannovenne."]], 3],
@@ -228,7 +220,6 @@ L({ id: "two-objects", group: "structures", belt: 4, title: "Verbs with two obje
       ["the person as subject (more common)", "{x:person} {k:be + past participle} {w:thing}", "{x:Peter} {k:was lent} {w:a book}."],
       ["the thing as subject", "{w:thing} {k:be + past participle} to {x:person}", "{w:A book} {k:was lent} to {x:Peter}."]] },
   form: [
-    "Active: Susan lent [Peter] (indirect) [a book] (direct).",
     "Italian has only the second option (Un libro è stato prestato a Peter). English prefers the first, with the [person as subject]: Peter was lent a book."
   ],
   table: [["Active", "Personal passive", "Impersonal passive"], ["They gave me a tablet.", "[I was given] a tablet.", "A tablet [was given to me]."], ["Someone showed Sally the app.", "[Sally was shown] the app.", "The app [was shown to Sally]."], ["The police asked us a lot of questions.", "[We were asked] a lot of questions.", "— (not natural)"], ["They offered him a job.", "[He was offered] a job.", "A job [was offered to him]."]],
@@ -256,7 +247,6 @@ L({ id: "have-done", group: "structures", belt: 4, title: "Have / get something 
       ["an unpleasant experience", "{x:subject} {k:have} {w:object} {l:past participle}", "{x:He} {k:had} {w:his bag} {l:stolen}."],
       ["informal", "{x:subject} {k:get} {w:object} {l:past participle}", "{x:I} need to {k:get} {w:my phone} {l:repaired}."]] },
   form: [
-    "[have] changes tense; the past participle never changes: I have / am having / had / have had / will have / am going to have [my car serviced].",
     "Questions and negatives use the auxiliaries of have: [Did you have] your car fixed? They [aren't going to have] their house painted.",
     "To name the person who does the job: by: I'm having my wedding dress [made by] a famous designer."
   ],
@@ -317,11 +307,8 @@ L({ id: "advanced", group: "advanced", belt: 5, title: "Advanced passive structu
       ["let → be allowed to", "{x:subject} {k:be allowed} {w:to + verb}", "{x:We} {k:were allowed} {w:to go}."],
       ["need + -ing", "{x:subject} {k:needs} {w:-ing}", "{x:The car} {k:needs} {w:washing}."]] },
   form: [
-    "[get + past participle] (informal, often for unexpected or unwelcome events): He [got fired]. Our car [got stolen].",
-    "Prepositional verbs keep the preposition after the participle: Someone looked after the baby → The baby [was looked after]. People laughed at him → He [was laughed at].",
-    "make / see / hear + object + base form in the active, but [to-infinitive] in the passive: They made him wait → He [was made to wait]. Someone saw her leave → She [was seen to leave].",
-    "let has no passive: use [be allowed to]: They let us go → We [were allowed to] go.",
-    "[need / want + -ing] = passive meaning: The car [needs washing] (= needs to be washed).",
+    "The get-passive is informal and is used mostly for unexpected or unwelcome events: He [got fired].",
+    "In the active, make, see and hear take the base form (They made him wait); in the passive, [to] comes back.",
     "Questions with who / what as object: [Who was] the film [directed by]? [What is] it [made of]?"
   ],
   uses: [

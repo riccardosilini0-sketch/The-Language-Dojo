@@ -36,11 +36,8 @@ L({ id: "pronouns", group: "people", belt: 1, title: "Subject pronouns", short: 
       ["more people", "{k:we · you · they} {x:verb}", "{k:They} {x:are} my cousins."]] },
   form: [
     "[I] is always written with a capital letter, also in the middle of a sentence: My brother and [I] are twins.",
-    "[you] is singular and plural: it means tu, voi and the formal Lei.",
-    "[he] is for a man or a boy, [she] for a woman or a girl, [it] for things, places, animals and ideas.",
     "English nouns have no grammatical gender: the house, the book, the city are all [it] (Italian ‘la casa’ is feminine, but in English it is it).",
     "[it] is also the subject of sentences about the weather, the time and distances: [It's] cold. [It's] ten o'clock.",
-    "[they] is for more than one person or thing: Paolo and Marta → [they]; the books → [they].",
     "The subject cannot be left out: [She's] tired, not ~~Is tired~~."
   ],
   table: [["Pronoun", "Used for", "Italian"],
@@ -82,9 +79,8 @@ L({ id: "to-be", group: "people", belt: 1, title: "The verb be", short: "Am, is,
       ["question", "{k:Am · Is · Are} {x:subject} …?", "{k:Are} {x:you} OK?"],
       ["short answer", "Yes, {x:subject} {k:is}. · No, {x:subject} {k:is}{l:n't}.", "Yes, {x:she} {k:is}. · No, {x:she} {k:is}{l:n't}."]] },
   form: [
-    "In speaking and in informal writing we normally use [contractions]: I['m], you['re], he['s], she['s], it['s], we['re], they['re].",
     "Two negative contractions are possible, and both are correct: he [isn't] / he['s not], you [aren't] / you['re not].",
-    "Short answers: Yes, I [am]. / No, I['m not]. · Yes, she [is]. / No, she [isn't]. Affirmative short answers are never contracted: Yes, I [am] (not ~~Yes, I'm~~).",
+    "Affirmative short answers are never contracted: Yes, I [am] (not ~~Yes, I'm~~).",
     "An English sentence always has a subject: [It's] cold. [It's] late. Not: ~~Is cold~~. In Italian the subject is often left out (‘Fa freddo’, ‘È tardi’); in English it is not."
   ],
   table: [["Subject", "Affirmative", "Negative", "Question"],

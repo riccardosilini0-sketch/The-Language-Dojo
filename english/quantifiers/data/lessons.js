@@ -65,22 +65,10 @@ L({ id: "zero", group: "articles", belt: 3, title: "The or no article?", short: 
       ["places with the", "{k:the} {w:plural names, rivers, seas, mountain ranges}", "{k:the} {w:Alps} · {k:the} {w:Thames}"],
       ["musical instruments", "play {k:the} {w:instrument}", "I play {k:the} {w:piano}."]] },
   form: [
-    "In general: [no article] + plural or uncountable noun: [Dogs] are loyal. · I love [music]. · [Life] is short.",
-    "Specific: [the]: [The dogs] next door bark all night. · [The music] at the party was terrible.",
-    "Meals, sports, languages, subjects: no article: have [lunch], play [football], speak [English], study [history].",
-    "Institutions for their main purpose: no article: go to [school], be in [hospital], go to [church], be in [prison], go to [bed], go to [work], be at [home]. But: I went to [the school] to talk to the teacher.",
+    "Institutions used for their main purpose: go to [school], be in [hospital], go to [bed], go to [work], be at [home]. For the building itself: I went to [the school] to talk to the teacher.",
     "Transport: by [bus], by [car], on [foot]. Time: [next] week, [last] year, at [night], on [Monday].",
-    "Places: no article with most countries, cities, lakes, single mountains, streets: Italy, Lake Garda, Mount Etna, Oxford Street. [the] with plural or ‘union’ names, rivers, seas, oceans, mountain ranges: [the] UK, [the] USA, [the] Netherlands, [the] Thames, [the] Alps, [the] Atlantic.",
-    "Musical instruments: [the]: play [the] piano, [the] guitar."
+    "No article with most countries, cities, lakes, single mountains and streets: Italy, Lake Garda, Mount Etna, Oxford Street. But: [the] UK, [the] USA, [the] Netherlands."
   ],
-  table: [["No article", "The"],
-    ["Cats are independent. (in general)", "The cats in my street are friendly. (specific)"],
-    ["I go to school by bus.", "I went to the school for a meeting."],
-    ["She's in hospital. (a patient)", "I'm going to the hospital to visit her."],
-    ["Italy, France, London, Lake Como", "the UK, the USA, the Netherlands"],
-    ["Mount Everest, Mont Blanc", "the Alps, the Himalayas"],
-    ["play tennis, speak French", "play the piano, the French (people)"],
-    ["next week, at night, on Monday", "the next day, in the night (specific), the Monday after"]],
   uses: [
     ["General or specific", "", [["[Children] need a lot of sleep.", "I bambini hanno bisogno di dormire molto."], ["[The children] in my class are noisy.", "I bambini della mia classe sono rumorosi."]]],
     ["Institutions", "", [["My grandad is [in hospital].", "Mio nonno è in ospedale."], ["It's late: go to [bed]!", "È tardi: vai a letto!"]]],
@@ -114,9 +102,7 @@ L({ id: "countable", group: "nouns", belt: 1, title: "Countable and uncountable 
       ["asking how much", "{k:How many} {w:plural noun} · {k:How much} {w:uncountable noun}", "{k:How much} {w:milk} do we need?"]] },
   form: [
     "[some] in affirmative sentences, [any] in negatives and questions, with plurals and uncountables: some eggs, some milk · any eggs, any milk.",
-    "[some] in questions for offers and requests: Would you like [some] tea?",
-    "To count uncountables: [a piece of] advice, [a slice of] bread, [a bottle of] water, [a cup of] tea, [a kilo of] rice.",
-    "[How many] + plural countable; [How much] + uncountable: [How many] eggs? [How much] milk?"
+    "[some] in questions for offers and requests: Would you like [some] tea?"
   ],
   table: [["Countable", "Uncountable", "Italian (uncountable in English)"],
     ["a chair, two chairs", "furniture", "i mobili"], ["a suggestion, suggestions", "advice", "i consigli"], ["a job", "work", "il lavoro"],
@@ -152,20 +138,9 @@ L({ id: "quantifiers", group: "quantity", belt: 2, title: "Much, many, a lot of,
       ["more than is right", "{k:too many · too much} {w:noun} · {k:too} {x:adjective}", "There are {k:too many} {w:cars}."],
       ["the right quantity", "{k:enough} {w:noun} · {x:adjective} {k:enough}", "We haven't got {k:enough} {w:chairs}."]] },
   form: [
-    "[a lot of / lots of] + countable or uncountable, mostly in affirmative sentences: a lot of friends, a lot of time.",
-    "[many] + plural countable, [much] + uncountable, mostly in negatives and questions: not many people, not much time · How many…? How much…?",
-    "[a few] + plural countable, [a little] + uncountable: some, a small number / amount (positive): a few friends, a little money.",
-    "[few] / [little] without a: not many / not much, not enough (negative): Few people came. There's little hope.",
-    "[too much / too many] + noun: more than is right: too much sugar, too many cars.",
-    "[too] + adjective: [too] hot, [too] expensive. [adjective + enough]: old [enough], warm [enough]. [enough + noun]: [enough] money, [enough] chairs.",
-    "[not enough] = less than we need: There are[n't enough] chairs."
+    "[a lot of] goes with countable and uncountable nouns, mostly in affirmative sentences; [many] and [much] are used mostly in negatives and questions.",
+    "[few] and [little] without a mean ‘not enough’: Few people came. There's little hope."
   ],
-  table: [["", "Countable (plural)", "Uncountable"],
-    ["a large quantity", "a lot of, lots of, many", "a lot of, lots of, much"],
-    ["a small quantity (positive)", "a few", "a little"],
-    ["a small quantity (negative)", "few, not many", "little, not much"],
-    ["more than is right", "too many", "too much"],
-    ["the right quantity", "enough", "enough"]],
   uses: [
     ["A lot of, many, much", "", [["She's got [a lot of] friends.", "Ha molti amici."], ["There aren't [many] cafés in my village.", "Nel mio paese non ci sono molti bar."], ["Have you got [much] homework today?", "Hai molti compiti oggi?"]]],
     ["A few, a little", "", [["I've got [a few] questions.", "Ho qualche domanda."], ["Add [a little] salt.", "Aggiungi un po' di sale."]]],
@@ -240,9 +215,8 @@ L({ id: "all-none", group: "groups", belt: 3, title: "All, both, either, neither
       ["two, with pairs", "{k:both} … {l:and} · {k:either} … {l:or} · {k:neither} … {l:nor}", "{k:Both} Anna {l:and} Luca are here."],
       ["three or more: not one", "{k:none of} {w:plural noun} · {k:no} {w:noun}", "{k:None of} {w:my friends} play chess."]] },
   form: [
-    "[all (of) the] + plural / uncountable: [All the] students are here. [All of us] like music.",
-    "[every / each] + singular noun, singular verb: [Every] student [has] a tablet.",
-    "[both … and], [either … or], [neither … nor]: [Both] Anna [and] Luca are here.",
+    "[all of] + pronoun: [All of us] like music.",
+    "[every] and [each] take a singular verb: Every student [has] a tablet.",
     "[neither / either + of + plural], usually singular verb: [Neither of] my parents [speaks] English."
   ],
   uses: [

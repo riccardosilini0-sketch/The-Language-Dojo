@@ -11,10 +11,8 @@ L({ id: "object-pronouns", group: "possession", belt: 1, title: "Object pronouns
       ["alone, after be", "{x:It's} {k:me}.", "Who's there? – {x:It's} {k:me}!"],
       ["give it to me", "{x:verb} {k:it} {x:to} {k:me}", "{x:Give} {k:it} {x:to} {k:me}, please."]] },
   form: [
-    "After a verb: I know [him]. Look at [her]. Help [us]!",
-    "After a preposition: with [me], for [you], to [him], about [them], next to [us].",
     "Position: the object pronoun comes [after] the verb: I love [you] (ti amo), not ~~I you love~~.",
-    "Alone, and after be, we use the object form: Who's there? – It's [me]! · ‘I'm tired.’ – ‘[Me] too.’"
+    "Alone, as a reply, we use the object form: ‘I'm tired.’ – ‘[Me] too.’"
   ],
   table: [["Subject", "Object", "Example", "Italian"],
     ["I", "me", "Help [me]!", "mi, me"],
@@ -55,12 +53,10 @@ L({ id: "possessives", group: "possession", belt: 1, title: "Possessive adjectiv
       ["his or her: the owner decides", "{x:owner} … {k:his · her} {w:noun}", "{x:Anna} and {k:her} {w:father}."],
       ["asking about the owner", "{k:Whose} {w:noun} …?", "{k:Whose} {w:keys} are these?"]] },
   form: [
-    "Possessive adjective + noun: [my] bag, [our] house. No article before them: ~~the my bag~~.",
+    "No article before a possessive adjective: [my] bag, not ~~the my bag~~.",
     "They never change with the noun: [my] brother, [my] sisters (mio, mie).",
-    "[his] or [her] depends on the owner, not on the thing: Paolo and [his] mother; Anna and [her] father.",
     "[its] is for things and animals: The dog is in [its] bed. Don't confuse [its] (possessive) with [it's] (= it is).",
-    "Possessive pronoun alone: This bag is [mine]. Is this pen [yours]? No apostrophe: ~~your's~~, ~~her's~~.",
-    "[Whose] asks about the owner: [Whose] is this phone? [Whose] keys are these?"
+    "No apostrophe in possessive pronouns: [yours], [hers], not ~~your's~~, ~~her's~~."
   ],
   table: [["Subject", "Adjective + noun", "Pronoun", "Italian"],
     ["I", "my", "mine", "mio, mia, miei, mie"],

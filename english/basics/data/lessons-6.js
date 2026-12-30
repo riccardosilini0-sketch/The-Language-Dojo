@@ -12,9 +12,7 @@ L({ id: "adj-adv", group: "bridge", belt: 2, title: "Adjectives and adverbs", sh
       ["position", "{x:verb} (+ object) {k:adverb}", "She {x:speaks} English {k:well}."],
       ["after be, look, feel, taste …", "{x:verb} {w:adjective}", "You {x:look} {w:tired}."]] },
   form: [
-    "Careful: [hardly] = quasi per niente; [lately] = recentemente. They are not the adverbs of hard and late.",
-    "Position: the adverb of manner usually goes after the verb, or after the object: She speaks English [well] (not ~~She speaks well English~~).",
-    "After [be, look, feel, seem, sound, taste, smell]: adjective, not adverb: You look [tired]. The soup tastes [good]."
+    "Careful: [hardly] = quasi per niente; [lately] = recentemente. They are not the adverbs of hard and late."
   ],
   uses: [
     ["How we do things", "", [["Please speak [slowly].", "Per favore, parla lentamente."], ["She answered the question [easily].", "Ha risposto alla domanda con facilità."]]],
@@ -45,10 +43,7 @@ L({ id: "reflexive", group: "bridge", belt: 3, title: "Reflexive pronouns and ea
       ["alone", "{k:by myself · by yourself …}", "I live {k:by myself}."],
       ["to each other", "{x:subject} {w:verb} {k:each other}", "{x:They} {w:love} {k:each other}."]] },
   form: [
-    "Same person as subject and object: I cut [myself]. · Did you enjoy [yourselves]? · She taught [herself] Spanish.",
-    "Emphasis = ‘personally, without help’: I made it [myself]. · The head teacher [herself] came.",
-    "[by myself] = alone, without help: I live [by myself]. · Did you do it [by yourself]?",
-    "[each other] = l'un l'altro (two or more people doing the same thing to the other): They love [each other]. Compare: They love [themselves] (each loves himself).",
+    "Compare: They love [each other] (l'un l'altro) · They love [themselves] (each one loves himself or herself).",
     "Not reflexive in English: [get up], [wake up], [get dressed], [wash], [have a shower], [feel], [relax], [meet], [remember], [worry], [sit down]."
   ],
   table: [["Subject", "Reflexive", "Example"],
@@ -87,12 +82,7 @@ L({ id: "movement", group: "bridge", belt: 2, title: "Prepositions of movement",
       ["following a line", "{w:verb} {k:along} {x:place}", "We {w:walked} {k:along} {x:the beach}."],
       ["direction", "{w:verb} {k:up · down · past · towards · around} {x:place}", "{w:Go} {k:past} {x:the church}."]] },
   form: [
-    "[into] / [out of]: enter / leave a space: She ran [into] the house. He jumped [out of] the pool.",
-    "[onto] / [off]: move to / from a surface: The cat jumped [onto] the table. He fell [off] his bike.",
-    "[across]: from one side to the other of a flat surface: walk [across] the road / the bridge.",
-    "[through]: from one side to the other of a space with sides: go [through] the tunnel / the forest / the door.",
-    "[along]: following a line: walk [along] the river / the beach.",
-    "[up] / [down], [over] (sopra, scavalcando), [under], [past] (oltre, davanti a), [towards] (verso), [around] (intorno)."
+    "[across] for a flat surface (the road, the bridge); [through] for a space with sides (the tunnel, the forest, the door)."
   ],
   table: [["Preposition", "Italian", "Example"],
     ["into", "dentro (entrando)", "She walked into the room."],
@@ -134,9 +124,7 @@ L({ id: "adj-order", group: "bridge", belt: 3, title: "Order of adjectives; one 
       ["instead of a noun", "{w:adjective} {k:one · ones}", "I prefer the {w:blue} {k:one}."]] },
   form: [
     "Adjectives before the noun, no plural -s: a [red] car, two [red] cars (not ~~reds cars~~).",
-    "Opinion adjectives (nice, beautiful, ugly, horrible) always come first.",
-    "Usually no more than two or three adjectives before a noun; no [and] between them, but [and] between two colours: a [black and white] cat.",
-    "[one] (singular) / [ones] (plural) replace a countable noun: I don't like this jacket. I prefer the [blue one]. · Which shoes? – The [black ones].",
+    "Usually no more than two or three adjectives before a noun, with no [and] between them (except between two colours).",
     "Not with uncountable nouns: I prefer white wine to [red] (not ~~red one~~)."
   ],
   uses: [

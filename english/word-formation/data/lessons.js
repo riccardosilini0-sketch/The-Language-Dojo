@@ -31,7 +31,6 @@ L({ id: "how", group: "basics", belt: 3, title: "How word formation works", shor
       ["after be, look, before a noun", "→ {k:adjective}", "a {w:danger}{k:ous} road"],
       ["after a verb, before an adjective", "→ {k:adverb}", "He drove {w:careful}{k:ly}."]] },
   form: [
-    "Many answers need [two or more changes]: fortune → fortunate → [unfortunately] (prefix + suffix + suffix).",
     "Spelling can change inside the word: [high → height], [choose → choice], [long → length], [explain → explanation], [pronounce → pronunciation].",
     "Look at the [grammar around the gap] first: what comes before and after tells you the word class, then the meaning tells you whether you need a negative or a plural."
   ],

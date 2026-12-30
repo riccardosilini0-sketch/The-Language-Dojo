@@ -12,7 +12,7 @@ L({ id: "have-got", group: "verbs", belt: 1, title: "Have got", short: "Possessi
       ["question", "{k:Have · Has} {x:subject} {k:got} …?", "{k:Have} {x:you} {k:got} a pen?"],
       ["short answer", "Yes, {x:subject} {k:have}. · No, {x:subject} {k:have}{l:n't}.", "Yes, {x:I} {k:have}. · No, {x:she} {k:has}{l:n't}."]] },
   form: [
-    "Short answers: Yes, I [have]. / No, she [hasn't]. Got is not used in short answers: ~~Yes, I've got~~.",
+    "Got is not used in short answers: Yes, I [have], not ~~Yes, I've got~~.",
     "In the contracted form got is necessary: I['ve got] a cold, not ~~I've a cold~~.",
     "Have got exists only in the present. For the past we use [had]: I [had] a bike when I was little.",
     "American English: I [have] a car. [Do you have] a car? I [don't have] a car."
@@ -85,8 +85,7 @@ L({ id: "questions", group: "verbs", belt: 2, title: "Question words", short: "W
       ["the question word is the subject", "{k:Who · What} {x:verb} …?", "{k:Who} {x:is} at the door?"],
       ["with a preposition", "{k:question word} … {x:preposition}?", "{k:Who} is this present {x:for}?"]] },
   form: [
-    "When the question word is the subject, the order doesn't change: [Who is] at the door? [What is] in the box?",
-    "A preposition goes at the end: [Where] are you [from]? [Who] is this present [for]? [What] is the film [about]?"
+
   ],
   table: [["Question word", "Asks about", "Example"],
     ["What", "things, information", "What's your name?"],
@@ -135,8 +134,7 @@ L({ id: "imperative", group: "verbs", belt: 1, title: "The imperative and let's"
       ["polite", "{k:Please} {w:base form} · {w:base form}, {k:please}", "{k:Please} {w:close} the door."]] },
   form: [
     "No subject: [Listen]! (not ~~You listen!~~).",
-    "The same form for one person and for more people: [Come] here, Luca! [Come] here, children!",
-    "[Please] makes it more polite: [Please] close the door. / Close the door, [please]."
+    "The same form for one person and for more people: [Come] here, Luca! [Come] here, children!"
   ],
   uses: [
     ["Instructions", "", [["[Read] the text and [answer] the questions.", "Leggi il testo e rispondi alle domande."], ["[Turn] left at the traffic lights.", "Gira a sinistra al semaforo."]]],

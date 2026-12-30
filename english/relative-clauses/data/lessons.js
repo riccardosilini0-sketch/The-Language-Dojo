@@ -112,7 +112,6 @@ L({ id: "non-defining", group: "more", belt: 4, title: "Non-defining relative cl
       ["things", "{w:noun}, {k:which} {x:…},", "The {w:cake}, {k:which} {x:my mum made}, was delicious."],
       ["a whole sentence", "{w:sentence}, {k:which} {x:…}", "{w:He passed all his exams}, {k:which} {x:surprised everyone}."]] },
   form: [
-    "[which] can refer to a whole sentence: He passed all his exams, [which] surprised everyone.",
     "Non-defining clauses are typical of written English; in speaking we often use two sentences."
   ],
   table: [["", "Defining", "Non-defining"],
