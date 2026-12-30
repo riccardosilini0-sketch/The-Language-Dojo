@@ -102,7 +102,7 @@
     return `<svg class="${cls}" viewBox="0 0 100 100" ${label ? `role="img" aria-label="${esc(label)}"` : 'aria-hidden="true"'}>${(window.DOJO_MARK_SVG || "").replace(/ldBrush/g, id)}</svg>`;
   }
   function lockup(href) {
-    return `<a class="lockup" href="${href}" aria-label="Language Dojo — home">${mark()}<span class="name">Language Dojo</span>${window.DOJO_SEAL_SVG ? `<svg class="seal" viewBox="0 0 34 62" aria-hidden="true">${window.DOJO_SEAL_SVG}</svg>` : ""}</a>`;
+    return `<a class="lockup" href="${href}" aria-label="Language Dojo — home">${mark()}<span class="name">Language Dojo</span></a>`;
   }
 
   /* icons (stroke icons, 24px grid) */
