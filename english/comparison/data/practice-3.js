@@ -158,5 +158,3 @@ P({ id: "ap-check", lesson: "adverb-position", type: "mc", belt: 3, title: "Adve
   ["Which sentence is correct?", ["You should never lie to your friends.", "You never should lie to your friends.", "You should lie never to your friends."], 0, "After the modal: [should never lie]."],
   ["Which sentence is correct?", ["Next time we'll always check the weather forecast.", "Next time we'll check always the weather forecast.", "Next time always we'll check the weather forecast."], 0, "After will, before the main verb: will [always] check."]
 ] });
-
-/* ---------- review ---------- */

@@ -201,7 +201,7 @@
         <div class="les-head">${beltChip(l.belt)}</div>
         <h2>${esc(l.title)}</h2>
         <p class="les-intro">${hl(l.intro)}</p>
-        ${lessonMap(l)}
+        ${CFG.lessonMap === false ? "" : lessonMap(l)}
         ${secs.map(([k, t], n) => `<section class="les-sec" id="sec-${k}"><h3><span class="n">${n + 1}</span>${t}</h3>${section(l, k)}</section>`).join("")}
         ${bats.length ? `<section class="les-practice les-sec" id="sec-practice"><h3>Practice</h3><div class="bat-list">${bats.map(b => batRow(b, l.title)).join("")}</div></section>` : ""}
         <div class="les-next">${prev ? `<a class="btn soft" href="#l-${prev.id}">${ICON.back} ${esc(prev.title)}</a>` : "<span></span>"}${next ? `<a class="btn soft" href="#l-${next.id}">${esc(next.title)} ${ICON.arrow}</a>` : ""}</div>

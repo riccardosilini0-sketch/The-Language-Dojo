@@ -1,14 +1,5 @@
 /* Adjectives and Adverbs — more lessons (December 2026): the section, first called Comparatives and Superlatives,
    now covers adjectives and adverbs in general. Same lesson format as lessons.js. */
-GL.config.intro = "How to describe and compare people, things and actions: comparatives and superlatives first (as … as, bigger, more expensive, the best), then adjectives in -ed and -ing, too, enough, so and such, like and as, and the position of adverbs in the sentence. Every lesson opens with a summary table you can come back to.";
-GL.config.lessonsLead = "Comparatives and superlatives one structure at a time, then the other key points about adjectives and adverbs.";
-// order of the groups: comparatives, superlatives, describing with adjectives, going further, adverbs
-GL.config.groups.splice(GL.config.groups.findIndex(g => g[0] === "further"), 0, ["adjectives", "Describing with adjectives"]);
-GL.config.groups.push(["adverbs", "Adverbs and word order"]);
-GL.config.levels[2] = "Inferiority, adverbs, verbs and nouns, superlatives; -ed and -ing adjectives; adverbs of frequency and word order";
-GL.config.levels[3] = "Much / far + comparative, the more … the more; too, enough, so and such; like or as?";
-GL.config.reviewTitle = "Mixed adjectives and adverbs";
-
 /* ============================== -ED AND -ING ADJECTIVES ============================== */
 L({ id: "ed-ing", group: "adjectives", belt: 2, title: "Bored or boring? Adjectives in -ed and -ing", short: "How you feel (-ed) and what causes the feeling (-ing)",
   intro: "Many adjectives of feeling have two forms. The [-ed] form describes [how a person feels]; the [-ing] form describes [the thing, situation or person that causes the feeling]. Italian often uses one word for both (annoiato / noioso is an exception), so this is a frequent mistake.",
@@ -86,7 +77,7 @@ L({ id: "too-enough", group: "adjectives", belt: 3, title: "Too, enough, so and 
   ] });
 
 /* ============================== LIKE OR AS ============================== */
-L({ id: "like-as", group: "further", belt: 3, title: "Like or as?", short: "Like a teacher (similar) · as a teacher (the job) · as I said",
+L({ id: "like-as", group: "adjectives", belt: 3, title: "Like or as?", short: "Like a teacher (similar) · as a teacher (the job) · as I said",
   intro: "[like] and [as] both translate ‘come’, but they are used in different ways. Like compares two things that are [similar]; as says what someone or something [really is], or introduces a clause.",
   form: [
     "[like] + noun / pronoun = similar to: She sings [like an angel]. You look [like your mother].",
@@ -122,7 +113,7 @@ L({ id: "like-as", group: "further", belt: 3, title: "Like or as?", short: "Like
   ] });
 
 /* ============================== ADVERBS AND WORD ORDER ============================== */
-L({ id: "adverb-position", group: "adverbs", belt: 2, title: "Adverbs of frequency and word order", short: "I always get up early · She's never late · manner, place, time",
+L({ id: "adverb-position", group: "adjectives", belt: 2, title: "Adverbs of frequency and word order", short: "I always get up early · She's never late · manner, place, time",
   intro: "English word order is stricter than Italian. The basic order is [subject + verb + object], and an adverb never goes between the verb and its object. Adverbs of frequency (always, usually, often, sometimes, never) and short adverbs like [still], [already], [just] and [also] go [in the middle] of the sentence.",
   form: [
     "Adverbs of frequency, from 100% to 0%: [always] → [usually] → [often] → [sometimes] → [occasionally] → [rarely / seldom] → [never].",
