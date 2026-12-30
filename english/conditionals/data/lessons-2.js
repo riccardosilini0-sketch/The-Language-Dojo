@@ -3,9 +3,12 @@ GL.config.levels[5] = "Formal conditionals: should you…, were I…, had I know
 
 L({ id: "first-second", group: "unreal", belt: 3, title: "First or second conditional?", short: "If I win… (possible) / If I won… (imaginary)",
   intro: "The first and the second conditional can talk about the same future event. The choice depends on how [likely] the speaker thinks it is: first conditional for a real possibility, second for something imaginary or unlikely.",
+  pattern: { key: {"l": "if", "k": "if-clause verb", "w": "main-clause verb"},
+    rows: [
+      ["first: real, possible", "{l:If} + {k:present}, {w:will}", "{l:If} I {k:pass} the exam, I{w:'ll have} a party."],
+      ["second: imaginary, unlikely", "{l:If} + {k:past}, {w:would}", "{l:If} I {k:won} the lottery, I{w:'d buy} a house."],
+      ["second: not true now", "{l:If} + {k:past}, {w:would}", "{l:If} I {k:lived} by the sea, I{w:'d swim} every day."]] },
   form: [
-    "Real possibility: [if + present, will]: If I [pass] the exam, I['ll have] a party. (I think it's possible.)",
-    "Imaginary / unlikely: [if + past, would]: If I [won] the lottery, I['d buy] a house. (It probably won't happen.)",
     "Present situations that are not true: only the second: If I [lived] by the sea, I['d swim] every day. (I don't live by the sea.)",
     "The same event, two attitudes: If he [calls], I['ll tell] him. (I expect he might.) · If he [called], I['d tell] him. (I don't think he will.)",
     "Politeness: the second conditional sounds more tentative: It [would be] great if you [could] help me."
@@ -35,12 +38,15 @@ L({ id: "first-second", group: "unreal", belt: 3, title: "First or second condit
 
 L({ id: "formal", group: "beyond", belt: 5, title: "Formal and alternative conditionals", short: "Should you need help… · Had I known… · But for your help…",
   intro: "In formal English, letters and C1 exams, the if-clause can be replaced by an [inversion] (Should you…, Were I…, Had I…) or by other expressions: [but for], [otherwise], [supposing], [even if], [if it weren't for].",
+  pattern: { key: {"k": "inversion or linking word", "x": "subject", "w": "verb"},
+    rows: [
+      ["first conditional", "{k:Should} {x:subject} {w:base form}, …", "{k:Should} {x:you} {w:need} anything, call me."],
+      ["second conditional", "{k:Were} {x:subject} {w:adjective · to + verb}, …", "{k:Were} {x:I} {w:in your position}, I'd accept."],
+      ["third conditional", "{k:Had} {x:subject} {w:past participle}, …", "{k:Had} {x:I} {w:known}, I would have come."],
+      ["negative inversion", "{k:Had} {x:subject} not {w:past participle}, …", "{k:Had} {x:we} not {w:left}, we'd have missed it."],
+      ["without a clause", "{k:But for · If it hadn't been for} + noun", "{k:But for} your help, I would have failed."]] },
   form: [
-    "First conditional, formal: [Should] + subject + base form: [Should you need] any help, call me. (= If you need…)",
-    "Second conditional: [Were] + subject + to-infinitive / adjective: [Were I] in your position, I'd accept. · [Were they to] lower prices, sales would rise.",
-    "Third conditional: [Had] + subject + past participle: [Had I known], I would have come. (= If I had known…)",
     "Negative inversion: [Had I not] / [Should you not]: never ~~Hadn't I known~~.",
-    "[But for] + noun (= if it weren't for / if it hadn't been for): [But for] your help, I would have failed.",
     "[If it weren't for] / [If it hadn't been for] + noun: [If it hadn't been for] the rain, we'd have won.",
     "[otherwise] (= if not): Hurry up, [otherwise] we'll be late. · [supposing / suppose] (= imagine if): [Supposing] you lost your job, what would you do?",
     "[even if] = whether or not: I'll go [even if] it rains."

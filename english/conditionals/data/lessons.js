@@ -20,17 +20,16 @@ const L = x => GL.lessons.push(x);
 /* ============================== REAL SITUATIONS ============================== */
 L({ id: "zero-first", group: "real", belt: 2, title: "Zero and first conditional", short: "If you heat ice, it melts · If it rains, we'll stay at home",
   intro: "The zero conditional talks about things that are always true. The first conditional talks about a real possibility in the future and its result. In both, the verb after [if] is in the present simple.",
+  pattern: { key: {"l": "if", "k": "if-clause verb", "w": "main-clause verb"},
+    rows: [
+      ["zero: always true", "{l:If} + {k:present simple}, {w:present simple}", "{l:If} you {k:heat} ice, it {w:melts}."],
+      ["first: a real possibility", "{l:If} + {k:present simple}, {w:will + base form}", "{l:If} it {k:rains}, we{w:'ll stay} at home."],
+      ["first, instead of will", "{l:If} + {k:present simple}, {w:imperative · can}", "{l:If} you {k:see} Tom, {w:tell} him."],
+      ["main clause first: no comma", "{w:main clause} {l:if} + {k:present simple}", "We{w:'ll go} to the beach {l:if} it{k:'s} sunny."],
+      ["when you are sure", "{l:When} + {k:present simple}, {w:will + base form}", "{l:When} I {k:get} home, I{w:'ll call} you."]] },
   form: [
-    "Zero conditional: [if + present simple, present simple]: If you [heat] ice, it [melts].",
-    "First conditional: [if + present simple, will + base form]: If it [rains], we['ll stay] at home.",
-    "Instead of will: an imperative or a modal: If you [see] Tom, [tell] him to call me. If you [finish] early, you [can] go.",
     "Never will after if: If it [rains] (not ~~If it will rain~~) – Italian uses the future (se pioverà), English doesn't.",
-    "The if-clause can come first or second. When it comes first, we use a comma: [If] it's sunny[,] we'll go to the beach. · We'll go to the beach [if] it's sunny.",
-    "[when] instead of if: when we are sure that something will happen: [When] I get home, I'll call you."
   ],
-  table: [["Type", "If-clause", "Main clause", "Use"],
-    ["Zero", "if + present simple", "present simple", "always true: facts, rules, habits"],
-    ["First", "if + present simple", "will / imperative / can + base form", "a real possibility in the future"]],
   uses: [
     ["Zero: facts and general truths", "If means ‘every time’: we could also say when.", [["If you [mix] red and white, you [get] pink.", "Se mescoli il rosso e il bianco, ottieni il rosa."], ["If I [drink] coffee in the evening, I [can't] sleep.", "Se bevo caffè la sera, non riesco a dormire."]]],
     ["First: a real possibility", "", [["If we [hurry], we['ll catch] the train.", "Se ci sbrighiamo, prenderemo il treno."], ["If you [don't study], you [won't pass] the test.", "Se non studi, non passerai la verifica."]]],
@@ -53,18 +52,18 @@ L({ id: "zero-first", group: "real", belt: 2, title: "Zero and first conditional
 /* ============================== IMAGINARY SITUATIONS ============================== */
 L({ id: "second", group: "unreal", belt: 3, title: "Second conditional", short: "If I had more time, I would travel · If I were you…",
   intro: "The second conditional talks about imaginary or unlikely situations in the present or the future, and their results. The past simple after [if] doesn't refer to the past: it shows that the situation is not real.",
+  pattern: { key: {"l": "if", "k": "if-clause verb", "w": "main-clause verb"},
+    rows: [
+      ["imaginary or unlikely", "{l:If} + {k:past simple}, {w:would + base form}", "{l:If} I {k:had} more money, I{w:'d buy} a new bike."],
+      ["be", "{l:If} + subject + {k:were}, {w:would + base form}", "{l:If} I {k:were} rich, I{w:'d travel}."],
+      ["advice", "{l:If} I {k:were} you, I{w:'d + base form}", "{l:If} I {k:were} you, I{w:'d talk} to her."],
+      ["could, might", "{l:If} + {k:past simple}, {w:could · might + base form}", "{l:If} I {k:had} a car, I {w:could drive} to school."]] },
   form: [
-    "[if + past simple, would + base form]: If I [had] more money, I['d buy] a new bike.",
-    "Instead of would: [could] (= would be able to) or [might] (= would perhaps): If I had a car, I [could] drive to school.",
     "Be: [were] for all persons, especially in formal English: If I [were] rich… (If I was rich… is common in speaking).",
     "Advice: [If I were you], I['d] …: If I were you, I'd talk to her.",
     "Never would after if: If I [had] (not ~~If I would have~~) – Italian uses the subjunctive (se avessi), English the past simple.",
     "Contractions: I'd = I would, you'd, he'd…; wouldn't = would not."
   ],
-  table: [["If-clause", "Main clause", "Italian"],
-    ["if + past simple", "would + base form", "se + congiuntivo imperfetto, condizionale presente"],
-    ["If I had time,", "I'd help you.", "Se avessi tempo, ti aiuterei."],
-    ["If I were you,", "I wouldn't go.", "Se fossi in te, non ci andrei."]],
   uses: [
     ["Imaginary situations in the present", "The situation is not true now.", [["If I [lived] by the sea, I['d swim] every day.", "Se abitassi al mare, nuoterei tutti i giorni."], ["If I [knew] his number, I['d call] him.", "Se sapessi il suo numero, lo chiamerei."]]],
     ["Unlikely situations in the future", "", [["If I [won] the lottery, I['d travel] round the world.", "Se vincessi alla lotteria, farei il giro del mondo."], ["What [would] you [do] if you [met] a famous actor?", "Che cosa faresti se incontrassi un attore famoso?"]]],
@@ -86,15 +85,15 @@ L({ id: "second", group: "unreal", belt: 3, title: "Second conditional", short: 
 
 L({ id: "third", group: "unreal", belt: 4, title: "Third conditional", short: "If I had studied, I would have passed",
   intro: "The third conditional imagines a different past: something that did not happen, and its result. It is often used for regrets and criticism.",
+  pattern: { key: {"l": "if", "k": "if-clause verb", "w": "main-clause verb"},
+    rows: [
+      ["a different past", "{l:If} + {k:past perfect}, {w:would have + past participle}", "{l:If} I {k:had studied}, I {w:would have passed}."],
+      ["could have, might have", "{l:If} + {k:past perfect}, {w:could · might have + past participle}", "{l:If} you {k:had told} me, I {w:could have helped}."],
+      ["contractions", "{l:If} + subject{k:'d + past participle}, subject{w:'d have + past participle}", "{l:If} I{k:'d known}, I{w:'d have come}."]] },
   form: [
-    "[if + past perfect, would have + past participle]: If I [had studied], I [would have passed].",
-    "Instead of would have: [could have] or [might have]: If you had told me, I [could have helped] you.",
     "Contractions: If I['d known] (= had known), I['d have come] (= would have come). In the if-clause 'd = had; in the main clause 'd = would.",
     "Never would have after if: If I [had known] (not ~~If I would have known~~)."
   ],
-  table: [["If-clause", "Main clause", "Italian"],
-    ["if + past perfect", "would have + past participle", "se + congiuntivo trapassato, condizionale passato"],
-    ["If I had left earlier,", "I wouldn't have missed the train.", "Se fossi partito prima, non avrei perso il treno."]],
   uses: [
     ["A different past", "", [["If we [had left] earlier, we [wouldn't have missed] the train.", "Se fossimo partiti prima, non avremmo perso il treno."], ["If it [hadn't rained], we [would have played] the match.", "Se non avesse piovuto, avremmo giocato la partita."]]],
     ["Regrets and criticism", "", [["If I['d listened] to you, I [wouldn't have made] that mistake.", "Se ti avessi ascoltato, non avrei fatto quell'errore."], ["If you [had told] me, I [would have helped] you!", "Se me l'avessi detto, ti avrei aiutato!"]]],
@@ -115,14 +114,13 @@ L({ id: "third", group: "unreal", belt: 4, title: "Third conditional", short: "I
 
 L({ id: "mixed", group: "unreal", belt: 4, title: "Mixed conditionals", short: "If I had studied medicine, I would be a doctor now",
   intro: "Mixed conditionals combine a second and a third conditional, because the condition and the result belong to different times.",
+  pattern: { key: {"l": "if", "k": "condition", "w": "result"},
+    rows: [
+      ["past condition → present result", "{l:If} + {k:past perfect}, {w:would + base form}", "{l:If} I {k:had taken} the job, I {w:would be} rich now."],
+      ["present condition → past result", "{l:If} + {k:past simple}, {w:would have + past participle}", "{l:If} I {k:were} more organised, I {w:wouldn't have forgotten} your birthday."]] },
   form: [
-    "Past condition → present result: [if + past perfect, would + base form]: If I [had taken] the job, I [would be] rich now.",
-    "Present condition → past result: [if + past simple, would have + past participle]: If I [were] more organised, I [wouldn't have forgotten] your birthday.",
     "Time words often show the mix: [now], [today] in the result; [yesterday], [last year] in the condition."
   ],
-  table: [["Condition", "Result", "Example"],
-    ["past (had + participle)", "present (would + base form)", "If I'd slept more, I wouldn't be tired now."],
-    ["present (past simple)", "past (would have + participle)", "If I spoke French, I'd have understood the film."]],
   uses: [
     ["A past event with a present result", "", [["If I [hadn't missed] the bus, I [would be] at school now.", "Se non avessi perso l'autobus, adesso sarei a scuola."], ["If she [had studied] medicine, she [would be] a doctor now.", "Se avesse studiato medicina, adesso sarebbe medico."]]],
     ["A present fact with a past result", "", [["If I [weren't] so shy, I [would have spoken] to her at the party.", "Se non fossi così timido, alla festa le avrei parlato."], ["If he [spoke] English, he [would have got] the job.", "Se parlasse inglese, avrebbe ottenuto il lavoro."]]]
@@ -141,6 +139,14 @@ L({ id: "mixed", group: "unreal", belt: 4, title: "Mixed conditionals", short: "
 /* ============================== BEYOND IF ============================== */
 L({ id: "unless-wish", group: "beyond", belt: 4, title: "Unless, in case, I wish, if only", short: "Other ways to express conditions and wishes",
   intro: "Other words can introduce a condition ([unless], [as long as], [provided that], [in case]), and [I wish] / [if only] express wishes and regrets with the same tenses as the second and third conditionals.",
+  pattern: { key: {"l": "linking word", "k": "verb", "x": "subject"},
+    rows: [
+      ["if … not", "{l:Unless} + {k:present}, will …", "{l:Unless} you {k:hurry}, you'll miss the bus."],
+      ["only if", "{l:as long as · provided that} + {k:present}", "You can go {l:as long as} you{k:'re} home by ten."],
+      ["as a precaution", "{l:in case} + {k:present}", "Take a jacket {l:in case} it {k:gets} cold."],
+      ["a wish about now", "{l:I wish · If only} + {k:past simple}", "{l:I wish} I {k:lived} by the sea."],
+      ["a regret about the past", "{l:I wish · If only} + {k:past perfect}", "{l:I wish} I {k:hadn't said} that."],
+      ["annoyance", "{l:I wish} + {x:someone} + {k:would}", "{l:I wish} {x:it} {k:would stop} raining."]] },
   form: [
     "[unless] = if … not: [Unless] you hurry, you'll miss the bus (= If you don't hurry…).",
     "[as long as] / [provided (that)] = only if: You can borrow my bike [as long as] you bring it back tonight.",
@@ -149,13 +155,6 @@ L({ id: "unless-wish", group: "beyond", belt: 4, title: "Unless, in case, I wish
     "Past regret: [I wish / If only] + past perfect: I wish I [had studied] more.",
     "Annoyance, or a wish that someone would change: [I wish] + someone + [would]: I wish you [would stop] talking!"
   ],
-  table: [["Form", "Meaning", "Example"],
-    ["unless + present", "if … not", "Unless it rains, we'll play outside."],
-    ["as long as / provided that", "only if", "You can go as long as you're home by ten."],
-    ["in case + present", "as a precaution", "Take a jacket in case it gets cold."],
-    ["I wish + past simple", "a wish about now", "I wish I lived by the sea."],
-    ["I wish + past perfect", "a regret about the past", "I wish I hadn't said that."],
-    ["I wish + would", "annoyance; a wish for a change", "I wish it would stop raining."]],
   uses: [
     ["Unless", "", [["I won't go [unless] you come with me.", "Non ci vado se non vieni con me."], ["[Unless] we leave now, we'll be late.", "Se non partiamo adesso, faremo tardi."]]],
     ["As long as, provided that", "", [["You can use my laptop [as long as] you're careful.", "Puoi usare il mio portatile, purché tu faccia attenzione."]]],

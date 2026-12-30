@@ -7,6 +7,14 @@ GL.config.levels[4] = GL.config.levels[4] + "; it's time, would rather, as if (t
 
 L({ id: "unreal-past", group: "beyond", belt: 4, title: "It's time, would rather, as if: the unreal past", short: "It's time we left · I'd rather you didn't · as if he owned the place",
   intro: "After some expressions English uses a [past tense with a present or future meaning], to show that the situation is [not real] or not yet true: the same ‘unreal past’ as in the second conditional and after I wish. A past perfect after these expressions refers to the past.",
+  pattern: { key: {"k": "expression", "x": "subject", "w": "unreal past"},
+    rows: [
+      ["it should happen now", "{k:It's time} {x:subject} {w:past simple}", "{k:It's time} {x:we} {w:left}."],
+      ["my own preference", "{k:would rather} {w:base form}", "I{k:'d rather} {w:walk}."],
+      ["someone else's action", "{k:would rather} {x:subject} {w:past simple}", "I{k:'d rather} {x:you} {w:stayed}."],
+      ["regret about someone else", "{k:would rather} {x:subject} {w:past perfect}", "I{k:'d rather} {x:you} {w:hadn't come}."],
+      ["not true", "{k:as if · as though} {x:subject} {w:past simple}", "He acts {k:as if} {x:he} {w:were} the boss."],
+      ["imaginary", "{k:Suppose · What if} {x:subject} {w:past simple}?", "{k:What if} {x:we} {w:missed} the plane?"]] },
   form: [
     "[It's time] + subject + [past simple] = it should happen now (it's late already): [It's time we left]. · [It's high time] you [found] a job. (stronger)",
     "[It's time] + [to] + base form = a simple statement: [It's time to go].",
