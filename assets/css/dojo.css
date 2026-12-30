@@ -102,6 +102,7 @@ h1,.h2{font-weight:500}
 .site-header .wrap{position:relative;display:flex;align-items:center;justify-content:space-between;gap:20px;height:88px}
 .lockup{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--sumi)}
 .lockup .mark{width:42px;height:42px;flex:none}
+.lockup .seal{height:30px;width:auto;flex:none;margin-left:-2px}
 .lockup .name{display:block;font:500 20px/1.1 var(--display);letter-spacing:-.01em;white-space:nowrap}
 .hd-tools{display:flex;align-items:center;gap:20px}
 .site-nav{display:flex;align-items:center;gap:8px}
@@ -226,6 +227,7 @@ main:has(.bt-foot,.tk-foot,.q-card,.qcard,.act-foot,.rec-card,.fc,.exam-setup) +
   .site-header .wrap{height:72px}
   .lockup .mark{width:36px;height:36px}
   .lockup .name{font-size:18px}
+  .lockup .seal{height:26px}
   .hd-tools{gap:4px}
   .menu-btn{display:grid}
   /* the menu is a page of its own: large targets, one level at a time */
@@ -260,7 +262,7 @@ main:has(.bt-foot,.tk-foot,.q-card,.qcard,.act-foot,.rec-card,.fc,.exam-setup) +
 @media (max-width:560px){
   .site-footer .top{grid-template-columns:1fr 1fr;padding-bottom:48px}
 }
-@media (max-width:360px){.lang-switch button{min-width:32px;padding:0 3px}.lockup{gap:8px}}
+@media (max-width:360px){.lang-switch button{min-width:32px;padding:0 3px}.lockup{gap:8px}.lockup .seal{display:none}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 
 
