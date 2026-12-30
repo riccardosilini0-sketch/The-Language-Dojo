@@ -23,10 +23,15 @@ const L = x => GL.lessons.push(x);
 /* ============================== INVERSION ============================== */
 L({ id: "negative-inversion", group: "inversion", belt: 5, title: "Negative inversion: Never have I…", short: "Never, rarely, not only, hardly … when, no sooner … than, little, under no circumstances",
   intro: "When a [negative or restrictive expression] is put at the beginning of a sentence for emphasis, the subject and the auxiliary change places, as in a question: [Never have I] seen such a mess. This is typical of formal writing, speeches and storytelling, and is a favourite of Cambridge exams (Use of English, Part 4).",
+  pattern: { key: {"k": "negative expression", "l": "auxiliary", "x": "subject", "w": "main verb"},
+    rows: [
+      ["frequency", "{k:Never · Rarely · Seldom} {l:auxiliary} {x:subject} {w:verb}", "{k:Rarely} {l:have} {x:I} {w:seen} him so angry."],
+      ["no auxiliary: do", "{k:Seldom} {l:did} {x:subject} {w:base form}", "{k:Seldom} {l:did} {x:he} {w:visit} us."],
+      ["one event straight after another", "{k:No sooner} {l:had} {x:subject} {w:past participle} … than", "{k:No sooner} {l:had} {x:we} {w:arrived} than it began to snow."],
+      ["not only", "{k:Not only} {l:auxiliary} {x:subject} {w:verb}, but … also", "{k:Not only} {l:is} {x:it} cheap, but it's also fast."],
+      ["little, not until", "{k:Little · Not until …} {l:did} {x:subject} {w:base form}", "{k:Little} {l:did} {x:I} {w:know} that …"],
+      ["rules and warnings", "{k:Under no circumstances · On no account} {l:modal} {x:subject} {w:verb}", "{k:On no account} {l:must} {x:you} {w:tell} her."]] },
   form: [
-    "Negative adverbial + [auxiliary + subject] + main verb: [Never have I] been so happy. [Rarely does she] complain.",
-    "If there is no auxiliary, use [do / does / did], as in a question: She rarely complains → Rarely [does she complain]. He seldom visited us → Seldom [did he visit] us.",
-    "With be as a main verb, invert be: [Never was he] so nervous.",
     "Expressions of frequency: [never, rarely, seldom, hardly ever]: [Seldom have we] had such a good time.",
     "Expressions of time: [no sooner … than], [hardly / scarcely / barely … when], usually with the [past perfect]: [No sooner had I] sat down [than] the phone rang. [Hardly had we] left [when] it started to rain.",
     "[Not only … but (also)]: [Not only did he] forget my birthday, [but] he [also] forgot our anniversary.",
@@ -65,23 +70,18 @@ L({ id: "negative-inversion", group: "inversion", belt: 5, title: "Negative inve
 
 L({ id: "other-inversion", group: "inversion", belt: 6, title: "Inversion after only, so, such and place expressions", short: "Only then did I… · So strong was the wind… · Such was… · Here comes the bus",
   intro: "Inversion is also used after expressions with [only], after [so + adjective] and [such + be] at the start of a sentence, and, in descriptions and stories, after [adverbs of place and movement]. In the last case it is the [main verb], not an auxiliary, that comes before the subject.",
+  pattern: { key: {"k": "expression", "l": "auxiliary or verb", "x": "subject"},
+    rows: [
+      ["only", "{k:Only then · Only later} {l:auxiliary} {x:subject} + verb", "{k:Only later} {l:did} {x:I} find out the truth."],
+      ["only + clause", "{k:Only when + clause}, {l:auxiliary} {x:subject} + verb", "{k:Only when it was dark} {l:did} {x:they} stop."],
+      ["so + adjective", "{k:So} + adjective + {l:be · auxiliary} {x:subject} {k:that} …", "{k:So} tired {l:was} {x:I} {k:that} I fell asleep."],
+      ["such + be", "{k:Such} {l:be} {x:noun} {k:that} …", "{k:Such} {l:was} {x:the demand} {k:that} it sold out."],
+      ["place and movement", "{k:adverb of place} {l:main verb} {x:noun subject}", "{k:Into the room} {l:walked} {x:a tall man}."],
+      ["pronoun subject: no inversion", "{k:Here · There · Off} {x:pronoun} {l:verb}", "{k:There} {x:she} {l:is}!"]] },
   form: [
-    "[Only then / Only later / Only when / Only after / Only by / Only if / Only in this way] + auxiliary + subject: [Only then did I] understand. [Only when] the lights went out [did we] notice the noise.",
-    "With [Only when / Only after / Only if / Not until] + clause, the inversion is in the [second] clause: [Only after] the guests had left [did she] relax.",
-    "[So] + adjective / adverb + [auxiliary / be] + subject + [that]: [So strong was the wind that] the trees fell. [So quickly did he run that] nobody could catch him.",
-    "[Such] + [be] + noun + [that] (= so great was): [Such was] the noise [that] we couldn't sleep. [Such was her anger that] she couldn't speak.",
     "Conditional inversion (formal): [Should] you need help…, [Were] I in your position…, [Had] I known… (see Conditionals and Wishes, Formal conditionals).",
-    "Adverb of place or movement + [main verb] + noun subject: [Here comes] the bus! [Down came] the rain. [On the hill stood] an old castle. [Out ran] the children.",
-    "With a [pronoun] subject there is no inversion: [Here it comes]! (not ~~Here comes it~~). [Off they went].",
     "[So / Neither / Nor] + auxiliary + subject to agree: I'm tired. – [So am I]. I can't swim. – [Neither can I]. (see Questions and Question Tags)"
   ],
-  table: [["Expression", "Order", "Example"],
-    ["Only then / Only later", "auxiliary + subject", "Only later did I find out the truth."],
-    ["Only when / Only after + clause", "inversion in the second clause", "Only when it was dark did they stop."],
-    ["So + adjective", "be / auxiliary + subject + that", "So tired was I that I fell asleep."],
-    ["Such + be", "be + noun + that", "Such was the demand that it sold out."],
-    ["Adverb of place / movement", "main verb + noun subject", "Into the room walked a tall man."],
-    ["Here / There + pronoun", "no inversion", "There she is!"]],
   uses: [
     ["Only", "", [["[Only by] working together [can we] solve this problem.", "Solo lavorando insieme possiamo risolvere questo problema."], ["[Only then did] she [realise] her mistake.", "Solo allora si rese conto del suo errore."]]],
     ["So and such", "", [["[So beautiful was] the view [that] we stayed for hours.", "La vista era così bella che restammo per ore."], ["[Such was] his talent [that] he was famous at twenty.", "Il suo talento era tale che a vent'anni era famoso."]]],
@@ -101,23 +101,19 @@ L({ id: "other-inversion", group: "inversion", belt: 6, title: "Inversion after 
 /* ============================== FOCUS AND EMPHASIS ============================== */
 L({ id: "cleft", group: "focus", belt: 5, title: "Cleft sentences: It was Marco who… / What I need is…", short: "It-clefts, wh-clefts, all, the thing, the reason, the place",
   intro: "A cleft sentence splits one idea into two clauses so as to put the [focus] on one part of it. It is very common in speech, where Italian often uses word order or stress instead (È stato Marco a… · Quello che mi serve è…).",
+  pattern: { key: {"k": "cleft frame", "w": "the focus", "x": "the rest"},
+    rows: [
+      ["it-cleft", "{k:It + be} {w:focus} {k:who · that} {x:rest}", "{k:It was} {w:Anna} {k:who} {x:called}."],
+      ["wh-cleft", "{k:What} {x:clause} {k:be} {w:focus}", "{k:What} {x:I love} {k:is} {w:the sea}."],
+      ["focus on an action", "{k:What} {x:subject + do} {k:be} {w:(to) + verb}", "{k:What} {x:he did} {k:was} {w:leave}."],
+      ["the only thing", "{k:All} {x:clause} {k:be} {w:focus}", "{k:All} {x:I need} {k:is} {w:time}."],
+      ["with a noun", "{k:The reason · The thing} {x:clause} {k:be} {w:focus}", "{k:The reason} {x:I'm late} {k:is} {w:the traffic}."],
+      ["reversed", "{w:focus} {k:be what} {x:clause}", "{w:That}{k:'s what} {x:I said}."]] },
   form: [
-    "[It] + be + [focused part] + [who / that] + rest: Marco broke the window → [It was Marco who] broke the window. (not someone else)",
     "Any part can be focused: [It was the window that] Marco broke. [It was yesterday that] it happened. [It was in Rome that] they met.",
-    "[What] + subject + verb + [be] + focused part: I need a holiday → [What I need is] a holiday. [What I don't understand is] why he left.",
-    "To focus on an action: [What] + subject + [do / did] + [be] + (to) base form: [What she did was (to)] call the police. [What you should do is] apologise.",
-    "[All] (= the only thing) + subject + verb + [be]: [All I want is] some peace and quiet. [All he did was] complain.",
     "Other nouns: [The thing (that) …], [The reason (why) …], [The place where …], [The person who …], [The first / last time …]: [The reason I came is] to apologise. [The thing I like most about her is] her honesty.",
-    "Reversed wh-cleft: [A holiday is what I need]. [That's what] I meant. [This is where] we live.",
     "The verb [be] usually agrees with what follows in it-clefts: [It's] the details [that] matter. In wh-clefts it is usually singular: [What we need is] more volunteers."
   ],
-  table: [["Type", "Structure", "Example"],
-    ["it-cleft", "It + be + X + who / that …", "It was Anna who called."],
-    ["wh-cleft", "What + clause + be + X", "What I love is the sea."],
-    ["action", "What + subject + do + be + (to) verb", "What he did was leave."],
-    ["all-cleft", "All + clause + be + X", "All I need is time."],
-    ["noun-cleft", "The thing / reason / place … + be", "The reason I'm late is the traffic."],
-    ["reversed", "X + be + what …", "That's what I said."]],
   uses: [
     ["Correcting or contrasting", "", [["It wasn't me who ate the cake, [it was] Luca!", "Non sono stato io a mangiare la torta, è stato Luca!"], ["[It's] English [that] I find difficult, not maths.", "È l'inglese che trovo difficile, non la matematica."]]],
     ["Introducing the important information", "", [["[What I'd like to know is] who told her.", "Quello che vorrei sapere è chi gliel'ha detto."], ["[What surprised me was] how calm he was.", "Ciò che mi ha sorpreso è stata la sua calma."]]],
@@ -137,6 +133,14 @@ L({ id: "cleft", group: "focus", belt: 5, title: "Cleft sentences: It was Marco 
 
 L({ id: "emphasis", group: "focus", belt: 5, title: "Other ways to add emphasis", short: "I do like it · the very best · at all · whatsoever · on earth · myself",
   intro: "Besides inversion and cleft sentences, English has many small tools for emphasis: the auxiliary [do], intensifying words ([the very], [at all], [whatsoever], [on earth], [ever]), emphatic [reflexive pronouns] and [fronting]. In speech, the stressed word does most of the work.",
+  pattern: { key: {"k": "emphasis", "w": "word emphasised"},
+    rows: [
+      ["insisting, contradicting", "{k:do · does · did} + {w:base form}", "I {k:did} {w:lock} the door!"],
+      ["exactly", "{k:the very} + {w:noun}", "At that {k:very} {w:moment} the phone rang."],
+      ["emphatic negatives", "no + {w:noun} {k:whatsoever} · not … {k:at all}", "I have no {w:idea} {k:whatsoever}."],
+      ["surprised questions", "{w:wh-word} {k:on earth} …?", "{w:Where} {k:on earth} have you been?"],
+      ["personally", "{w:noun} {k:himself · herself …}", "The {w:President} {k:himself} came."],
+      ["although", "{w:adjective} {k:as} + subject + verb", "{w:Strange} {k:as} it sounds, it's true."]] },
   form: [
     "Emphatic [do / does / did] + base form in affirmative sentences, to contradict or insist: I [do like] your dress! (really) · She [did call] you: I saw her. · [Do sit] down. (polite insistence)",
     "[the very] + noun / superlative: That's [the very] book I was looking for. (proprio quello) · It's [the very best] hotel in town.",

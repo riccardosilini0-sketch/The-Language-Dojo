@@ -3,23 +3,18 @@
 /* ============================== SHORTER SENTENCES ============================== */
 L({ id: "participle-clauses", group: "compact", belt: 5, title: "Participle clauses: Having finished…, Not knowing…", short: "-ing, having + past participle, past participle; with + noun + -ing",
   intro: "A participle clause replaces a full clause (when…, because…, after…, if…) with a participle, so the sentence is [shorter and more formal]. It is typical of writing, especially narratives, reports and essays. (For participles that replace a relative clause, the man [sitting] there, see Relative Clauses, Shortened relative clauses.)",
+  pattern: { key: {"k": "participle", "x": "main clause"},
+    rows: [
+      ["same time or reason, active", "{k:-ing} …, {x:main clause}", "{k:Opening} the door, {x:I saw a strange light}."],
+      ["before the main action", "{k:Having + past participle} …, {x:main clause}", "{k:Having read} the book, {x:I didn't want to see the film}."],
+      ["passive", "{k:past participle} …, {x:main clause}", "{k:Written} in 1850, {x:the novel is still popular}."],
+      ["negative", "{k:Not + participle} …, {x:main clause}", "{k:Not wanting} to wake her, {x:I left quietly}."],
+      ["after a conjunction", "{k:before · after · when + -ing} …, {x:main clause}", "{k:Before signing}, {x:read the contract}."],
+      ["a circumstance", "{k:With} + noun + {k:-ing}, {x:main clause}", "{k:With} everyone {k:watching}, {x:I felt nervous}."]] },
   form: [
-    "[-ing] (present participle) = an action at the same time, or a reason, with an active meaning: [Walking] home, I met an old friend. (= While I was walking) · [Feeling] tired, she went to bed. (= Because she felt tired)",
-    "[Having + past participle] = an action completed [before] the main one: [Having finished] her homework, she went out. (= After she had finished)",
-    "[Past participle] = a passive meaning: [Built] in 1890, the bridge is still in use. (= It was built) · [Seen] from above, the city looks tiny.",
-    "[Having been + past participle] = passive and earlier: [Having been warned] about the traffic, we left early.",
-    "Negative: [not] before the participle: [Not knowing] what to do, I called my dad. [Not having heard] the news, he was surprised.",
     "After conjunctions and prepositions: [after / before / while / when / since / on / by] + -ing: [After leaving] school, he joined the army. [On arriving], please go to reception. [If stored] correctly, it lasts a week.",
-    "[With] + noun + -ing / past participle = a circumstance: [With prices rising], people are spending less. [With the work finished], we went home.",
     "The subject of the participle must be the [same] as the subject of the main clause. Otherwise the sentence is wrong (or funny): ~~Walking down the street, a tree fell on me~~ → [Walking down the street, I] was hit by a falling tree."
   ],
-  table: [["Form", "Meaning", "Example"],
-    ["-ing", "at the same time / reason (active)", "Opening the door, I saw a strange light."],
-    ["having + past participle", "before the main action (active)", "Having read the book, I didn't want to see the film."],
-    ["past participle", "passive", "Written in 1850, the novel is still popular."],
-    ["not + participle", "negative", "Not wanting to wake her, I left quietly."],
-    ["conjunction + -ing", "time, condition", "Before signing, read the contract."],
-    ["with + noun + -ing", "circumstance", "With everyone watching, I felt nervous."]],
   uses: [
     ["Time", "", [["[Having said] goodbye, they left.", "Dopo aver salutato, se ne andarono."], ["[While waiting] for the bus, I read the news.", "Mentre aspettavo l'autobus, ho letto le notizie."]]],
     ["Reason", "", [["[Being] the oldest, she looked after her brothers.", "Essendo la più grande, si occupava dei fratelli."], ["[Not having] a car, we went by train.", "Non avendo la macchina, siamo andati in treno."]]],
@@ -39,6 +34,13 @@ L({ id: "participle-clauses", group: "compact", belt: 5, title: "Participle clau
 
 L({ id: "ellipsis", group: "compact", belt: 5, title: "Ellipsis and substitution: I hope so, I'd love to, one, do so", short: "Leaving out words and replacing them: so, not, one, do, auxiliaries, to",
   intro: "Natural English avoids repeating words. It either [leaves them out] (ellipsis) or [replaces them] with a short word (substitution): so, not, one(s), do so, an auxiliary, to. Italian does the same with different words (‘credo di sì’, ‘mi piacerebbe’, ‘quello rosso’).",
+  pattern: { key: {"k": "substitute", "x": "what it replaces"},
+    rows: [
+      ["a clause after think, hope", "I {x:think · hope · am afraid} {k:so · not}", "Is it true? – I'm {x:afraid} {k:so}."],
+      ["a verb phrase", "… but {x:subject} {k:auxiliary}", "I didn't like it, but {x:Tom} {k:did}."],
+      ["an infinitive phrase", "{x:I'd love · I meant} {k:to}", "Would you like to? – {x:I'd love} {k:to}."],
+      ["a countable noun", "the {x:adjective} {k:one · ones}", "Which cake? – The {x:chocolate} {k:one}."],
+      ["an action, formal", "{k:do so}", "If you wish to leave, please {k:do so} quietly."]] },
   form: [
     "[so] / [not] after think, hope, expect, suppose, believe, be afraid, guess: Will it rain? – [I hope not]. Is she coming? – [I think so]. · Negative: [I don't think so] (more common than I think not).",
     "Auxiliary instead of the whole verb phrase: I can't swim, but my sister [can]. She's never been to Paris, but I [have]. He said he'd call, and he [did].",
@@ -78,22 +80,20 @@ L({ id: "ellipsis", group: "compact", belt: 5, title: "Ellipsis and substitution
 /* ============================== FORMAL STYLE ============================== */
 L({ id: "subjunctive", group: "formal", belt: 6, title: "The formal subjunctive and fixed formal phrases", short: "I insist that he be present · It is essential that she attend · if need be",
   intro: "English has almost lost the subjunctive, but a [base form] (the same for every person) is still used in formal English after verbs, adjectives and nouns of [demand, recommendation and importance]: It is essential that every student [attend]. Informal and British English often use [should] + base form instead. A few fixed phrases also keep an old subjunctive.",
+  pattern: { key: {"k": "trigger", "x": "subject", "w": "base form"},
+    rows: [
+      ["verbs", "{k:insist · suggest · recommend that} {x:subject} {w:base form}", "I {k:insist that} {x:he} {w:apologise}."],
+      ["adjectives", "{k:It is essential · vital that} {x:subject} {w:base form}", "{k:It's important that} {x:everyone} {w:be} on time."],
+      ["nouns", "{k:the demand · suggestion that} {x:subject} {w:base form}", "Her {k:demand that} {x:he} {w:leave} was ignored."],
+      ["negative", "{k:that} {x:subject} {w:not + base form}", "We asked {k:that} {x:he} {w:not be} told."],
+      ["alternative", "{k:that} {x:subject} {w:should + base form}", "I suggest {k:that} {x:you} {w:should see} a doctor."]] },
   form: [
-    "Verbs: [insist, demand, suggest, recommend, propose, request, ask, require, urge] + [that] + subject + [base form]: The doctor recommended that he [rest]. They demanded that the manager [resign].",
-    "Adjectives: [essential, vital, important, necessary, crucial, imperative, advisable] + [that] + subject + base form: It is vital that she [be] informed.",
-    "Nouns: [demand, suggestion, recommendation, proposal, requirement, insistence] + that: The proposal that the school [close] early was rejected.",
     "The base form has [no -s] and no past: He insisted that she [come] (not ~~comes~~, not ~~came~~). Negative: [not] + base form: I suggest that he [not go] alone.",
     "With be: [be] for every person: It is essential that all documents [be] signed.",
     "Alternatives: [should] + base form (formal BrE): It is essential that she [should attend]. · Informal: present or past tense: I suggest you [call] him.",
     "[were] for every person in unreal situations: If I [were] you… · as if he [were]…",
     "Fixed phrases: [God save the King], [Long live…], [Be that as it may] (comunque sia), [Come what may] (succeda quel che succeda), [if need be] (se necessario), [so be it], [suffice it to say] (basti dire)."
   ],
-  table: [["After", "Pattern", "Example"],
-    ["insist, demand, suggest, recommend…", "that + subject + base form", "I insist that he apologise."],
-    ["essential, vital, important…", "it is + adj + that + base form", "It's important that everyone be on time."],
-    ["the suggestion / demand that…", "noun + that + base form", "Her demand that he leave was ignored."],
-    ["negative", "that + subject + not + base form", "We asked that he not be told."],
-    ["informal alternative", "should + base form / present", "I suggest that you should see a doctor."]],
   uses: [
     ["Demands and recommendations", "", [["The committee recommends that the plan [be] approved.", "Il comitato raccomanda che il piano venga approvato."], ["She insisted that he [take] the money.", "Ha insistito perché lui prendesse i soldi."]]],
     ["Importance", "", [["It is crucial that the patient [not eat] before the operation.", "È fondamentale che il paziente non mangi prima dell'operazione."]]],
@@ -112,9 +112,14 @@ L({ id: "subjunctive", group: "formal", belt: 6, title: "The formal subjunctive 
 
 L({ id: "nominalisation", group: "formal", belt: 6, title: "Nominalisation and formal register", short: "They decided → the decision · impersonal structures · formal vocabulary",
   intro: "Academic and formal English often turns verbs and adjectives into [nouns] (nominalisation), uses [impersonal] structures and prefers longer, Latin-based words. The result is denser and more objective: compare ‘[Because prices rose quickly], people bought less’ with ‘[The rapid rise in prices] led to [a fall in consumption]’. This is essential for essays, reports and Cambridge C1–C2 writing.",
+  pattern: { key: {"w": "verb or adjective", "k": "noun"},
+    rows: [
+      ["verb → noun", "{w:decide · fail · arrive} → {k:decision · failure · arrival}", "{w:The factory closed} → {k:the closure} of the factory"],
+      ["adjective → noun", "{w:important · aware} → {k:importance · awareness}", "There is growing {k:awareness} of the problem."],
+      ["adverb → adjective + noun", "{w:rose rapidly} → a rapid {k:rise}", "a rapid {k:rise} in prices"],
+      ["linking the ideas", "{k:noun} + result in · lead to + {k:noun}", "{k:The closure} resulted in {k:unemployment}."],
+      ["impersonal", "It is {w:believed · likely} that …", "It is {w:likely} that the plan will fail."]] },
   form: [
-    "Verb → noun: decide → [decision], fail → [failure], arrive → [arrival], grow → [growth], refuse → [refusal], improve → [improvement], analyse → [analysis].",
-    "Adjective → noun: important → [importance], difficult → [difficulty], able → [ability], available → [availability], aware → [awareness].",
     "The subject and object become [of]-phrases or possessives: The government decided → [the government's decision] / [the decision of the government]. They built the bridge → [the construction of the bridge].",
     "Adverbs become adjectives: prices rose [rapidly] → [a rapid rise] in prices.",
     "Verbs that connect nominalised ideas: [lead to, result in, cause, bring about, contribute to, be due to, stem from, give rise to].",

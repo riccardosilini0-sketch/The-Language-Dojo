@@ -4,11 +4,13 @@ GL.config.levels[4] = GL.config.levels[4] + "; whatever, wherever, no matter how
 
 L({ id: "whatever", group: "meaning", belt: 4, title: "Whatever, however, no matter how", short: "Whatever happens · wherever you go · no matter how hard I try · whether or not",
   intro: "Words ending in [-ever] (whatever, whoever, whichever, wherever, whenever, however) and the expression [no matter + wh-word] mean ‘it makes no difference what / who / where…’. They introduce a clause of [concession]: the main clause is true in every case. [whether … or (not)] does the same with two alternatives.",
+  pattern: { key: {"k": "-ever word / no matter", "x": "clause", "w": "main clause"},
+    rows: [
+      ["it doesn't matter what, who, where", "{k:Whatever · Whoever · Wherever} {x:clause}, {w:main clause}", "{k:Whatever} {x:you do}, {w:don't panic}."],
+      ["it doesn't matter how", "{k:However} + adjective + {x:clause}, {w:main clause}", "{k:However tired} {x:I am}, {w:I go running}."],
+      ["more emphatic", "{k:No matter + what · how …} {x:clause}, {w:main clause}", "{k:No matter how much} {x:it costs}, {w:I'll buy it}."],
+      ["in both cases", "{w:main clause} {k:whether} {x:… or not}", "{w:We'll go} {k:whether} {x:it rains or not}."]] },
   form: [
-    "[whatever / whoever / whichever / wherever / whenever] + clause = it doesn't matter what / who / which / where / when: [Whatever] you decide, I'll support you.",
-    "[however] + adjective / adverb + clause = it doesn't matter how: [However hard] I try, I can't understand it. (Not the linker however = tuttavia.)",
-    "[no matter] + what / who / where / when / how + clause = the same meaning, a little more emphatic: [No matter what] happens, call me.",
-    "[whether … or …] / [whether or not] = in both cases: I'm going [whether] you like it [or not]. [Whether] we win [or] lose, it'll be fun.",
     "After these words, use the [present] for the future: [Wherever] you [go], I'll follow you (not ~~will go~~).",
     "[whatever], [whoever] and [whichever] can also be the subject or object of a verb: Take [whichever] you want. [Whoever] said that was wrong.",
     "[may] is sometimes used in formal style: [However] difficult it [may] be, we must try."

@@ -21,21 +21,17 @@ const L = x => GL.lessons.push(x);
 /* ============================== THE BASICS ============================== */
 L({ id: "basic", group: "basic", belt: 2, title: "And, but, or, so, because", short: "The five linkers you use every day",
   intro: "These five words join two parts of a sentence. Each one adds a different meaning: addition, contrast, alternative, result or reason.",
+  pattern: { key: {"x": "clause", "k": "linker"},
+    rows: [
+      ["addition", "{x:clause} {k:and} {x:clause}", "I have a dog {k:and} a cat."],
+      ["contrast", "{x:clause}, {k:but} {x:clause}", "It's small, {k:but} it's cosy."],
+      ["alternative", "{x:A} {k:or} {x:B}", "Do you want tea {k:or} coffee?"],
+      ["result", "{x:cause}, {k:so} {x:result}", "I was tired, {k:so} I went to bed."],
+      ["reason", "{x:result} {k:because} {x:cause}", "I went to bed {k:because} I was tired."]] },
   form: [
-    "[and] = addition: I like pizza [and] pasta.",
-    "[but] = contrast: I like pizza, [but] I don't like pasta.",
-    "[or] = alternative: Do you want tea [or] coffee?",
-    "[so] = result: It was raining, [so] we stayed at home.",
-    "[because] = reason: We stayed at home [because] it was raining.",
     "[so] introduces the result; [because] introduces the reason. They look at the same event from two sides.",
     "Commas: usually a comma before [but] and [so]; no comma before [because]."
   ],
-  table: [["Linker", "Meaning", "Italian", "Example"],
-    ["and", "addition", "e", "I have a dog and a cat."],
-    ["but", "contrast", "ma", "It's small, but it's cosy."],
-    ["or", "alternative", "o", "Is it true or false?"],
-    ["so", "result", "quindi, così", "I was tired, so I went to bed."],
-    ["because", "reason", "perché", "I went to bed because I was tired."]],
   uses: [
     ["Result and reason", "", [["I missed the bus, [so] I was late.", "Ho perso l'autobus, quindi sono arrivato in ritardo."], ["I was late [because] I missed the bus.", "Sono arrivato in ritardo perché ho perso l'autobus."]]],
     ["Contrast", "", [["The test was long, [but] it wasn't difficult.", "La verifica era lunga, ma non difficile."]]],
@@ -57,11 +53,15 @@ L({ id: "basic", group: "basic", belt: 2, title: "And, but, or, so, because", sh
 
 L({ id: "sequence", group: "basic", belt: 2, title: "Sequence and time", short: "First, then, after that, when, before, after, as soon as, until",
   intro: "To tell a story or explain a process, we use sequence words (first, then, finally) and time conjunctions (when, before, after, as soon as, until, while). With time conjunctions about the future, we use the [present], not will.",
+  pattern: { key: {"k": "linker", "x": "clause", "w": "verb"},
+    rows: [
+      ["steps in order", "{k:First} … {k:Then} … {k:After that} … {k:Finally} …", "{k:First} boil the water, {k:then} add the pasta."],
+      ["future: present after the linker", "{k:when · as soon as · until} + {w:present}, {x:will …}", "I'll call you {k:when} I {w:arrive}."],
+      ["before, after + -ing", "{k:before · after} + {w:-ing}", "Wash your hands {k:before} {w:eating}."],
+      ["a longer action", "{k:While} + {w:past continuous}, {x:past simple}", "{k:While} I {w:was cooking}, {x:the phone rang}."],
+      ["after as an adverb", "{k:After that · Afterwards}, {x:clause}", "{k:After that}, {x:we ate}."]] },
   form: [
     "Sequence: [First] / [First of all], [Then], [Next], [After that], [Finally] / [In the end].",
-    "Time conjunctions + clause: [when], [before], [after], [as soon as] (appena), [until] (finché non), [while] (mentre).",
-    "Future meaning after a time conjunction: [present simple], not will: I'll call you [when I arrive]. Never ~~when I will arrive~~.",
-    "[before / after] + -ing: [Before going] out, switch off the lights. · [After finishing] school, he moved to Rome.",
     "[after] alone is not used as an adverb at the start: not ~~After, we ate~~ but [After that, we ate] / [Afterwards, we ate].",
     "[while] + continuous for a longer action: [While] I was cooking, the phone rang."
   ],
@@ -93,21 +93,17 @@ L({ id: "sequence", group: "basic", belt: 2, title: "Sequence and time", short: 
 /* ============================== LINKERS BY MEANING ============================== */
 L({ id: "contrast", group: "meaning", belt: 3, title: "Contrast: although, however, despite", short: "Although it rained… / Despite the rain… / However, …",
   intro: "English has several ways to express contrast. The meaning is similar; what changes is [what follows] the linker and [where it goes]: a clause (subject + verb), a noun or -ing form, or a new sentence.",
+  pattern: { key: {"k": "linker", "x": "clause", "w": "noun or -ing"},
+    rows: [
+      ["in the middle", "{x:clause}, {k:but} {x:clause}", "It was cold, {k:but} {x:we went out}."],
+      ["+ clause", "{k:Although · Even though} {x:clause}, {x:clause}", "{k:Although} {x:it was cold}, we went out."],
+      ["new sentence", "{x:Sentence}. {k:However}, {x:sentence}.", "{x:It was cold}. {k:However}, {x:we went out}."],
+      ["+ noun or -ing", "{k:Despite · In spite of} {w:noun · -ing}", "{k:Despite} {w:the cold}, we went out."],
+      ["+ clause after despite", "{k:Despite the fact that} {x:clause}", "{k:Despite the fact that} {x:it was cold}, we went out."],
+      ["comparing two facts", "{x:clause}, {k:whereas · while} {x:clause}", "I'm tall, {k:whereas} {x:my sister is short}."]] },
   form: [
-    "[but]: joins two clauses in the middle: It was cold, [but] we went out.",
-    "[although / even though / though] + clause (subject + verb): [Although it was cold], we went out. [even though] is stronger.",
-    "[however] starts a new sentence (or comes after a semicolon) and is followed by a comma: It was cold. [However], we went out.",
-    "[despite / in spite of] + noun or -ing: [Despite the cold], we went out. · [In spite of being] tired, she kept running.",
-    "[despite the fact that] + clause: [Despite the fact that it was cold], we went out.",
-    "[whereas / while] compare two different facts: I like the sea, [whereas] my brother prefers the mountains."
+
   ],
-  table: [["Linker", "Followed by", "Example"],
-    ["but", "clause (middle)", "It was cold, but we went out."],
-    ["although / even though", "clause", "Although it was cold, we went out."],
-    ["however", "new sentence + comma", "It was cold. However, we went out."],
-    ["despite / in spite of", "noun / -ing", "Despite the cold, we went out."],
-    ["despite the fact that", "clause", "Despite the fact that it was cold, we went out."],
-    ["whereas / while", "clause (comparison)", "I'm tall, whereas my sister is short."]],
   uses: [
     ["Although", "", [["[Although] he's only fifteen, he's very mature.", "Anche se ha solo quindici anni, è molto maturo."], ["I went to school [even though] I felt ill.", "Sono andato a scuola anche se stavo male."]]],
     ["However", "", [["The hotel was cheap. [However], it was very far from the centre.", "L'albergo era economico. Tuttavia, era molto lontano dal centro."]]],
@@ -131,20 +127,17 @@ L({ id: "contrast", group: "meaning", belt: 3, title: "Contrast: although, howev
 
 L({ id: "reason", group: "meaning", belt: 3, title: "Reason and result", short: "Because of, as, since, so … that, therefore, due to",
   intro: "Reason linkers answer the question why?; result linkers say what happened next. Again, the key is what follows: a clause, a noun, or a new sentence.",
+  pattern: { key: {"k": "linker", "x": "clause", "w": "noun"},
+    rows: [
+      ["reason + clause", "{k:because · as · since} {x:clause}", "{k:As} {x:it was raining}, we stayed in."],
+      ["reason + noun", "{k:because of · due to · owing to} {w:noun}", "The flight was late {k:because of} {w:the fog}."],
+      ["result, same sentence", "{x:clause}, {k:so} {x:clause}", "It was raining, {k:so} {x:we stayed in}."],
+      ["result, new sentence", "{x:Sentence}. {k:Therefore · As a result}, {x:sentence}.", "Prices rose. {k:As a result}, {x:sales fell}."],
+      ["so … that", "{k:so} + adjective + {k:that} {x:clause}", "It was {k:so} hot {k:that} {x:we couldn't sleep}."],
+      ["such … that", "{k:such a} + adjective + {w:noun} + {k:that} {x:clause}", "It was {k:such a} hot {w:night} {k:that} {x:we couldn't sleep}."]] },
   form: [
-    "Reason + clause: [because], [as], [since]: [As] it was late, we took a taxi. (as / since often go at the start)",
-    "Reason + noun: [because of], [due to] (formal), [owing to] (formal): The match was cancelled [because of the rain].",
-    "Result in the same sentence: [so]: It was late, [so] we took a taxi.",
-    "Result in a new sentence (formal): [Therefore], [As a result], [Consequently] + comma.",
-    "[so + adjective / adverb + that] and [such (a) + adjective + noun + that]: It was [so cold that] the lake froze. · It was [such a cold day that] we stayed in."
+
   ],
-  table: [["Linker", "Followed by", "Example"],
-    ["because / as / since", "clause", "As it was raining, we stayed in."],
-    ["because of / due to", "noun", "The flight was late because of the fog."],
-    ["so", "clause (result)", "It was raining, so we stayed in."],
-    ["therefore / as a result", "new sentence", "Prices rose. As a result, sales fell."],
-    ["so + adjective + that", "clause", "It was so hot that we couldn't sleep."],
-    ["such a + adjective + noun + that", "clause", "It was such a hot night that we couldn't sleep."]],
   uses: [
     ["Reason", "", [["[Since] you're here, can you help me?", "Visto che sei qui, puoi aiutarmi?"], ["The school was closed [due to] the snow.", "La scuola era chiusa a causa della neve."]]],
     ["Result", "", [["The company lost money. [As a result], fifty people lost their jobs.", "L'azienda ha perso soldi. Di conseguenza, cinquanta persone hanno perso il lavoro."]]],
@@ -166,20 +159,17 @@ L({ id: "reason", group: "meaning", belt: 3, title: "Reason and result", short: 
 
 L({ id: "purpose", group: "meaning", belt: 3, title: "Purpose: to, in order to, so that", short: "I went out to buy bread / so that I could…",
   intro: "To say why we do something (the purpose), English normally uses [to] + infinitive. With a different subject, or with a modal, we use [so that]. Italian ‘per’ + infinitive is never ~~for~~ + infinitive.",
+  pattern: { key: {"k": "linker", "w": "what follows"},
+    rows: [
+      ["infinitive", "{k:to} {w:base form}", "I'm saving {k:to} {w:buy} a bike."],
+      ["formal", "{k:in order to · so as to} {w:base form}", "We left early {k:in order to} {w:avoid} the traffic."],
+      ["negative", "{k:in order not to · so as not to} {w:base form}", "I whispered {k:so as not to} {w:wake} the baby."],
+      ["another subject, a modal", "{k:so that} {w:subject + can · could · would}", "Speak louder {k:so that} {w:everybody can hear}."],
+      ["noun", "{k:for} {w:noun}", "Let's go out {k:for} {w:a pizza}."],
+      ["the use of a thing", "{k:for} {w:-ing}", "A knife is {k:for} {w:cutting}."]] },
   form: [
-    "[to] + infinitive: I went to the shop [to buy] some bread.",
-    "[in order to / so as to] + infinitive: more formal. Negative: [in order not to] / [so as not to]: I left early [so as not to miss] the bus.",
-    "[so that] + clause, often with can / could / will / would: I left early [so that I wouldn't miss] the bus. · Speak louder [so that everybody can hear].",
-    "[for] + noun: I went out [for a walk]. · What's this [for]? Never ~~for buy~~.",
-    "[for] + -ing = the use of a thing: A knife is [for cutting]."
+
   ],
-  table: [["Linker", "Followed by", "Example"],
-    ["to", "infinitive", "I'm saving to buy a bike."],
-    ["in order to / so as to", "infinitive (formal)", "We left early in order to avoid the traffic."],
-    ["in order not to / so as not to", "infinitive (negative)", "I whispered so as not to wake the baby."],
-    ["so that", "clause + can / could / will / would", "I whispered so that the baby wouldn't wake up."],
-    ["for", "noun", "Let's go out for a pizza."],
-    ["for + -ing", "the use of a thing", "This app is for learning languages."]],
   uses: [
     ["To + infinitive", "", [["She went to London [to study] English.", "È andata a Londra per studiare l'inglese."], ["I called [to ask] about the tickets.", "Ho chiamato per chiedere dei biglietti."]]],
     ["So that", "", [["I'll send you the address [so that] you [can] find us.", "Ti mando l'indirizzo così ci trovi."], ["We spoke quietly [so that] nobody [would] hear us.", "Abbiamo parlato piano perché nessuno ci sentisse."]]],
@@ -201,20 +191,16 @@ L({ id: "purpose", group: "meaning", belt: 3, title: "Purpose: to, in order to, 
 /* ============================== LINKERS FOR WRITING ============================== */
 L({ id: "addition", group: "writing", belt: 3, title: "Adding ideas: also, too, as well, moreover", short: "Also, too, as well, besides, in addition, what's more",
   intro: "To add information we use [also], [too] and [as well] in everyday English, and [in addition], [moreover], [furthermore] in formal writing. Their position in the sentence is different.",
+  pattern: { key: {"k": "linker", "x": "verb"},
+    rows: [
+      ["in the middle", "{k:also} + {x:main verb} · be + {k:also}", "I {k:also} {x:speak} French."],
+      ["at the end", "… {k:too · as well}", "I speak French {k:too}."],
+      ["negative, at the end", "… not … {k:either}", "I don't speak French {k:either}."],
+      ["formal, at the start", "{k:In addition · Moreover · Furthermore}, + sentence", "{k:Moreover}, it is cheap."],
+      ["+ noun or -ing", "{k:As well as · In addition to} + {x:-ing · noun}", "{k:As well as} {x:being} cheap, it's fast."]] },
   form: [
-    "[also]: before the main verb, after be and auxiliaries: I [also] play tennis. · She's [also] a singer. · I've [also] been to Paris.",
-    "[too] and [as well]: at the end of the sentence: I play tennis [too]. · I play tennis [as well].",
-    "Negative: [either] at the end, not too: I don't like it [either]. (neanche)",
-    "Formal, at the start of a sentence + comma: [In addition], [Moreover], [Furthermore], [What's more] (informal).",
-    "[In addition to / As well as / Besides] + noun or -ing: [As well as playing] the piano, she sings."
+
   ],
-  table: [["Linker", "Position", "Example"],
-    ["also", "before the verb / after be", "I also speak French."],
-    ["too / as well", "end", "I speak French too."],
-    ["either", "end, negative", "I don't speak French either."],
-    ["in addition / moreover / furthermore", "start + comma (formal)", "Moreover, it is cheap."],
-    ["what's more", "start + comma (informal)", "What's more, it's free!"],
-    ["as well as / in addition to + -ing", "+ noun / -ing", "As well as being cheap, it's fast."]],
   uses: [
     ["Everyday English", "", [["Marta speaks Spanish, and she [also] speaks German.", "Marta parla spagnolo, e parla anche tedesco."], ["I'm hungry. – I'm hungry [too]!", "Ho fame. – Anch'io!"]]],
     ["Formal writing", "", [["Public transport reduces pollution. [Moreover], it is cheaper than driving.", "I mezzi pubblici riducono l'inquinamento. Inoltre, costano meno dell'auto."]], 4],
@@ -235,6 +221,13 @@ L({ id: "addition", group: "writing", belt: 3, title: "Adding ideas: also, too, 
 
 L({ id: "essay", group: "writing", belt: 4, title: "Linkers for essays and opinions", short: "In my opinion, on the one hand, for example, in conclusion",
   intro: "An opinion essay needs linkers to introduce the topic, give opinions, list arguments, give examples, show the other side and conclude. Using a variety of them is part of the marking criteria in Cambridge exams.",
+  pattern: { key: {"k": "linker", "x": "sentence"},
+    rows: [
+      ["opinion", "{k:In my opinion · Personally}, {x:…}", "{k:In my opinion}, {x:school should start later}."],
+      ["listing", "{k:Firstly} … {k:Secondly} … {k:Finally} …", "{k:Firstly}, {x:it is cheaper}."],
+      ["examples", "{k:For example · For instance}, {x:…} · {k:such as} + noun", "sports {k:such as} tennis"],
+      ["two sides", "{k:On the one hand} … {k:On the other hand} …", "{k:On the other hand}, {x:it is expensive}."],
+      ["conclusion", "{k:In conclusion · To sum up}, {x:…}", "{k:To sum up}, {x:the advantages are clear}."]] },
   form: [
     "Opinions: [In my opinion], [I believe that], [Personally], [As far as I'm concerned], [I strongly agree / disagree that].",
     "Listing: [Firstly], [Secondly], [Another point is that], [Finally], [Last but not least].",
