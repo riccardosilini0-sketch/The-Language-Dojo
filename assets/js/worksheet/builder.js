@@ -216,9 +216,10 @@
     const m = st.meta, title = m.title || suggestTitle();
     const areas = [...new Set(st.items.map(x => x.area))];
     const jp = window.DojoPDF.needsJapanese(st.items);
-    const [sans, bold, serif, fallback, japanese, logo] = await Promise.all([fetchFont("sans"), fetchFont("sans-bold"), fetchFont("serif-bold"), fetchFont("fallback"), jp ? fetchFont("jp") : null,
-      fetch(ROOT + "assets/img/logo-mark.png").then(r => r.arrayBuffer()).catch(() => null)]);
-    const out = await window.DojoPDF.build({ exercises: st.items, meta: { title, name: m.name, klass: m.klass, date: m.date, duration: m.duration, version: m.version, explanations: m.explanations, area: areas.length === 1 ? areas[0] : "English" + (jp ? " · Japanese" : "") }, fonts: { sans, bold, serif, fallback, jp: japanese }, logo });
+    const [sans, bold, serif, fallback, japanese, logo, seal] = await Promise.all([fetchFont("sans"), fetchFont("sans-bold"), fetchFont("serif-bold"), fetchFont("fallback"), jp ? fetchFont("jp") : null,
+      fetch(ROOT + "assets/img/logo-mark.png").then(r => r.arrayBuffer()).catch(() => null),
+      fetch(ROOT + "assets/img/logo-seal.png").then(r => r.ok ? r.arrayBuffer() : null).catch(() => null)]);
+    const out = await window.DojoPDF.build({ exercises: st.items, meta: { title, name: m.name, klass: m.klass, date: m.date, duration: m.duration, version: m.version, explanations: m.explanations, area: areas.length === 1 ? areas[0] : "English" + (jp ? " · Japanese" : "") }, fonts: { sans, bold, serif, fallback, jp: japanese }, logo, seal });
     const blob = new Blob([out.bytes], { type: "application/pdf" });
     return { blob, url: URL.createObjectURL(blob), pages: out.pages, size: out.bytes.length, name: (title.toLowerCase().normalize("NFD").replace(/[^\w\s-]/g, "").trim().replace(/\s+/g, "-") || "worksheet") + (m.version === "teacher" ? "-teacher" : "") + ".pdf", title };
   }

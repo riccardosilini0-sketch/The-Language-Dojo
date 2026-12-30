@@ -112,6 +112,7 @@
       this.chains = { sans: ["sans", "fallback", "jp"], bold: ["bold", "fallback", "jp"], serif: ["serif", "bold", "fallback", "jp"], fallback: ["fallback", "jp"] };
       this.meta = meta; this.pages = []; this.W = A4[0] - M.l - M.r;
       if (meta.logo) this.logo = await this.doc.embedPng(meta.logo);
+      if (meta.seal) this.seal = await this.doc.embedPng(meta.seal);
       this.newPage(true);
     }
     /* ---- text ---- */
@@ -468,10 +469,12 @@
   }
 
   /* ---------------- public API ---------------- */
-  async function build({ exercises, meta, fonts, logo }) {
+  async function build({ exercises, meta, fonts, logo, seal }) {
     const R = new Renderer(null, fonts);
-    await R.init(Object.assign({}, meta, { logo }));
+    await R.init(Object.assign({}, meta, { logo, seal }));
     exercises.forEach((ex, i) => renderExercise(R, ex, i + 1));
+    // the seal signs the end of the exercises, bottom right
+    if (R.seal) { const z = 46; R.space(6); R.place(z, (p, y) => p.drawImage(R.seal, { x: M.l + R.W - z, y: y - z, width: z, height: z })); }
     if (meta.version === "teacher") renderKey(R, exercises, meta.explanations !== false);
     R.drawFooters();
     const bytes = await R.save();

@@ -376,3 +376,11 @@ body.today-lock .site-nav,body.today-lock .menu-btn,body.today-lock .crumbs,body
 body.today-lock .site-header a{cursor:default}
 /* Today's activities: while the answers of an activity opened again are put back */
 body.today-restoring main{opacity:.35;pointer-events:none;transition:opacity .2s}
+
+/* the seal pressed on a result of 80% or more */
+.hanko{position:absolute;top:14px;right:14px;width:62px;height:62px;pointer-events:none;transform:rotate(-7deg);opacity:.9;animation:hanko-press .5s cubic-bezier(.2,.8,.3,1.25) both}
+.hanko svg{display:block;width:100%;height:100%}
+@keyframes hanko-press{from{opacity:0;transform:rotate(-7deg) scale(1.9)}to{opacity:.9;transform:rotate(-7deg) scale(1)}}
+@media (max-width:620px){.hanko{width:50px;height:50px;top:10px;right:10px}}
+.hanko.inline{position:static;flex:none;width:38px;height:38px;margin-left:4px}
+@media (prefers-reduced-motion:reduce){.hanko{animation:none}}

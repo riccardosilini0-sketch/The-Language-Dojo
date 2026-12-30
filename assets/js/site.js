@@ -375,7 +375,21 @@
   }
   // called by every exercise engine when the answers are checked: { title, type, score, total, mark? }
   let lastResult = "";
+  // a score of 80% or more is signed with the dojo's seal, pressed on the result card
+  function stamp(r) {
+    if (!r || !(r.total > 0) || r.score / r.total < 0.8 || !window.DOJO_HANKO_SVG) return;
+    setTimeout(() => {
+      const el = [...document.querySelectorAll(".score, .act-score")].filter(e => e.offsetParent && parseFloat(e.textContent) === r.score).pop();
+      if (!el) return;
+      // a score line inside an activity (Real Life) takes the seal at its end; a result card takes it in its corner
+      const inline = el.classList.contains("act-score"), box = inline ? el : (el.closest(".card") || el.parentElement);
+      if (box.querySelector(":scope > .hanko")) return;
+      if (!inline && getComputedStyle(box).position === "static") box.style.position = "relative";
+      box.insertAdjacentHTML("beforeend", `<span class="hanko${inline ? " inline" : ""}">${window.DOJO_HANKO_SVG}</span>`);
+    }, 0);
+  }
   function result(r) {
+    stamp(r);
     const S = todayGet(); if (!S || !r || !(r.total > 0) || replaying) return;
     const k = [location.pathname, location.hash, r.title, r.score, r.total].join("|"), now = Date.now();
     if (k === lastResult.k && now - lastResult.t < 5000) return; // the same result drawn twice
