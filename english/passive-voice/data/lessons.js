@@ -19,15 +19,15 @@ const L = x => GL.lessons.push(x);
 
 L({ id: "active-passive", group: "basics", belt: 2, title: "Active and passive", short: "Structure, differences and when to use the passive",
   intro: "In an [active] sentence the subject is the person or thing that does the action. In a [passive] sentence the subject is the person or thing that [receives] the action. The object of the active sentence becomes the subject of the passive one, and the verb becomes [be + past participle].",
+  pattern: { key: {"x": "subject", "k": "be", "w": "past participle", "l": "by + agent"},
+    rows: [
+      ["active", "{x:subject} verb object", "{x:Leonardo} painted the Mona Lisa."],
+      ["passive", "{x:object → subject} {k:be} {w:past participle} ({l:by + agent})", "{x:The Mona Lisa} {k:was} {w:painted} {l:by Leonardo}."],
+      ["negative", "{x:subject} {k:be + not} {w:past participle}", "{x:The room} {k:wasn't} {w:cleaned}."],
+      ["question", "{k:be} {x:subject} {w:past participle}?", "{k:Was} {x:the window} {w:broken}?"]] },
   form: [
-    "Active: [subject + verb + object]: Leonardo [painted] the Mona Lisa.",
-    "Passive: [object → subject + be + past participle (+ by agent)]: The Mona Lisa [was painted] by Leonardo.",
-    "The tense is shown by [be]; the main verb is always the [past participle]: is made, was made, has been made, will be made.",
-    "Only verbs with an object (transitive verbs) can become passive: ~~The accident was happened~~ is impossible (happen has no object).",
-    "Questions: put the (first) auxiliary before the subject: [Was] the window [broken]? [Has] the letter [been sent]?",
-    "Negatives: not after the first auxiliary: The room [wasn't cleaned]. The results [haven't been published]."
+    "Only verbs with an object (transitive verbs) can become passive: ~~The accident was happened~~ is impossible (happen has no object)."
   ],
-  table: [["", "Active", "Passive"], ["Present simple", "They [make] cars here.", "Cars [are made] here."], ["Past simple", "Someone [stole] my bike.", "My bike [was stolen]."], ["Present perfect", "They [have found] the keys.", "The keys [have been found]."], ["Future", "They [will open] a new school.", "A new school [will be opened]."]],
   uses: [
     ["When who does the action is not important", "The action or the result matters more than the agent.", [["Newspapers [are printed] at night.", "I giornali vengono stampati di notte."], ["English [is spoken] all over the world.", "L'inglese è parlato in tutto il mondo."]], 2],
     ["When we don't know who does the action", "The agent is unknown.", [["The shop [had been burgled].", "Il negozio era stato svaligiato."], ["My car [was stolen] last night.", "Mi hanno rubato la macchina ieri sera."]], 2],
@@ -50,11 +50,13 @@ L({ id: "active-passive", group: "basics", belt: 2, title: "Active and passive",
 
 L({ id: "present-past", group: "basics", belt: 2, title: "Present simple and past simple passive", short: "am / is / are + past participle · was / were + past participle",
   intro: "The two most frequent passive forms are the [present simple passive] (facts, habits, processes) and the [past simple passive] (finished events in the past).",
+  pattern: { key: {"x": "subject", "k": "be", "w": "past participle"},
+    rows: [
+      ["present simple", "{x:subject} {k:am · is · are} {w:past participle}", "{x:Coffee} {k:is} {w:grown} in Brazil."],
+      ["past simple", "{x:subject} {k:was · were} {w:past participle}", "{x:The castle} {k:was} {w:built} in 1350."],
+      ["negative", "{x:subject} {k:isn't · aren't · wasn't · weren't} {w:past participle}", "{x:Breakfast} {k:isn't} {w:served} after ten."],
+      ["question", "{k:Is · Are · Was · Were} {x:subject} {w:past participle}?", "{k:Were} {x:you} {w:invited}?"]] },
   form: [
-    "Present simple passive: [am / is / are + past participle]: Coffee [is grown] in Brazil. These cars [are made] in Turin.",
-    "Past simple passive: [was / were + past participle]: The castle [was built] in 1350. The windows [were broken].",
-    "Negative: [isn't / aren't / wasn't / weren't + past participle]: Breakfast [isn't served] after ten.",
-    "Questions: [Is / Are / Was / Were + subject + past participle]: [Were] you [invited]? Where [was] this photo [taken]?",
     "Irregular verbs: learn the third form: write – wrote – [written], steal – stole – [stolen], build – built – [built]."
   ],
   uses: [
@@ -76,14 +78,15 @@ L({ id: "present-past", group: "basics", belt: 2, title: "Present simple and pas
 
 L({ id: "continuous-perfect", group: "tenses", belt: 3, title: "Continuous and perfect tenses in the passive", short: "is being done · was being done · has been done · had been done",
   intro: "Continuous passives use [being], perfect passives use [been]. Learn the difference: [being] for actions in progress (is being cleaned), [been] for completed actions with a perfect tense (has been cleaned).",
+  pattern: { key: {"x": "subject", "k": "be in the tense", "w": "past participle"},
+    rows: [
+      ["present continuous", "{x:subject} {k:am · is · are being} {w:past participle}", "{x:The room} {k:is being} {w:cleaned}."],
+      ["past continuous", "{x:subject} {k:was · were being} {w:past participle}", "{x:Dinner} {k:was being} {w:cooked}."],
+      ["present perfect", "{x:subject} {k:have · has been} {w:past participle}", "{x:Your essay} {k:has been} {w:marked}."],
+      ["past perfect", "{x:subject} {k:had been} {w:past participle}", "{x:A cake} {k:had} just {k:been} {w:baked}."]] },
   form: [
-    "Present continuous passive: [am / is / are being + past participle]: The room [is being cleaned].",
-    "Past continuous passive: [was / were being + past participle]: Dinner [was being cooked] when I arrived.",
-    "Present perfect passive: [have / has been + past participle]: Your essay [has been marked].",
-    "Past perfect passive: [had been + past participle]: A cake [had just been baked].",
     "Perfect continuous passives (has been being built) exist but are very rare: use the active or another tense."
   ],
-  table: [["Tense", "Active", "Passive"], ["Present continuous", "Ricky is cooking dinner.", "Dinner [is being cooked] by Ricky."], ["Past continuous", "They were looking at Joe.", "Joe [was being looked at]."], ["Present perfect", "Have you written your essay yet?", "[Has] your essay [been written] yet?"], ["Past perfect", "I had just baked a cake.", "A cake [had just been baked]."]],
   uses: [
     ["Actions in progress (being)", "Something is happening to the subject now or at a past moment.", [["Sorry, the lift [is being repaired].", "Scusate, l'ascensore è in riparazione."], ["I felt that I [was being followed].", "Avevo la sensazione di essere seguito."]], 3],
     ["Recent results and experiences (has been)", "Present perfect: a past action with a present result.", [["The meeting [has been cancelled].", "La riunione è stata annullata."], ["Three people [have been arrested].", "Sono state arrestate tre persone."]], 3],
@@ -102,6 +105,13 @@ L({ id: "continuous-perfect", group: "tenses", belt: 3, title: "Continuous and p
 
 L({ id: "all-tenses", group: "tenses", belt: 3, title: "The passive in every tense", short: "Future, conditional, infinitive: the complete table",
   intro: "The rule is always the same: put [be] in the tense of the active verb and add the [past participle]. With will, going to, would and the infinitive, be keeps its base form: will [be] done, is going to [be] done, would [be] done, to [be] done.",
+  pattern: { key: {"x": "subject", "k": "be in the tense", "w": "past participle"},
+    rows: [
+      ["simple tenses", "{x:subject} {k:is · was} {w:past participle}", "{x:It} {k:was} {w:written} in 1990."],
+      ["continuous tenses", "{x:subject} {k:is being · was being} {w:past participle}", "{x:It} {k:is being} {w:written} now."],
+      ["perfect tenses", "{x:subject} {k:has been · had been · will have been} {w:past participle}", "{x:The bridge} {k:will have been} {w:finished} by June."],
+      ["future", "{x:subject} {k:will be · is going to be} {w:past participle}", "{x:The results} {k:will be} {w:announced} tomorrow."],
+      ["conditional", "{x:subject} {k:would be · would have been} {w:past participle}", "{x:She} {k:would have been} {w:chosen}."]] },
   form: [
     "Future with will: [will be + past participle]: The results [will be announced] tomorrow.",
     "Future with going to: [am / is / are going to be + past participle]: The old cinema [is going to be demolished].",
@@ -127,9 +137,13 @@ L({ id: "all-tenses", group: "tenses", belt: 3, title: "The passive in every ten
 
 L({ id: "modals", group: "structures", belt: 3, title: "The passive with modal verbs", short: "must be done · should have been done",
   intro: "After a modal verb, the passive is [be + past participle] (present and future) or [have been + past participle] (past). The modal keeps its meaning: obligation, possibility, advice, deduction.",
+  pattern: { key: {"x": "subject", "k": "modal + be", "w": "past participle"},
+    rows: [
+      ["present and future", "{x:subject} {k:modal + be} {w:past participle}", "{x:The form} {k:must be} {w:signed}."],
+      ["past", "{x:subject} {k:modal + have been} {w:past participle}", "{x:It} {k:might have been} {w:stolen}."],
+      ["negative", "{x:subject} {k:modal + not be} {w:past participle}", "{x:Phones} {k:can't be} {w:used} here."],
+      ["semi-modals", "{x:subject} {k:has to be · needs to be} {w:past participle}", "{x:The car} {k:has to be} {w:repaired}."]] },
   form: [
-    "Present / future: [modal + be + past participle]: This form [must be signed]. The game [could be cancelled].",
-    "Past: [modal + have been + past participle]: The letter [should have been sent] yesterday. It [might have been stolen].",
     "Negative: modal + not + be / have been: Mobile phones [mustn't be used]. It [can't have been done] on purpose.",
     "Semi-modals work the same way: The car [has to be repaired]. The tickets [need to be printed]. It [ought to be checked]."
   ],
@@ -153,14 +167,15 @@ L({ id: "modals", group: "structures", belt: 3, title: "The passive with modal v
 
 L({ id: "infinitive-gerund", group: "structures", belt: 4, title: "Passive infinitives and gerunds", short: "to be done · to have been done · being done · having been done",
   intro: "When a verb is followed by an infinitive or an -ing form, these can be passive too. The passive infinitive is [to be + past participle]; the passive -ing form is [being + past participle]. The perfect forms ([to have been done], [having been done]) refer to an earlier time.",
+  pattern: { key: {"k": "to be / being", "w": "past participle", "x": "verb or preposition"},
+    rows: [
+      ["passive infinitive", "{x:verb} {k:to be} {w:past participle}", "I {x:want} {k:to be} {w:told} the truth."],
+      ["perfect passive infinitive", "{x:verb} {k:to have been} {w:past participle}", "She's {x:happy} {k:to have been} {w:chosen}."],
+      ["passive -ing form", "{x:verb} {k:being} {w:past participle}", "I {x:hate} {k:being} {w:interrupted}."],
+      ["perfect passive -ing form", "{k:Having been} {w:past participle}, …", "{k:Having been} {w:warned}, we took the other road."]] },
   form: [
-    "Passive infinitive: [to be + past participle]: I want [to be told] the truth.",
-    "Perfect passive infinitive: [to have been + past participle]: She is happy [to have been chosen].",
-    "Passive -ing form: [being + past participle]: I hate [being interrupted].",
-    "Perfect passive -ing form: [having been + past participle]: [Having been warned], we took the other road.",
     "After verbs and adjectives that take to: want, expect, hope, need, would like, seem, be happy… · After verbs that take -ing and prepositions: enjoy, hate, avoid, remember, mind, without, after, before…"
   ],
-  table: [["", "Active", "Passive"], ["Infinitive", "to tell", "[to be told]"], ["Perfect infinitive", "to have told", "[to have been told]"], ["-ing form", "telling", "[being told]"], ["Perfect -ing form", "having told", "[having been told]"]],
   uses: [
     ["After verbs followed by to", "want, expect, hope, would like, need, ask…", [["Everyone wants [to be loved].", "Tutti vogliono essere amati."], ["The report needs [to be finished] by Friday.", "La relazione deve essere finita entro venerdì."]], 4],
     ["After verbs and prepositions followed by -ing", "enjoy, hate, avoid, remember, mind, without, after, instead of…", [["Nobody likes [being criticised] in public.", "A nessuno piace essere criticato in pubblico."], ["He left without [being seen].", "Se ne andò senza essere visto."]], 4],
@@ -180,8 +195,12 @@ L({ id: "infinitive-gerund", group: "structures", belt: 4, title: "Passive infin
 
 L({ id: "by-agent", group: "structures", belt: 3, title: "The by-agent: when to use it and when to leave it out", short: "Who did it? By + agent",
   intro: "In a passive sentence the person or thing that does the action (the [agent]) is introduced by [by]. In most passive sentences, however, the agent is [not mentioned]: we use the passive precisely because the agent is unknown, obvious or unimportant.",
+  pattern: { key: {"x": "subject", "k": "be + past participle", "l": "by / with"},
+    rows: [
+      ["the agent is important", "{x:subject} {k:be + past participle} {l:by + agent}", "{x:Hamlet} {k:was written} {l:by Shakespeare}."],
+      ["no agent: unknown, obvious, general", "{x:subject} {k:be + past participle}", "{x:My bike} {k:was stolen}."],
+      ["an instrument or a material", "{x:subject} {k:be + past participle} {l:with + thing}", "{x:The door} {k:was opened} {l:with a key}."]] },
   form: [
-    "[by + agent] after the past participle: The Mona Lisa was painted [by Leonardo].",
     "Leave out the agent when it is [unknown] (My bike was stolen), [obvious] (The thief was arrested – by the police), [general] (people, someone, they, we, you) or [unimportant].",
     "Keep the agent when it is [new or important information]: Hamlet was written [by Shakespeare].",
     "[with] + instrument or material, not by: The door was opened [with a key]. The cake was decorated [with cream]."
@@ -203,10 +222,13 @@ L({ id: "by-agent", group: "structures", belt: 3, title: "The by-agent: when to 
 
 L({ id: "two-objects", group: "structures", belt: 4, title: "Verbs with two objects", short: "Peter was lent a book · A book was lent to Peter",
   intro: "Some verbs, such as [give, send, lend, show, offer, tell, teach, ask, pay, promise], can have two objects: a direct object (a thing) and an indirect object (a person). These sentences have two possible passives. The most common one, called the [personal construction], has the [person] as subject.",
+  pattern: { key: {"x": "person", "k": "be + past participle", "w": "thing"},
+    rows: [
+      ["active", "verb {x:person} {w:thing}", "Susan lent {x:Peter} {w:a book}."],
+      ["the person as subject (more common)", "{x:person} {k:be + past participle} {w:thing}", "{x:Peter} {k:was lent} {w:a book}."],
+      ["the thing as subject", "{w:thing} {k:be + past participle} to {x:person}", "{w:A book} {k:was lent} to {x:Peter}."]] },
   form: [
     "Active: Susan lent [Peter] (indirect) [a book] (direct).",
-    "Personal passive (more common): [Peter was lent a book] (by Susan).",
-    "Impersonal passive: [A book was lent to Peter] (by Susan). Note the preposition [to] (or for) before the person.",
     "Italian has only the second option (Un libro è stato prestato a Peter). English prefers the first, with the [person as subject]: Peter was lent a book."
   ],
   table: [["Active", "Personal passive", "Impersonal passive"], ["They gave me a tablet.", "[I was given] a tablet.", "A tablet [was given to me]."], ["Someone showed Sally the app.", "[Sally was shown] the app.", "The app [was shown to Sally]."], ["The police asked us a lot of questions.", "[We were asked] a lot of questions.", "— (not natural)"], ["They offered him a job.", "[He was offered] a job.", "A job [was offered to him]."]],
@@ -227,11 +249,15 @@ L({ id: "two-objects", group: "structures", belt: 4, title: "Verbs with two obje
 
 L({ id: "have-done", group: "structures", belt: 4, title: "Have / get something done", short: "Services and unpleasant experiences",
   intro: "[have + object + past participle] means that someone else does something for us, usually a professional service we arrange and pay for. The same structure also describes an [unpleasant experience] caused by someone else (I had my bag stolen). [get something done] is a more informal alternative.",
+  pattern: { key: {"x": "subject", "k": "have / get", "w": "object", "l": "past participle"},
+    rows: [
+      ["a service", "{x:subject} {k:have} {w:object} {l:past participle}", "{x:I} {k:had} {w:my hair} {l:cut}."],
+      ["in any tense", "{x:subject} {k:is having · will have · has had} {w:object} {l:past participle}", "{x:She}{k:'s having} {w:her flat} {l:redecorated}."],
+      ["an unpleasant experience", "{x:subject} {k:have} {w:object} {l:past participle}", "{x:He} {k:had} {w:his bag} {l:stolen}."],
+      ["informal", "{x:subject} {k:get} {w:object} {l:past participle}", "{x:I} need to {k:get} {w:my phone} {l:repaired}."]] },
   form: [
-    "[have + object + past participle]: I [had my hair cut]. She's [having her flat redecorated].",
     "[have] changes tense; the past participle never changes: I have / am having / had / have had / will have / am going to have [my car serviced].",
     "Questions and negatives use the auxiliaries of have: [Did you have] your car fixed? They [aren't going to have] their house painted.",
-    "[get + object + past participle] (informal): I need to [get my phone repaired].",
     "To name the person who does the job: by: I'm having my wedding dress [made by] a famous designer."
   ],
   uses: [
@@ -253,13 +279,14 @@ L({ id: "have-done", group: "structures", belt: 4, title: "Have / get something 
 
 L({ id: "reporting", group: "advanced", belt: 5, title: "Reporting verbs: It is said that… / He is said to…", short: "Impersonal and personal passive with say, believe, think, suppose, expect…",
   intro: "With verbs like [say, believe, think, know, report, expect, suppose, consider, claim] we use two passive structures to report what people in general say or believe, especially in news and formal writing: the [impersonal construction] (It is said that…) and the [personal construction] (He is said to…).",
+  pattern: { key: {"k": "passive of the reporting verb", "x": "subject", "w": "what is reported"},
+    rows: [
+      ["impersonal", "{k:It is said · It is believed} that {w:clause}", "{k:It is said} that {w:he lives in Rome}."],
+      ["personal, same time", "{x:subject} {k:is said} {w:to + verb}", "{x:He} {k:is said} {w:to live} in Rome."],
+      ["personal, in progress", "{x:subject} {k:is believed} {w:to be + -ing}", "{x:She} {k:is believed} {w:to be living} in Belfast."],
+      ["personal, earlier", "{x:subject} {k:is thought} {w:to have + past participle}", "{x:He} {k:is thought} {w:to have left} the country."],
+      ["personal, earlier and in progress", "{x:subject} {k:are said} {w:to have been + -ing}", "{x:They} {k:are said} {w:to have been working} on it for years."]] },
   form: [
-    "Impersonal: [It + be + past participle + that + clause]: [It is said that] Mary will leave. [It was believed that] the earth was flat.",
-    "Personal: [subject + be + past participle + to-infinitive]: Mary [is said to] leave soon. The earth [was believed to be] flat.",
-    "Same time: [to + base form]: He is said [to live] in Paris.",
-    "In progress now: [to be + -ing]: She is believed [to be living] in Belfast.",
-    "Earlier time: [to have + past participle]: He is thought [to have left] the country.",
-    "Earlier, in progress: [to have been + -ing]: They are said [to have been working] on it for years.",
     "[be supposed to]: (1) people say: The painting is supposed to be worth a million. (2) obligation / expectation: You're not supposed to cheat. [be expected to]: what people expect or what is required."
   ],
   table: [["Active", "Impersonal passive", "Personal passive"], ["People say that he lives in Rome.", "[It is said that] he lives in Rome.", "He [is said to live] in Rome."], ["People believe that she is living in Belfast.", "[It is believed that] she is living in Belfast.", "She [is believed to be living] in Belfast."], ["People think that he left the country.", "[It is thought that] he left the country.", "He [is thought to have left] the country."], ["People expected that the team would win.", "[It was expected that] the team would win.", "The team [was expected to win]."]],
@@ -283,6 +310,13 @@ L({ id: "reporting", group: "advanced", belt: 5, title: "Reporting verbs: It is 
 
 L({ id: "advanced", group: "advanced", belt: 5, title: "Advanced passive structures", short: "get-passive, prepositional verbs, make / let / see, need + -ing and more",
   intro: "Beyond the basic structures, English has several passive patterns that are common in natural speech and in formal writing. Many of them have no direct equivalent in Italian.",
+  pattern: { key: {"x": "subject", "k": "passive", "w": "what follows"},
+    rows: [
+      ["get-passive", "{x:subject} {k:get + past participle}", "{x:Our car} {k:got stolen}."],
+      ["prepositional verbs", "{x:subject} {k:be + past participle} {w:preposition}", "{x:The baby} {k:was looked} {w:after}."],
+      ["make, see, hear", "{x:subject} {k:be made · be seen} {w:to + verb}", "{x:He} {k:was made} {w:to wait}."],
+      ["let → be allowed to", "{x:subject} {k:be allowed} {w:to + verb}", "{x:We} {k:were allowed} {w:to go}."],
+      ["need + -ing", "{x:subject} {k:needs} {w:-ing}", "{x:The car} {k:needs} {w:washing}."]] },
   form: [
     "[get + past participle] (informal, often for unexpected or unwelcome events): He [got fired]. Our car [got stolen].",
     "Prepositional verbs keep the preposition after the participle: Someone looked after the baby → The baby [was looked after]. People laughed at him → He [was laughed at].",
