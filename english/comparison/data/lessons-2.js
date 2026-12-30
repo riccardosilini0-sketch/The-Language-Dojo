@@ -3,9 +3,12 @@
 /* ============================== -ED AND -ING ADJECTIVES ============================== */
 L({ id: "ed-ing", group: "adjectives", belt: 2, title: "Bored or boring? Adjectives in -ed and -ing", short: "How you feel (-ed) and what causes the feeling (-ing)",
   intro: "Many adjectives of feeling have two forms. The [-ed] form describes [how a person feels]; the [-ing] form describes [the thing, situation or person that causes the feeling]. Italian often uses one word for both (annoiato / noioso is an exception), so this is a frequent mistake.",
+  pattern: { key: {"w": "stem", "k": "ending", "l": "preposition"},
+    rows: [
+      ["how someone feels", "{w:stem}{k:-ed}", "I'm {w:bor}{k:ed}."],
+      ["what causes the feeling", "{w:stem}{k:-ing}", "The film was {w:bor}{k:ing}."],
+      ["-ed + preposition", "{w:stem}{k:-ed} {l:in · with · about · of}", "She's {w:interest}{k:ed} {l:in} art."]] },
   form: [
-    "[-ed] = how someone feels: I'm [bored]. She was [surprised]. We felt [tired].",
-    "[-ing] = what makes someone feel like that: The film was [boring]. The news was [surprising]. It was a [tiring] day.",
     "A person can be both: He's [bored] (he feels it) · He's [boring] (other people feel bored with him).",
     "After -ed adjectives we often find a preposition: interested [in], bored [with / of], excited [about], tired [of], frightened [of], surprised [at / by], disappointed [with / in].",
     "Some adjectives of feeling have no -ed / -ing pair: happy, sad, angry, afraid, nervous. Others have a different form: [scared] / [scary], [impressed] / [impressive]."
@@ -41,22 +44,20 @@ L({ id: "ed-ing", group: "adjectives", belt: 2, title: "Bored or boring? Adjecti
 L({ id: "too-enough", group: "adjectives", belt: 3, title: "Too, enough, so and such", short: "Too young to drive · old enough · so cold that · such a nice day",
   intro: "[too] and [enough] say whether something is more or less than necessary. [so] and [such] make an adjective stronger, and are often followed by [that] + a result. (For too much, too many and enough + noun, see the section Nouns, Articles and Quantifiers.)",
   form: [
-    "[too] + adjective / adverb = more than necessary, a problem: This coffee is [too hot]. You're driving [too fast].",
     "[too] + adjective + [to] + infinitive: He's [too young to] drive. · [for] + person: The box is [too heavy for me] to carry.",
     "Adjective / adverb + [enough] = as much as necessary: She's [old enough] to vote. You didn't run [fast enough]. (enough goes [after] the adjective).",
-    "[not] + adjective + [enough] = less than necessary: The room isn't [big enough] for twelve people.",
-    "[so] + adjective / adverb (without a noun): It was [so cold]! She speaks [so quickly].",
     "[such] (+ [a / an]) + adjective + noun: It was [such a] cold day! They are [such nice] people. · [such] + uncountable / plural nouns has no article: [such] good weather, [such] long queues.",
     "Result: [so … that] / [such … that]: It was [so] late [that] the shops were closed. · It was [such] a good film [that] I saw it twice. (that can be left out in speech.)",
     "[so much / so many] + noun: There were [so many] people! I've got [so much] homework."
   ],
-  table: [["Structure", "Meaning", "Example"],
-    ["too + adjective (+ to)", "more than necessary", "It's too expensive to buy."],
-    ["adjective + enough (+ to)", "as much as necessary", "Is it warm enough to swim?"],
-    ["not + adjective + enough", "less than necessary", "I'm not tall enough to reach it."],
-    ["so + adjective", "very (emphatic)", "You're so kind!"],
-    ["such (a) + adjective + noun", "very (emphatic), with a noun", "It's such a beautiful place!"],
-    ["so / such … that", "a result", "He was so tired that he fell asleep."]],
+  pattern: { key: {"k": "too / enough / so / such", "w": "adjective or adverb", "l": "to / that"},
+    rows: [
+      ["more than necessary", "{k:too} {w:adjective} ({l:to} + verb)", "He's {k:too} {w:young} {l:to} drive."],
+      ["as much as necessary", "{w:adjective} {k:enough} ({l:to} + verb)", "She's {w:old} {k:enough} {l:to} vote."],
+      ["less than necessary", "{k:not} {w:adjective} {k:enough}", "The room {k:isn't} {w:big} {k:enough}."],
+      ["stronger, without a noun", "{k:so} {w:adjective}", "You're {k:so} {w:kind}!"],
+      ["stronger, with a noun", "{k:such a} {w:adjective} + noun", "It's {k:such a} {w:beautiful} place!"],
+      ["a result", "{k:so · such} … {l:that}", "He was {k:so} {w:tired} {l:that} he fell asleep."]] },
   uses: [
     ["Too: a problem", "Too is negative: it means that something is not possible or not good. Very simply makes an adjective stronger.", [["This jacket is [too small]: I can't wear it.", "Questa giacca è troppo piccola: non riesco a metterla."], ["It's [too late to] call her now.", "È troppo tardi per chiamarla adesso."]]],
     ["Enough: the right amount", "", [["Are you [old enough to] watch this film?", "Sei abbastanza grande per guardare questo film?"], ["I didn't study [hard enough].", "Non ho studiato abbastanza."]]],
@@ -80,21 +81,19 @@ L({ id: "too-enough", group: "adjectives", belt: 3, title: "Too, enough, so and 
 L({ id: "like-as", group: "adjectives", belt: 3, title: "Like or as?", short: "Like a teacher (similar) · as a teacher (the job) · as I said",
   intro: "[like] and [as] both translate ‘come’, but they are used in different ways. Like compares two things that are [similar]; as says what someone or something [really is], or introduces a clause.",
   form: [
-    "[like] + noun / pronoun = similar to: She sings [like an angel]. You look [like your mother].",
     "[as] + noun = in the role of, with the function of: He works [as a waiter]. I used the box [as a table].",
     "[as] + subject + verb = in the way that: Do [as I say]. [As you know], the exam is on Monday. (In informal speech ‘like’ is also used here.)",
-    "[such as] / [like] = for example: I like fruit [such as] apples and pears.",
-    "[look / sound / feel / taste / smell + like] + noun: It [looks like] rain. That [sounds like] a good idea.",
     "[as … as] in comparisons: [as tall as] his father (see Comparative of equality). [the same as]: My phone is [the same as] yours.",
     "[as if / as though] + clause: She looks [as if] she's tired. (For as if with the past tense, see Conditionals and Wishes.)"
   ],
-  table: [["Form", "Meaning", "Example"],
-    ["like + noun", "similar to", "He swims like a fish."],
-    ["as + noun", "in the role of", "She works as a nurse."],
-    ["as + clause", "in the way that", "Do it as I showed you."],
-    ["look / sound like + noun", "similar in appearance / sound", "It looks like a castle."],
-    ["such as / like", "for example", "big cities such as Rome"],
-    ["the same as", "identical", "Her bag is the same as mine."]],
+  pattern: { key: {"k": "like / as", "w": "what follows"},
+    rows: [
+      ["similar to", "{k:like} {w:noun}", "He swims {k:like} {w:a fish}."],
+      ["in the role of", "{k:as} {w:noun}", "She works {k:as} {w:a nurse}."],
+      ["in the way that", "{k:as} {w:subject + verb}", "Do it {k:as} {w:I showed you}."],
+      ["similar in appearance or sound", "{k:look like · sound like} {w:noun}", "It {k:looks like} {w:a castle}."],
+      ["for example", "{k:such as · like} {w:noun}", "big cities {k:such as} {w:Rome}"],
+      ["identical", "{k:the same as} {w:noun}", "Her bag is {k:the same as} {w:mine}."]] },
   uses: [
     ["Like: similar", "", [["He runs [like] the wind.", "Corre come il vento."], ["What's that noise? It sounds [like] a cat.", "Che cos'è quel rumore? Sembra un gatto."]]],
     ["As: the real role", "", [["She worked [as] a guide in Florence for two years.", "Ha lavorato come guida a Firenze per due anni."], ["[As] your teacher, I must tell you the truth.", "In quanto tuo insegnante, devo dirti la verità."]]],

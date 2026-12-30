@@ -215,9 +215,18 @@
   // a topic's words, grouped by meaning: one card per group, English and Italian side by side
   const wordBank = groups => `<div class="wbank">${groups.map(([g, ws]) => `<div class="wb-card"><h4>${esc(g)}<span>${ws.length}</span></h4>
     <ul translate="no">${ws.map(([en, it, note]) => `<li><b>${esc(en)}</b><span lang="it">${esc(it)}</span>${note ? `<em>${esc(note)}</em>` : ""}</li>`).join("")}</ul></div>`).join("")}</div>`;
+  // the structure as a coloured table: one row per form, the formula in chips, an example with the same colours
+  // markup in pattern rows: {k:…} key word, {w:…} the word that changes, {l:…} link word, {x:…} other part
+  const PROLES = ["k", "w", "l", "x"];
+  const pmark = (s, c) => esc(s).replace(/\{([kwlx]):([^}]*)\}/g, (m, r, t) => `<span class="${c} ${c}-${r}">${t}</span>`).replace(/<\/span><span class="pc /g, '</span><span class="pc glue ');
+  function patternTable(p) {
+    const used = PROLES.filter(r => p.rows.some(row => row.join(" ").includes("{" + r + ":")) && p.key && p.key[r]);
+    return `<div class="pat" translate="no"><div class="pat-key">${used.map(r => `<span class="pk"><i class="pc-${r}"></i>${esc(p.key[r])}</span>`).join("")}</div>
+      <div class="pat-rows">${p.rows.map(([lab, f, ex]) => `<div class="pat-row"><span class="pat-lab">${esc(lab)}</span><span class="pat-f">${pmark(f, "pc")}</span><span class="pat-ex">${pmark(ex, "pe")}</span></div>`).join("")}</div></div>`;
+  }
   function section(l, k) {
     if (k === "form" && l.words) return wordBank(l.words);
-    if (k === "form") return (l.table && !l.shift ? formCards(l.table) : "") +
+    if (k === "form") return (l.pattern ? patternTable(l.pattern) : "") + (l.table && !l.shift ? formCards(l.table) : "") +
       `<ul class="form-list">${l.form.map(f => `<li class="${/~~/.test(f) ? "warn" : ""}">${hl(f)}</li>`).join("")}</ul>`;
     if (k === "uses") return l.uses.map(([t, expl, exs, belt], i) => `<div class="use" id="sec-use-${i}"><h4><span class="un">${i + 1}</span>${hl(t)}${belt ? bdot(belt) : ""}</h4>${exList(exs, true)}${why(expl)}</div>`).join("");
     if (k === "mistakes") return `<div class="mist">${l.mistakes.map(([w, r, y]) => `<div class="mi"><span class="w" translate="no">${esc(w)}</span><span class="r" translate="no">${esc(r)}</span><p>${hl(y)}</p></div>`).join("")}</div>`;

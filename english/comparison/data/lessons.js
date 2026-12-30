@@ -40,13 +40,14 @@ const L = x => GL.lessons.push(x);
 /* ============================== 1. SUPERIORITY ============================== */
 L({ id: "more-adj", group: "superiority", belt: 1, title: "Superiority with adjectives", short: "taller than, more expensive than, better than",
   intro: "To say that one person or thing has more of a quality than another, English puts the adjective in the comparative form and introduces the second term with [than]. Short adjectives add [-er]; longer adjectives take [more] in front.",
-  table: [["Adjective", "Rule", "Comparative"],
-    ["cheap, tall, old", "+ -er", "cheaper, taller, older"],
-    ["nice, safe, large", "ending in -e: + -r", "nicer, safer, larger"],
-    ["big, hot, thin", "one vowel + one consonant: double it", "bigger, hotter, thinner"],
-    ["easy, happy, busy", "two syllables in -y: y → -ier", "easier, happier, busier"],
-    ["modern, famous, expensive", "more + adjective", "more modern, more famous, more expensive"],
-    ["good, bad, far", "irregular", "better, worse, further"]],
+  pattern: { key: {"w": "adjective", "k": "-er / more", "l": "than"},
+    rows: [
+      ["one syllable", "{w:adjective}{k:-er} {l:than}", "My brother is {w:tall}{k:er} {l:than} my dad."],
+      ["ending in -e", "{w:adjective}{k:-r} {l:than}", "Your room is {w:nice}{k:r} {l:than} mine."],
+      ["one vowel + one consonant", "{w:adjective}{k:double consonant + -er} {l:than}", "Today is {w:hot}{k:ter} {l:than} yesterday."],
+      ["two syllables in -y", "{w:adjective}{k:y → -ier} {l:than}", "This exercise is {w:eas}{k:ier} {l:than} the last one."],
+      ["two or more syllables", "{k:more} {w:adjective} {l:than}", "Trains are {k:more} {w:comfortable} {l:than} buses."],
+      ["irregular", "{k:better · worse · further} {l:than}", "Your English is {k:better} {l:than} mine."]] },
   form: [
     "‘Più … di / che’ is always [than], never ~~of~~: Milan is [bigger than] Brescia.",
     "Short means one syllable (tall, cheap) or two syllables ending in -y (easy, funny). Every other adjective takes more: [more modern], [more boring], [more interesting].",
@@ -73,14 +74,14 @@ L({ id: "more-adj", group: "superiority", belt: 1, title: "Superiority with adje
 
 L({ id: "adv-form", group: "superiority", belt: 1, title: "Forming adverbs: slowly, happily, well", short: "Adjective + -ly, the spelling changes, and the adverbs without -ly",
   intro: "Adverbs of manner say how something happens. Most of them are an adjective + [-ly]: slow → [slowly]. A few change their spelling, and a few have no -ly at all.",
-  table: [["Adjective", "Rule", "Adverb"],
-    ["slow, quick, careful", "+ -ly", "slowly, quickly, carefully"],
-    ["happy, easy, angry", "consonant + y → -ily", "happily, easily, angrily"],
-    ["gentle, terrible, simple", "-le → -ly", "gently, terribly, simply"],
-    ["basic, dramatic", "-ic → -ically", "basically, dramatically"],
-    ["full, true", "special spelling", "fully, truly"],
-    ["good", "irregular", "well"],
-    ["fast, hard, late, early", "the same as the adjective", "fast, hard, late, early"]],
+  pattern: { key: {"w": "adjective", "k": "ending of the adverb"},
+    rows: [
+      ["most adjectives", "{w:adjective}{k:-ly}", "She speaks {w:slow}{k:ly}."],
+      ["consonant + y", "{w:adjective}{k:y → -ily}", "The children played {w:happ}{k:ily}."],
+      ["ending in -le", "{w:adjective}{k:-le → -ly}", "Hold the baby {w:gent}{k:ly}."],
+      ["ending in -ic", "{w:adjective}{k:-ically}", "Prices rose {w:dramat}{k:ically}."],
+      ["irregular", "{w:good} → {k:well}", "She sings {k:well}."],
+      ["no change", "{k:fast · hard · late · early}", "He works {k:hard}."]] },
   form: [
     "An adverb of manner goes after the verb, or after the verb and its object: She speaks [slowly]. · He closed the door [quietly].",
     "Careful + -ly has two l: care[fully]. The same happens with every adjective in -ful: beauti[fully], hope[fully].",
@@ -103,12 +104,12 @@ L({ id: "adv-form", group: "superiority", belt: 1, title: "Forming adverbs: slow
 
 L({ id: "more-adv", group: "superiority", belt: 2, title: "Superiority with adverbs", short: "faster, more carefully, better than",
   intro: "Adverbs say how, when or how often we do something. They form the comparative like adjectives: adverbs that have the same form as the adjective take [-er], adverbs in [-ly] take [more], and a few are irregular.",
-  table: [["Adverb", "Rule", "Comparative"],
-    ["fast, hard, late, soon", "+ -er (-r)", "faster, harder, later, sooner"],
-    ["early", "y → -ier", "earlier"],
-    ["quickly, carefully, slowly", "more + adverb", "more quickly, more carefully, more slowly"],
-    ["often", "more + adverb", "more often"],
-    ["well, badly, far", "irregular", "better, worse, further"]],
+  pattern: { key: {"w": "adverb", "k": "-er / more", "l": "than"},
+    rows: [
+      ["same form as the adjective", "{w:adverb}{k:-er} {l:than}", "She runs {w:fast}{k:er} {l:than} me."],
+      ["early", "{w:adverb}{k:y → -ier} {l:than}", "We left {w:earl}{k:ier} {l:than} usual."],
+      ["-ly adverbs and often", "{k:more} {w:adverb} {l:than}", "He speaks {k:more} {w:slowly} {l:than} his brother."],
+      ["irregular", "{k:better · worse · further} {l:than}", "She sings {k:better} {l:than} me."]] },
   form: [
     "The adjective describes a noun (a [careful] driver); the adverb describes a verb (she drives [more carefully]).",
     "The comparative adverb goes after the verb, or after the object if there is one: She speaks English [better than] me.",
@@ -135,11 +136,12 @@ L({ id: "more-adv", group: "superiority", belt: 2, title: "Superiority with adve
 
 L({ id: "more-nv", group: "superiority", belt: 2, title: "Superiority with nouns and verbs", short: "more time, more books, I sleep more than you",
   intro: "We can also compare quantities (how much of something there is) and actions (how much we do something). Here [more] works on its own, with no adjective: [more] + noun, or verb + [more].",
-  table: [["With", "Structure", "Example"],
-    ["uncountable noun", "more + noun + than", "I have more homework than my brother."],
-    ["plural noun", "more + noun + than", "She reads more books than me."],
-    ["verb", "verb + more than", "He talks more than his friends."],
-    ["verb + object", "verb + object + more than", "I like pizza more than pasta."]],
+  pattern: { key: {"k": "more", "w": "noun or verb", "x": "object", "l": "than"},
+    rows: [
+      ["uncountable noun", "{k:more} {w:noun} {l:than}", "I have {k:more} {w:homework} {l:than} my brother."],
+      ["plural noun", "{k:more} {w:noun} {l:than}", "She reads {k:more} {w:books} {l:than} me."],
+      ["verb", "{w:verb} {k:more} {l:than}", "He {w:talks} {k:more} {l:than} his friends."],
+      ["verb + object", "{w:verb} {x:object} {k:more} {l:than}", "I {w:like} {x:pizza} {k:more} {l:than} pasta."]] },
   form: [
     "With nouns, more is the same for uncountable and plural nouns: [more time], [more friends].",
     "With verbs, more never goes before the verb: ~~I more like it~~ → I like it [more]."
@@ -164,9 +166,13 @@ L({ id: "more-nv", group: "superiority", belt: 2, title: "Superiority with nouns
 /* ============================== 2. EQUALITY ============================== */
 L({ id: "as-adj", group: "equality", belt: 1, title: "Equality with adjectives", short: "as tall as, as good as",
   intro: "To say that two people or things are equal in some way, put the adjective between [as] and [as]. The adjective stays in its base form: no -er and no more.",
+  pattern: { key: {"k": "as … as", "w": "adjective", "x": "subject + verb"},
+    rows: [
+      ["short adjective", "{k:as} {w:adjective} {k:as}", "Anna is {k:as} {w:tall} {k:as} Marco."],
+      ["long adjective", "{k:as} {w:adjective} {k:as}", "This book is {k:as} {w:interesting} {k:as} the film."],
+      ["good, bad", "{k:as} {w:good · bad} {k:as}", "The second film is {k:as} {w:good} {k:as} the first."],
+      ["+ subject and verb", "{k:as} {w:adjective} {k:as} {x:subject + verb}", "It's {k:as} {w:expensive} {k:as} {x:it looks}."]] },
   form: [
-    "[as] + adjective + [as]: Anna is [as tall as] Marco. · The second film is [as good as] the first.",
-    "Every adjective works the same way, short or long, regular or irregular: [as cheap as], [as expensive as], [as good as].",
     "The adjective stays in the base form: ~~as taller as~~, ~~as more expensive as~~.",
     "After the second as, everyday English uses an object pronoun: as tall [as me]. More formally: as tall [as I am].",
     "The negative, not as … as, means ‘less’: it is the comparative of inferiority, later in the path."
@@ -185,8 +191,13 @@ L({ id: "as-adj", group: "equality", belt: 1, title: "Equality with adjectives",
 
 L({ id: "as-adv", group: "equality", belt: 2, title: "Equality with adverbs", short: "as fast as, as well as, as soon as possible",
   intro: "Adverbs follow the same pattern as adjectives: [as] + adverb + [as]. The adverb keeps its usual form: fast, well, carefully.",
+  pattern: { key: {"k": "as … as", "w": "adverb", "x": "possible / you can"},
+    rows: [
+      ["same form as the adjective", "{k:as} {w:adverb} {k:as}", "She runs {k:as} {w:fast} {k:as} her brother."],
+      ["-ly adverb", "{k:as} {w:adverb} {k:as}", "He drives {k:as} {w:carefully} {k:as} his dad."],
+      ["well", "{k:as} {w:well} {k:as}", "She speaks French {k:as} {w:well} {k:as} her teacher."],
+      ["fixed phrases", "{k:as} {w:adverb} {k:as} {x:possible · you can}", "Come {k:as} {w:soon} {k:as} {x:possible}."]] },
   form: [
-    "[as] + adverb + [as]: She runs [as fast as] her brother. · He drives [as carefully as] his dad.",
     "How someone does something takes well, not good: She speaks French [as well as] her teacher.",
     "Very common: [as soon as possible], [as quickly as you can], [as often as possible]."
   ],
@@ -207,10 +218,11 @@ L({ id: "as-adv", group: "equality", belt: 2, title: "Equality with adverbs", sh
 
 L({ id: "as-nv", group: "equality", belt: 2, title: "Equality with nouns and verbs", short: "as much time as, as many friends as, I sleep as much as you",
   intro: "With nouns, the word between the two as depends on the noun: [as much] with uncountable nouns, [as many] with plural nouns. With a verb, use verb + [as much as].",
-  table: [["With", "Structure", "Example"],
-    ["uncountable noun", "as much + noun + as", "I drink as much water as you."],
-    ["plural noun", "as many + noun + as", "She has as many books as me."],
-    ["verb", "verb + as much as", "He eats as much as his brother."]],
+  pattern: { key: {"k": "as much / as many … as", "w": "noun or verb"},
+    rows: [
+      ["uncountable noun", "{k:as much} {w:noun} {k:as}", "I drink {k:as much} {w:water} {k:as} you."],
+      ["plural noun", "{k:as many} {w:noun} {k:as}", "She has {k:as many} {w:books} {k:as} me."],
+      ["verb", "{w:verb} {k:as much as}", "He {w:eats} {k:as much as} his brother."]] },
   form: [
     "Much or many is the same choice as in How much? and How many?: [as much money], [as many coins].",
     "With a verb, as much as goes after the verb and its object: I love pizza [as much as] you do."
@@ -232,13 +244,14 @@ L({ id: "as-nv", group: "equality", belt: 2, title: "Equality with nouns and ver
 
 L({ id: "same-like", group: "equality", belt: 2, title: "The same as, similar to, different from, like", short: "Identical, similar or different",
   intro: "To say that two things are identical, similar or different, English uses fixed expressions, each with its own preposition. They are followed by a noun or a pronoun.",
-  table: [["Meaning", "Structure", "Example"],
-    ["identical", "the same as", "My phone is the same as yours."],
-    ["identical, with a noun", "the same + noun + as", "He's the same age as me."],
-    ["similar", "similar to", "Your idea is similar to mine."],
-    ["different", "different from", "English is very different from Italian."],
-    ["similar (‘come’)", "like + noun or pronoun", "She swims like a fish."],
-    ["similar in appearance", "look like + noun", "You look like your dad."]],
+  pattern: { key: {"k": "fixed expression", "l": "preposition", "w": "noun or pronoun"},
+    rows: [
+      ["identical", "{k:the same} {l:as} {w:noun}", "My phone is {k:the same} {l:as} {w:yours}."],
+      ["identical, with a noun", "{k:the same} {w:noun} {l:as}", "He's {k:the same} {w:age} {l:as} me."],
+      ["similar", "{k:similar} {l:to} {w:noun}", "Your idea is {k:similar} {l:to} {w:mine}."],
+      ["different", "{k:different} {l:from} {w:noun}", "English is {k:different} {l:from} {w:Italian}."],
+      ["‘come’", "{l:like} {w:noun}", "She swims {l:like} {w:a fish}."],
+      ["similar in appearance", "{k:look} {l:like} {w:noun}", "You {k:look} {l:like} {w:your dad}."]] },
   form: [
     "The same always takes [the]: ~~same as~~ → [the same as].",
     "Like + noun means ‘come’: She sings [like] a professional. As + noun gives a role or a job: She works [as] a singer. The last part of the section has a lesson on like and as.",
@@ -264,10 +277,11 @@ L({ id: "same-like", group: "equality", belt: 2, title: "The same as, similar to
 /* ============================== 3. INFERIORITY ============================== */
 L({ id: "less-adj", group: "inferiority", belt: 2, title: "Inferiority with adjectives", short: "not as tall as, less expensive than, smaller than",
   intro: "To say that the first term has less of a quality, English has three options. The most common is [not as + adjective + as]; with long adjectives you can also use [less + adjective + than]; very often the most natural choice is the opposite comparative ([smaller] instead of ‘less big’).",
-  table: [["Structure", "Works with", "Example"],
-    ["not as + adjective + as", "every adjective", "The bus isn't as fast as the train."],
-    ["less + adjective + than", "long adjectives", "This hotel is less expensive than that one."],
-    ["opposite comparative", "short adjectives", "My room is smaller than yours."]],
+  pattern: { key: {"k": "not as / less / -er", "w": "adjective", "l": "as / than"},
+    rows: [
+      ["every adjective", "{k:not as} {w:adjective} {l:as}", "The bus {k:isn't as} {w:fast} {l:as} the train."],
+      ["long adjective", "{k:less} {w:adjective} {l:than}", "This hotel is {k:less} {w:expensive} {l:than} that one."],
+      ["short adjective", "{w:opposite adjective}{k:-er} {l:than}", "My room is {w:small}{k:er} {l:than} yours."]] },
   form: [
     "With short adjectives, avoid less: not ~~less big~~ or ~~less tall~~, but [not as big as] or [smaller].",
     "Less + the base form, never a comparative: ~~less cheaper~~ → [less expensive] or [cheaper].",
@@ -293,10 +307,11 @@ L({ id: "less-adj", group: "inferiority", belt: 2, title: "Inferiority with adje
 
 L({ id: "less-adv", group: "inferiority", belt: 3, title: "Inferiority with adverbs", short: "not as fast as, less often than, more slowly",
   intro: "Adverbs have the same three options: [not as + adverb + as] with every adverb, [less + adverb + than] with -ly adverbs and often, or the opposite adverb ([more slowly] instead of ‘less fast’).",
-  table: [["Structure", "Works with", "Example"],
-    ["not as + adverb + as", "every adverb", "I don't swim as well as you."],
-    ["less + adverb + than", "-ly adverbs, often", "We meet less often than before."],
-    ["opposite adverb", "short adverbs, well", "He runs more slowly than me. · I sing worse than her."]],
+  pattern: { key: {"k": "not as / less / more", "w": "adverb", "x": "verb", "l": "as / than"},
+    rows: [
+      ["every adverb", "{k:not} {x:verb} {k:as} {w:adverb} {l:as}", "I {k:don't} {x:swim} {k:as} {w:well} {l:as} you."],
+      ["-ly adverbs, often", "{x:verb} {k:less} {w:adverb} {l:than}", "We {x:meet} {k:less} {w:often} {l:than} before."],
+      ["short adverbs", "{x:verb} {k:more} {w:opposite adverb} {l:than}", "He {x:runs} {k:more} {w:slowly} {l:than} me."]] },
   form: [
     "With not as … as the verb is negative: I [don't] swim [as well as] you. · She [can't] run [as fast as] me.",
     "Avoid less with short adverbs and with well: not ~~less fast~~ or ~~less well~~, but [not as fast as], [more slowly], [worse].",
@@ -318,12 +333,13 @@ L({ id: "less-adv", group: "inferiority", belt: 3, title: "Inferiority with adve
 
 L({ id: "less-nv", group: "inferiority", belt: 2, title: "Inferiority with nouns and verbs", short: "less time, fewer books, I sleep less than you",
   intro: "With nouns, the word depends on the noun: [less] with uncountable nouns, [fewer] with plural nouns. With verbs, use verb + [less than], or a negative verb + [as much as].",
-  table: [["With", "Structure", "Example"],
-    ["uncountable noun", "less + noun + than", "I have less free time than you."],
-    ["plural noun", "fewer + noun + than", "We have fewer tests than last year."],
-    ["noun, negative verb", "not … as much / as many + noun + as", "I don't have as many books as you."],
-    ["verb", "verb + less than", "He works less than his brother."],
-    ["negative verb", "not + verb + as much as", "He doesn't work as much as his brother."]],
+  pattern: { key: {"k": "less / fewer / not … as much", "w": "noun or verb", "l": "than / as"},
+    rows: [
+      ["uncountable noun", "{k:less} {w:noun} {l:than}", "I have {k:less} {w:free time} {l:than} you."],
+      ["plural noun", "{k:fewer} {w:noun} {l:than}", "We have {k:fewer} {w:tests} {l:than} last year."],
+      ["noun, negative verb", "{k:not} … {k:as much · as many} {w:noun} {l:as}", "I {k:don't} have {k:as many} {w:books} {l:as} you."],
+      ["verb", "{w:verb} {k:less} {l:than}", "He {w:works} {k:less} {l:than} his brother."],
+      ["negative verb", "{k:not} {w:verb} {k:as much} {l:as}", "He {k:doesn't} {w:work} {k:as much} {l:as} his brother."]] },
   form: [
     "In everyday speech many people say less with plural nouns (less people), but [fewer] is the correct form in writing and in exams.",
     "Less goes after the verb: ~~I less study~~ → I study [less]."
@@ -347,9 +363,15 @@ L({ id: "less-nv", group: "inferiority", belt: 2, title: "Inferiority with nouns
 /* ============================== 4. SUPERLATIVE ============================== */
 L({ id: "most-adj", group: "superlative", belt: 2, title: "The superlative with adjectives", short: "the tallest, the most expensive, the least, one of the best",
   intro: "The superlative compares one person or thing with all the others in a group. It follows the rules of the comparative: short adjectives take [the … -est], long adjectives take [the most]. For the lowest degree, use [the least].",
-  table: [["Adjective", "Comparative", "Superlative"],
-    ["cheap", "cheaper", "the cheapest"], ["nice", "nicer", "the nicest"], ["big", "bigger", "the biggest"], ["happy", "happier", "the happiest"],
-    ["expensive", "more expensive", "the most expensive"], ["good", "better", "the best"], ["bad", "worse", "the worst"], ["far", "further", "the furthest"]],
+  pattern: { key: {"k": "the -est / the most / the least", "w": "adjective", "l": "in / of"},
+    rows: [
+      ["one syllable", "{k:the} {w:adjective}{k:-est} {l:in · of}", "Everest is {k:the} {w:high}{k:est} mountain {l:in} the world."],
+      ["ending in -e", "{k:the} {w:adjective}{k:-st}", "It's {k:the} {w:nice}{k:st} café {l:in} town."],
+      ["one vowel + one consonant", "{k:the} {w:adjective}{k:double consonant + -est}", "It's {k:the} {w:big}{k:gest} city {l:in} Italy."],
+      ["two syllables in -y", "{k:the} {w:adjective}{k:y → -iest}", "She's {k:the} {w:happ}{k:iest} person {l:in} our family."],
+      ["two or more syllables", "{k:the most} {w:adjective}", "It's {k:the most} {w:expensive} phone {l:in} the shop."],
+      ["irregular", "{k:the best · the worst · the furthest}", "Monday is {k:the worst} day {l:of} the week."],
+      ["the lowest degree", "{k:the least} {w:adjective}", "It's {k:the least} {w:expensive} hotel {l:in} the area."]] },
   form: [
     "Superlatives normally take [the]: ~~He's tallest boy~~ → He's [the tallest] boy. After a possessive there is no the: [my best] friend, [its longest] river.",
     "The same exceptions as the comparative: [the most tired], [the most crowded], [the most fun]; quiet, simple, clever and narrow accept both forms (the quietest or the most quiet).",
@@ -382,9 +404,11 @@ L({ id: "most-adj", group: "superlative", belt: 2, title: "The superlative with 
 
 L({ id: "most-adv", group: "superlative", belt: 3, title: "The superlative with adverbs", short: "the fastest, the most carefully, the best",
   intro: "Adverbs have superlatives too, to compare one person's action with everybody else's. The rules are the ones you already know: [the -est] for adverbs like fast and hard, [the most] for -ly adverbs, and the irregular forms [the best], [the worst], [the furthest].",
-  table: [["Adverb", "Comparative", "Superlative"],
-    ["fast", "faster", "the fastest"], ["hard", "harder", "the hardest"], ["early", "earlier", "the earliest"],
-    ["carefully", "more carefully", "the most carefully"], ["well", "better", "the best"], ["badly", "worse", "the worst"], ["far", "further", "the furthest"]],
+  pattern: { key: {"k": "the -est / the most", "w": "adverb", "x": "verb"},
+    rows: [
+      ["same form as the adjective", "{x:verb} {k:the} {w:adverb}{k:-est}", "Who {x:runs} {k:the} {w:fast}{k:est}?"],
+      ["-ly adverb", "{x:verb} {k:the most} {w:adverb}", "She {x:drives} {k:the most} {w:carefully}."],
+      ["irregular", "{x:verb} {k:the best · the worst · the furthest}", "Who {x:sings} {k:the best}?"]] },
   form: [
     "The superlative adverb goes after the verb, or after the object: Who runs [the fastest]? · Who speaks English [the best]?",
     "After a verb, informal English often leaves out the: Who runs [fastest]?",
@@ -404,10 +428,11 @@ L({ id: "most-adv", group: "superlative", belt: 3, title: "The superlative with 
 
 L({ id: "most-nv", group: "superlative", belt: 3, title: "The superlative with nouns and verbs", short: "the most money, the fewest mistakes, I like it the most",
   intro: "To say who has the largest or the smallest amount of something, or who does something the most, use [the most], [the least] and [the fewest] directly, with a noun or after a verb.",
-  table: [["With", "Largest amount", "Smallest amount"],
-    ["uncountable noun", "the most money", "the least money"],
-    ["plural noun", "the most friends", "the fewest friends"],
-    ["verb", "I sleep the most", "I sleep the least"]],
+  pattern: { key: {"k": "the most / the least / the fewest", "w": "noun or verb"},
+    rows: [
+      ["uncountable noun", "{k:the most · the least} {w:noun}", "Who has {k:the most} {w:money}?"],
+      ["plural noun", "{k:the most · the fewest} {w:noun}", "Marco made {k:the fewest} {w:mistakes}."],
+      ["verb", "{w:verb} {k:the most · the least}", "Who {w:sleeps} {k:the most}?"]] },
   form: [
     "As with less and fewer: [the least] + uncountable noun, [the fewest] + plural noun.",
     "With a verb, the most goes after the verb and its object: I like this song [the most]. With like, [best] is also very common: Which season do you like [best]?"
@@ -427,16 +452,16 @@ L({ id: "most-nv", group: "superlative", belt: 3, title: "The superlative with n
 /* ============================== 5. GOING FURTHER ============================== */
 L({ id: "how-much", group: "further", belt: 3, title: "How big is the difference?", short: "much bigger, a bit cheaper, even better, twice as big, by far the best",
   intro: "The basic structures say that there is a difference; these words say how big it is. They go in front of a comparative, of as … as or of a superlative.",
-  table: [["Meaning", "Form", "Example"],
-    ["a big difference", "much / far / a lot + comparative", "It's much colder today."],
-    ["a small difference", "a bit / a little / slightly + comparative", "It's a bit warmer today."],
-    ["even more", "even + comparative", "The second test was even harder."],
-    ["exactly equal", "just as … as", "She's just as clever as her sister."],
-    ["almost equal", "nearly / almost as … as", "He's nearly as tall as his dad."],
-    ["far from equal", "not nearly / nowhere near as … as", "The film isn't nearly as good as the book."],
-    ["multiplied", "twice / three times as … as", "Their house is twice as big as ours."],
-    ["clearly the first", "by far + superlative", "She's by far the best player."],
-    ["a position", "the second / third … + superlative", "Turin is the fourth biggest city in Italy."]],
+  pattern: { key: {"k": "how big the difference is", "w": "comparative, as … as, superlative"},
+    rows: [
+      ["a big difference", "{k:much · far · a lot} {w:comparative}", "It's {k:much} {w:colder} today."],
+      ["a small difference", "{k:a bit · a little · slightly} {w:comparative}", "It's {k:a bit} {w:warmer} today."],
+      ["even more", "{k:even} {w:comparative}", "The second test was {k:even} {w:harder}."],
+      ["equal, almost equal", "{k:just · nearly · almost} {w:as … as}", "He's {k:nearly} {w:as tall as} his dad."],
+      ["far from equal", "{k:not nearly · nowhere near} {w:as … as}", "The film is {k:nowhere near} {w:as good as} the book."],
+      ["multiplied", "{k:twice · three times} {w:as … as}", "Their house is {k:twice} {w:as big as} ours."],
+      ["clearly the first", "{k:by far} {w:superlative}", "She's {k:by far} {w:the best} player."],
+      ["a position", "{k:the second · the third …} {w:superlative}", "Turin is {k:the fourth} {w:biggest} city in Italy."]] },
   form: [
     "Never very + comparative: ~~very bigger~~ → [much bigger].",
     "With more + noun: [much more] + uncountable noun, [many more] + plural noun: much more money, many more people.",
@@ -462,12 +487,13 @@ L({ id: "how-much", group: "further", belt: 3, title: "How big is the difference
 
 L({ id: "change", group: "further", belt: 3, title: "More and more, the more … the better", short: "colder and colder, the more you read, the more you learn",
   intro: "Two structures describe change. A comparative repeated with [and] says that something keeps changing; [the + comparative …, the + comparative …] says that two things change together.",
-  table: [["Meaning", "Form", "Example"],
-    ["a continuous change, short adjective", "-er and -er", "It's getting colder and colder."],
-    ["a continuous change, long adjective", "more and more + adjective", "Phones are more and more expensive."],
-    ["a continuous change, noun or verb", "more and more · less and less · fewer and fewer", "More and more people work from home."],
-    ["two changes together", "the + comparative …, the + comparative …", "The more you practise, the better you get."],
-    ["the short form", "the + comparative, the better", "The sooner, the better."]],
+  pattern: { key: {"k": "repetition or link", "w": "comparative"},
+    rows: [
+      ["short adjective", "{w:comparative} {k:and} {w:comparative}", "It's getting {w:colder} {k:and} {w:colder}."],
+      ["long adjective", "{k:more and more} {w:adjective}", "Phones are {k:more and more} {w:expensive}."],
+      ["noun or verb", "{k:more and more · less and less · fewer and fewer}", "{k:More and more} people work from home."],
+      ["two changes together", "{k:the} {w:comparative} …, {k:the} {w:comparative} …", "{k:The} {w:more} you practise, {k:the} {w:better} you get."],
+      ["the short form", "{k:the} {w:comparative}, {k:the} {w:better}", "{k:The} {w:sooner}, {k:the} {w:better}."]] },
   form: [
     "With a long adjective, repeat only more: ~~more expensive and more expensive~~ → [more and more expensive].",
     "Both halves need the: ~~More you study, more you learn~~ → [The more] you study, [the more] you learn.",
