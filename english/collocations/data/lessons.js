@@ -25,6 +25,12 @@ const L = x => GL.lessons.push(x);
 /* ============================== COLLOCATIONS ============================== */
 L({ id: "make-do", group: "collocations", belt: 3, title: "Make or do?", short: "Make a mistake, do your homework",
   intro: "Italian uses ‘fare’ for both, but English chooses between [make] and [do]. As a general rule, [make] is for creating or producing something; [do] is for activities, jobs and tasks. Many combinations simply have to be learnt.",
+  pattern: { key: {"k": "verb", "w": "noun"},
+    rows: [
+      ["creating, producing, causing", "{k:make} {w:noun}", "{k:make} {w:a cake} · {k:make} {w:a noise}"],
+      ["talking and plans", "{k:make} {w:a call · a promise · plans}", "{k:make} {w:a decision}"],
+      ["activities, jobs, tasks", "{k:do} {w:noun}", "{k:do} {w:homework} · {k:do} {w:the shopping}"],
+      ["general actions", "{k:do} {w:something · your best · a favour}", "{k:do} {w:your best}"]] },
   form: [
     "[make] = create, produce, cause: [make] a cake, [make] a noise, [make] a mess, [make] a decision, [make] a mistake, [make] money, [make] friends.",
     "[make] + talking: [make] a phone call, [make] a complaint, [make] a suggestion, [make] an excuse, [make] a promise, [make] a joke.",
@@ -65,6 +71,13 @@ L({ id: "make-do", group: "collocations", belt: 3, title: "Make or do?", short: 
 
 L({ id: "have-take", group: "collocations", belt: 3, title: "Have, take, get, go", short: "Have a shower, take a photo, get lost, go wrong",
   intro: "These four verbs form hundreds of common collocations. Italian often uses a different verb (fare, prendere, avere), so it is worth learning them in groups.",
+  pattern: { key: {"k": "verb", "w": "what follows"},
+    rows: [
+      ["meals, experiences", "{k:have} {w:breakfast · a good time · a rest}", "{k:have} {w:a good time}"],
+      ["actions, time, transport", "{k:take} {w:a photo · a bus · two hours}", "{k:take} {w:a photo}"],
+      ["change of state", "{k:get} {w:adjective · past participle}", "{k:get} {w:lost} · {k:get} {w:married}"],
+      ["receive, arrive", "{k:get} {w:a message · a job · home}", "{k:get} {w:home}"],
+      ["change, often negative", "{k:go} {w:wrong · bad · crazy}", "{k:go} {w:wrong}"]] },
   form: [
     "[have] + meals and drinks: [have] breakfast / lunch / a coffee. [have] + experiences: [have] a good time, [have] a party, [have] a rest, [have] an argument, [have] a look.",
     "[take] + time and transport: [take] a bus / taxi, it [takes] two hours. [take] + actions: [take] a photo, [take] notes, [take] an exam, [take] a break, [take] care, [take] part in (partecipare a).",
@@ -103,6 +116,12 @@ L({ id: "have-take", group: "collocations", belt: 3, title: "Have, take, get, go
 
 L({ id: "prep-phrases", group: "collocations", belt: 3, title: "Prepositional phrases", short: "On time, in time, by mistake, on purpose",
   intro: "Some expressions with a preposition are fixed: you can't change the preposition, and it is often different from Italian.",
+  pattern: { key: {"k": "preposition", "w": "noun"},
+    rows: [
+      ["time", "{k:on · in · at} {w:time · the end · first}", "{k:on} {w:time} · {k:in} {w:time} · {k:at} {w:first}"],
+      ["intentions", "{k:by} {w:mistake · chance} · {k:on} {w:purpose}", "He broke it {k:on} {w:purpose}!"],
+      ["state", "{k:in} {w:a hurry · danger · love}", "I'm {k:in} {w:a hurry}."],
+      ["not working, not available", "{k:out of} {w:order · date · stock}", "The lift is {k:out of} {w:order}."]] },
   form: [
     "[on time] (puntuale) · [in time] (in tempo, prima che sia tardi) · [at the last minute].",
     "[by mistake] (per errore) · [on purpose] (apposta) · [by chance] (per caso) · [by heart] (a memoria).",
@@ -144,6 +163,12 @@ L({ id: "prep-phrases", group: "collocations", belt: 3, title: "Prepositional ph
 
 L({ id: "adj-noun", group: "collocations", belt: 4, title: "Adjective + noun collocations", short: "Heavy rain, strong coffee, high price",
   intro: "English adjectives combine with nouns in fixed ways: we say [heavy rain], not ~~strong rain~~, and [strong coffee], not ~~heavy coffee~~. Translating word by word from Italian often gives the wrong adjective.",
+  pattern: { key: {"k": "adjective", "w": "noun"},
+    rows: [
+      ["weather", "{k:heavy · strong · thick} {w:rain · wind · fog}", "{k:heavy} {w:rain} · {k:thick} {w:fog}"],
+      ["food and drink", "{k:strong · weak · stale} {w:coffee · tea · bread}", "{k:strong} {w:coffee}"],
+      ["amount, price, habits", "{k:high · low · heavy} {w:price · salary · smoker}", "a {k:high} {w:price}"],
+      ["people and ideas", "{k:close · serious · deep} {w:friend · problem · sleep}", "a {k:close} {w:friend}"]] },
   form: [
     "Weather: [heavy] rain / snow / traffic, [strong] wind, [thick] fog (nebbia fitta), [bright] sunshine, [light] rain.",
     "Food and drink: [strong] coffee / tea, [weak] tea, [fresh] bread, [stale] bread (raffermo), [heavy] meal (pasto pesante), [light] snack.",
@@ -184,6 +209,13 @@ L({ id: "adj-noun", group: "collocations", belt: 4, title: "Adjective + noun col
 
 L({ id: "verb-noun", group: "collocations", belt: 4, title: "Verb + noun collocations", short: "Pay attention, keep a promise, save time",
   intro: "Many nouns go with one particular verb. In Italian we ‘fare’ attention or ‘mantenere’ a promise; in English we [pay] attention and [keep] a promise.",
+  pattern: { key: {"k": "verb", "w": "noun"},
+    rows: [
+      ["pay", "{k:pay} {w:attention · a visit · the bill}", "{k:Pay} {w:attention}!"],
+      ["keep, break", "{k:keep · break} {w:a promise · a secret · the law}", "{k:keep} {w:a promise}"],
+      ["tell, say", "{k:tell} {w:the truth · a lie} · {k:say} {w:hello · sorry}", "{k:tell} {w:the truth}"],
+      ["catch, lose", "{k:catch} {w:a cold · a bus} · {k:lose} {w:your temper}", "{k:catch} {w:a cold}"],
+      ["save, spend, waste", "{k:save · spend · waste} {w:time · money}", "{k:save} {w:time}"]] },
   form: [
     "[pay]: attention (fare attenzione), a visit, a compliment, the bill.",
     "[keep]: a promise (mantenere), a secret, calm, an eye on (tenere d'occhio), in touch (restare in contatto).",
@@ -226,6 +258,13 @@ L({ id: "verb-noun", group: "collocations", belt: 4, title: "Verb + noun colloca
 /* ============================== FALSE FRIENDS ============================== */
 L({ id: "false-1", group: "false-friends", belt: 3, title: "False friends (1)", short: "Actually, eventually, library, sensible",
   intro: "False friends are English words that look like Italian words but mean something different. They cause some of the most common mistakes of Italian speakers.",
+  pattern: { key: {"k": "English word", "w": "what it means", "l": "the Italian look-alike"},
+    rows: [
+      ["actually", "{k:actually} = {w:in realtà} · {l:attualmente} = currently", "{k:Actually}, I'm not tired."],
+      ["eventually", "{k:eventually} = {w:alla fine} · {l:eventualmente} = if necessary", "{k:Eventually} we found it."],
+      ["library", "{k:library} = {w:biblioteca} · {l:libreria} = bookshop", "I study at the {k:library}."],
+      ["sensible", "{k:sensible} = {w:assennato} · {l:sensibile} = sensitive", "That's a {k:sensible} idea."],
+      ["pretend", "{k:pretend} = {w:fingere} · {l:pretendere} = expect", "He {k:pretended} to be ill."]] },
   form: [
     "[actually] = in realtà (NOT attualmente = [currently / at the moment]).",
     "[eventually] = alla fine, prima o poi (NOT eventualmente = [if necessary / possibly]).",
@@ -266,6 +305,13 @@ L({ id: "false-1", group: "false-friends", belt: 3, title: "False friends (1)", 
 
 L({ id: "false-2", group: "false-friends", belt: 4, title: "False friends (2)", short: "Attend, assist, fabric, comprehensive",
   intro: "More false friends, a little less frequent but just as dangerous in writing and in exams.",
+  pattern: { key: {"k": "English word", "w": "what it means", "l": "the Italian look-alike"},
+    rows: [
+      ["attend", "{k:attend} = {w:frequentare} · {l:attendere} = wait for", "I {k:attend} a music school."],
+      ["assist", "{k:assist} = {w:aiutare} · {l:assistere a} = watch", "Can I {k:assist} you?"],
+      ["sympathetic", "{k:sympathetic} = {w:comprensivo} · {l:simpatico} = nice", "She was very {k:sympathetic}."],
+      ["rumour", "{k:rumour} = {w:diceria} · {l:rumore} = noise", "It's only a {k:rumour}."],
+      ["novel", "{k:novel} = {w:romanzo} · {l:novella} = short story", "I'm reading a {k:novel}."]] },
   form: [
     "[attend] = frequentare, partecipare (NOT attendere = [wait for]).",
     "[assist] = aiutare (NOT assistere a = [watch / witness / attend]).",
@@ -310,6 +356,13 @@ L({ id: "false-2", group: "false-friends", belt: 4, title: "False friends (2)", 
 /* ============================== IDIOMS ============================== */
 L({ id: "idioms-1", group: "idioms", belt: 4, title: "Everyday idioms", short: "Piece of cake, break the ice, under the weather",
   intro: "Idioms are expressions whose meaning is different from the meaning of the single words. These are among the most frequent in everyday conversation.",
+  pattern: { key: {"k": "idiom", "w": "meaning"},
+    rows: [
+      ["easy", "{k:a piece of cake} = {w:very easy}", "The test was {k:a piece of cake}."],
+      ["people", "{k:break the ice} = {w:start talking}", "A joke helps to {k:break the ice}."],
+      ["health", "{k:under the weather} = {w:a bit ill}", "I'm feeling {k:under the weather}."],
+      ["money", "{k:cost an arm and a leg} = {w:very expensive}", "That car {k:cost an arm and a leg}."],
+      ["time", "{k:once in a blue moon} = {w:very rarely}", "We go out {k:once in a blue moon}."]] },
   form: [
     "[a piece of cake] = very easy · [it's not my cup of tea] = I don't like it much.",
     "[break the ice] = start a conversation in a new situation · [get on like a house on fire] = get on very well.",
@@ -350,6 +403,13 @@ L({ id: "idioms-1", group: "idioms", belt: 4, title: "Everyday idioms", short: "
 
 L({ id: "idioms-2", group: "idioms", belt: 5, title: "Idioms for opinions, work and feelings", short: "Sit on the fence, the last straw, over the moon",
   intro: "These idioms are common in the media, at work and in discussions, and they are useful at C1 level in speaking and writing.",
+  pattern: { key: {"k": "idiom", "w": "meaning"},
+    rows: [
+      ["opinions", "{k:sit on the fence} = {w:not take sides}", "You can't {k:sit on the fence} forever."],
+      ["problems", "{k:the last straw} = {w:the final problem}", "That was {k:the last straw}."],
+      ["work", "{k:go the extra mile} = {w:make an extra effort}", "She always {k:goes the extra mile}."],
+      ["feelings", "{k:over the moon} = {w:extremely happy}", "I was {k:over the moon}."],
+      ["decisions", "{k:get cold feet} = {w:become too nervous}", "He {k:got cold feet} before the wedding."]] },
   form: [
     "Opinions: [sit on the fence] (non prendere posizione), [see eye to eye] (essere d'accordo), [the bottom line] (il punto fondamentale), [play devil's advocate].",
     "Problems: [the last straw] (la goccia che fa traboccare il vaso), [a blessing in disguise] (non tutto il male vien per nuocere), [the tip of the iceberg], [in hot water] (nei guai).",

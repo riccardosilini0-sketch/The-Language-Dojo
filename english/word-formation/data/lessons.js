@@ -22,14 +22,19 @@ const L = x => GL.lessons.push(x);
 /* ============================== THE BASICS ============================== */
 L({ id: "how", group: "basics", belt: 3, title: "How word formation works", short: "Word classes, affixes and a method for Part 3",
   intro: "Most English words belong to a [family]: success, succeed, successful, successfully, unsuccessful. A [suffix] at the end usually changes the [word class] (verb → noun, adjective → adverb); a [prefix] at the beginning changes the [meaning] (happy → unhappy) but not the class. In Cambridge Use of English, Part 3, you read a sentence or a text, look at the word in CAPITALS and write the form that fits the gap.",
+  pattern: { key: {"w": "base word", "k": "suffix or prefix"},
+    rows: [
+      ["a suffix changes the word class", "{w:base}{k:suffix}", "{w:decis}{k:ion} · {w:decis}{k:ive} · {w:decisive}{k:ly}"],
+      ["a prefix changes the meaning", "{k:prefix}{w:base}", "{k:un}{w:usual} · {k:re}{w:write}"],
+      ["two or more changes", "{k:prefix}{w:base}{k:suffix}{k:suffix}", "{k:un}{w:fortun}{k:ate}{k:ly}"],
+      ["after a / the / my, after an adjective", "→ {k:noun}", "It was a difficult {w:decis}{k:ion}."],
+      ["after be, look, before a noun", "→ {k:adjective}", "a {w:danger}{k:ous} road"],
+      ["after a verb, before an adjective", "→ {k:adverb}", "He drove {w:careful}{k:ly}."]] },
   form: [
-    "[Suffix] = ending that usually changes the word class: [decide] (verb) → [decision] (noun) → [decisive] (adjective) → [decisively] (adverb).",
-    "[Prefix] = beginning that changes the meaning: [usual] → [unusual], [write] → [rewrite], [understand] → [misunderstand]. The word class stays the same.",
     "Many answers need [two or more changes]: fortune → fortunate → [unfortunately] (prefix + suffix + suffix).",
     "Spelling can change inside the word: [high → height], [choose → choice], [long → length], [explain → explanation], [pronounce → pronunciation].",
     "Look at the [grammar around the gap] first: what comes before and after tells you the word class, then the meaning tells you whether you need a negative or a plural."
   ],
-  table: [["Gap position", "Word class needed", "Example"], ["after a / an / the / my / this", "noun", "It was a difficult [decision]."], ["after an adjective", "noun", "She showed great [patience]."], ["after be, seem, look, become", "adjective", "The film was really [enjoyable]."], ["before a noun", "adjective", "a [dangerous] road"], ["after a verb or at the end of a clause", "adverb", "He drove [carefully]."], ["before an adjective or a participle", "adverb", "an [extremely] [well]-paid job"], ["after to / modal verb", "verb", "We need to [modernise] the office."]],
   uses: [
     ["Step 1 · Find the word class", "Read the whole sentence. Decide what the gap needs: noun, verb, adjective or adverb. Articles, determiners and adjectives point to a noun; be and linking verbs point to an adjective; a verb before the gap often needs an adverb after it.", [["The [arrival] of the train was delayed. (ARRIVE)", "L'arrivo del treno è stato ritardato."], ["She answered [calmly]. (CALM)", "Ha risposto con calma."]]],
     ["Step 2 · Positive or negative?", "Check the meaning of the whole sentence. Words like but, although, never, unfortunately or a complaint in the context often tell you that you need a negative prefix.", [["The instructions were so [unclear] that nobody understood them. (CLEAR)", "Le istruzioni erano così poco chiare che nessuno le capiva."]]],
@@ -52,6 +57,13 @@ L({ id: "how", group: "basics", belt: 3, title: "How word formation works", shor
 /* ============================== SUFFIXES ============================== */
 L({ id: "nouns", group: "suffixes", belt: 3, title: "Suffixes that form nouns", short: "-tion, -ment, -ness, -ity, -ance, -er, -ist, -hood, -ship",
   intro: "Noun suffixes turn verbs and adjectives into nouns. Some form [abstract nouns] – ideas, states, qualities and processes (decide → [decision], happy → [happiness]); others form [agent nouns] – the person or thing that does something (teach → [teacher], art → [artist]).",
+  pattern: { key: {"w": "base word", "k": "noun suffix"},
+    rows: [
+      ["verb → abstract noun", "{w:verb}{k:-tion · -ment · -ance · -al}", "{w:develop}{k:ment} · {w:arriv}{k:al}"],
+      ["adjective → abstract noun", "{w:adjective}{k:-ness · -ity · -ce · -th}", "{w:kind}{k:ness} · {w:popular}{k:ity}"],
+      ["state, relationship, period", "{w:noun}{k:-hood · -ship · -dom · -ism}", "{w:child}{k:hood} · {w:friend}{k:ship}"],
+      ["people who do something", "{w:verb · noun}{k:-er · -or · -ist · -ian · -ant}", "{w:teach}{k:er} · {w:music}{k:ian}"],
+      ["the person who receives", "{w:verb}{k:-ee}", "{w:employ}{k:ee}"]] },
   form: [
     "Verb → abstract noun: [-tion / -sion / -ation] (inform → information, decide → decision), [-ment] (develop → development), [-ance / -ence] (appear → appearance, prefer → preference), [-al] (arrive → arrival, refuse → refusal), [-ure] (fail → failure).",
     "Adjective → abstract noun: [-ness] (kind → kindness), [-ity] (possible → possibility, popular → popularity), [-ce / -cy] (important → importance, fluent → fluency), [-th] (warm → warmth, strong → strength).",
@@ -59,7 +71,6 @@ L({ id: "nouns", group: "suffixes", belt: 3, title: "Suffixes that form nouns", 
     "Agent nouns (people and things): [-er] (teach → teacher, open → opener), [-or] (act → actor, invent → inventor), [-ist] (art → artist, science → scientist), [-ant / -ent] (assist → assistant, reside → resident), [-ian] (music → musician, library → librarian), [-ee] (employ → employee, the person who is employed).",
     "Spelling: drop a final -e before a vowel (create → creation); y → i (happy → happiness, ready → readiness); some stems change (explain → explanation, pronounce → pronunciation, maintain → maintenance, deep → depth, long → length, high → height, choose → choice, lose → loss, die → death)."
   ],
-  table: [["Suffix", "Base", "Noun", "Type"], ["-tion / -sion / -ation", "inform, decide, imagine", "[information], [decision], [imagination]", "action, process"], ["-ment", "develop, achieve, enjoy", "[development], [achievement], [enjoyment]", "action, result"], ["-ness", "kind, aware, weak", "[kindness], [awareness], [weakness]", "quality, state"], ["-ity", "able, curious, generous", "[ability], [curiosity], [generosity]", "quality"], ["-ance / -ence", "perform, patient, depend", "[performance], [patience], [dependence]", "action, quality"], ["-er / -or", "drive, visit, direct", "[driver], [visitor], [director]", "agent"], ["-ist / -ian", "journal, piano, politics", "[journalist], [pianist], [politician]", "agent: profession"], ["-ee / -ant", "employ, interview, apply", "[employee], [interviewee], [applicant]", "person affected / agent"], ["-hood / -ship / -dom", "child, leader, wise", "[childhood], [leadership], [wisdom]", "state, period, relation"]],
   uses: [
     ["Actions and processes: -tion, -ment, -al, -ance", "These suffixes name the action of the verb or its result.", [["The [construction] of the bridge took four years.", "La costruzione del ponte ha richiesto quattro anni."], ["We celebrated the [achievement] of our goals.", "Abbiamo festeggiato il raggiungimento dei nostri obiettivi."], ["His [refusal] to help surprised everyone.", "Il suo rifiuto di aiutare ha sorpreso tutti."]]],
     ["Qualities and states: -ness, -ity, -ence, -th", "From adjectives we form the name of the quality. -ity is common with Latin adjectives ending in -able, -al, -ous, -ive (able → ability, real → reality, curious → curiosity, active → activity).", [["Thank you for your [kindness].", "Grazie per la tua gentilezza."], ["The [popularity] of e-bikes is growing.", "La popolarità delle bici elettriche è in crescita."], ["Check the [length] and the [width] of the table.", "Controlla la lunghezza e la larghezza del tavolo."]]],
@@ -81,6 +92,13 @@ L({ id: "nouns", group: "suffixes", belt: 3, title: "Suffixes that form nouns", 
 
 L({ id: "adjectives", group: "suffixes", belt: 3, title: "Suffixes that form adjectives", short: "-able, -al, -ful, -less, -ous, -ive, -ic, -y, -ed and -ing",
   intro: "Adjective suffixes turn nouns and verbs into adjectives. Some have a clear meaning: [-able] = can be done (washable), [-ful] = with (useful), [-less] = without (useless). Others simply mark the word class: [-al, -ous, -ive, -ic, -y].",
+  pattern: { key: {"w": "base word", "k": "adjective suffix"},
+    rows: [
+      ["that can be done", "{w:verb}{k:-able · -ible}", "{w:wash}{k:able} · {w:access}{k:ible}"],
+      ["with, without", "{w:noun}{k:-ful · -less}", "{w:care}{k:ful} · {w:care}{k:less}"],
+      ["having the quality of", "{w:noun}{k:-ous · -al · -ic · -y}", "{w:danger}{k:ous} · {w:rain}{k:y}"],
+      ["having the tendency", "{w:verb}{k:-ive}", "{w:creat}{k:ive}"],
+      ["feeling, cause", "{w:verb}{k:-ed · -ing}", "{w:bor}{k:ed} · {w:bor}{k:ing}"]] },
   form: [
     "Noun → adjective: [-al] (nation → national, music → musical), [-ous] (danger → dangerous, fame → famous), [-ful / -less] (care → careful / careless), [-ic] (artist → artistic, economy → economic), [-y] (rain → rainy, health → healthy), [-ish] (child → childish), [-ly] (friend → friendly, cost → costly).",
     "Verb → adjective: [-able / -ible] (enjoy → enjoyable, access → accessible), [-ive] (attract → attractive, create → creative), [-ent / -ant] (depend → dependent, please → pleasant).",
@@ -88,7 +106,6 @@ L({ id: "adjectives", group: "suffixes", belt: 3, title: "Suffixes that form adj
     "Spelling: drop -e before -able / -ous / -ive (use → usable, fame → famous, create → creative) but keep it after soft c / g (notice → noticeable, change → changeable); y → i (beauty → beautiful, luxury → luxurious); some stems change (space → spacious, vary → various, science → scientific, energy → energetic, sense → sensible / sensitive).",
     "-ful has one l: [careful], [beautiful], [successful]."
   ],
-  table: [["Suffix", "Meaning", "Examples"], ["-able / -ible", "that can be …", "[washable], [reliable], [visible], [flexible]"], ["-ful", "with, full of", "[helpful], [painful], [successful]"], ["-less", "without", "[helpless], [painless], [pointless]"], ["-ous / -ious", "having the quality of", "[dangerous], [ambitious], [mysterious]"], ["-al / -ial", "related to", "[cultural], [financial], [essential]"], ["-ive / -ative", "having the tendency", "[creative], [talkative], [protective]"], ["-ic / -ical", "related to", "[historic], [historical], [economic], [economical]"], ["-y", "with, like", "[cloudy], [salty], [risky]"], ["-ed / -ing", "feeling / cause", "[interested] / [interesting], [tired] / [tiring]"]],
   uses: [
     ["-able / -ible: possibility", "That can be done. -able is the productive form (we add it to new verbs); -ible comes with Latin roots: visible, possible, flexible, responsible, terrible, edible.", [["This jacket is [washable] at 30 degrees.", "Questa giacca è lavabile a 30 gradi."], ["The museum is [accessible] to wheelchair users.", "Il museo è accessibile alle persone in sedia a rotelle."]]],
     ["-ful and -less: with and without", "Many pairs exist (useful / useless, careful / careless, harmful / harmless), but not all: we say [priceless] (extremely valuable), [worthless] (with no value) and [valuable].", [["Thanks, that's very [useful].", "Grazie, è molto utile."], ["It's [pointless] to argue with him.", "È inutile discutere con lui."], ["The painting is [priceless].", "Il quadro non ha prezzo."]]],
@@ -110,6 +127,13 @@ L({ id: "adjectives", group: "suffixes", belt: 3, title: "Suffixes that form adj
 
 L({ id: "verbs", group: "suffixes", belt: 4, title: "Suffixes that form verbs", short: "-ise / -ize, -ify, -ate, -en and the prefix en-",
   intro: "A few suffixes turn nouns and adjectives into verbs meaning [make or become]: modern → [modernise] (make modern), simple → [simplify] (make simple), wide → [widen] (make or become wider). The prefix [en-] / [em-] does the same job at the beginning of the word: rich → [enrich], power → [empower].",
+  pattern: { key: {"w": "base word", "k": "verb suffix or prefix"},
+    rows: [
+      ["make, do, become", "{w:adjective · noun}{k:-ise · -ize}", "{w:modern}{k:ise}"],
+      ["make", "{w:adjective · noun}{k:-ify}", "{w:simpl}{k:ify}"],
+      ["make, cause", "{w:adjective · noun}{k:-ate}", "{w:motiv}{k:ate}"],
+      ["make or become", "{w:adjective · noun}{k:-en}", "{w:wid}{k:en} · {w:strength}{k:en}"],
+      ["make, put into", "{k:en- · em-}{w:base}", "{k:en}{w:courage} · {k:em}{w:power}"]] },
   form: [
     "[-ise / -ize]: modern → modernise, real → realise, critic → criticise, organ → organise, summary → summarise, apology → apologise. British English uses both spellings; American English uses -ize. Some verbs always take -ise: advertise, advise, compromise, exercise, surprise, supervise.",
     "[-ify]: simple → simplify, class → classify, pure → purify, note → notify, beauty → beautify, solid → solidify, just → justify.",
@@ -118,7 +142,6 @@ L({ id: "verbs", group: "suffixes", belt: 4, title: "Suffixes that form verbs", 
     "[en- / em-] at the beginning: able → enable, courage → encourage, large → enlarge, danger → endanger, rich → enrich, power → empower.",
     "Spelling: drop a final -y or -e before -ise / -ify (memory → memorise, apology → apologise, simple → simplify); clarify comes from clear, pacify from peace, glorify from glory."
   ],
-  table: [["Suffix / prefix", "Base", "Verb", "Meaning"], ["-ise / -ize", "modern, critic, memory", "[modernise], [criticise], [memorise]", "make, do, become"], ["-ify", "simple, clear, intense", "[simplify], [clarify], [intensify]", "make"], ["-ate", "active, motive, alien", "[activate], [motivate], [alienate]", "make, cause"], ["-en", "wide, short, strength", "[widen], [shorten], [strengthen]", "make or become"], ["en- / em-", "able, courage, power", "[enable], [encourage], [empower]", "make, put into"]],
   uses: [
     ["-ise / -ize", "The most productive verb suffix, used with nouns and adjectives. Both spellings are correct in British English; be consistent.", [["The government wants to [modernise] the railways.", "Il governo vuole modernizzare le ferrovie."], ["Can you [summarise] the article in 100 words?", "Puoi riassumere l'articolo in 100 parole?"]]],
     ["-ify", "Make something have a quality. The noun ends in -ification: simplify → simplification, classify → classification.", [["Let me [clarify] what I mean.", "Lascia che chiarisca che cosa intendo."], ["Please [notify] us of any changes.", "Vi preghiamo di comunicarci eventuali modifiche."]]],
@@ -139,17 +162,17 @@ L({ id: "verbs", group: "suffixes", belt: 4, title: "Suffixes that form verbs", 
 
 L({ id: "adverbs", group: "suffixes", belt: 3, title: "Adverbs with -ly", short: "Spelling rules, irregular adverbs and pairs like hard / hardly",
   intro: "Most adverbs of manner are formed with [adjective + -ly]: quick → [quickly], careful → [carefully]. Some adverbs are irregular (good → [well]), some have the same form as the adjective (fast, hard, late), and some pairs have different meanings (hard / [hardly], late / [lately]).",
+  pattern: { key: {"w": "adjective", "k": "adverb ending"},
+    rows: [
+      ["most adjectives", "{w:adjective}{k:-ly}", "{w:quiet}{k:ly} · {w:careful}{k:ly}"],
+      ["consonant + y", "{w:adjective}{k:y → -ily}", "{w:eas}{k:ily} · {w:luck}{k:ily}"],
+      ["ending in -le", "{w:adjective}{k:-le → -ly}", "{w:gent}{k:ly} · {w:probab}{k:ly}"],
+      ["ending in -ic", "{w:adjective}{k:-ically}", "{w:dramat}{k:ically}"],
+      ["drop the e, -ll", "{w:tru · whol · ful}{k:ly}", "{w:tru}{k:ly} · {w:ful}{k:ly}"],
+      ["irregular, no change, no adverb", "{w:good} → {k:well} · {k:fast · hard} · {k:in a friendly way}", "She sings {k:well}."]] },
   form: [
-    "Adjective + [-ly]: slow → slowly, sudden → suddenly, careful → carefully (two l: careful + ly).",
-    "-y → [-ily]: easy → easily, happy → happily, angry → angrily (but shy → shyly, dry → dryly).",
-    "-le → [-ly]: gentle → gently, simple → simply, possible → possibly, terrible → terribly, comfortable → comfortably.",
-    "-ic → [-ically]: basic → basically, dramatic → dramatically, scientific → scientifically (exception: public → publicly).",
-    "-e: keep the e (extreme → extremely, complete → completely, polite → politely) except true → [truly], due → [duly], whole → [wholly].",
-    "-ll → [-lly]: full → fully, dull → dully.",
-    "Irregular: good → [well]. Same form as the adjective: [fast], [hard], [late], [early], [straight], [high], [low], [daily], [monthly].",
     "Adjectives already ending in -ly (friendly, lovely, lonely, silly, likely) have no adverb: use [in a … way]: She spoke to me [in a friendly way]."
   ],
-  table: [["Adjective", "Adverb", "Rule"], ["quiet, careful", "[quietly], [carefully]", "+ -ly"], ["easy, lucky", "[easily], [luckily]", "y → ily"], ["gentle, probable", "[gently], [probably]", "-le → -ly"], ["dramatic, tragic", "[dramatically], [tragically]", "-ic → -ically"], ["true, whole", "[truly], [wholly]", "the e is dropped"], ["good", "[well]", "irregular"], ["fast, hard, late, early", "[fast], [hard], [late], [early]", "same form"], ["friendly, lonely", "[in a friendly way]", "no -ly adverb"]],
   uses: [
     ["Adverbs of manner", "They describe how something is done; they usually come after the verb or after the object.", [["She opened the door [quietly].", "Ha aperto la porta silenziosamente."], ["He speaks English [fluently].", "Parla inglese fluentemente."]]],
     ["Adverbs before adjectives and participles", "Adverbs of degree and comment modify adjectives, other adverbs and past participles.", [["The test was [surprisingly] easy.", "La verifica è stata sorprendentemente facile."], ["a [highly] [respected] scientist", "uno scienziato molto stimato"]]],
@@ -172,6 +195,13 @@ L({ id: "adverbs", group: "suffixes", belt: 3, title: "Adverbs with -ly", short:
 /* ============================== PREFIXES ============================== */
 L({ id: "negative", group: "prefixes", belt: 3, title: "Negative and privative prefixes", short: "un-, in- / im- / il- / ir-, dis-, non-, mis-, de-",
   intro: "Negative prefixes give a word the opposite or the missing meaning: happy → [unhappy], possible → [impossible], agree → [disagree]. Some have a special meaning: [mis-] = wrongly (misunderstand), [de-] = remove or reverse (defrost), [non-] = not (non-smoker).",
+  pattern: { key: {"k": "prefix", "w": "base word"},
+    rows: [
+      ["the most common", "{k:un-}{w:adjective · verb}", "{k:un}{w:happy} · {k:un}{w:lock}"],
+      ["Latin adjectives", "{k:in- · im- · il- · ir-}{w:adjective}", "{k:im}{w:possible} · {k:il}{w:legal}"],
+      ["not, opposite action", "{k:dis-}{w:base}", "{k:dis}{w:agree} · {k:dis}{w:honest}"],
+      ["wrongly", "{k:mis-}{w:verb}", "{k:mis}{w:understand}"],
+      ["not, remove, against", "{k:non- · de- · anti-}{w:base}", "{k:non}{w:-smoking} · {k:de}{w:frost}"]] },
   form: [
     "[un-] is the most common, with adjectives, adverbs and participles of English origin: unhappy, unusual, unfortunately, unexpected, unemployed; with verbs it means reverse: unlock, undo, unpack.",
     "[in-] with Latin adjectives: incorrect, inexpensive, independent, invisible, inaccurate, incapable.",
@@ -184,7 +214,6 @@ L({ id: "negative", group: "prefixes", belt: 3, title: "Negative and privative p
     "[de-] = remove, reverse, reduce: defrost, decode, deforestation, devalue; [anti-] = against: antisocial, antibiotic; [counter-] = opposite: counterproductive.",
     "The prefix is simply added: no letters are lost, so a double letter can appear: [unnecessary], [illegal], [irregular], [dissatisfied], [misspell]."
   ],
-  table: [["Prefix", "Meaning", "Examples"], ["un-", "not; reverse", "[unfair], [unlikely], [unlock], [undo]"], ["in-", "not", "[inaccurate], [incomplete], [insecure]"], ["im- (m, p)", "not", "[immature], [impractical], [impossible]"], ["il- (l)", "not", "[illegal], [illegible], [illogical]"], ["ir- (r)", "not", "[irrelevant], [irresistible], [irreversible]"], ["dis-", "not; opposite action", "[dishonest], [disobey], [disconnect]"], ["non-", "not", "[non-smoking], [non-profit], [non-verbal]"], ["mis-", "wrongly", "[misjudge], [misinterpret], [mispronounce]"], ["de-", "remove, reverse", "[defrost], [decentralise], [destabilise]"]],
   uses: [
     ["un-: the most frequent", "With English adjectives, adverbs and participles, and with verbs to reverse an action.", [["It was [unusually] cold for June.", "Faceva insolitamente freddo per giugno."], ["Can you [unlock] the door?", "Puoi aprire la porta (con la chiave)?"]]],
     ["in-, im-, il-, ir-", "One prefix with four forms: the first letter of the word decides (im- before m and p, il- before l, ir- before r, in- elsewhere). It is typical of words from Latin.", [["Driving without a licence is [illegal].", "Guidare senza patente è illegale."], ["This point is [irrelevant].", "Questo punto è irrilevante."], ["Don't be so [impatient]!", "Non essere così impaziente!"]]],
@@ -206,6 +235,13 @@ L({ id: "negative", group: "prefixes", belt: 3, title: "Negative and privative p
 
 L({ id: "degree", group: "prefixes", belt: 4, title: "Prefixes of degree, time, repetition and position", short: "re-, over-, under-, pre-, post-, sub-, inter-, co-, out-",
   intro: "These prefixes add an idea of [degree] (too much, not enough), [time] (before, after), [repetition] (again) or [position and relationship] (under, between, together): build → [rebuild], cook → [overcook], war → [post-war], national → [international].",
+  pattern: { key: {"k": "prefix", "w": "base word"},
+    rows: [
+      ["again", "{k:re-}{w:verb}", "{k:re}{w:build} · {k:re}{w:write}"],
+      ["too much, not enough", "{k:over- · under-}{w:base}", "{k:over}{w:cook} · {k:under}{w:paid}"],
+      ["before, after", "{k:pre- · post-}{w:base}", "{k:pre}{w:historic} · {k:post}{w:-war}"],
+      ["position and relationship", "{k:sub- · inter- · co-}{w:base}", "{k:inter}{w:national} · {k:co}{w:operate}"],
+      ["more than", "{k:out-}{w:verb}", "{k:out}{w:number}"]] },
   form: [
     "[re-] = again, back: rebuild, rewrite, reuse, reconsider, refill, renew.",
     "[over-] = too much, above: overcook, overestimate, overweight, overcrowded, oversleep.",
@@ -217,7 +253,6 @@ L({ id: "degree", group: "prefixes", belt: 4, title: "Prefixes of degree, time, 
     "Other useful prefixes: [multi-] (multinational), [mono-] (monolingual), [bi-] (bilingual), [semi-] (semi-final), [self-] (self-confident), [super-] (supermarket), [ex-] (ex-president), [trans-] (transatlantic).",
     "Hyphens: before a capital letter or a number (pre-1990, post-Brexit), to avoid two equal vowels (co-owner, re-enter, pre-exist) and with ex- and self- (ex-wife, self-aware)."
   ],
-  table: [["Prefix", "Meaning", "Examples"], ["re-", "again, back", "[redo], [replay], [rethink]"], ["over-", "too much", "[overreact], [overpriced], [overdue]"], ["under-", "not enough", "[underrated], [underused], [underdeveloped]"], ["pre- / post-", "before / after", "[preschool], [prearrange] / [postwar], [postgraduate]"], ["sub-", "under, part of", "[submarine], [subtitle], [subcommittee]"], ["inter-", "between", "[international], [interaction], [interdependent]"], ["co-", "together", "[coexist], [co-founder], [cooperation]"], ["out-", "more than", "[outnumber], [outweigh], [outlast]"]],
   uses: [
     ["re-: again", "Do something again, often in a new or better way. The noun keeps the prefix: reconstruction, reconsideration.", [["We had to [rewrite] the whole report.", "Abbiamo dovuto riscrivere tutta la relazione."], ["Plastic bottles can be [reused].", "Le bottiglie di plastica si possono riutilizzare."]]],
     ["over- and under-: too much, not enough", "They often come in pairs: overestimate / underestimate, overpaid / underpaid, overcooked / undercooked.", [["The train was [overcrowded].", "Il treno era sovraffollato."], ["Nurses are often [underpaid].", "Gli infermieri sono spesso sottopagati."], ["Don't [underestimate] the problem.", "Non sottovalutare il problema."]]],
