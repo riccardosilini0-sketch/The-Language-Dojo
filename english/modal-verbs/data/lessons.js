@@ -26,11 +26,14 @@ const L = x => GL.lessons.push(x);
 /* ============================== THE BASICS ============================== */
 L({ id: "basics", group: "basics", belt: 1, title: "What are modal verbs?", short: "The rules that all modal verbs share",
   intro: "Modal verbs (can, could, may, might, must, shall, should, will, would) are auxiliary verbs. They never stand alone with a meaning of their own: they combine with a main verb to show [how the speaker sees the action] – as possible, necessary, permitted, advisable or certain.",
+  pattern: { key: {"x": "subject", "k": "modal", "w": "base form"},
+    rows: [
+      ["affirmative", "{x:subject} {k:modal} {w:base form}", "{x:She} {k:can} {w:swim}."],
+      ["negative", "{x:subject} {k:modal + not} {w:base form}", "{x:You} {k:shouldn't} {w:go}."],
+      ["question", "{k:modal} {x:subject} {w:base form}?", "{k:Can} {x:you} {w:help} me?"],
+      ["semi-modals", "{x:subject} {k:have to · need to · be able to} {w:base form}", "{x:I} {k:have to} {w:work}."]] },
   form: [
-    "Modal + [base form] of the verb, without to: She [can swim]. You [should go]. Not: ~~She can to swim~~.",
     "No [-s] in the third person singular: He [can] drive. It [must] be true. Not: ~~He cans~~.",
-    "Questions: [modal + subject + verb]: [Can you] help me? [Should I] call him?",
-    "Negatives: [modal + not]: cannot / can't, could not / couldn't, must not / mustn't, should not / shouldn't, will not / [won't], shall not / shan't, might not / mightn't.",
     "No [do / does / did]: [Can you] swim? (not ~~Do you can swim?~~) · He [mustn't] smoke (not ~~He doesn't must~~).",
     "Modal verbs have no infinitive, no -ing form and no past participle: for the missing forms we use [semi-modals] such as [be able to], [have to], [be allowed to].",
     "[Semi-modals] (have to, need to, be able to, ought to, used to) behave partly like ordinary verbs: they take [to], and have to / need to use do in questions and negatives: [Do you have to] go?"
@@ -57,9 +60,14 @@ L({ id: "basics", group: "basics", belt: 1, title: "What are modal verbs?", shor
 /* ============================== ABILITY, PERMISSION, POSSIBILITY ============================== */
 L({ id: "can-could", group: "ability", belt: 1, title: "Can, Could and Be able to", short: "Ability, permission, requests and possibility",
   intro: "[Can] is the most frequent modal verb. It expresses ability, permission, requests and general possibility. [Could] is its past form for ability and a more polite or more tentative form for requests and possibility. [Be able to] replaces can where can has no form (future, perfect, infinitive) and for one specific success in the past.",
+  pattern: { key: {"x": "subject", "k": "can / could / be able to", "w": "base form"},
+    rows: [
+      ["present", "{x:subject} {k:can · can't} {w:base form}", "{x:She} {k:can} {w:speak} four languages."],
+      ["past, general", "{x:subject} {k:could · couldn't} {w:base form}", "{x:I} {k:could} {w:read} when I was four."],
+      ["past, one success", "{x:subject} {k:was able to · managed to} {w:base form}", "{x:Everyone} {k:was able to} {w:escape}."],
+      ["other tenses", "{x:subject} {k:will be able to · have been able to} {w:base form}", "{x:You}{k:'ll be able to} {w:drive} next year."],
+      ["requests", "{k:Can · Could} {x:you} {w:base form}?", "{k:Could} {x:you} {w:help} me?"]] },
   form: [
-    "[can / can't (cannot)] + base form: I [can] swim. She [can't] drive. [Can] you see it?",
-    "[could / couldn't] + base form: I [could] read when I was four. [Could] you help me?",
     "[be able to] + base form, in every tense: I [have been able to] swim since I was six. You [will be able to] see the sea from your room.",
     "[cannot] is written as one word. Can't is the usual spoken form."
   ],
@@ -90,10 +98,13 @@ L({ id: "can-could", group: "ability", belt: 1, title: "Can, Could and Be able t
 
 L({ id: "may-might", group: "ability", belt: 3, title: "May and Might", short: "Possibility, formal permission and polite suggestions",
   intro: "[May] and [might] both express possibility: something is perhaps true, or will perhaps happen. May also expresses formal permission. Might is often a little less certain, and it is also used for polite suggestions.",
+  pattern: { key: {"x": "subject", "k": "may / might", "w": "verb"},
+    rows: [
+      ["possibility", "{x:subject} {k:may · might} {w:base form}", "{x:It} {k:may} {w:rain}."],
+      ["negative possibility", "{x:subject} {k:may not · might not} {w:base form}", "{x:She} {k:might not} {w:come}."],
+      ["in progress", "{x:subject} {k:may · might} {w:be + -ing}", "{x:He} {k:might} {w:be sleeping}."],
+      ["formal permission", "{k:May} {x:I} {w:base form}?", "{k:May} {x:I} {w:come} in?"]] },
   form: [
-    "[may / might] + base form: It [may] rain. She [might] be at home.",
-    "Negative: [may not] / [might not] (mightn't is possible in British English; mayn't is not used).",
-    "Continuous: [may / might be + -ing] for an action perhaps in progress: He [might be sleeping].",
     "Questions with may: only for permission ([May I] come in?). For possibility in questions we normally use [Do you think…?] or might: [Might] they be lost? is formal."
   ],
   uses: [
@@ -119,8 +130,13 @@ L({ id: "may-might", group: "ability", belt: 3, title: "May and Might", short: "
 /* ============================== OBLIGATION AND NECESSITY ============================== */
 L({ id: "must", group: "obligation", belt: 2, title: "Must", short: "Obligation, strong advice and rules",
   intro: "[Must] expresses strong obligation and necessity. It often shows the speaker's own authority or feeling (I think it is necessary). It is also used for written rules, for strong recommendations and, as you will see in another lesson, for logical deduction.",
+  pattern: { key: {"x": "subject", "k": "must", "w": "base form"},
+    rows: [
+      ["obligation", "{x:subject} {k:must} {w:base form}", "{x:You} {k:must} {w:be} home by midnight."],
+      ["prohibition", "{x:subject} {k:mustn't} {w:base form}", "{x:You} {k:mustn't} {w:smoke} here."],
+      ["past", "{x:subject} {k:had to} {w:base form}", "{x:We} {k:had to} {w:wait}."],
+      ["future", "{x:subject} {k:must · will have to} {w:base form}", "{x:You}{k:'ll have to} {w:wait}."]] },
   form: [
-    "[must] + base form: You [must] be home by midnight.",
     "Negative: [mustn't (must not)] = prohibition (it is forbidden). See the lesson ‘Mustn't and Don't have to’.",
     "Questions with must are possible but rather formal: [Must] you leave so early? In everyday English we usually ask [Do I have to…?]",
     "Must has only a present / future form. For the past use [had to]; for the future you can use must or [will have to]."
@@ -145,11 +161,15 @@ L({ id: "must", group: "obligation", belt: 2, title: "Must", short: "Obligation,
 
 L({ id: "have-to", group: "obligation", belt: 2, title: "Have to and Have got to", short: "External obligation in every tense",
   intro: "[Have to] expresses obligation that usually comes from outside the speaker: rules, laws, other people, circumstances. Unlike must, it is an ordinary verb, so it can be used in every tense. [Have got to] means the same as have to in the present and is very common in informal British English.",
+  pattern: { key: {"x": "subject", "k": "have to", "w": "base form"},
+    rows: [
+      ["present", "{x:subject} {k:have to · has to} {w:base form}", "{x:She} {k:has to} {w:wear} a uniform."],
+      ["negative", "{x:subject} {k:don't · doesn't have to} {w:base form}", "{x:He} {k:doesn't have to} {w:pay}."],
+      ["question", "{k:Do · Does} {x:subject} {k:have to} {w:base form}?", "{k:Do} {x:you} {k:have to} {w:work} on Saturdays?"],
+      ["other tenses", "{x:subject} {k:had to · will have to · have had to} {w:base form}", "{x:We} {k:had to} {w:cancel} the trip."],
+      ["informal, present", "{x:subject} {k:'ve got to · 's got to} {w:base form}", "{x:I}{k:'ve got to} {w:go} now."]] },
   form: [
-    "[have to / has to] + base form: I [have to] get up at six. She [has to] wear a uniform.",
-    "Questions and negatives with do: [Do you have to] work on Saturdays? He [doesn't have to] pay.",
     "Every tense: [had to] (past), [will have to] (future), [have had to] (present perfect), [having to] (-ing), [to have to] (infinitive).",
-    "[have got to / has got to] + base form, present only, informal: I['ve got to] go now. [Have you got to] work tomorrow?",
     "Pronunciation: have to is often /ˈhæftə/ and has to /ˈhæstə/."
   ],
   table: [["Time", "Form", "Example"], ["Present", "have / has to", "She [has to] take the bus to work."], ["Past", "had to", "We [had to] cancel the trip."], ["Present perfect", "have / has had to", "I've [had to] work overtime all week."], ["Future", "will have to", "You'll [have to] be patient."], ["-ing form", "having to", "I hate [having to] get up early."], ["After a modal", "might / may have to", "We [might have to] leave early."]],
@@ -173,9 +193,13 @@ L({ id: "have-to", group: "obligation", belt: 2, title: "Have to and Have got to
 
 L({ id: "mustnt-dont-have-to", group: "obligation", belt: 2, title: "Mustn't and Don't have to", short: "Prohibition or no necessity?",
   intro: "In the affirmative, must and have to are very close. In the negative they have [completely different meanings]: [mustn't] means that something is forbidden; [don't have to] means that it is not necessary – you can do it if you want. This is one of the most frequent mistakes of Italian students, because Italian ‘non devi’ can mean both.",
+  pattern: { key: {"x": "subject", "k": "negative modal", "w": "base form"},
+    rows: [
+      ["forbidden", "{x:subject} {k:mustn't} {w:base form}", "{x:You} {k:mustn't} {w:touch} that."],
+      ["not necessary", "{x:subject} {k:don't have to · don't need to · needn't} {w:base form}", "{x:You} {k:don't have to} {w:come}."],
+      ["forbidden, past", "{x:subject} {k:wasn't allowed to · couldn't} {w:base form}", "{x:We} {k:weren't allowed to} {w:go} out."],
+      ["not necessary, past", "{x:subject} {k:didn't have to} {w:base form}", "{x:I} {k:didn't have to} {w:wait}."]] },
   form: [
-    "[mustn't (must not)] + base form = it is forbidden / don't do it: You [mustn't] touch that.",
-    "[don't / doesn't have to] + base form = it isn't necessary: You [don't have to] come.",
     "Also with the same meaning as don't have to: [don't need to] and [needn't]: You [needn't] come.",
     "Past: there is no past of mustn't; use [wasn't allowed to] / [couldn't] for prohibition, and [didn't have to] for no necessity."
   ],
@@ -199,10 +223,13 @@ L({ id: "mustnt-dont-have-to", group: "obligation", belt: 2, title: "Mustn't and
 
 L({ id: "need", group: "obligation", belt: 3, title: "Need and Needn't", short: "Necessity: need to, needn't, don't need to",
   intro: "[Need] can be an ordinary verb (need to do, needs to, doesn't need to) or, in negatives and some questions, a modal verb ([needn't do]). Both express necessity or its absence. As an ordinary verb it is much more common, especially in American English.",
+  pattern: { key: {"x": "subject", "k": "need", "w": "verb"},
+    rows: [
+      ["necessity", "{x:subject} {k:need to · needs to} {w:base form}", "{x:She} {k:needs to} {w:rest}."],
+      ["no necessity", "{x:subject} {k:don't need to} {w:base form}", "{x:You} {k:don't need to} {w:shout}."],
+      ["modal, negative only", "{x:subject} {k:needn't} {w:base form}", "{x:He} {k:needn't} {w:worry}."],
+      ["passive meaning", "{x:subject} {k:needs} {w:-ing}", "{x:The car} {k:needs} {w:washing}."]] },
   form: [
-    "Ordinary verb: [need to] + base form: I [need to] buy some milk. She [needs to] rest. Do you [need to] leave?",
-    "Negative: [don't / doesn't need to] = it isn't necessary: You [don't need to] shout.",
-    "Modal verb (negative only): [needn't] + base form, no -s, no to: He [needn't] worry.",
     "Questions with modal need are formal and rare: [Need I] say more?",
     "Past: [didn't need to] (it wasn't necessary, so probably nobody did it) and [needn't have] + past participle (it was done, but it wasn't necessary) – see the lesson on past modals.",
     "Need + -ing has a passive meaning: The car [needs washing] = the car needs to be washed."
@@ -227,11 +254,14 @@ L({ id: "need", group: "obligation", belt: 3, title: "Need and Needn't", short: 
 /* ============================== ADVICE, OFFERS, FUTURE ============================== */
 L({ id: "should", group: "advice", belt: 2, title: "Should, Ought to and Had better", short: "Advice, recommendation and expectation",
   intro: "[Should] and [ought to] give advice and say what is right or a good idea. They are weaker than must. Should also expresses expectation (what is probable or planned). [Had better] gives strong advice about a particular situation, with an idea of warning: if you don't, something bad will happen.",
+  pattern: { key: {"x": "subject", "k": "should / ought to / had better", "w": "base form"},
+    rows: [
+      ["advice", "{x:subject} {k:should · shouldn't} {w:base form}", "{x:You} {k:should} {w:sleep} more."],
+      ["advice, a little more formal", "{x:subject} {k:ought to} {w:base form}", "{x:You} {k:ought to} {w:see} a doctor."],
+      ["strong advice, a warning", "{x:subject} {k:'d better · 'd better not} {w:base form}", "{x:You}{k:'d better} {w:hurry}."],
+      ["asking for advice", "{k:Should} {x:I} {w:base form}?", "{k:Should} {x:I} {w:call} her?"]] },
   form: [
-    "[should / shouldn't] + base form: You [should] sleep more. You [shouldn't] work so hard.",
-    "[ought to / ought not to (oughtn't to)] + base form: You [ought to] see a doctor. Questions with ought are rare and formal.",
-    "[had better ('d better) / had better not] + base form: You['d better] hurry. You['d better not] be late. Had better refers to the present or future, not the past.",
-    "Questions: [Should I] call her? [What should we] do?"
+
   ],
   uses: [
     ["Advice and opinion", "What we think is right or a good idea.", [["You [should] sleep more: you look exhausted.", "Dovresti dormire di più: sembri esausto."], ["People [shouldn't] drive after drinking alcohol.", "Non si dovrebbe guidare dopo aver bevuto alcolici."]], 2],
@@ -255,11 +285,14 @@ L({ id: "should", group: "advice", belt: 2, title: "Should, Ought to and Had bet
 
 L({ id: "shall", group: "advice", belt: 2, title: "Shall", short: "Offers, suggestions and formal rules",
   intro: "In modern English [shall] is used mainly in questions with [I] and [we] to make offers and suggestions or to ask for advice. In formal and legal texts it expresses obligation. Its use as a simple future (I shall go) is now rare and old-fashioned outside formal British English.",
+  pattern: { key: {"k": "shall", "x": "I / we", "w": "base form"},
+    rows: [
+      ["offers", "{k:Shall} {x:I} {w:base form}?", "{k:Shall} {x:I} {w:open} the window?"],
+      ["suggestions", "{k:Shall} {x:we} {w:base form}?", "{k:Shall} {x:we} {w:go}?"],
+      ["after let's", "Let's …, {k:shall} {x:we}?", "Let's go, {k:shall} {x:we}?"],
+      ["formal rules", "subject {k:shall} {w:base form}", "The tenant {k:shall} {w:pay} the rent monthly."]] },
   form: [
-    "[Shall I / Shall we] + base form? [Shall I] open the window? [Shall we] go?",
-    "Negative: [shall not / shan't] (mainly British and formal).",
-    "Formal / legal: [shall] + base form = must: The tenant [shall] pay the rent monthly.",
-    "Question tag after Let's: Let's go, [shall we]?"
+    "Negative: [shall not / shan't] (mainly British and formal)."
   ],
   uses: [
     ["Offers (Shall I…?)", "Offering to do something for someone.", [["It's cold in here. [Shall I] close the window?", "Fa freddo qui. Chiudo la finestra?"], ["[Shall I] carry that bag for you?", "Ti porto io la borsa?"]], 2],
@@ -280,9 +313,14 @@ L({ id: "shall", group: "advice", belt: 2, title: "Shall", short: "Offers, sugge
 
 L({ id: "will-would", group: "advice", belt: 3, title: "Will and Would", short: "Future, willingness, requests, conditional and past habits",
   intro: "[Will] is used for the future, but as a modal verb it also expresses willingness, promises, offers, requests and refusals. [Would] is the past and the conditional form of will: it expresses hypothetical situations, polite requests and offers, and repeated actions in the past.",
+  pattern: { key: {"x": "subject", "k": "will / would", "w": "base form"},
+    rows: [
+      ["future, willingness, promises", "{x:subject} {k:will · 'll · won't} {w:base form}", "{x:I}{k:'ll} {w:help} you."],
+      ["conditional, refusal in the past", "{x:subject} {k:would · 'd · wouldn't} {w:base form}", "{x:She} {k:wouldn't} {w:listen}."],
+      ["polite wishes", "{x:subject} {k:'d like · 'd rather} {w:base form}", "{x:I}{k:'d rather} {w:stay} at home."],
+      ["requests and offers", "{k:Will · Would} {x:you} {w:base form}?", "{k:Would} {x:you} {w:like} some tea?"],
+      ["hypothetical past", "{x:subject} {k:would have} {w:past participle}", "{x:I} {k:would have} {w:come}."]] },
   form: [
-    "[will / 'll / won't] + base form: I['ll] help you. The door [won't] open.",
-    "[would / 'd / wouldn't] + base form: I['d] love to come. She [wouldn't] listen.",
     "[would like / would prefer / would rather] for polite wishes: [Would you like] some tea? I['d rather] stay at home.",
     "[would have] + past participle for hypothetical past situations: I [would have come], but I was ill."
   ],
@@ -312,9 +350,13 @@ L({ id: "will-would", group: "advice", belt: 3, title: "Will and Would", short: 
 /* ============================== DEDUCTION AND THE PAST ============================== */
 L({ id: "deduction", group: "deduction", belt: 3, title: "Deduction in the present: must, can't, may, might, could", short: "How sure are you? Logical conclusions about now",
   intro: "Modal verbs are used to make [deductions]: conclusions based on evidence, about the present. [Must] = I'm sure it's true. [Can't] = I'm sure it isn't true. [May / might / could] = it's possibly true.",
+  pattern: { key: {"x": "subject", "k": "modal of deduction", "w": "base form"},
+    rows: [
+      ["I'm sure it's true", "{x:subject} {k:must} {w:be · base form}", "{x:They} {k:must} {w:be} at home."],
+      ["perhaps", "{x:subject} {k:may · might · could} {w:be · base form}", "{x:They} {k:might} {w:be} at home."],
+      ["I'm sure it isn't true", "{x:subject} {k:can't · couldn't} {w:be · base form}", "{x:That} {k:can't} {w:be} right."],
+      ["in progress", "{x:subject} {k:must · might · can't} {w:be + -ing}", "{x:He} {k:must} {w:be working}."]] },
   form: [
-    "[must / can't / may / might / could] + base form: She [must be] tired. That [can't be] right.",
-    "For an action in progress: modal + [be + -ing]: He [must be working]. They [might be sleeping].",
     "The opposite of must (deduction) is [can't], not mustn't: It [can't be] true.",
     "[couldn't] can also express certainty that something is not true: It [couldn't be] easier."
   ],
@@ -338,10 +380,14 @@ L({ id: "deduction", group: "deduction", belt: 3, title: "Deduction in the prese
 
 L({ id: "past-modals", group: "deduction", belt: 4, title: "Modal verbs in the past", short: "Should have, could have, must have, might have, can't have, needn't have, would have",
   intro: "[Modal + have + past participle] refers to the past. These structures express deductions about the past (must have, can't have, might have), regrets and criticism (should have, ought to have), missed possibilities (could have), unnecessary actions (needn't have) and hypothetical past situations (would have).",
+  pattern: { key: {"x": "subject", "k": "modal + have", "w": "past participle"},
+    rows: [
+      ["deduction about the past", "{x:subject} {k:must have · can't have} {w:past participle}", "{x:She} {k:must have} {w:left}."],
+      ["possibility in the past", "{x:subject} {k:may have · might have · could have} {w:past participle}", "{x:He} {k:might have} {w:forgotten}."],
+      ["regret, criticism", "{x:subject} {k:should have · shouldn't have} {w:past participle}", "{x:I} {k:should have} {w:studied} more."],
+      ["not necessary, but done", "{x:subject} {k:needn't have} {w:past participle}", "{x:I} {k:needn't have} {w:brought} an umbrella."],
+      ["continuous", "{x:subject} {k:must have been} {w:-ing}", "{x:They} {k:must have been} {w:waiting} for hours."]] },
   form: [
-    "[modal + have + past participle]: She [must have left]. You [should have told] me.",
-    "Negative: modal + not + have + past participle: He [can't have seen] us. You [shouldn't have said] that.",
-    "Continuous: modal + [have been + -ing]: They [must have been waiting] for hours.",
     "In speech, have is weak: should've /ˈʃʊdəv/, could've, must've. Never write ~~should of~~."
   ],
   table: [["Structure", "Meaning", "Example"], ["must have done", "I'm sure it happened", "She [must have left] already: her coat is gone."], ["can't / couldn't have done", "I'm sure it didn't happen", "He [can't have seen] us: he didn't wave."], ["may / might / could have done", "perhaps it happened", "He [might have forgotten] our meeting."], ["should / ought to have done", "it was right, but it didn't happen (regret, criticism)", "I [should have studied] more."], ["shouldn't have done", "it happened, but it was wrong", "You [shouldn't have shouted] at her."], ["could have done", "it was possible, but it didn't happen", "You [could have called] me!"], ["needn't have done", "it happened, but it wasn't necessary", "I [needn't have brought] an umbrella."], ["would have done", "hypothetical past result", "I [would have gone], but I was sick."]],
