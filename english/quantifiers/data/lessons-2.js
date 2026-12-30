@@ -24,13 +24,6 @@ L({ id: "other", group: "noun-phrase", belt: 2, title: "Other, another, the othe
     "[each other / one another] = reciprocal: They love [each other] (see Basics, Reflexive pronouns).",
     "With numbers and few: [another two days] (= two more days), [a few other] ideas."
   ],
-  table: [["Form", "With", "Example"],
-    ["another", "singular noun / pronoun", "Would you like another one?"],
-    ["other", "plural / uncountable noun", "Have you got other colours?"],
-    ["the other", "singular: the second of two", "Where's the other sock?"],
-    ["the other", "plural: the rest", "The other children are outside."],
-    ["others", "pronoun: different ones", "Some like tea, others prefer coffee."],
-    ["the others", "pronoun: the rest", "Tom's here. Where are the others?"]],
   uses: [
     ["One more or a different one", "", [["This pen doesn't work. Can I have [another] one?", "Questa penna non scrive. Posso averne un'altra?"], ["I'll wait [another] ten minutes.", "Aspetterò altri dieci minuti."]]],
     ["Different, not specific", "", [["Do you know any [other] languages?", "Conosci altre lingue?"], ["Some people love winter; [others] hate it.", "Ad alcuni piace l'inverno; altri lo detestano."]]],

@@ -65,13 +65,6 @@ L({ id: "sequence", group: "basic", belt: 2, title: "Sequence and time", short: 
     "[after] alone is not used as an adverb at the start: not ~~After, we ate~~ but [After that, we ate] / [Afterwards, we ate].",
     "[while] + continuous for a longer action: [While] I was cooking, the phone rang."
   ],
-  table: [["Linker", "Italian", "Example"],
-    ["first / then / after that / finally", "prima / poi / dopo / infine", "First boil the water, then add the pasta."],
-    ["when", "quando", "Call me when you get home."],
-    ["as soon as", "(non) appena", "I'll tell you as soon as I know."],
-    ["until", "finché (non)", "Wait here until I come back."],
-    ["while", "mentre", "While I was walking, it started to rain."],
-    ["before / after + -ing", "prima di / dopo aver", "Wash your hands before eating."]],
   uses: [
     ["Telling a story", "", [["[First] we went to the museum. [After that] we had lunch, and [finally] we took the train home.", "Prima siamo andati al museo. Poi abbiamo pranzato e infine abbiamo preso il treno per tornare a casa."]]],
     ["Talking about the future", "", [["I'll text you [as soon as] I [get] to the station.", "Ti scrivo appena arrivo in stazione."], ["Don't start [until] everybody [is] ready.", "Non cominciate finché non sono tutti pronti."]]],

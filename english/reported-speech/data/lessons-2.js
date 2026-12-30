@@ -17,13 +17,6 @@ L({ id: "no-change", group: "statements", belt: 4, title: "When the tenses don't
     "Must: [had to] for obligation, or no change: ‘I must go.’ → He said he [had to] go / he [must] go. For deduction must stays: She said it [must] be true.",
     "Past simple → past perfect is optional when the order of events is clear: She said she [was born / had been born] in 2010."
   ],
-  table: [["Situation", "Change?", "Example"],
-    ["reporting verb in the present", "no", "He says he's hungry."],
-    ["still true", "optional", "She said her brother lives / lived in Paris."],
-    ["general truth", "usually no", "He said that the Earth goes round the Sun."],
-    ["would, could, should, might", "no", "She said she would help."],
-    ["must (obligation)", "had to / must", "He said he had to leave."],
-    ["past perfect", "no", "She said she had already eaten."]],
   uses: [
     ["Reporting now", "", [["Mum [says] dinner [is] ready.", "La mamma dice che la cena è pronta."], ["The weather forecast [says] it[’ll] rain tomorrow.", "Le previsioni dicono che domani pioverà."]]],
     ["Still true", "", [["She told me she [has] two brothers.", "Mi ha detto che ha due fratelli."], ["Our teacher said that Shakespeare [was] born in 1564.", "Il professore ha detto che Shakespeare è nato nel 1564."]]],
@@ -60,13 +53,6 @@ L({ id: "verbs-c1", group: "questions", belt: 5, title: "More reporting verbs an
     "Verb + object + to-infinitive: [urge], [beg], [encourage], [forbid], [order], [persuade]: She [begged me to stay].",
     "Never: ~~suggest somebody to do~~: He suggested [that we go] / He suggested [going]."
   ],
-  table: [["Pattern", "Verbs", "Example"],
-    ["+ that", "complain, explain, point out, claim, boast", "She complained that the food was cold."],
-    ["+ sb + prep + -ing", "blame for, accuse of, congratulate on, thank for, warn against", "They blamed him for losing the match."],
-    ["+ prep + -ing", "apologise for, insist on, object to", "He insisted on paying."],
-    ["+ -ing / that", "admit, deny, suggest, recommend", "She denied breaking it."],
-    ["+ that + base form", "suggest, recommend, insist, demand", "I suggest that he apply now."],
-    ["+ sb + to", "urge, beg, encourage, forbid, persuade", "They urged us to leave."]],
   uses: [
     ["Criticising and blaming", "", [["The coach [blamed] the goalkeeper [for losing] the match.", "L'allenatore ha dato la colpa al portiere per aver perso la partita."], ["She [accused] me [of reading] her diary.", "Mi ha accusato di aver letto il suo diario."]]],
     ["Advising and warning", "", [["The doctor [recommended that] I [rest] for a week.", "Il medico mi ha consigliato di riposare per una settimana."], ["They [warned] us [against swimming] there.", "Ci hanno sconsigliato di nuotare lì."]]],

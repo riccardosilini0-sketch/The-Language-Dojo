@@ -15,14 +15,6 @@ L({ id: "whatever", group: "meaning", belt: 4, title: "Whatever, however, no mat
     "[whatever], [whoever] and [whichever] can also be the subject or object of a verb: Take [whichever] you want. [Whoever] said that was wrong.",
     "[may] is sometimes used in formal style: [However] difficult it [may] be, we must try."
   ],
-  table: [["Word", "Meaning", "Example"],
-    ["whatever", "it doesn't matter what", "Whatever you do, don't panic."],
-    ["whoever", "it doesn't matter who", "Whoever wins, we'll celebrate."],
-    ["wherever", "it doesn't matter where", "Sit wherever you like."],
-    ["whenever", "every time / at any time", "Come whenever you want."],
-    ["however + adjective", "it doesn't matter how", "However tired I am, I go running."],
-    ["no matter + wh-", "it doesn't matter…", "No matter how much it costs, I'll buy it."],
-    ["whether … or not", "in both cases", "We'll go whether it rains or not."]],
   uses: [
     ["Any thing, person or place", "", [["[Whatever] you do, don't tell Mum.", "Qualunque cosa tu faccia, non dirlo alla mamma."], ["You can sit [wherever] you like.", "Puoi sederti dove vuoi."]]],
     ["However and no matter how", "", [["[However much] I eat, I'm always hungry.", "Per quanto io mangi, ho sempre fame."], ["[No matter how] hard it is, don't give up.", "Per quanto sia difficile, non arrenderti."]]],

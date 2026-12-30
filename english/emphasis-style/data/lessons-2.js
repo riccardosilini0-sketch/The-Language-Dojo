@@ -52,13 +52,6 @@ L({ id: "ellipsis", group: "compact", belt: 5, title: "Ellipsis and substitution
     "Ellipsis at the start of a sentence in informal speech: [Sounds good]. (= That sounds good) [Seen] Marco? (= Have you seen) [Want] a coffee?",
     "Ellipsis of a clause: I'll help you [if necessary] (= if it is necessary). [When ready], press start."
   ],
-  table: [["Word", "Replaces", "Example"],
-    ["so / not", "a clause after think, hope…", "Is it true? – I'm afraid so."],
-    ["auxiliary", "a verb phrase", "I didn't like it, but Tom did."],
-    ["to", "to + infinitive phrase", "Would you like to? – I'd love to."],
-    ["one / ones", "a countable noun", "Which cake? – The chocolate one."],
-    ["do so", "an action (formal)", "If you wish to leave, please do so quietly."],
-    ["so / neither + auxiliary", "agreement", "I'm hungry. – So am I."]],
   uses: [
     ["Short answers with so and not", "", [["Are we late? – [I don't think so].", "Siamo in ritardo? – Non credo."], ["Will they fire him? – [I hope not].", "Lo licenzieranno? – Spero di no."]]],
     ["Auxiliaries and to", "", [["I haven't finished, but Sara [has].", "Io non ho finito, ma Sara sì."], ["Can you come tonight? – I'd like [to], but I can't.", "Puoi venire stasera? – Mi piacerebbe, ma non posso."]]],

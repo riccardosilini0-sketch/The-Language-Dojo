@@ -256,13 +256,6 @@ L({ id: "indirect", group: "more", belt: 4, title: "Indirect questions", short: 
     "Introductory phrases: [Could you tell me…], [Do you know…], [I wonder…], [Can you remember…], [I'd like to know…].",
     "The question mark depends on the first part: Do you know…[?] but I wonder…[.]"
   ],
-  table: [["Direct question", "Indirect question"],
-    ["Where is the bank?", "Could you tell me where the bank is?"],
-    ["What time does it open?", "Do you know what time it opens?"],
-    ["Why did she leave?", "I wonder why she left."],
-    ["Is he at home?", "Do you know if he is at home?"],
-    ["Can I park here?", "Could you tell me whether I can park here?"],
-    ["How much does it cost?", "I'd like to know how much it costs."]],
   uses: [
     ["Being polite", "", [["Excuse me, [could you tell me where the toilets are]?", "Scusi, potrebbe dirmi dove sono i bagni?"], ["[Do you know if] the bus stops here?", "Sa se l'autobus si ferma qui?"]]],
     ["Thinking aloud", "", [["[I wonder what] she's doing now.", "Mi chiedo cosa stia facendo adesso."], ["[I can't remember where] I put my keys.", "Non ricordo dove ho messo le chiavi."]]]

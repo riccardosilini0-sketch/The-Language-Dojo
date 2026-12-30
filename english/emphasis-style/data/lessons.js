@@ -40,14 +40,6 @@ L({ id: "negative-inversion", group: "inversion", belt: 5, title: "Negative inve
     "Prohibition and emphasis with [no]: [Under no circumstances], [On no account], [In no way], [At no time], [Nowhere]: [Under no circumstances should you] open this door.",
     "Inversion only happens when the expression comes [first]: You should open this door [under no circumstances] (no inversion)."
   ],
-  table: [["Expression", "Typical tense", "Example"],
-    ["Never / Rarely / Seldom", "any", "Rarely have I seen him so angry."],
-    ["No sooner … than", "past perfect", "No sooner had we arrived than it began to snow."],
-    ["Hardly / Scarcely … when", "past perfect", "Hardly had she finished when the bell rang."],
-    ["Not only … but also", "any", "Not only is it cheap, but it's also fast."],
-    ["Little", "past simple", "Little did I know that…"],
-    ["Not until", "any", "Not until the end did we understand."],
-    ["Under no circumstances / On no account", "modal / present", "On no account must you tell her."]],
   uses: [
     ["Never, rarely, seldom", "", [["[Never have I] heard such nonsense!", "Non ho mai sentito simili sciocchezze!"], ["[Seldom does] it snow in Naples.", "Raramente nevica a Napoli."]]],
     ["One event immediately after another", "", [["[No sooner had] the match started [than] it began to pour.", "La partita era appena iniziata quando è venuto giù un acquazzone."], ["[Hardly had] I closed my eyes [when] the alarm went off.", "Avevo appena chiuso gli occhi quando è suonata la sveglia."]]],
@@ -151,13 +143,6 @@ L({ id: "emphasis", group: "focus", belt: 5, title: "Other ways to add emphasis"
     "Fronting (formal or literary): put the object or the complement first: [This] I will never forget. [Strange] as it may seem, I agree. (= although it may seem strange)",
     "[Adjective / adverb + as / though + subject + verb] = although: [Tired as she was], she kept working. [Much as I like] him, I can't trust him."
   ],
-  table: [["Tool", "Use", "Example"],
-    ["do / does / did + verb", "insisting, contradicting", "I did lock the door!"],
-    ["the very", "exactly, precisely", "At that very moment the phone rang."],
-    ["at all / whatsoever", "emphatic negatives", "I have no idea whatsoever."],
-    ["on earth / -ever", "surprised or annoyed questions", "Where on earth have you been?"],
-    ["reflexive pronoun", "personally, without help", "The President himself came."],
-    ["adjective + as + clause", "although", "Strange as it sounds, it's true."]],
   uses: [
     ["Emphatic do", "", [["I know you don't believe me, but I [did] [see] a ghost!", "So che non mi credi, ma ho visto davvero un fantasma!"], ["You [do] [look] tired. Are you OK?", "Hai proprio l'aria stanca. Tutto bene?"]]],
     ["Intensifiers", "", [["He arrived at [the very] last minute.", "È arrivato proprio all'ultimo minuto."], ["I didn't enjoy it [at all].", "Non mi è piaciuto per niente."], ["What [on earth] is that noise?", "Che diavolo è questo rumore?"]]],

@@ -148,11 +148,6 @@ L({ id: "orders-verbs", group: "questions", belt: 4, title: "Orders, requests an
     "Verb + -ing: [suggest, admit, deny]: He [suggested going] by train. She [denied taking] the money.",
     "Verb + preposition + -ing: [apologise for], [insist on], [accuse someone of]: He [apologised for being] late."
   ],
-  table: [["Pattern", "Verbs", "Example"],
-    ["verb + to", "agree, offer, promise, refuse", "She offered to help."],
-    ["verb + person + to", "tell, ask, advise, remind, warn, invite", "He reminded me to call."],
-    ["verb + -ing", "suggest, admit, deny", "They suggested meeting at six."],
-    ["verb + preposition + -ing", "apologise for, insist on, accuse of", "She apologised for being late."]],
   uses: [
     ["Orders and requests", "", [["‘Turn off your phones.’ → The teacher [told us to turn off] our phones.", "«Spegnete i telefoni.» → L'insegnante ci ha detto di spegnere i telefoni."], ["‘Could you help me?’ → She [asked me to help] her.", "«Mi aiuti?» → Mi ha chiesto di aiutarla."], ["‘Don't be late!’ → Mum [told me not to be] late.", "«Non fare tardi!» → La mamma mi ha detto di non fare tardi."]]],
     ["Promises, offers, refusals", "", [["‘I'll pay you back tomorrow.’ → He [promised to pay] me back.", "Ha promesso di restituirmi i soldi."], ["‘I'll carry your bag.’ → She [offered to carry] my bag.", "Si è offerta di portarmi la borsa."], ["‘I won't do it.’ → He [refused to do] it.", "Si è rifiutato di farlo."]]],

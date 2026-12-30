@@ -27,13 +27,6 @@ L({ id: "unreal-past", group: "beyond", belt: 4, title: "It's time, would rather
     "[suppose / supposing / what if] + past = an imaginary situation: [Suppose] you [lost] your job, what would you do? (+ present for a real possibility: What if it rains?)",
     "Compare: [I wish] + past (see Unless, in case, I wish, if only) and [if only] follow the same rule."
   ],
-  table: [["Expression", "Verb", "Example"],
-    ["it's (high) time + subject", "past simple", "It's time you went to bed."],
-    ["would rather (same subject)", "base form", "I'd rather walk."],
-    ["would rather + other subject", "past simple", "I'd rather you stayed."],
-    ["would rather + other subject (past)", "past perfect", "I'd rather you hadn't come."],
-    ["as if / as though (unreal)", "past simple", "He acts as if he were the boss."],
-    ["suppose / what if (imaginary)", "past simple", "What if we missed the plane?"]],
   uses: [
     ["It's time", "Often a criticism: it should already have happened.", [["[It's time] you [cleaned] your room.", "Sarebbe ora che tu pulissi la tua stanza."], ["[It's high time] the government [did] something.", "Era ora che il governo facesse qualcosa."]]],
     ["Would rather", "", [["[I'd rather] not talk about it.", "Preferirei non parlarne."], ["[I'd rather] you [didn't] tell anyone.", "Preferirei che tu non lo dicessi a nessuno."]]],

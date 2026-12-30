@@ -51,13 +51,6 @@ L({ id: "formal", group: "beyond", belt: 5, title: "Formal and alternative condi
     "[otherwise] (= if not): Hurry up, [otherwise] we'll be late. · [supposing / suppose] (= imagine if): [Supposing] you lost your job, what would you do?",
     "[even if] = whether or not: I'll go [even if] it rains."
   ],
-  table: [["Normal", "Formal / alternative"],
-    ["If you need anything, …", "Should you need anything, …"],
-    ["If I were you, …", "Were I you, … / Were I in your position, …"],
-    ["If I had known, …", "Had I known, …"],
-    ["If it hadn't been for your help, …", "But for your help, …"],
-    ["If we don't hurry, we'll be late.", "Let's hurry, otherwise we'll be late."],
-    ["What would you do if you lost your job?", "Supposing you lost your job, what would you do?"]],
   uses: [
     ["Formal letters and emails", "", [["[Should] you have any questions, please do not hesitate to contact us.", "Qualora avesse domande, non esiti a contattarci."]]],
     ["Regrets and hypotheses", "", [["[Had] we left earlier, we wouldn't have missed the flight.", "Se fossimo partiti prima, non avremmo perso il volo."], ["[Were] I to win, I would donate the money.", "Se dovessi vincere, donerei i soldi."]]],

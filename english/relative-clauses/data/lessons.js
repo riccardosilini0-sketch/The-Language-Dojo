@@ -86,11 +86,6 @@ L({ id: "whose-where", group: "defining", belt: 3, title: "Whose, where, when, w
   form: [
     "Whose is not who's: [whose] = di cui / il cui; [who's] = who is / who has."
   ],
-  table: [["Word", "Refers to", "Example", "Italian"],
-    ["whose", "possession", "the man whose car was stolen", "l'uomo la cui macchina…"],
-    ["where", "a place", "the hotel where we stayed", "l'hotel dove siamo stati"],
-    ["when", "a time", "the year when I was born", "l'anno in cui sono nato"],
-    ["why", "a reason", "the reason why she left", "il motivo per cui se n'è andata"]],
   uses: [
     ["Whose", "", [["I have a friend [whose] mother is a famous singer.", "Ho un amico la cui madre è una cantante famosa."], ["That's the house [whose] roof was damaged in the storm.", "Quella è la casa il cui tetto è stato danneggiato dal temporale."]]],
     ["Where", "", [["This is the village [where] my grandparents live.", "Questo è il paese dove vivono i miei nonni."], ["Do you know a shop [where] I can buy cheap headphones?", "Conosci un negozio dove posso comprare delle cuffie economiche?"]]],

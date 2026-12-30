@@ -71,7 +71,6 @@ L({ id: "can-could", group: "ability", belt: 1, title: "Can, Could and Be able t
     "[be able to] + base form, in every tense: I [have been able to] swim since I was six. You [will be able to] see the sea from your room.",
     "[cannot] is written as one word. Can't is the usual spoken form."
   ],
-  table: [["Time", "Ability", "Example"], ["Present", "can / am able to", "She [can] speak four languages."], ["Past (general)", "could / was able to", "I [could] run fast when I was young."], ["Past (one success)", "was able to / managed to", "The fire spread, but everyone [was able to] escape."], ["Present perfect", "have been able to", "I [haven't been able to] sleep well lately."], ["Future", "will be able to", "You ['ll be able to] drive next year."]],
   uses: [
     ["General ability (can)", "Skills and abilities in the present.", [["My grandmother [can] use a smartphone better than me.", "Mia nonna sa usare lo smartphone meglio di me."], ["I [can't] see the board from here.", "Da qui non riesco a vedere la lavagna."]], 1],
     ["Permission (can / could)", "Can is the normal, informal way to ask for or give permission. Could is more polite when asking. To [give] permission we use can, not could.", [["[Can] I borrow your pen? – Yes, of course you [can].", "Posso prendere in prestito la tua penna? – Certo."], ["[Could] I leave a bit earlier today?", "Potrei uscire un po' prima oggi?"]], 1],
@@ -172,7 +171,6 @@ L({ id: "have-to", group: "obligation", belt: 2, title: "Have to and Have got to
     "Every tense: [had to] (past), [will have to] (future), [have had to] (present perfect), [having to] (-ing), [to have to] (infinitive).",
     "Pronunciation: have to is often /ˈhæftə/ and has to /ˈhæstə/."
   ],
-  table: [["Time", "Form", "Example"], ["Present", "have / has to", "She [has to] take the bus to work."], ["Past", "had to", "We [had to] cancel the trip."], ["Present perfect", "have / has had to", "I've [had to] work overtime all week."], ["Future", "will have to", "You'll [have to] be patient."], ["-ing form", "having to", "I hate [having to] get up early."], ["After a modal", "might / may have to", "We [might have to] leave early."]],
   uses: [
     ["External obligation", "Rules, laws, timetables or other people make it necessary.", [["In Italy you [have to] be eighteen to drive a car.", "In Italia bisogna avere diciotto anni per guidare l'auto."], ["My sister [has to] wear a uniform at work.", "Mia sorella deve indossare una divisa al lavoro."]], 2],
     ["Obligation in other tenses", "Must has no past, perfect or -ing form: have to fills the gaps.", [["Lately I've [had to] work overtime every day.", "Ultimamente ho dovuto fare gli straordinari tutti i giorni."], ["I'm tired of [having to] explain everything twice.", "Sono stanco di dover spiegare tutto due volte."], ["We [might have to] postpone the meeting.", "Potremmo dover rimandare la riunione."]], 2],
@@ -203,7 +201,6 @@ L({ id: "mustnt-dont-have-to", group: "obligation", belt: 2, title: "Mustn't and
     "Also with the same meaning as don't have to: [don't need to] and [needn't]: You [needn't] come.",
     "Past: there is no past of mustn't; use [wasn't allowed to] / [couldn't] for prohibition, and [didn't have to] for no necessity."
   ],
-  table: [["Meaning", "Present", "Past"], ["Prohibition", "mustn't / can't / aren't allowed to", "couldn't / wasn't allowed to"], ["No necessity", "don't have to / don't need to / needn't", "didn't have to / didn't need to"]],
   uses: [
     ["Prohibition (mustn't)", "Something is not allowed, or it is very important not to do it.", [["You [mustn't] use your phone during the exam.", "Non devi usare il telefono durante l'esame."], ["We [mustn't] forget Grandma's birthday.", "Non dobbiamo dimenticare il compleanno della nonna."]], 2],
     ["No necessity (don't have to)", "It isn't necessary; you are free to choose.", [["You [don't have to] wake up early tomorrow: it's a bank holiday.", "Domani non devi svegliarti presto: è festa."], ["She [doesn't have to] work on Fridays.", "Il venerdì non deve lavorare."]], 2],
@@ -360,7 +357,6 @@ L({ id: "deduction", group: "deduction", belt: 3, title: "Deduction in the prese
     "The opposite of must (deduction) is [can't], not mustn't: It [can't be] true.",
     "[couldn't] can also express certainty that something is not true: It [couldn't be] easier."
   ],
-  table: [["How sure?", "Modal", "Example"], ["100% yes", "must", "The lights are on. They [must be] at home."], ["About 50%", "may / might / could", "They [might be] at home, I'm not sure."], ["100% no", "can't / couldn't", "Nobody answers. They [can't be] at home."]],
   uses: [
     ["Certainty: it is true (must)", "We are sure because of the evidence.", [["It's 8 a.m., so he [must be] at work now.", "Sono le 8, quindi deve essere al lavoro adesso."], ["You've been travelling all day. You [must be] exhausted.", "Hai viaggiato tutto il giorno. Sarai esausto."]], 3],
     ["Certainty: it is not true (can't)", "We are sure it is impossible.", [["This [can't be] real! It's too good to be true.", "Non può essere vero! È troppo bello per essere vero."], ["She [can't be] his mother: she's only twenty.", "Non può essere sua madre: ha solo vent'anni."]], 3],

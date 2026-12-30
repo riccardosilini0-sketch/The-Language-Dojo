@@ -58,14 +58,6 @@ L({ id: "ing-expressions", group: "perception", belt: 4, title: "It's no use, it
     "[feel like] + -ing: I [don't feel like going] out. (see Verbs followed by -ing)",
     "[It's a waste of time / money] + -ing: [It's a waste of money buying] that."
   ],
-  table: [["Expression", "Italian", "Example"],
-    ["it's no use + -ing", "è inutile", "It's no use calling him: he's asleep."],
-    ["there's no point (in) + -ing", "non ha senso", "There's no point in arguing."],
-    ["it's worth + -ing", "vale la pena", "Rome is worth visiting."],
-    ["can't help + -ing", "non riesco a non…", "I can't help thinking about it."],
-    ["have difficulty + -ing", "faticare a", "He has difficulty sleeping."],
-    ["spend time + -ing", "passare il tempo a", "She spends hours drawing."],
-    ["be busy + -ing", "essere impegnato a", "They're busy packing."]],
   uses: [
     ["Useless or not sensible", "", [["[It's no use] [complaining]: the shop won't change it.", "È inutile lamentarsi: il negozio non lo cambierà."], ["[There's no point] [in going] now: the film has started.", "Non ha senso andare adesso: il film è iniziato."]]],
     ["Worth", "Worth is followed by -ing (or by a noun: it's worth the money).", [["The museum [is] really [worth visiting].", "Il museo merita davvero una visita."], ["[Is it worth asking] him? – No, he never knows anything.", "Vale la pena chiederglielo? – No, non sa mai niente."]]],

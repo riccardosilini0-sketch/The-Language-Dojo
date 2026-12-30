@@ -13,13 +13,6 @@ L({ id: "participle", group: "more", belt: 5, title: "Shortened relative clauses
     "Passive infinitive: the next match [to be played] · the last decision [to be taken].",
     "Not possible with a different subject or with a single past action: The man [who called] yesterday was my uncle (not ~~the man calling yesterday~~)."
   ],
-  table: [["Full clause", "Shortened", "Meaning"],
-    ["the man who is waiting outside", "the man waiting outside", "active, -ing"],
-    ["students who want to join", "students wanting to join", "active, -ing"],
-    ["the photos which were taken in Paris", "the photos taken in Paris", "passive, past participle"],
-    ["a law that was passed in 2020", "a law passed in 2020", "passive, past participle"],
-    ["the first woman who flew alone", "the first woman to fly alone", "the first / last / only + to"],
-    ["the next train that leaves", "the next train to leave", "next + to"]],
   uses: [
     ["-ing", "", [["Who's the boy [talking] to Marta?", "Chi è il ragazzo che sta parlando con Marta?"], ["Anyone [wanting] to join the trip should sign up by Friday.", "Chi vuole partecipare alla gita deve iscriversi entro venerdì."]]],
     ["Past participle", "", [["Most of the products [sold] here are local.", "La maggior parte dei prodotti venduti qui è locale."], ["The bridge, [built] in 1350, is still in use.", "Il ponte, costruito nel 1350, è ancora in uso."]]],
