@@ -2066,6 +2066,8 @@ window.DOJO_I18N = {
       "Done – finish": "Fatto – fine",
       "Close the bar": "Chiudi la barra",
       "Lesson": "Lezione",
+      "First read the whole lesson, down to the end.": "Prima leggi tutta la lezione, fino in fondo.",
+      "Lesson read: you can go on to the next activity.": "Lezione letta: puoi passare all'attività successiva.",
       "Unit": "Unità",
       "Activity": "Attività",
       "Mock exam": "Simulazione",

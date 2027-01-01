@@ -9,8 +9,9 @@
             "belt=3#practice" → ?belt=3#practice
      label  kind of activity (Lesson, Fill in the gaps…); lk = key of DojoEx.TYPE when the label is one of those
 
-   Only practice is listed (exercises, tests, quizzes): lessons and reference pages are left out,
-   because the teacher sets activities for the students to do.
+   Practice is listed (exercises, tests, quizzes) and, in the grammar sections and Verb Tenses, the
+   lessons too (label "Lesson"): a lesson in the list must be read down to its end before the
+   student can go on (site.js, todayBar). Reference pages are left out.
 
    Sections whose activities are inside the page data are opened in a hidden frame
    (?ws=1, as the PDF Worksheet Builder does) and read through the hook they expose,
@@ -27,6 +28,7 @@
     const bat = (b, group, topic) => out.push({ r: "b-" + b.id, label: EX.TYPE[b.typeKey] || "Practice", lk: EX.TYPE[b.typeKey] ? b.typeKey : null, title: b.title, group, topic, belt: b.belt });
     G.LESSONS.forEach(l => {
       const group = grp[l.group] || "";
+      out.push({ r: "l-" + l.id, label: "Lesson", title: l.title, group, topic: l.title, belt: l.belt });
       G.ORDERED.filter(b => b.lesson === l.id).forEach(b => bat(b, group, l.title));
     });
     const review = G.ORDERED.filter(b => !ids.has(b.lesson));
@@ -40,6 +42,8 @@
     const area = Object.fromEntries(T.AREAS.map(a => [a.id, a.title]));
     (T.TOPICS || Object.values(T.byId)).forEach(tp => {
       const group = area[T.areaKey(tp)] || "";
+      const belts = T.BATS.filter(b => b.topic === tp.id && !b.test).map(b => b.belt).filter(Boolean);
+      out.push({ r: "t-" + tp.id, label: "Lesson", title: tp.title, group, topic: tp.title, belt: belts.length ? Math.min(...belts) : null });
       T.BATS.filter(b => b.topic === tp.id && !b.test).forEach(b => out.push({ r: "b-" + b.id, label: EX.TYPE[b.typeKey] || "Practice", lk: EX.TYPE[b.typeKey] ? b.typeKey : null, title: b.title, group, topic: tp.title, belt: b.belt }));
     });
     T.TESTS.forEach(b => out.push({ r: "b-" + b.id, label: EX.TYPE.test, lk: "test", title: b.title, group: area.exam || "Tests", topic: "Belt tests", belt: b.belt }));

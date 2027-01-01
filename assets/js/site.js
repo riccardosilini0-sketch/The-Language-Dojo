@@ -431,8 +431,11 @@
     const norm = u => { const x = new URL(u, location.href); x.searchParams.delete("lang"); return x.pathname.replace(/index\.html$/, "") + x.search + x.hash; };
     // an exercise must be checked (or a practice session finished) before moving on; flashcards, recording,
     // writing tasks and the dialogues and role plays of Real-Life English have no score, so they can be left at any time
-    const needsCheck = i => { const a = S.items[i] || {}; return !/#(cards|record)$/.test(a.href || "") && !/[:\/](dialogue|roleplay)$/.test(a.href || "") && !/^Writing/i.test(a.label || ""); };
+    const needsCheck = i => { const a = S.items[i] || {}; return !/#(cards|record)$/.test(a.href || "") && !/[:\/](dialogue|roleplay)$/.test(a.href || "") && !/^Writing/i.test(a.label || "") && a.label !== "Lesson"; };
     const isWriting = i => /^Writing/i.test((S.items[i] || {}).label || "");
+    // a lesson is finished when the student has scrolled down to its end
+    const isLesson = i => ((S.items[i] || {}).label || "") === "Lesson";
+    const read = i => !!(S.read && S.read[i]);
     const checked = i => !!(S.scores && S.scores[i]);
     // when the teacher collects the results, a writing task is finished when its text has been sent
     const unsent = i => S.rec && S.student && isWriting(i) && !(S.sent && S.sent[i]);
@@ -452,7 +455,7 @@
         <a class="tb-list" href="${esc(S.list)}">${icon("menu")}<span>Today's activities</span></a>
         <span class="tb-now"><b>Activity ${cur + 1} of ${n}</b><span translate="no">${esc(a.title)}</span></span>
         <span class="tb-score${pct == null ? "" : pct >= 75 ? " good" : pct >= 50 ? " mid" : " low"}" title="Score so far"><b>${pct == null ? "–" : pct + "%"}</b><span>${tot ? `Score so far · ${sc}/${tot}` : "Score so far"}</span></span>
-        <button type="button" class="btn primary sm tb-next${(needsCheck(cur) && !checked(cur)) || unsent(cur) ? " locked" : ""}">${icon("check")}<span>${next >= 0 ? "Done – next activity" : anyLeft ? "Done – back to the list" : "Done – finish"}</span></button>
+        <button type="button" class="btn primary sm tb-next${(needsCheck(cur) && !checked(cur)) || unsent(cur) || (isLesson(cur) && !read(cur)) ? " locked" : ""}">${icon("check")}<span>${next >= 0 ? "Done – next activity" : anyLeft ? "Done – back to the list" : "Done – finish"}</span></button>
 </div>`;
     };
     bar.addEventListener("click", e => {
@@ -461,6 +464,7 @@
       const cur = S.cur >= 0 ? S.cur : 0;
       if (needsCheck(cur) && !checked(cur)) { toast(t("First finish the exercise and check your answers.")); return; }
       if (unsent(cur)) { toast(t("First send your text to your teacher.")); return; }
+      if (isLesson(cur) && !read(cur)) { toast(t("First read the whole lesson, down to the end.")); return; }
       S.done[cur] = true;
       const next = S.items.findIndex((x, j) => j > cur && !S.done[j]);
       if (next >= 0) S.cur = next;
@@ -477,7 +481,25 @@
     }
     window.addEventListener("hashchange", draw);
     document.addEventListener("dojo-today", draw);
-    draw(); body.appendChild(bar); body.classList.add("has-today-bar");
+    draw();
+    // a lesson of the list: it counts as read once the end of the lesson has been on the screen
+    const watchLesson = () => {
+      S = todayGet() || S;
+      const i = S.cur >= 0 ? S.cur : 0, a = S.items[i];
+      if (!isLesson(i) || read(i) || norm(a.href) !== norm(location.href)) return;
+      const v = document.getElementById("view") || [...document.querySelectorAll(".view")].find(x => !x.hidden);
+      if (!v || !v.textContent.trim()) return;
+      if (v.getBoundingClientRect().bottom <= window.innerHeight - bar.offsetHeight + 24) {
+        S.read = S.read || []; S.read[i] = true; save(); draw();
+        toast(t("Lesson read: you can go on to the next activity."));
+      }
+    };
+    let watchQ = false;
+    const watchSoon = () => { if (watchQ) return; watchQ = true; requestAnimationFrame(() => { watchQ = false; watchLesson(); }); };
+    window.addEventListener("scroll", watchSoon, { passive: true });
+    window.addEventListener("resize", watchSoon);
+    window.addEventListener("hashchange", () => setTimeout(watchLesson, 400));
+    setTimeout(watchLesson, 800); body.appendChild(bar); body.classList.add("has-today-bar");
   })();
 
   /* ---------- Today's activities: a closed track ----------
