@@ -445,6 +445,8 @@
       S = todayGet() || S;
       const here = norm(location.href), i = S.items.findIndex(a => norm(a.href) === here);
       if (i >= 0 && i !== S.cur) S.cur = i;
+      // a lesson of the list shows the lesson only: its practice and the links to other lessons are hidden
+      body.classList.toggle("today-lesson", i >= 0 && isLesson(i));
       if (i >= 0) save();
       const cur = S.cur >= 0 ? S.cur : 0, n = S.items.length, a = S.items[cur];
       const next = S.items.findIndex((x, j) => j > cur && !S.done[j]), anyLeft = S.done.some((d, j) => !d && j !== cur);
