@@ -54,7 +54,7 @@ P({ id: "wh-mc", lesson: "wh", type: "mc", belt: 2, items: [
   ["___ do you spend on clothes? – Not much.", ["How much", "How many", "How often"], 0, "Money is uncountable: [How much]."],
   ["___ is your house from the station? – Two kilometres.", ["How far", "How long", "How much"], 0, "Distance: [How far]."],
   ["___ kind of music do you like?", ["What", "Which", "How"], 0, "An open choice: [What kind of]."],
-  ["There are two buses. ___ one goes to the centre?", ["Which", "What", "Who"], 0, "A choice between a few: [Which]."],
+  ["There are two buses to the centre. ___ one do you usually take?", ["Which", "What", "Who"], 0, "A choice between a few: [Which]."],
   ["___ were you doing at eight last night?", ["What", "Which", "Who"], 0, "[What] + past continuous."],
   ["___ hasn't he called? – His phone is broken.", ["Why", "How", "When"], 0, "Reason: [Why]."],
   ["___ are you going to stay? – At my cousin's.", ["Where", "When", "Who"], 0, "Place: [Where]."],
@@ -75,7 +75,7 @@ P({ id: "wh-dialogue", lesson: "wh", type: "text", belt: 2, title: "An interview
     ["Leo", "For six months, on Saturdays."],
     ["Reporter", "{6} did you choose this restaurant?"],
     ["Leo", "Because the chef is amazing and I learn a lot."],
-    ["Reporter", "{7} people come here on a Saturday night?"],
+    ["Reporter", "{7} people do you cook for on a Saturday night?"],
     ["Leo", "About a hundred."],
     ["Reporter", "And {8} do you want to be in ten years?"],
     ["Leo", "In my own kitchen, with my own restaurant!"]

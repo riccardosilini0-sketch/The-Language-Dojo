@@ -57,7 +57,7 @@ L({ id: "wh", group: "direct", belt: 2, title: "Wh- questions in every tense", s
     rows: [
       ["the basic order", "{k:question word} {l:auxiliary} {x:subject} {w:verb}?", "{k:Where} {l:do} {x:you} {w:live}?"],
       ["what + noun", "{k:What} + noun {l:auxiliary} {x:subject} {w:verb}?", "{k:What time} {l:does} {x:the film} {w:start}?"],
-      ["a limited choice", "{k:Which} + noun …?", "{k:Which bus} {w:goes} to the station?"],
+      ["a limited choice", "{k:Which} + noun {l:auxiliary} {x:subject} {w:verb}?", "{k:Which bus} {l:do} {x:you} {w:take} to the station?"],
       ["how + adjective or adverb", "{k:How old · How far · How often} {l:auxiliary} {x:subject} …?", "{k:How often} {l:does} {x:she} {w:go} swimming?"],
       ["duration", "{k:How long} {l:have} {x:subject} {w:past participle}?", "{k:How long} {l:have} {x:you} {w:lived} here?"]] },
   form: [
@@ -83,7 +83,7 @@ L({ id: "wh", group: "direct", belt: 2, title: "Wh- questions in every tense", s
     ["How often or how long?", "", [["frequency", "[How often] do you train?", "Ogni quanto ti alleni?", "times per week"], ["duration", "[How long] do you train?", "Per quanto tempo ti alleni?", "minutes, hours"]]]
   ],
   task: ["Write five questions for an interview with a famous athlete or musician. Use five different question words.",
-    ["When did you start playing football?", "How often do you train?", "What do you do to relax before a match?", "Which team was the hardest to play against?", "How long have you lived in Madrid?"]] });
+    ["When did you start playing football?", "How often do you train?", "What do you do to relax before a match?", "Which team did you find the hardest to play against?", "How long have you lived in Madrid?"]] });
 
 L({ id: "subject-object", group: "direct", belt: 3, title: "Subject and object questions", short: "Who called you? / Who did you call?",
   intro: "When who or what asks about the [subject] of the sentence, we don't use do, does or did, and the word order is the same as in a statement. When it asks about the [object], we use the normal question order with an auxiliary.",

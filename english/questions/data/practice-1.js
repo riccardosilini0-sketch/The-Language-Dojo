@@ -70,7 +70,7 @@ P({ id: "wh-errors", lesson: "wh", type: "correct", belt: 3, items: [
   ["What did she said?", ["What did she say?"], "[say]."],
   ["Since how long do you study English?", ["How long have you studied English?", "How long have you been studying English?", "How long have you been learning English?", "How long have you learnt English?", "How long have you learned English?"], "[How long] + present perfect."],
   ["Why you are sad?", ["Why are you sad?"], "[are you]."],
-  ["How much people came?", ["How many people came?"], "Countable: [How many]."],
+  ["How much people did you invite?", ["How many people did you invite?"], "Countable: [How many]."],
   ["How is your brother old?", ["How old is your brother?"], "[How old is]…?"],
   ["What time starts the match?", ["What time does the match start?"], "[does the match start]."],
   ["Where went you on holiday?", ["Where did you go on holiday?"], "[did you go]."]
